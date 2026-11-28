@@ -715,7 +715,8 @@ that creates the list of parts from an MZF and parameters. `tmzinfo --lint` can:
 ### 8.4 Profile MZ800EMU-CMT
 
 The signal the mz800emu emulator plays from an MZF: the mztape library, format
-`MZTAPE_FORMATSET_MZ800_SANE`, a vstream at the MZ-800 GDG clock of 17 721 600 Hz.
+`MZTAPE_FORMATSET_MZ800_SANE`, a vstream at the MZ-800 GDG clock from the crystal,
+17 734 475 Hz (the emulator converts tape time to ticks by the crystal).
 The profile carries it into block 0x46, so the emulator can hold every tape as
 blocks 0x46 and an MZF plays the same as before. Confidence `emulator-output`:
 it describes the emulator output, not how a particular program writes. The profile
@@ -729,30 +730,43 @@ pulse lengths through `mztape_get_speed_pulses()`. The ID is in the macro
 | 1 | HEADER, MZF_HEADER | format lgap (6400 S) | 40 L, 40 S, 1 L | 0 |
 | 2 | BODY, MZF_BODY (also with fsize 0) | format sgap (11000 S) | 20 L, 20 S, 1 L | PROFILE_ARGS `pause`, LOW |
 
-Both parts: TIMEBASE 17 721 600, 1 start bit L, MSB first, checksum
+Both parts: TIMEBASE 17 734 475 (macro `TMZ_PROFILE_MZ800EMU_CMT_TIMEBASE`),
+1 start bit L, MSB first, checksum
 MZ_POPCOUNT16_BE, END_L 3 (stop bit of the last checksum byte and the 2 L of
 the mztape recording), no copies, no READER and STOP.
 
-PULSES (in ticks of 17 721 600 Hz):
+PULSES (in ticks of 17 734 475 Hz):
 - `speed=a:b` (default 1:1, any en_CMTSPEED ratio including 2:1 CPM):
   lengths from `mztape_get_speed_pulses()` (the Intercopy set measured in the
   emulator, for 2:1 CPM the cmt.com set), divided by the ratio,
-  `round(seconds * 17 721 600)`. At 1:1 LONG 8335/8760, SHORT 4356/4930 ticks.
+  `round(seconds * 17 734 475)`. At 1:1 LONG 8335/8760, SHORT 4356/4930 ticks.
+  The sets are in seconds of a real MZ-800 (ticks measured in the emulator /
+  17 734 475), so the ticks come out the same as in release 1.1.0 at every
+  ratio.
 - `cmtspeed=LH/LL/SH/SL` (µs, all four non-zero, only without `speed`):
-  `round(µs * 17.7216)`.
+  `round(µs * 17.734475)`.
 
 PROFILE_ARGS: `speed=a:b,pause=N` (2:1 CPM as `speed=2:1 (cp/m)`), or
 `cmtspeed=LH/LL/SH/SL,pause=N`; optionally `machine`. Any other parameter
 (`gap`, `loader`, `bd`, LEGACY) is a parameter error.
 
 Verification (`tests/test_tmz_profile.c`, MZF with a 1 KB body, `pause=0`): at
-17 721 600 Hz the played block is run for run identical with
+17 734 475 Hz the played block is run for run identical with
 `mztape_create_cmt_vstream_from_mztmzf()` for all valid ratios and with
 `mztape_create_cmt_vstream_from_mztmzf_pulses()` for 470/494/240/278 and
-235/247/120/139 µs (55 864 runs, difference 0 samples). At 14 336 640 Hz
-(GDG clock of the MZ-700 and MZ-1500) the runs differ by at most 1 sample:
+235/247/120/139 µs (55 864 runs, difference 0 samples). At 14 318 180 Hz
+(GDG clock of the MZ-1500 and MZ-700 NTSC from the crystal) the runs differ by at most 1 sample:
 mztape rounds every half-wave separately, the FM model accumulates the time of
-the part (chapter 5.4) from ticks rounded to 17 721 600 Hz.
+the part (chapter 5.4) from ticks rounded to 17 734 475 Hz. The test also
+checks that the PULSES ticks of all ratios are the same as in release 1.1.0.
+
+Up to release 1.1.0 the profile had TIMEBASE 17 721 600 (the nominal GDG
+clock of the emulator, 1136 x 312 x 50) and the sets in seconds as ticks /
+17 721 600; the PULSES ticks were the same, `cmtspeed` gave
+`round(µs * 17.7216)`. Blocks with TIMEBASE 17 721 600 in files stay valid
+and play by their TIMEBASE, i.e. 0.073 % longer than a block built now;
+`tmzinfo --lint` reports every part of them as differing from the registry
+(a warning).
 
 Body of 0 B: the BODY part is built anyway (tone, tapemark, no data, checksum
 0000, end), the same as in mztape; a program that reads the body after the

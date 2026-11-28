@@ -711,7 +711,8 @@ která z MZF a parametrů vytvoří seznam částí. `tmzinfo --lint` umí:
 ### 8.4 Profil MZ800EMU-CMT
 
 Signál, který emulátor mz800emu hraje z MZF: knihovna mztape, formát
-`MZTAPE_FORMATSET_MZ800_SANE`, vstream při taktu GDG MZ-800 17 721 600 Hz.
+`MZTAPE_FORMATSET_MZ800_SANE`, vstream při taktu GDG MZ-800 podle krystalu
+17 734 475 Hz (emulátor převádí čas pásky na takty podle krystalu).
 Profil ho přenáší do bloku 0x46, aby emulátor mohl držet každou pásku jako
 bloky 0x46 a MZF hrál stejně jako dřív. Míra jistoty `emulator-output`:
 popisuje výstup emulátoru, ne zápis konkrétního programu. Vlastní hodnoty
@@ -724,30 +725,41 @@ z maker `MZTAPE_LTM_*` a `MZTAPE_STM_*`, délky pulzů přes
 | 1 | HEADER, MZF_HEADER | lgap formátu (6400 S) | 40 L, 40 S, 1 L | 0 |
 | 2 | BODY, MZF_BODY (i při fsize 0) | sgap formátu (11000 S) | 20 L, 20 S, 1 L | PROFILE_ARGS `pause`, LOW |
 
-Obě části: TIMEBASE 17 721 600, 1 start bit L, MSB první, checksum
+Obě části: TIMEBASE 17 734 475 (makro `TMZ_PROFILE_MZ800EMU_CMT_TIMEBASE`),
+1 start bit L, MSB první, checksum
 MZ_POPCOUNT16_BE, END_L 3 (stop bit posledního bajtu checksumu a 2 L
 záznamu mztape), bez kopií, bez READER a STOP.
 
-PULSES (v tikách 17 721 600 Hz):
+PULSES (v tikách 17 734 475 Hz):
 - `speed=a:b` (výchozí 1:1, libovolný poměr en_CMTSPEED včetně 2:1 CPM):
   délky z `mztape_get_speed_pulses()` (sada Intercopy změřená v emulátoru,
-  u 2:1 CPM sada cmt.com), vydělené poměrem, `round(sekundy * 17 721 600)`.
-  Při 1:1 LONG 8335/8760, SHORT 4356/4930 tiků.
+  u 2:1 CPM sada cmt.com), vydělené poměrem, `round(sekundy * 17 734 475)`.
+  Při 1:1 LONG 8335/8760, SHORT 4356/4930 tiků. Sady jsou v sekundách
+  skutečného MZ-800 (takty změřené v emulátoru / 17 734 475), takže tiky
+  vyjdou při každém poměru stejně jako ve vydání 1.1.0.
 - `cmtspeed=LH/LL/SH/SL` (µs, všechna čtyři nenulová, jen bez `speed`):
-  `round(µs * 17,7216)`.
+  `round(µs * 17,734475)`.
 
 PROFILE_ARGS: `speed=a:b,pause=N` (2:1 CPM jako `speed=2:1 (cp/m)`), nebo
 `cmtspeed=LH/LL/SH/SL,pause=N`; případně `machine`. Jiný parametr
 (`gap`, `loader`, `bd`, LEGACY) vrátí chybu parametrů.
 
 Ověření (`tests/test_tmz_profile.c`, MZF s tělem 1 KB, `pause=0`): při
-17 721 600 Hz je přehraný blok běh po běhu shodný s
+17 734 475 Hz je přehraný blok běh po běhu shodný s
 `mztape_create_cmt_vstream_from_mztmzf()` pro všechny platné poměry
 a s `mztape_create_cmt_vstream_from_mztmzf_pulses()` pro 470/494/240/278
-a 235/247/120/139 µs (55 864 běhů, rozdíl 0 vzorků). Při 14 336 640 Hz
-(takt GDG MZ-700 a MZ-1500) se běhy liší nejvýš o 1 vzorek: mztape
+a 235/247/120/139 µs (55 864 běhů, rozdíl 0 vzorků). Při 14 318 180 Hz
+(takt GDG MZ-1500 a MZ-700 NTSC podle krystalu) se běhy liší nejvýš o 1 vzorek: mztape
 zaokrouhluje každou půlvlnu zvlášť, model FM akumuluje čas části
-(kap. 5.4) z tiků zaokrouhlených na 17 721 600 Hz.
+(kap. 5.4) z tiků zaokrouhlených na 17 734 475 Hz. Test dál ověří, že
+tiky PULSES všech poměrů jsou tytéž jako ve vydání 1.1.0.
+
+Do vydání 1.1.0 měl profil TIMEBASE 17 721 600 (jmenovitý takt GDG
+emulátoru, 1136 x 312 x 50) a sady v sekundách jako takty / 17 721 600;
+PULSES v tikách byly stejné, `cmtspeed` dával `round(µs * 17,7216)`. Bloky
+s TIMEBASE 17 721 600 v souborech zůstávají platné a přehrávají se podle
+své TIMEBASE, tedy o 0,073 % déle než blok sestavený teď; `tmzinfo --lint`
+u nich hlásí rozdíl každé části proti registru (varování).
 
 Tělo 0 B: část BODY vznikne i tak (tón, tapemark, žádná data, checksum
 0000, závěr), stejně jako v mztape; program, který po hlavičce čte tělo,

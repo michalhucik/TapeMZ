@@ -3,8 +3,8 @@
  * @brief  Registr profilů (spec kap. 8): bloky sestavené z emutest.mzf
  *         přehrané generátorem FM proti záznamům z emulátoru (tstdata/ref),
  *         parametry, PROFILE_ARGS, odmítnutí neplatných parametrů;
- *         profil MZ800EMU-CMT proti mztape (MZ800_SANE) při 17 721 600
- *         a 14 336 640 Hz.
+ *         profil MZ800EMU-CMT proti mztape (MZ800_SANE) při 17 734 475
+ *         a 14 318 180 Hz a tiky PULSES proti vydání 1.1.0.
  *         Spouštět z build/.
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
  */
@@ -87,10 +87,12 @@ static void build_and_compare ( const char *id, const st_TMZ_PROFILE_ARGS *args,
 
 /** @brief ID profilu signálu emulátoru (makro registru). */
 #define EMU_ID TMZ_PROFILE_ID_MZ800EMU_CMT
-/** @brief Takt GDG MZ-800 = časová základna profilu MZ800EMU-CMT (Hz). */
-#define EMU_RATE_800 17721600u
-/** @brief Takt GDG MZ-700 a MZ-1500 (Hz). */
-#define EMU_RATE_700 14336640u
+/** @brief Takt GDG MZ-800 podle krystalu = časová základna profilu MZ800EMU-CMT (Hz). */
+#define EMU_RATE_800 17734475u
+/** @brief Takt GDG MZ-1500 a MZ-700 NTSC podle krystalu (Hz). */
+#define EMU_RATE_700 14318180u
+/** @brief Časová základna profilu MZ800EMU-CMT do vydání 1.1.0 (jmenovitý takt GDG emulátoru, Hz). */
+#define EMU_RATE_V110 17721600u
 
 
 /**
@@ -264,15 +266,85 @@ static int emu_args_roundtrip ( const st_TMZ_PROFILE_ARGS *a, const char *expect
 
 
 /**
+ * @brief Profil MZ800EMU-CMT dá při každém poměru rychlosti tytéž tiky PULSES jako vydání 1.1.0.
+ *
+ * Vydání 1.1.0 mělo TIMEBASE 17 721 600 a sady v sekundách jako takty /
+ * 17 721 600 (níže opsané hodnoty). Teď je TIMEBASE 17 734 475 a sady
+ * v sekundách skutečného stroje; tiky round(sekundy / dělitel * TIMEBASE)
+ * musí vyjít stejné pro všechny platné poměry (2:1 CPM sada cmt.com), aby
+ * emulátor MZ-800 hrál MZF takt po taktu jako dřív. Vlastní pulzy v µs se
+ * naopak převádějí podle krystalu: round(µs * 17,734475).
+ */
+static void test_emu_cmt_ticks_v110 ( void ) {
+    static const double ic[4] = { 0.000470330, 0.000494308, 0.000245802, 0.000278204 };
+    static const double cc[4] = { 0.000524796, 0.000488665, 0.000304762, 0.000262935 };
+    int ok = 1, n = 0;
+    for ( int sp = CMTSPEED_1_1; sp < CMTSPEED_CUSTOM; sp++ ) {
+        st_TMZ_PROFILE_ARGS a;
+        tmz_profile_args_init ( &a );
+        a.speed = ( en_CMTSPEED ) sp;
+        en_TMZ_PROFILE_ERROR pe;
+        st_TZX_BLOCK *b = tmz_profile_build_block ( EMU_ID, &a, &g_hdr, g_body, 1024, &pe );
+        st_TMZ_MZFILE mf;
+        static st_MZCMT_FM_PARAMS p;
+        st_TMZ_PART_COMMON c;
+        int got = b && tmz_mzfile_parse ( b, &mf ) == TZX_OK;
+        if ( got ) {
+            got = tmz_part_fm_decode ( mf.parts[0].tlv, mf.parts[0].tlv_length, 3546895, &p, &c ) == TMZ_PART_OK;
+            tmz_mzfile_free ( &mf );
+        }
+        const double *src = ( sp == CMTSPEED_2_1_CPM ) ? cc : ic;
+        double div = g_cmtspeed_divisor[sp];
+        uint32_t want[4];
+        for ( int k = 0; k < 4; k++ ) want[k] = ( uint32_t ) round ( src[k] / div * EMU_RATE_V110 );
+        if ( !got || p.timebase != EMU_RATE_800 || p.long_first != want[0] || p.long_second != want[1]
+             || p.short_first != want[2] || p.short_second != want[3] ) {
+            printf ( "  speed %s: got %u/%u/%u/%u TB %u, 1.1.0 %u/%u/%u/%u\n", cmtspeed_get_ratiotxt ( ( en_CMTSPEED ) sp ),
+                     got ? p.long_first : 0, got ? p.long_second : 0, got ? p.short_first : 0, got ? p.short_second : 0,
+                     got ? p.timebase : 0, want[0], want[1], want[2], want[3] );
+            ok = 0;
+        }
+        n++;
+        if ( b ) tmz_block_free ( b );
+    }
+    char label[128];
+    snprintf ( label, sizeof ( label ), EMU_ID " all %d speed ratios: TIMEBASE 17734475, same PULSES ticks as 1.1.0", n );
+    CHECK ( ok && n == CMTSPEED_CUSTOM - CMTSPEED_1_1, label );
+
+    /* vlastní pulzy v µs podle krystalu: 470/494/240/278 µs -> round(µs * 17,734475) */
+    st_TMZ_PROFILE_ARGS a;
+    tmz_profile_args_init ( &a );
+    static const uint16_t us[4] = { 470, 494, 240, 278 };
+    memcpy ( a.cmtspeed, us, sizeof ( a.cmtspeed ) );
+    en_TMZ_PROFILE_ERROR pe;
+    st_TZX_BLOCK *b = tmz_profile_build_block ( EMU_ID, &a, &g_hdr, g_body, 1024, &pe );
+    st_TMZ_MZFILE mf;
+    static st_MZCMT_FM_PARAMS p;
+    st_TMZ_PART_COMMON c;
+    int okc = b && tmz_mzfile_parse ( b, &mf ) == TZX_OK;
+    if ( okc ) {
+        okc = tmz_part_fm_decode ( mf.parts[0].tlv, mf.parts[0].tlv_length, 3546895, &p, &c ) == TMZ_PART_OK
+              && p.long_first == 8335 && p.long_second == 8761 && p.short_first == 4256 && p.short_second == 4930;
+        if ( !okc ) printf ( "  cmtspeed 470/494/240/278: %u/%u/%u/%u\n", p.long_first, p.long_second, p.short_first,
+                             p.short_second );
+        tmz_mzfile_free ( &mf );
+    }
+    CHECK ( okc, EMU_ID " cmtspeed 470/494/240/278 us: ticks 8335/8761/4256/4930 (round(us * 17.734475))" );
+    if ( b ) tmz_block_free ( b );
+}
+
+
+/**
  * @brief Profil MZ800EMU-CMT: shoda s mztape, hodnoty bloku, parametry, PROFILE_ARGS.
  */
 static void test_emu_cmt ( void ) {
     const st_TMZ_PROFILE *ep = tmz_profile_find ( EMU_ID );
     CHECK ( ep && strcmp ( ep->confidence, "emulator-output" ) == 0, EMU_ID " registered, emulator-output" );
 
-    /* shoda s mztape: při časové základně profilu běh po běhu přesně, při taktu MZ-700 nejvýš o 1 vzorek */
+    /* shoda s mztape: při časové základně profilu běh po běhu přesně, při taktu NTSC nejvýš o 1 vzorek */
     emu_vs_mztape ( EMU_RATE_800, 0 );
     emu_vs_mztape ( EMU_RATE_700, 1 );
+    test_emu_cmt_ticks_v110 ();
 
     en_TMZ_PROFILE_ERROR pe;
     st_TMZ_PROFILE_ARGS a;
@@ -299,7 +371,7 @@ static void test_emu_cmt ( void ) {
     CHECK ( ok, EMU_ID " 1:1: GDG timebase, Intercopy ticks 8335/8760/4356/4930, tones 6400/11000, no copy/READER" );
     if ( b ) tmz_block_free ( b );
 
-    /* pause_ms 1000 přidá za tělo ticho LOW: poslední běh = LONG LOW + 17 721 600 vzorků */
+    /* pause_ms 1000 přidá za tělo ticho LOW: poslední běh = LONG LOW + 17 734 475 vzorků */
     tmz_profile_args_init ( &a );
     st_CMT_STREAM *s = emu_play ( &a, EMU_RATE_800 );
     uint64_t smp = 0, last = 0;
@@ -316,7 +388,7 @@ static void test_emu_cmt ( void ) {
 
     /*
      * Tělo 0 B: části HEADER i BODY (tón, tapemark, prázdná data, checksum 0000, závěr),
-     * přehrání při 17 721 600 Hz běh po běhu shodné s mztape (fsize 0, pause_ms 0).
+     * přehrání při 17 734 475 Hz běh po běhu shodné s mztape (fsize 0, pause_ms 0).
      */
     {
         st_MZF_HEADER h0 = g_hdr;

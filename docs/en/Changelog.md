@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-11-28
+
+### Release 1.2.0
+
+Archive `tapemz-cli-1.2.0.zip` with binaries for Windows x64 and the documentation. Compared
+with release 1.1.0 it contains the change described below in the section "Time base of the
+MZ800EMU-CMT profile from the crystal". The tool versions do not change; the output of
+MZ800EMU-CMT profile blocks does (mzf2tmz, tmz2wav).
+
+### Time base of the MZ800EMU-CMT profile from the crystal
+
+Versions: tmz_profile v1.10.0, mztape v2.5.0.
+
+- The `MZ800EMU-CMT` profile has the MZ-800 GDG clock from the crystal,
+  17 734 475 Hz, as its time base (new macro
+  `TMZ_PROFILE_MZ800EMU_CMT_TIMEBASE`) instead of the nominal emulator clock
+  17 721 600 Hz. The mz800emu emulator converts tape time to ticks by the
+  crystal, so an MZF still plays the same ticks there on the MZ-800 (at 1:1
+  LONG 8335/8760, SHORT 4356/4930; the same at every speed ratio).
+- The Intercopy and cmt.com pulse sets in mztape are in seconds of a real
+  MZ-800 (ticks measured in the emulator / 17 734 475), 0.073 % shorter than
+  before. A WAV from an MZ800EMU-CMT block (tmz2wav) therefore has a signal
+  0.073 % shorter; the pause after the block does not change.
+- Custom pulses in µs (`cmtspeed`) of the MZ800EMU-CMT profile give the ticks
+  `round(µs * 17.734475)` instead of `round(µs * 17.7216)`; in seconds they
+  do not change.
+- Blocks with TIMEBASE 17 721 600 from older files stay valid and play by
+  their TIMEBASE; `tmzinfo --lint` reports them as differing from the
+  registry. Described in the v1.1 specification, chapter 8.4.
+
 ## 2026-11-14
 
 ### Release 1.1.0

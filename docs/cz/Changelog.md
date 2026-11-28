@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-11-28
+
+### Vydání 1.2.0
+
+Archiv `tapemz-cli-1.2.0.zip` s binárkami pro Windows x64 a dokumentací. Proti vydání 1.1.0
+obsahuje změnu popsanou níže v oddílu "Časová základna profilu MZ800EMU-CMT podle krystalu".
+Verze nástrojů se nemění; mění se výstup bloků profilu MZ800EMU-CMT (mzf2tmz, tmz2wav).
+
+### Časová základna profilu MZ800EMU-CMT podle krystalu
+
+Verze: tmz_profile v1.10.0, mztape v2.5.0.
+
+- Profil `MZ800EMU-CMT` má časovou základnu takt GDG MZ-800 podle krystalu,
+  17 734 475 Hz (nové makro `TMZ_PROFILE_MZ800EMU_CMT_TIMEBASE`), místo
+  jmenovitého taktu emulátoru 17 721 600 Hz. Emulátor mz800emu převádí čas
+  pásky na takty podle krystalu, takže MZF v něm na MZ-800 hraje dál tytéž
+  takty (při 1:1 LONG 8335/8760, SHORT 4356/4930; stejně při každém poměru
+  rychlosti).
+- Sady pulzů Intercopy a cmt.com v mztape jsou v sekundách skutečného MZ-800
+  (takty změřené v emulátoru / 17 734 475), o 0,073 % kratší než dřív. WAV
+  z bloku MZ800EMU-CMT (tmz2wav) má proto signál o 0,073 % kratší; pauza
+  za blokem se nemění.
+- Vlastní pulzy v µs (`cmtspeed`) profilu MZ800EMU-CMT dávají tiky
+  `round(µs * 17,734475)` místo `round(µs * 17,7216)`; v sekundách se
+  nemění.
+- Bloky s TIMEBASE 17 721 600 ze starších souborů zůstávají platné a hrají
+  podle své TIMEBASE; `tmzinfo --lint` je hlásí jako rozdíl proti registru.
+  Popis ve specifikaci v1.1, kap. 8.4.
+
 ## 2026-11-14
 
 ### Vydání 1.1.0
