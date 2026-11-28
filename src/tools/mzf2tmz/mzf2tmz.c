@@ -1,7 +1,7 @@
 /**
  * @file   mzf2tmz.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.11.0
+ * @version 1.12.0
  * @brief  Konverzni utility MZF -> TMZ.
  *
  * Nacte MZF soubor (nebo MZT soubor s vice MZF) a vytvori z nej
@@ -84,7 +84,7 @@
 #include "libs/mzcmt_turbo/mzcmt_turbo.h"
 
 /** @brief Verze programu mzf2tmz (z @version v hlavicce souboru). */
-#define MZF2TMZ_VERSION  "1.11.0"
+#define MZF2TMZ_VERSION  "1.12.0"
 
 
 /**

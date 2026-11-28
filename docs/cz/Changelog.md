@@ -6,7 +6,15 @@
 
 Archiv `tapemz-cli-1.2.0.zip` s binárkami pro Windows x64 a dokumentací. Proti vydání 1.1.0
 obsahuje změnu popsanou níže v oddílu "Časová základna profilu MZ800EMU-CMT podle krystalu".
-Verze nástrojů se nemění; mění se výstup bloků profilu MZ800EMU-CMT (mzf2tmz, tmz2wav).
+
+- mzf2tmz v1.12.0: blok profilu MZ800EMU-CMT má TIMEBASE 17 734 475.
+- tmzinfo v1.7.2: `--lint` hlásí blok MZ800EMU-CMT s TIMEBASE 17 721 600 jako rozdíl
+  proti registru (varování u každé části, návratový kód 1; ve vydání 1.1.0 shoda a 0).
+- Ostatní nástroje dávají na stejném vstupu stejný výstup jako ve vydání 1.1.0, včetně
+  tmz2wav; WAV z nově vytvořeného bloku MZ800EMU-CMT je kratší, protože se změnil blok.
+- Verze nástrojů: tmzinfo 1.7.2, mzf2tmz 1.12.0, tmz2mzf 1.4.1, tmz2wav 1.3.2,
+  wav2tmz 2.13.0, tap2tmz 1.0.0, tmz2tap 1.0.0, tmzconv 1.1.0, tmzedit 1.7.2,
+  dat2bsd 1.1.0, bsd2dat 1.2.1.
 
 ### Časová základna profilu MZ800EMU-CMT podle krystalu
 

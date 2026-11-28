@@ -6,8 +6,17 @@
 
 Archive `tapemz-cli-1.2.0.zip` with binaries for Windows x64 and the documentation. Compared
 with release 1.1.0 it contains the change described below in the section "Time base of the
-MZ800EMU-CMT profile from the crystal". The tool versions do not change; the output of
-MZ800EMU-CMT profile blocks does (mzf2tmz, tmz2wav).
+MZ800EMU-CMT profile from the crystal".
+
+- mzf2tmz v1.12.0: a block of the MZ800EMU-CMT profile has TIMEBASE 17 734 475.
+- tmzinfo v1.7.2: `--lint` reports an MZ800EMU-CMT block with TIMEBASE 17 721 600 as
+  differing from the registry (a warning for each part, exit code 1; release 1.1.0 reported
+  a match and 0).
+- The other tools give the same output for the same input as in release 1.1.0, including
+  tmz2wav; a WAV from a newly created MZ800EMU-CMT block is shorter because the block changed.
+- Tool versions: tmzinfo 1.7.2, mzf2tmz 1.12.0, tmz2mzf 1.4.1, tmz2wav 1.3.2,
+  wav2tmz 2.13.0, tap2tmz 1.0.0, tmz2tap 1.0.0, tmzconv 1.1.0, tmzedit 1.7.2,
+  dat2bsd 1.1.0, bsd2dat 1.2.1.
 
 ### Time base of the MZ800EMU-CMT profile from the crystal
 

@@ -1,7 +1,7 @@
 /**
  * @file   tmzinfo.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.7.1
+ * @version 1.7.2
  * @brief  Utility pro zobrazeni obsahu TMZ/TZX souboru.
  *
  * Nacte TMZ nebo TZX soubor a vypise informace o hlavicce,
@@ -56,7 +56,7 @@
 #include "libs/tmz/tmz_profile.h"
 
 /** @brief Verze programu tmzinfo (z @version v hlavicce souboru). */
-#define TMZINFO_VERSION  "1.7.1"
+#define TMZINFO_VERSION  "1.7.2"
 
 
 /** @brief Znakova sada pro zobrazeni nazvu souboru (nastaveno z --charset). */
