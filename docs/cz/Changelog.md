@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-09
+
+### Sdílené knihovny sjednocené s emulátorem
+
+Verze: generic_driver v2.2.0, mzf v2.1.2.
+
+- Knihovny `generic_driver` a `mzf` jsou převzaté z emulátoru mz800emu, který spojil
+  jejich dvě vývojové větve (s projektem mzdisk). Ostatní sdílené knihovny jsou
+  s emulátorem shodné.
+- `generic_driver` 2.2.0: `generic_driver_get_size()`, kontrola přetečení pozice
+  v paměťovém handleru, kontrola výsledků `ftell`, `fread`, `fflush` a `fclose`,
+  `generic_driver_save_memory_safe()` (uložení přes obnovovací kopii),
+  `generic_driver_flush_file()`.
+- `mzf` 2.1.2: `mzf_file_validate()` kontroluje velikost i u souborového handleru
+  (dřív jen u paměťového).
+- Nástroje se nemění: na stejných vstupech, včetně poškozených a chybějících souborů
+  a nezapisovatelného výstupu, dávají stejný výstup jako ve vydání 1.2.0.
+
 ## 2026-11-28
 
 ### Vydání 1.2.0

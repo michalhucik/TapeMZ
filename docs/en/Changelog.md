@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-09
+
+### Shared libraries unified with the emulator
+
+Versions: generic_driver v2.2.0, mzf v2.1.2.
+
+- The `generic_driver` and `mzf` libraries are taken over from the mz800emu emulator,
+  which merged their two development branches (with the mzdisk project). The other
+  shared libraries are identical with the emulator.
+- `generic_driver` 2.2.0: `generic_driver_get_size()`, overflow check of the position
+  in the memory handler, checks of the results of `ftell`, `fread`, `fflush` and
+  `fclose`, `generic_driver_save_memory_safe()` (saving through a recovery copy),
+  `generic_driver_flush_file()`.
+- `mzf` 2.1.2: `mzf_file_validate()` checks the size also for a file handler
+  (before only for a memory handler).
+- The tools do not change: for the same input, including damaged and missing files
+  and an output that cannot be written, they give the same output as in release 1.2.0.
+
 ## 2026-11-28
 
 ### Release 1.2.0
