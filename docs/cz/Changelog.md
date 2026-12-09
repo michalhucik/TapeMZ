@@ -2,6 +2,15 @@
 
 ## 2026-12-09
 
+### Vydání 1.2.1
+
+Archiv `tapemz-cli-1.2.1.zip` s binárkami pro Windows x64 a dokumentací. Proti vydání 1.2.0
+obsahuje změnu popsanou níže v oddílu "Sdílené knihovny sjednocené s emulátorem".
+
+- Verze nástrojů (beze změny proti 1.2.0): tmzinfo 1.7.2, mzf2tmz 1.12.0, tmz2mzf 1.4.1,
+  tmz2wav 1.3.2, wav2tmz 2.13.0, tap2tmz 1.0.0, tmz2tap 1.0.0, tmzconv 1.1.0, tmzedit 1.7.2,
+  dat2bsd 1.1.0, bsd2dat 1.2.1.
+
 ### Sdílené knihovny sjednocené s emulátorem
 
 Verze: generic_driver v2.2.0, mzf v2.1.2.

@@ -99,7 +99,7 @@ html-docs:
 #
 # Verze vydání celé sady nástrojů (tag vX.Y.Z ve veřejném repozitáři).
 # Nezávisí na verzi formátu TMZ ani na verzích jednotlivých nástrojů.
-RELEASE_VERSION := 1.2.0
+RELEASE_VERSION := 1.2.1
 
 # Nástroje, které jdou do balíku (ty, které mají uživatelský manuál).
 TOOLS := tmzinfo mzf2tmz tmz2mzf tmz2wav wav2tmz tap2tmz tmz2tap tmzconv tmzedit \

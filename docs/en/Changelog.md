@@ -2,6 +2,16 @@
 
 ## 2026-12-09
 
+### Release 1.2.1
+
+Archive `tapemz-cli-1.2.1.zip` with binaries for Windows x64 and the documentation. Compared
+with release 1.2.0 it contains the change described below in the section "Shared libraries
+unified with the emulator".
+
+- Tool versions (unchanged from 1.2.0): tmzinfo 1.7.2, mzf2tmz 1.12.0, tmz2mzf 1.4.1,
+  tmz2wav 1.3.2, wav2tmz 2.13.0, tap2tmz 1.0.0, tmz2tap 1.0.0, tmzconv 1.1.0, tmzedit 1.7.2,
+  dat2bsd 1.1.0, bsd2dat 1.2.1.
+
 ### Shared libraries unified with the emulator
 
 Versions: generic_driver v2.2.0, mzf v2.1.2.
