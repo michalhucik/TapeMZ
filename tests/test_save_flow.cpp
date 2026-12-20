@@ -140,6 +140,36 @@ static bool leaving(const fs::path &dir) {
     return true;
 }
 
+/** @brief Ověří ukončení, které zastavil cizí zápis, a pokračování po Save As. @param dir Složka vzorků.
+ * @return True při shodě. */
+static bool resumed(const fs::path &dir) {
+    Rig rig;
+    const auto a=dir/"ra.mzf",b=dir/"rb.mzf",other=dir/"ra-other.mzf";
+    put(a,program("A"));
+    put(b,program("B"));
+    auto first=rig.changed(a,"A2");
+    CHECK(first && rig.changed(b,"B2"));
+    put(a,program("FOREIGN"));
+    rig.exiting=true;
+    rig.flow.exit.all=true;
+    CHECK(rig.flow.leave(nullptr)==Leave::Wait && rig.settle());
+    CHECK(!rig.exiting && first->changedOnDisk.exit && first->dirty() && get(a)==program("FOREIGN"));
+    // Save As v dotazu: po uložení jinam ukončení uloží i druhou pásku a skončí.
+    save_revision(nullptr,*first,first->changedOnDisk.close);
+    rig.flow.resumeExit(*first);
+    rig.choose(other);
+    CHECK(rig.settle() && rig.exiting && get(other)==program("A2") && get(a)==program("FOREIGN") && !first->dirty());
+    CHECK(rig.flow.leave(nullptr)==Leave::Wait && rig.settle() && get(b)==program("B2"));
+    CHECK(rig.flow.leave(nullptr)==Leave::Quit && rig.exiting && rig.failures.empty());
+    // Zrušený výběr jména po Save As ukončení zruší a páska zůstane neuložená.
+    CHECK(first->edit(tape::Action::Replace,program("A3")));
+    rig.flow.resumeExit(*first);
+    save_revision(nullptr,*first);
+    rig.choose({});
+    CHECK(rig.flow.take().path.empty() && rig.flow.leave(nullptr)==Leave::Wait && !rig.exiting && first->dirty());
+    return true;
+}
+
 /** @brief Ověří, že změněný náhled exportu se nezapíše. @param dir Složka vzorků. @return True při shodě. */
 static bool preview(const fs::path &dir) {
     Rig rig;
@@ -162,10 +192,10 @@ static bool preview(const fs::path &dir) {
 int main() {
     const auto dir=fs::temp_directory_path()/("tapemz-save-"+std::to_string(SDL_GetPerformanceCounter()));
     fs::create_directory(dir);
-    const bool ok=original(dir) && leaving(dir) && preview(dir);
+    const bool ok=original(dir) && leaving(dir) && resumed(dir) && preview(dir);
     std::error_code ignored;
     fs::remove_all(dir,ignored);
     if (!ok) return 1;
-    std::puts("Save flow: original file, outside change, exit and export preview passed");
+    std::puts("Save flow: original file, outside change, exit, resumed exit and export preview passed");
     return 0;
 }

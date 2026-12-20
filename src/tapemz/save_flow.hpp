@@ -148,6 +148,11 @@ public:
      * @param window Rodič výběru jména, NULL jen v testu. @pre Nic se nečte ani nezapisuje a není otevřený dotaz.
      * @return Krok pro hlavní smyčku. */
     Leave leave(SDL_Window *window);
+    /** @brief Pokračuje v ukončení, které zastavil dotaz na cizí změnu souboru, po volbě Overwrite nebo Save As.
+     * @param t Páska, jejíž zápis nebo výběr jména právě začal.
+     * @post Ukončování běží dál s volbou Save All. Zůstane-li páska neuložená, například po zrušeném výběru jména,
+     * příští leave() ukončení zruší. */
+    void resumeExit(const Tape &t);
 
     Transfer writer; /**< Jediný zápis, průběh ukazuje stavový řádek. */
     uint64_t writerHost=0; /**< Okno, kterému se ohlásí výsledek zápisu. */

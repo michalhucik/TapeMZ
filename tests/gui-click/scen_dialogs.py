@@ -221,6 +221,59 @@ def scen_question_position(ctx):
         a.key("esc", settle=8)
 
 
+def scen_modal_minimized_main(ctx):
+    """Dotaz v minimalizovaném hlavním okně blokuje všechna okna: klik do druhého okna ho musí ukázat."""
+    w = two(ctx)
+    a = ctx.app
+    a.activate(MAIN)
+    click_row(ctx, 1, MAIN)
+    a.key("delete", settle=8)
+    m, t = wait_modal(ctx, REMOVE)
+    ctx.check(m is not None, "the main window asks before removing (%s)" % t)
+    main = a.main_hwnd(a.read())
+    system.minimize(main)
+    time.sleep(0.8)
+    ctx.check(system.is_minimized(main), "the main window is minimized with the question open")
+    a.activate(w)
+    before = selected(a, w)
+    click_row(ctx, 3, w)
+    time.sleep(1.0)
+    ctx.check(not system.is_minimized(main), "a click in the second window shows the open question")
+    ctx.check(selected(a, w) == before, "the question still blocks the second window (%s, %s)" % (before, selected(a, w)))
+    press(ctx, "Cancel", REMOVE)
+    ctx.check(len(rows(a, MAIN)) == 3, "Cancel keeps the entry")
+
+
+def scen_session_same_wav(ctx):
+    """Relace nad nahrávkou otevřenou pod jiným zápisem cesty se načte do otevřené pásky."""
+    wav = tapes.recording(os.path.join(ctx.work, "nahravka.wav"))
+    if os.name == "nt":
+        alias = wav[:-len("nahravka.wav")] + "NAHRAVKA.WAV"
+    else:
+        alias = os.path.join(ctx.work, "odkaz.wav")
+        os.symlink(wav, alias)
+    session = os.path.join(ctx.work, "prace.tmzsession")
+    a = ctx.start(wav)
+    a.click_text("Signal", win=MAIN, settle=10)
+    a.key("m", settle=8)
+    a.key("s", mods=("ctrl",), settle=10)
+    confirm_name(ctx, session)
+    a.settle(10)
+    ctx.check(os.path.exists(session), "the session is saved")
+    w = new_window(ctx)
+    a.drop(w, session)
+    m, t = wait_modal(ctx, "Locate session recording")
+    ctx.check(m is not None, "the session asks for the recording (%s)" % t)
+    press(ctx, "Choose recording...", m, settle=10)
+    confirm_name(ctx, alias)
+    wait_gone(ctx, "Locate session recording", timeout=10)
+    a.settle(10)
+    names = [x["name"] for x in a.read()["windows"] if "wav" in x["name"].lower()]
+    ctx.check(not any("odkaz" in n or n.count("NAHRAVKA") for n in names) and len(rows(a, w)) == 0,
+              "the session goes to the open recording, not to a second copy (%s)" % names)
+    ctx.check(status(a, "Load session - OK", win=MAIN), "the open recording reports the loaded session")
+
+
 def scen_wav_close_save(ctx):
     """Nahrávka s novou značkou: Save v dotazu před zavřením nabídne soubor relace, WAV zůstane beze změny."""
     a = start(ctx)
@@ -258,6 +311,29 @@ def scen_save_then_close(ctx):
     ctx.check(not modals(a), "no question about a saved tape (%s)" % [x[0] for x in modals(a)])
     ctx.check(not rows(a), "the tape is closed")
     ctx.check(tapes.names(big)[0] == "P001", "the change is saved")
+
+
+def scen_exit_changed_save_as(ctx):
+    """Ctrl+Q, Save All, soubor změnil jiný program, Save As: po uložení pokračuje ukončení."""
+    from scen_core import CHANGED
+    w = two(ctx)
+    a = ctx.app
+    remove(ctx, 1, w)
+    a.activate(MAIN)
+    remove(ctx, 1, MAIN)
+    tapes.write(ctx.tape, tapes.mzf("CIZI"))
+    a.key("q", mods=("ctrl",), settle=0)
+    wait_modal(ctx, UNSAVED)
+    press(ctx, "Save All", UNSAVED, settle=0)
+    m, t = wait_modal(ctx, CHANGED)
+    ctx.check(m is not None, "a foreign change asks (%s)" % t)
+    press(ctx, "Save As...", CHANGED, settle=6)
+    other = os.path.join(ctx.work, "jinam.mzt")
+    confirm_name(ctx, other)
+    ctx.check(wait_names(other, ["BETA", "GAMA"]) == ["BETA", "GAMA"], "Save As writes the edited tape")
+    ctx.check(a.wait_exit() == 0, "the program then finishes exiting (open dialogs %s)" % (
+        [x[0] for x in modals(a)] if a.alive() else "-"))
+    ctx.check(tapes.names(ctx.other) == ["DVA", "TRI"], "the second tape is saved too (%s)" % tapes.names(ctx.other))
 
 
 def scen_exit_same_names(ctx):

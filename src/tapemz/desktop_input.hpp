@@ -68,6 +68,18 @@ constexpr Uint32 idleDelay(bool minimized,bool visible) { return !minimized ? 0 
  * @param window Platné hlavní okno s kontextem OpenGL tohoto vlákna.
  * @pre Hlavní vlákno po vykreslení všech oken ImGui.
  */
+inline void present(SDL_Window *window);
+
+/**
+ * @brief Ukáže minimalizované okno, ve kterém čeká modální dotaz.
+ * @details Modální dotaz blokuje všechna okna programu. V minimalizovaném okně by ho uživatel neviděl a ostatní okna
+ * by vypadala zamrzle. Okno se obnoví a vynese, když se v něm dotaz právě objevil, a při každém kliknutí do jiného
+ * okna programu. Minimalizovat okno s dotazem tedy jde, klik kamkoli ho vrátí.
+ * @pre Hlavní vlákno uvnitř snímku ImGui, po vykreslení všech oken a před ImGui::Render().
+ * @post Může obnovit a vynést okno systému. Pamatuje si poslední viděný dotaz, jiný stav nemění.
+ */
+void revealModal();
+
 inline void present(SDL_Window *window) {
     if (!(SDL_GetWindowFlags(window)&SDL_WINDOW_MINIMIZED)) {
         SDL_GL_SwapWindow(window);

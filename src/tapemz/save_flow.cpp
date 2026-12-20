@@ -298,6 +298,12 @@ void SaveFlow::finish() {
     }
 }
 
+void SaveFlow::resumeExit(const Tape &t) {
+    exiting=true;
+    exit.all=true;
+    exit.asked=t.identity;
+}
+
 SaveFlow::Leave SaveFlow::leave(SDL_Window *window) {
     auto &state=manager.state;
     const auto found=std::find_if(state.tapes.begin(),state.tapes.end(),[](auto &item) { return item->unsaved(); });

@@ -9,6 +9,21 @@ namespace ui = ImGui;
 
 namespace desktop {
 
+void revealModal() {
+    static ImGuiID seen=0; // Dotaz, který už jednou viděl, se po ručním minimalizování sám nevrací.
+    const ImGuiWindow *modal=ui::GetTopMostPopupModal();
+    if (!modal) seen=0;
+    if (!modal || !modal->Viewport) return;
+    const bool fresh=modal->ID!=seen;
+    seen=modal->ID;
+    if (!(modal->Viewport->Flags&ImGuiViewportFlags_IsMinimized)) return;
+    if (!fresh && !ui::IsMouseClicked(ImGuiMouseButton_Left)) return;
+    if (auto *window=SDL_GetWindowFromID(SDL_WindowID(uintptr_t(modal->Viewport->PlatformHandle)))) {
+        SDL_RestoreWindow(window);
+        SDL_RaiseWindow(window);
+    }
+}
+
 void X11Drag::reconcile(SDL_Window *window) {
     auto &io=ui::GetIO();
     if (!held || !(io.ConfigFlags&ImGuiConfigFlags_ViewportsEnable) ||

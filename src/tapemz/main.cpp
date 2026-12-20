@@ -1287,12 +1287,12 @@ int main(int argc, char **argv) {
                 if (wantSave && original && saveEnabled) saveOriginal(*doc);
                 auto &changed=doc->changedOnDisk;
                 const auto answer=question::changed(changed.ask,doc->path);
-                if (answer==question::Changed::SaveAs) save_revision(window,*doc,changed.close);
-                if (answer==question::Changed::Overwrite && saveOriginal(*doc,changed.close,true) && changed.exit) {
-                    exiting=true; // Zápis při ukončení zastavil jen tento dotaz.
-                    flow.exit.all=true;
-                    flow.exit.asked=doc->identity;
+                if (answer==question::Changed::SaveAs) {
+                    save_revision(window,*doc,changed.close);
+                    if (changed.exit) flow.resumeExit(*doc);
                 }
+                if (answer==question::Changed::Overwrite && saveOriginal(*doc,changed.close,true) && changed.exit)
+                    flow.resumeExit(*doc);
             }
             ui::SameLine();
             if (tool("\uE2A1",_("Undo"),canEdit && doc->canTravel(false),true,"Ctrl+Z",_("Nothing to undo."))) toolbarHistory=-1;
@@ -1755,7 +1755,7 @@ int main(int argc, char **argv) {
                     auto &source=linking->source;
                     auto &file=linking->file;
                     auto opened=std::find_if(tapes.begin(),tapes.end(),[&](const auto &t) {
-                        return t->path==source.path;
+                        return saving::sameFile(t->path,source.path);
                     });
                     if (opened!=tapes.end()) {
                         auto &t=**opened;
@@ -1836,6 +1836,7 @@ int main(int argc, char **argv) {
         textInput.sync(hexTextWanted());
         ui::End();
         ui::PopFont();
+        desktop::revealModal();
         applyScale(scale);
         ui::Render();
         int w,h;

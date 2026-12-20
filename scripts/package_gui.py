@@ -81,7 +81,7 @@ def collect():
         name = "locale/" + source.parents[1].name + "/LC_MESSAGES/tapemz.mo"
         files[name] = BUILD / name
     for name in ("Inter-Regular.ttf", "Inter-SemiBold.ttf", "JetBrainsMono-Regular.ttf", "lucide.ttf", "mzglyphs.ttf",
-                 "Inter-LICENSE.txt", "JetBrainsMono-OFL.txt", "lucide-LICENSE.txt"):
+                 "Inter-LICENSE.txt", "JetBrainsMono-OFL.txt", "lucide-LICENSE.txt", "mzglyphs-LICENSE.txt"):
         files["fonts/" + name] = GUI / "fonts" / name
     files.update(generate(BUILD))
     if os.name != "nt":
