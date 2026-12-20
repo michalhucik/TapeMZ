@@ -9,6 +9,7 @@
 #include <imgui.h>
 #include <imgui_internal.h>
 #include <libintl.h>
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <map>
@@ -1402,11 +1403,32 @@ static int speedClipboard(const char *mode,const char *marker) {
     return malformedSpeeds(src,dst) ? 0 : 1;
 }
 
+/** @brief Počká, až SDL zjistí typy nabízené vlastníkem schránky X11.
+ * SDL 3.4 vydá jen data typu, který už zná. Po startu na typy teprve čeká ve frontě událostí,
+ * bez jejího zpracování by SDL_GetClipboardData() vrátila NULL i při platné nabídce.
+ * @pre Hlavní vlákno s inicializovaným obrazem a oknem SDL.
+ * @post Zpracuje události SDL, obsah schránky nemění.
+ * @return True po nalezení typu položek TapeMZ!, false po pěti sekundách. */
+static bool waitForOffer() {
+    const auto deadline=SDL_GetTicks()+5000;
+    while (SDL_GetTicks()<deadline) {
+        SDL_PumpEvents();
+        size_t count=0;
+        std::unique_ptr<char *,decltype(&SDL_free)> types(SDL_GetClipboardMimeTypes(&count),SDL_free);
+        for (size_t i=0;types && i<count;++i)
+            if (!SDL_strcmp(types.get()[i],"application/x-tapemz-entries-v1")) return true;
+        SDL_Delay(5);
+    }
+    SDL_Log("Clipboard probe: no TapeMZ! entries offered");
+    return false;
+}
+
 int probeClipboard(const char *mode,const char *marker) {
     const bool local=std::string(mode)=="local";
     const char *driver=SDL_GetCurrentVideoDriver();
     if (!driver || SDL_strcmp(driver,local ? "dummy" : "x11")) return 1;
     if (!SDL_CreateWindow("TapeMZ! clipboard test",64,64,SDL_WINDOW_HIDDEN)) return 1;
+    if (!local && SDL_strcmp(mode,"send") && !waitForOffer()) return 1;
     const std::string kind=SDL_getenv("TAPEMZ_ISOLATED_CLIPBOARD");
     if (kind=="MZT") return speedClipboard(mode,marker);
     const auto format=kind=="MZF" ? TAPE_MZF : kind=="TAP" ? TAPE_TAP : kind=="TZX" ? TAPE_TZX : TAPE_TMZ;

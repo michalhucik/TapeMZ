@@ -1317,7 +1317,7 @@ int main(int argc, char **argv) {
             if (ui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_R)) recordPanel = true;
             /* Nabídka založení pásky sdílená lištou a úvodní obrazovkou.
              * Volat jen v otevřené nabídce. Volba založí dokument nebo otevře výběr souboru. */
-            auto newTapeMenu=[&]() {
+            auto newTapeMenu=[&,host=host]() {
                 if (ui::MenuItem("TMZ 1.1")) manager.create({'T','a','p','e','M','Z','!',0x1a,1,1},".tmz");
                 if (ui::MenuItem("TZX 1.20")) manager.create({'Z','X','T','a','p','e','!',0x1a,1,20},".tzx");
                 if (ui::MenuItem(_("MZF from binary..."))) browse(window,host);

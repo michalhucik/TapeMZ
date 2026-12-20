@@ -68,8 +68,8 @@ static st_CMT_VSTREAM* gen ( uint8_t id, const uint8_t *raw, uint32_t len, uint8
 
 
 int main ( void ) {
-    int f;
-    uint64_t fl;
+    int f = -1;
+    uint64_t fl = 0;
     uint8_t lv;
 
     /* 0x10: pauza 0, 2 B dat, flag 0x00 = hlavička -> 8063 pilot + 2 sync + 32 datových pulzů */

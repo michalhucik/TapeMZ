@@ -8,6 +8,7 @@
 #include "libs/tmz/tmz_tlv.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 #include <stdexcept>

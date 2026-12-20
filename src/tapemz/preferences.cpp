@@ -106,7 +106,7 @@ std::vector<WindowRect> WindowRect::arrange(size_t count,bool reset) const {
 std::string Preferences::absolutePath(const std::string &path) {
     try {
         auto absolute=fs::absolute(fs::u8path(path));
-        for (auto &part : absolute)
+        for (const auto &part : absolute)
             if (part=="..") return absolute.u8string();
         return absolute.lexically_normal().u8string();
     } catch (const fs::filesystem_error &) { return path; }

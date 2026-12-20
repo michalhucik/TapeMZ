@@ -625,6 +625,27 @@ def scen_status_line(ctx):
     ctx.check(status(a, "No tape loaded"), "an empty window says so")
 
 
+def scen_two_programs(ctx):
+    """Systémová schránka mezi dvěma běžícími programy: kopie před startem druhého i za jeho běhu."""
+    a = start(ctx)
+    click_row(ctx, 1)
+    a.key("c", mods=("ctrl", "shift"), settle=8)
+    ctx.check(status(a, "Copied to the system clipboard."), "copying to the system clipboard is reported")
+    target = tapes.write(os.path.join(ctx.work, "target.mzt"), tapes.mzf("CIL", 200))
+    b = ctx.launch(tag="b", cfg_dir=os.path.join(ctx.work, "cfgb"), args=[target])
+    b.key("2", mods=("ctrl",), settle=8)
+    b.key("insert", mods=("ctrl", "shift"), settle=8)
+    ctx.check(len(rows(b)) == 2, "a program started later pastes the entry (%d rows)" % len(rows(b)))
+    a.ensure_foreground()
+    click_row(ctx, 3)
+    a.key("c", mods=("ctrl", "shift"), settle=8)
+    b.ensure_foreground()
+    b.key("insert", mods=("ctrl", "shift"), settle=8)
+    ctx.check(len(rows(b)) == 3, "a running program pastes the next entry (%d rows)" % len(rows(b)))
+    b.key("s", mods=("ctrl",), settle=8)
+    ctx.check(tapes.names(target) == ["CIL", "ALFA", "GAMA"], "the saved tape has both entries (%s)" % tapes.names(target))
+
+
 def scen_settings_exit(ctx):
     """Předvolby při ukončení nejde uložit: program to řekne a skončí až po potvrzení."""
     a = start(ctx)

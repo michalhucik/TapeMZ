@@ -15,6 +15,7 @@
 #include "libs/cmt_stream/cmt_bitstream.h"
 #include "libs/generic_driver/memory_driver.h"
 #include <algorithm>
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 #include <limits>

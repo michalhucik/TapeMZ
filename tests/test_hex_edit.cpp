@@ -3,6 +3,7 @@
  * @brief Pohyb kurzoru, znakové sady a rozepsané změny Hexdumpu bez okna.
  */
 #include "tapemz/hex_edit.hpp"
+#include <algorithm>
 #include <cstdio>
 
 /** @brief Vyhodnotí podmínku právě jednou a při chybě ukončí funkci s číslem řádku. */
