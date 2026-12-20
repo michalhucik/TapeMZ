@@ -20,8 +20,10 @@
  * přesně délku bloku (malloc), takže čtení mimo buffer by odhalil ASan
  * nebo valgrind; samotný test zachytí jen pád.
  *
- * Spouštět z build/ (vstupy ../tstdata/tmz-v2/).
+ * Vektory jsou ve složce tmz-v2 referenční sady.
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -257,7 +259,7 @@ int main ( void ) {
                                            "v4-custom-x", "v6-rom-800-exact" };
     for ( size_t i = 0; i < sizeof ( vectors ) / sizeof ( vectors[0] ); i++ ) {
         char path[128];
-        snprintf ( path, sizeof ( path ), "../tstdata/tmz-v2/%s.tmz", vectors[i] );
+        snprintf ( path, sizeof ( path ), "%s/tmz-v2/%s.tmz", TSTDATA_DIR, vectors[i] );
         st_TZX_BLOCK *b = load_first_block ( path );
         if ( b ) seeds[n++] = b;
         else printf ( "FAIL: load %s\n", path );

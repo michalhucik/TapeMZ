@@ -1,0 +1,4513 @@
+# Překlady TapeMZ! se společnými výrazy z mzdisku.
+msgid ""
+msgstr ""
+"Project-Id-Version: TapeMZ 0.1.0-dev\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TapeMZ\n"
+"PO-Revision-Date: 2026-12-16 07:00+0100\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "All files"
+msgstr "Alle bestanden"
+
+msgid "Append"
+msgstr "Toevoegen"
+
+msgid "Author"
+msgstr "Auteur"
+
+msgid "Batch conversion"
+msgstr "Batchconversie"
+
+msgid "Batch conversion..."
+msgstr "Batchconversie..."
+
+msgid "Block"
+msgstr "Blok"
+
+msgid "Blocks"
+msgstr "Blokken"
+
+msgid "Body"
+msgstr "Romp"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Clear"
+msgstr "Wissen"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Comment"
+msgstr "Commentaar"
+
+msgid "Compare"
+msgstr "Vergelijken"
+
+msgid "Custom"
+msgstr "Aangepast"
+
+msgid "DATA"
+msgstr "GEGEVENS"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Discard"
+msgstr "Verwerpen"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Emulator"
+msgstr "Emulator"
+
+msgid "Encoding"
+msgstr "Codering"
+
+msgid "Entire file"
+msgstr "Hele bestand"
+
+msgid "Exec"
+msgstr "Exec"
+
+msgid "Export"
+msgstr "Exporteren"
+
+msgid "File"
+msgstr "Bestand"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Format"
+msgstr "Formaat"
+
+msgid "Gap"
+msgstr "Tussenruimte"
+
+msgid "Get MZF"
+msgstr "MZF uitpakken"
+
+msgid "Header"
+msgstr "Header"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "Hexdump"
+msgstr "Hexdump"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Inspector"
+msgstr "Inspector"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Name encoding"
+msgstr "Naamcodering"
+
+msgid "New Tape"
+msgstr "Nieuwe band"
+
+msgid "New Tape..."
+msgstr "Nieuwe band..."
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "OFFSET"
+msgstr "OFFSET"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Offset"
+msgstr "Offset"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Open Folder"
+msgstr "Map openen"
+
+msgid "Open Recent"
+msgstr "Recent openen"
+
+msgid "Origin"
+msgstr "Oorsprong"
+
+msgid "Pause"
+msgstr "Pauze"
+
+msgid "Play"
+msgstr "Afspelen"
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "Raw"
+msgstr "Ruw"
+
+msgid "Record audio"
+msgstr "Audio opnemen"
+
+msgid "Record audio..."
+msgstr "Audio opnemen..."
+
+msgid "Records"
+msgstr "Items"
+
+msgid "Recovery"
+msgstr "Herstel"
+
+msgid "Redo"
+msgstr "Opnieuw"
+
+msgid "Remember recent paths after exit"
+msgstr "Recente paden bij afsluiten bewaren"
+
+msgid "Rename"
+msgstr "Hernoemen"
+
+msgid "Report"
+msgstr "Rapport"
+
+msgid "Reset Settings..."
+msgstr "Herstellen..."
+
+msgid "Restore defaults"
+msgstr "Standaardwaarden"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Save As"
+msgstr "Opslaan als"
+
+msgid "Save As..."
+msgstr "Opslaan als..."
+
+msgid "Save failed"
+msgstr "Opslaan mislukt"
+
+msgid "Selection"
+msgstr "Selectie"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Settings folder"
+msgstr "Instellingenmap"
+
+msgid "Settings..."
+msgstr "Instellingen..."
+
+msgid "Signal"
+msgstr "Signaal"
+
+msgid "Size mismatch"
+msgstr "Grootte komt niet overeen"
+
+msgid "Start"
+msgstr "Begin"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "TAPE"
+msgstr "BAND"
+
+msgid "TOOLS"
+msgstr "HULPMIDDELEN"
+
+msgid "Tape"
+msgstr "Band"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "UI scale"
+msgstr "UI-schaal"
+
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgid "Value"
+msgstr "Waarde"
+
+msgid "View"
+msgstr "Weergave"
+
+msgid "View bytes"
+msgstr "Bytes tonen"
+
+msgid "Word LE"
+msgstr "Woord LE"
+
+msgid "Zoom to selection"
+msgstr "Zoomen op selectie"
+
+msgid "User Manual"
+msgstr "Gebruikershandleiding"
+
+msgid "New Window"
+msgstr "Nieuw venster"
+
+msgid "Recent"
+msgstr "Recent"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Duplicate Process"
+msgstr "Proces dupliceren"
+
+msgid "Shift+click to open in a new window"
+msgstr "Shift+klik opent in nieuw venster"
+
+msgid "About TapeMZ!..."
+msgstr "Over TapeMZ!..."
+
+msgid "Arrange windows on this display"
+msgstr "Vensters op dit scherm rangschikken"
+
+msgid "Cannot open folder."
+msgstr "Kan de map niet openen."
+
+msgid "Clear recent files"
+msgstr "Lijst met recente bestanden wissen"
+
+msgid "Control flow"
+msgstr "Besturingsverloop"
+
+msgid "Export..."
+msgstr "Exporteren..."
+
+msgid "Filter by file name or path"
+msgstr "Filteren op bestandsnaam of pad"
+
+msgid "MZF from binary..."
+msgstr "MZF uit binair bestand..."
+
+msgid "Move to New Window"
+msgstr "Naar nieuw venster verplaatsen"
+
+msgid "No matching tapes."
+msgstr "Geen overeenkomende banden."
+
+msgid "No recent files"
+msgstr "Geen recente bestanden"
+
+msgid "Open tapes in new windows"
+msgstr "Banden in nieuwe vensters openen"
+
+msgid "Records / Blocks"
+msgstr "Records / Blokken"
+
+msgid "Reload"
+msgstr "Opnieuw laden"
+
+msgid "Reload from disk"
+msgstr "Opnieuw laden van schijf"
+
+msgid "Reload from disk?"
+msgstr "Opnieuw laden van schijf?"
+
+msgid "Reloading discards edits and undo history. The file on disk will not be changed."
+msgstr "Opnieuw laden wist de wijzigingen en de bewerkingsgeschiedenis. Het bestand op schijf blijft ongewijzigd."
+
+msgid "Reset Settings"
+msgstr "Instellingen herstellen"
+
+msgid "Reset window size and scale"
+msgstr "Venstergrootte en schaal herstellen"
+
+msgid "Restore defaults? Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
+msgstr "Standaardwaarden herstellen? Recente bestanden, onthouden mappen en bladwijzers blijven behouden. Sla op om bij de volgende start de vensterindeling te herstellen."
+
+msgid "Return to Main Window"
+msgstr "Terug naar hoofdvenster"
+
+msgid "Save Copy As..."
+msgstr "Kopie opslaan als..."
+
+msgid "Save to restore the default window layout on the next start."
+msgstr "Sla op om de standaardvensterindeling bij de volgende start te herstellen."
+
+msgid "Select folder"
+msgstr "Map selecteren"
+
+msgid "Settings are read-only."
+msgstr "De instellingen zijn alleen-lezen."
+
+msgid "Switch tape"
+msgstr "Van band wisselen"
+
+msgid "Unsaved tapes only"
+msgstr "Alleen niet-opgeslagen banden"
+
+msgid "Up / Down to select    Enter to switch    Esc to cancel"
+msgstr "Omhoog / omlaag kiezen    Enter wisselen    Esc annuleren"
+
+msgid "Wait for pending operations to finish."
+msgstr "Wacht tot de lopende bewerkingen zijn voltooid."
+
+msgid "Are you sure you want to overwrite it?"
+msgstr "Weet u zeker dat u het wilt overschrijven?"
+
+msgid "Bookmarks"
+msgstr "Bladwijzers"
+
+msgid "Confirm"
+msgstr "Bevestigen"
+
+msgid "Create Directory"
+msgstr "Map maken"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Devices"
+msgstr "Apparaten"
+
+msgid "Directory Path:"
+msgstr "Mappad:"
+
+msgid "Edit path\nYou can also right click on path buttons"
+msgstr "Pad bewerken\nU kunt ook met de rechtermuisknop op de padknoppen klikken"
+
+msgid "File Name:"
+msgstr "Bestandsnaam:"
+
+msgid "File name"
+msgstr "Bestandsnaam"
+
+msgid "Places"
+msgstr "Locaties"
+
+msgid "Reset search"
+msgstr "Zoekopdracht wissen"
+
+msgid "Reset to current directory"
+msgstr "Terug naar huidige map"
+
+msgid "The selected file already exists!"
+msgstr "Het geselecteerde bestand bestaat al!"
+
+msgid "B"
+msgstr "B"
+
+msgid "KiB"
+msgstr "KiB"
+
+msgid "MiB"
+msgstr "MiB"
+
+msgid "GiB"
+msgstr "GiB"
+
+msgid "Name bytes"
+msgstr "Naambytes"
+
+msgid "Clear recent folders"
+msgstr "Recente mappen wissen"
+
+msgid "Page"
+msgstr "Pagina"
+
+msgid "Add marker"
+msgstr "Markering toevoegen"
+
+msgid "Add region"
+msgstr "Gebied toevoegen"
+
+msgid "Clear selection"
+msgstr "Selectie wissen"
+
+msgid "Click to seek. Drag to select. Ctrl + wheel to zoom."
+msgstr "Klik om te springen. Sleep om te selecteren. Ctrl + muiswiel om te zoomen."
+
+msgid "Done"
+msgstr "Klaar"
+
+msgid "End (exclusive)"
+msgstr "Einde (exclusief)"
+
+msgid "Exact range..."
+msgstr "Exact bereik..."
+
+msgid "First sample"
+msgstr "Eerste sample"
+
+msgid "Fit"
+msgstr "Passend"
+
+msgid "Invalid range."
+msgstr "Ongeldig bereik."
+
+msgid "Loop"
+msgstr "Lus"
+
+msgid "Marker name"
+msgstr "Naam van markering"
+
+msgid "Monitor volume only"
+msgstr "Alleen afluistervolume"
+
+msgid "Next block"
+msgstr "Volgend blok"
+
+msgid "Previous block"
+msgstr "Vorig blok"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Repeat"
+msgstr "Herhalen"
+
+msgid "Resume"
+msgstr "Hervatten"
+
+#, c-format
+msgid "Selected: %s - %s (%u samples)"
+msgstr "Selectie: %s - %s (%u samples)"
+
+msgid "Set in"
+msgstr "Begin instellen"
+
+msgid "Set out"
+msgstr "Einde instellen"
+
+msgid "Stop"
+msgstr "Stoppen"
+
+#, c-format
+msgid "Total samples: %u"
+msgstr "Totaal aantal samples: %u"
+
+msgid "Cannot create a new recording at this path."
+msgstr "Kan op dit pad geen opname maken."
+
+msgid "Cannot finalize the WAV. Keep the file for recovery."
+msgstr "Kan het WAV-bestand niet voltooien. Bewaar het voor herstel."
+
+msgid "Cannot update the recording on disk."
+msgstr "Kan de opname op schijf niet bijwerken."
+
+msgid "Cannot write the WAV header."
+msgstr "Kan de WAV-header niet schrijven."
+
+msgid "Choose a new file for the recording."
+msgstr "Kies een nieuw bestand voor de opname."
+
+msgid "Choose file and record..."
+msgstr "Bestand kiezen en opnemen..."
+
+msgid "Default recording device"
+msgstr "Standaard opnameapparaat"
+
+#, c-format
+msgid "Device: %u Hz, %u channel(s)"
+msgstr "Apparaat: %u Hz, kanalen: %u"
+
+#, c-format
+msgid "Disk space available: %.1f MiB"
+msgstr "Vrije schijfruimte: %.1f MiB"
+
+msgid "Finalizing recording..."
+msgstr "Opname voltooien..."
+
+msgid "Incomplete audio frame."
+msgstr "Onvolledig audioframe."
+
+msgid "Invalid output path or PCM format."
+msgstr "Ongeldig uitvoerpad of PCM-formaat."
+
+msgid "Left"
+msgstr "Links"
+
+msgid "Mono"
+msgstr "Mono"
+
+msgid "No samples were recorded."
+msgstr "Geen samples opgenomen."
+
+#, c-format
+msgid "PCM16, up to %.1f min per file (2000 MiB)"
+msgstr "PCM16, maximaal %.1f min per bestand (2000 MiB)"
+
+#, c-format
+msgid "PCM16: %u Hz, %u channel(s), %.2f s"
+msgstr "PCM16: %u Hz, kanalen: %u, %.2f s"
+
+msgid "Recording input disconnected."
+msgstr "Opname-ingang losgekoppeld."
+
+msgid "Recording input stopped supplying samples."
+msgstr "De opname-ingang levert geen samples meer."
+
+msgid "Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."
+msgstr "De opname begint zodra u een nieuw WAV-bestand kiest. Meeluisteren staat uit. De opname stopt bij de maximale bestandsgrootte."
+
+msgid "Recording write failed. Check free disk space."
+msgstr "Schrijven van de opname mislukt. Controleer de vrije schijfruimte."
+
+msgid "Refresh devices"
+msgstr "Apparaten vernieuwen"
+
+msgid "Right"
+msgstr "Rechts"
+
+msgid "Sample rate"
+msgstr "Samplefrequentie"
+
+#, c-format
+msgid "Samples at limits: %u"
+msgstr "Samples op de grenswaarden: %u"
+
+msgid "Stereo"
+msgstr "Stereo"
+
+msgid "Stop and open WAV"
+msgstr "Stoppen en WAV openen"
+
+#, c-format
+msgid "Time to size limit: %.1f min"
+msgstr "Tijd tot de limiet: %.1f min"
+
+msgid "8-bit samples are stored as 16-bit integers."
+msgstr "8-bits samples worden als 16-bits gehele getallen opgeslagen."
+
+msgid "Accept conversion and listed losses"
+msgstr "Conversie en vermelde verliezen accepteren"
+
+msgid "All program headers and bodies match. This does not test a real recorder or ROM."
+msgstr "Alle programmakoppen en gegevens komen overeen. Een echte recorder of ROM wordt hiermee niet getest."
+
+msgid "Audio / mono"
+msgstr "Audio / mono"
+
+msgid "Audio format"
+msgstr "Audioformaat"
+
+#, c-format
+msgid "Audio verification incomplete: %s"
+msgstr "Audiocontrole onvolledig: %s"
+
+msgid "Building diagnostics"
+msgstr "Diagnose voorbereiden"
+
+msgid "Channel"
+msgstr "Kanaal"
+
+msgid "Choose a branch"
+msgstr "Kies een tak"
+
+msgid "Converted to 46h"
+msgstr "Omgezet naar 46h"
+
+#, c-format
+msgid "Decoded programs matching byte for byte: %u"
+msgstr "Byte voor byte gelijke gedecodeerde programma's: %u"
+
+msgid "Decoding records"
+msgstr "Records decoderen"
+
+msgid "Detecting pulses"
+msgstr "Pulsen detecteren"
+
+#, c-format
+msgid "Duration: %.3f s"
+msgstr "Duur: %.3f s"
+
+msgid "Extracts programs in file order. Original pulses, pauses and routing are not stored."
+msgstr "Extraheert programma's in bestandsvolgorde. De oorspronkelijke pulsen, pauzes en afspeelroute gaan verloren."
+
+msgid "Filtering samples"
+msgstr "Samples filteren"
+
+#, c-format
+msgid "Frames [%u, %u), %zu bytes"
+msgstr "Frames [%u, %u), %zu bytes"
+
+#, c-format
+msgid "Index %u"
+msgstr "Index %u"
+
+#, c-format
+msgid "Index %u    %02Xh    %s"
+msgstr "Index %u    %02Xh    %s"
+
+#, c-format
+msgid "Index %u at %08Xh"
+msgstr "Index %u op %08Xh"
+
+#, c-format
+msgid "Invalid Select at index %u"
+msgstr "Ongeldig Select-blok op index %u"
+
+msgid "Invert polarity"
+msgstr "Polariteit omkeren"
+
+msgid "Isolated block. The preceding signal level and machine context are not applied."
+msgstr "Los blok. Het voorgaande signaalniveau en de machine-instellingen worden genegeerd."
+
+msgid "Keeps all channels and the sample rate. Selections and conversions omit auxiliary chunks."
+msgstr "Behoudt alle kanalen en de samplefrequentie. Bij selectie en conversie vervallen aanvullende blokken."
+
+msgid "Kept"
+msgstr "Behouden"
+
+msgid "MZ extensions cannot be saved as standard TZX."
+msgstr "MZ-uitbreidingen kunnen niet als standaard-TZX worden opgeslagen."
+
+#, c-format
+msgid "Omitted entries: %zu"
+msgstr "Overgeslagen vermeldingen: %zu"
+
+msgid "Only standard ZX blocks are copied. Pauses and control flow are lost."
+msgstr "Alleen standaard ZX-blokken worden gekopieerd. Pauzes en besturing gaan verloren."
+
+msgid "Open as new TMZ"
+msgstr "Als nieuwe TMZ openen"
+
+#, c-format
+msgid "Output: %zu bytes"
+msgstr "Uitvoer: %zu bytes"
+
+msgid "Pause (ms)"
+msgstr "Pauze (ms)"
+
+msgid "Prepare full recording"
+msgstr "Hele opname voorbereiden"
+
+msgid "Prepare selection"
+msgstr "Selectie voorbereiden"
+
+msgid "Prepare signal"
+msgstr "Signaal voorbereiden"
+
+msgid "Preview export"
+msgstr "Voorbeeld van export"
+
+#, c-format
+msgid "Processing source index %u"
+msgstr "Bronindex %u verwerken"
+
+msgid "Release audio"
+msgstr "Audio vrijgeven"
+
+#, c-format
+msgid "Rendered: %.2f s"
+msgstr "Gegenereerd: %.2f s"
+
+msgid "Renders a single linear waveform. Timing is quantized to the selected rate."
+msgstr "Maakt één lineaire golfvorm. De timing wordt afgerond volgens de gekozen samplefrequentie."
+
+msgid "Save as new file..."
+msgstr "Opslaan als nieuw bestand..."
+
+msgid "Save as..."
+msgstr "Opslaan als..."
+
+msgid "Select at index"
+msgstr "Select op index"
+
+msgid "Selected entry only"
+msgstr "Alleen geselecteerde vermelding"
+
+msgid "Target"
+msgstr "Doel"
+
+msgid "Upgrade details"
+msgstr "Details van omzetting"
+
+msgid "Upgrade legacy blocks to 46h"
+msgstr "Oude blokken naar 46h omzetten"
+
+#, c-format
+msgid "Upgraded: %zu   Kept legacy: %zu"
+msgstr "Omgezet: %zu   Oud formaat behouden: %zu"
+
+msgid "Uses the MZ-800 SANE defaults and 1:1 fallback speed. Other blocks stay in place."
+msgstr "Gebruikt de standaardwaarden van MZ-800 SANE en zo nodig snelheid 1:1. Andere blokken blijven op hun plaats."
+
+msgid "Verify by decoding the exported audio"
+msgstr "Controleren door de geëxporteerde audio te decoderen"
+
+msgid "Waiting"
+msgstr "Wachten"
+
+msgid "Drag to resize the inspector. Double-click to restore automatic width."
+msgstr "Sleep om de breedte van de inspecteur te wijzigen. Dubbelklik om de automatische breedte te herstellen."
+
+msgid "Reset inspector widths on this display"
+msgstr "Breedtes van de inspecteur op dit scherm herstellen"
+
+msgid "Tape images and recordings for Sharp MZ computers"
+msgstr "Bandimages en opnamen voor Sharp MZ-computers"
+
+msgid "Open Tape..."
+msgstr "Band openen..."
+
+msgid "DROP FILES HERE"
+msgstr "BESTANDEN HIER NEERZETTEN"
+
+msgid "Recent files"
+msgstr "Recente bestanden"
+
+msgid "Remove from history"
+msgstr "Uit geschiedenis verwijderen"
+
+msgid "BASIC data from file..."
+msgstr "BASIC-gegevens uit bestand..."
+
+msgid "BASIC data from file"
+msgstr "BASIC-gegevens uit bestand"
+
+msgid "Binary data"
+msgstr "Binaire gegevens"
+
+msgid "Name (ASCII)"
+msgstr "Naam (ASCII)"
+
+msgid "Create TMZ"
+msgstr "TMZ maken"
+
+msgid "File type"
+msgstr "Bestandstype"
+
+msgid "Machine tag"
+msgstr "Machinetype"
+
+msgid "Generic"
+msgstr "Algemeen"
+
+msgid "Reading..."
+msgstr "Lezen..."
+
+msgid "Padding is kept when extracting the data."
+msgstr "Bij het uitpakken blijven de opvulbytes behouden."
+
+#, c-format
+msgid "BASIC-1Z016: %zu bytes, %zu chunks, %zu padding bytes."
+msgstr "BASIC-1Z016: %zu bytes, %zu delen, %zu opvulbytes."
+
+msgid "Metadata only. This tag has no effect on timing."
+msgstr "Alleen metadata. Dit label heeft geen invloed op de timing."
+
+msgid "Cannot open the data file."
+msgstr "Kan het gegevensbestand niet openen."
+
+msgid "BASIC data cannot exceed 65024 bytes."
+msgstr "BASIC-gegevens mogen maximaal 65024 bytes bevatten."
+
+msgid "Enter 1 to 16 printable ASCII characters."
+msgstr "Voer 1 tot 16 afdrukbare ASCII-tekens in."
+
+msgid "Reset layout"
+msgstr "Indeling herstellen"
+
+msgid "Index collection"
+msgstr "Collectie indexeren"
+
+msgid "Indexing collection"
+msgstr "Collectie wordt geïndexeerd"
+
+#, c-format
+msgid "Collection: %zu files, %zu of %zu entries"
+msgstr "Collectie: %zu bestanden, %zu van %zu items"
+
+msgid "All entries"
+msgstr "Alle items"
+
+msgid "Same MZF"
+msgstr "Zelfde MZF"
+
+msgid "Same body"
+msgstr "Zelfde gegevens"
+
+msgid "Errors"
+msgstr "Fouten"
+
+msgid "File, name, format or SHA-256"
+msgstr "Bestand, naam, formaat of SHA-256"
+
+msgid "Collection saved."
+msgstr "Collectie opgeslagen."
+
+msgid "Counts include all matching SHA-256 entries, even hidden rows. Click a file to open it."
+msgstr "Alle items met dezelfde SHA-256 tellen mee, ook verborgen rijen. Klik op een bestand om het te openen."
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "Save filtered CSV..."
+msgstr "Selectie als CSV opslaan..."
+
+msgid "Read error"
+msgstr "Leesfout"
+
+msgid "The tape differs from the collection. Rebuild the index before selecting an entry."
+msgstr "De band verschilt van de catalogus. Bouw de index opnieuw op voordat u een item selecteert."
+
+msgid "Add files..."
+msgstr "Bestanden toevoegen..."
+
+msgid "Load plan..."
+msgstr "Plan laden..."
+
+msgid "Output folder..."
+msgstr "Uitvoermap..."
+
+msgid "Prepare preview"
+msgstr "Voorbeeld maken"
+
+msgid "Save plan..."
+msgstr "Plan opslaan..."
+
+msgid "Select an existing folder."
+msgstr "Kies een bestaande map."
+
+#, c-format
+msgid "Source files: %zu"
+msgstr "Bronbestanden: %zu"
+
+msgid "Cassette labels"
+msgstr "Cassettelabels"
+
+msgid "Cassette labels..."
+msgstr "Cassettelabels..."
+
+msgid "Cassette title"
+msgstr "Cassettetitel"
+
+msgid "Single side"
+msgstr "Eén kant"
+
+msgid "Mark this side as B"
+msgstr "Deze kant als B markeren"
+
+msgid "Include the list of physical entries"
+msgstr "Lijst met fysieke items opnemen"
+
+msgid "Width (mm)"
+msgstr "Breedte (mm)"
+
+msgid "Height (mm)"
+msgstr "Hoogte (mm)"
+
+msgid "Save printable HTML..."
+msgstr "HTML voor afdrukken opslaan..."
+
+msgid "Width 40-100 mm, height 8-30 mm. Use 100% print scale. Long titles may be shortened on the labels."
+msgstr "Breedte 40-100 mm, hoogte 8-30 mm. Druk af op 100%. Lange titels kunnen worden ingekort."
+
+msgid "Enter a cassette title and check the label size."
+msgstr "Voer een titel in en controleer de labelgrootte."
+
+msgid "Print up to 10000 entries or choose labels only."
+msgstr "Druk maximaal 10000 items af of kies alleen labels."
+
+msgid "Select a non-empty tape image for each side."
+msgstr "Kies voor elke kant een niet-lege tape-image."
+
+msgid "BASIC listing (1Z-016)"
+msgstr "BASIC-lijst (1Z-016)"
+
+msgid "Z80 disassembly"
+msgstr "Z80-disassemblage"
+
+msgid "Select a complete type 05h program with valid line lengths and a final zero word."
+msgstr "Kies een volledig programma van type 05h met geldige regellengten en een nulwoord aan het einde."
+
+msgid "Assumes 1Z-016. Click a line to inspect its bytes. Unknown bytes appear as {XX}."
+msgstr "Uitgaande van 1Z-016. Klik op een regel om de bytes te bekijken. Onbekende bytes verschijnen als {XX}."
+
+#, c-format
+msgid "Escaped bytes: %u"
+msgstr "Numeriek weergegeven bytes: %u"
+
+msgid "Save listing..."
+msgstr "Lijst opslaan..."
+
+msgid "Select a complete MZF program, a ZX data block with a valid XOR or a binary file up to 64 KiB."
+msgstr "Kies een volledig MZF-programma, een ZX-gegevensblok met geldige XOR of een binair bestand tot 64 KiB."
+
+msgid "Base (hex)"
+msgstr "Basis (hex)"
+
+msgid "Offset (hex)"
+msgstr "Offset (hex)"
+
+msgid "The offset must be inside the body and the last address must fit in 16 bits."
+msgstr "De offset moet binnen de gegevens liggen en het laatste adres moet in 16 bits passen."
+
+msgid "Linear view. Data may look like code. Click a line to inspect its bytes."
+msgstr "Lineaire weergave. Gegevens kunnen op code lijken. Klik op een regel om de bytes te bekijken."
+
+msgid "Incomplete instruction at the end of the body."
+msgstr "Onvolledige instructie aan het einde van de gegevens."
+
+msgid "Undocumented instruction or ignored prefix."
+msgstr "Ongedocumenteerde instructie of genegeerd voorvoegsel."
+
+#, c-format
+msgid "Files selected: %zu"
+msgstr "Geselecteerde bestanden: %zu"
+
+msgid "Pulse histogram and leaders"
+msgstr "Pulshistogram en aanlooptonen"
+
+#, c-format
+msgid "%.2f to %.2f us: %.0f pulses"
+msgstr "%.2f tot %.2f µs: %.0f pulsen"
+
+#, c-format
+msgid "%.2f to %.2f us, bin %.1f us, outside %u"
+msgstr "%.2f tot %.2f µs, klasse %.1f µs, erbuiten %u"
+
+#, c-format
+msgid "Peak %.2f us"
+msgstr "Piek %.2f µs"
+
+#, c-format
+msgid "Estimated threshold %.2f us"
+msgstr "Geschatte drempel %.2f µs"
+
+msgid "These decisions describe the main scan. Additional passes may recover more programs."
+msgstr "Deze beslissingen gelden voor de hoofdscan. Extra scans kunnen meer programma's herstellen."
+
+msgid "Start (s)"
+msgstr "Begin (s)"
+
+msgid "Pulses"
+msgstr "Pulsen"
+
+msgid "Mean (us)"
+msgstr "Gemiddelde (µs)"
+
+msgid "Std. dev. (us)"
+msgstr "Std.afw. (µs)"
+
+msgid "Main scan"
+msgstr "Hoofdscan"
+
+msgid "Record found"
+msgstr "Opname gevonden"
+
+msgid "Already processed"
+msgstr "Al verwerkt"
+
+msgid "Inside CPM-TAPE"
+msgstr "Binnen CPM-TAPE"
+
+msgid "Rejected"
+msgstr "Afgewezen"
+
+#, c-format
+msgid "Records added: %u"
+msgstr "Toegevoegde opnamen: %u"
+
+msgid "Read"
+msgstr "Gelezen"
+
+msgid "Copy 2"
+msgstr "Kopie 2"
+
+msgid "Zero fill"
+msgstr "Met nullen gevuld"
+
+msgid "Bad checksum"
+msgstr "Onjuiste controlesom"
+
+#, c-format
+msgid "Outside export: %u frames (%.4f s). Gaps can include silence."
+msgstr "Buiten de export: %u frames (%.4f s). Hiaten kunnen stilte bevatten."
+
+msgid "Gaps and overlaps"
+msgstr "Hiaten en overlappingen"
+
+msgid "Overlap"
+msgstr "Overlapping"
+
+msgid "Header recovered from copy 2."
+msgstr "Kop hersteld uit kopie 2."
+
+msgid "Header size estimated from the body."
+msgstr "Grootte in de kop geschat op basis van de gegevens."
+
+#, c-format
+msgid "Copies differ at %u bytes despite valid checksums."
+msgstr "De kopieën verschillen op %u bytes ondanks geldige controlesommen."
+
+#, c-format
+msgid "Body: %u B, copy 2: %u B, zero fill: %u B"
+msgstr "Gegevens: %u B, kopie 2: %u B, opgevuld met nullen: %u B"
+
+msgid "Body byte sources"
+msgstr "Herkomst van gegevensbytes"
+
+msgid "Export byte map..."
+msgstr "Bytekaart exporteren..."
+
+#, c-format
+msgid "Monitor peak %.3f    DC %+.4f    At limits %u"
+msgstr "Monitorpiek %.3f    DC %+.4f    Op limiet %u"
+
+msgid "Detection and recovery settings"
+msgstr "Detectie en herstel"
+
+msgid "Remove DC"
+msgstr "DC verwijderen"
+
+msgid "High pass"
+msgstr "Hoogdoorlaat"
+
+msgid "Normalize"
+msgstr "Normaliseren"
+
+msgid "Schmitt trigger"
+msgstr "Schmitt-trigger"
+
+msgid "Threshold"
+msgstr "Drempel"
+
+msgid "Pulse tolerance"
+msgstr "Pulstolerantie"
+
+msgid "Measured timing"
+msgstr "Gemeten timing"
+
+msgid "Keep unknown intervals"
+msgstr "Onbekende intervallen behouden"
+
+msgid "Recover header"
+msgstr "Kop herstellen"
+
+msgid "Recover body"
+msgstr "Gegevens herstellen"
+
+msgid "Recover BSD"
+msgstr "BSD herstellen"
+
+msgid "Recovery can produce incomplete or incorrect data. Verify checksums before use."
+msgstr "Herstelde gegevens kunnen onvolledig of onjuist zijn. Controleer de controlesommen voor gebruik."
+
+#, c-format
+msgid "Saved scan passes: %zu"
+msgstr "Opgeslagen scans: %zu"
+
+msgid "Repeat saved analysis"
+msgstr "Opgeslagen analyse herhalen"
+
+msgid "Analyze all"
+msgstr "Alles analyseren"
+
+msgid "Analyze selection"
+msgstr "Selectie analyseren"
+
+msgid "Drag across the signal to limit analysis to part of the recording."
+msgstr "Sleep over het signaal om de analyse te beperken tot een deel van de opname."
+
+msgid "Retry with Schmitt trigger (0.25)"
+msgstr "Opnieuw met Schmitt-trigger (0,25)"
+
+msgid "Uses the previous frame range and the current channel, polarity and filter settings."
+msgstr "Gebruikt het vorige framebereik en de huidige instellingen voor kanaal, polariteit en filters."
+
+msgid "Reanalyze and keep surrounding records"
+msgstr "Opnieuw scannen met behoud van omliggende opnamen"
+
+msgid "This replaces whole records inside the selection. Analyze selection starts a separate result list."
+msgstr "Vervangt volledige opnamen in de selectie. Selectie analyseren start een aparte resultatenlijst."
+
+#, c-format
+msgid "Combined coverage [%u, %u), retries: %u"
+msgstr "Gezamenlijk bereik [%u, %u), nieuwe pogingen: %u"
+
+msgid "Pulse diagnostics describe the last selection. Save the combined TMZ separately from the session."
+msgstr "De pulsdiagnose betreft de laatste selectie. Sla de gecombineerde TMZ apart van de sessie op."
+
+#, c-format
+msgid "Last scan: channel %u, frames [%u, %u), %u pulses, %u leaders"
+msgstr "Laatste scan: kanaal %u, frames [%u, %u), %u pulsen, %u aanlooptonen"
+
+#, c-format
+msgid "Schmitt threshold: %.2f"
+msgstr "Schmitt-drempel: %.2f"
+
+msgid "No records detected. Check the channel, polarity and detection settings."
+msgstr "Geen opnamen gevonden. Controleer het kanaal, de polariteit en de detectie-instellingen."
+
+msgid "Unavailable"
+msgstr "Niet beschikbaar"
+
+msgid "Check data"
+msgstr "Gegevens controleren"
+
+msgid "Decoded"
+msgstr "Gedecodeerd"
+
+#, c-format
+msgid "Scan pass %u, source channel %u"
+msgstr "Scan %u, bronkanaal %u"
+
+#, c-format
+msgid "Frames [%u, %u)    Short / long: %.2f / %.2f us"
+msgstr "Frames [%u, %u)    Kort / lang: %.2f / %.2f µs"
+
+#, c-format
+msgid "Read %u of %u bytes"
+msgstr "%u van %u bytes gelezen"
+
+msgid "Export labels..."
+msgstr "Labels exporteren..."
+
+msgid "TMZ contains the listed records. Gaps, waveform and timing may change. Check damaged records and second copies."
+msgstr "De TMZ bevat de vermelde opnamen. Pauzes, golfvorm en timing kunnen veranderen. Controleer beschadigde opnamen en tweede kopieën."
+
+msgid "I have reviewed the results"
+msgstr "Ik heb de resultaten gecontroleerd"
+
+msgid "Open as TMZ"
+msgstr "Openen als TMZ"
+
+msgid "Save TMZ as..."
+msgstr "TMZ opslaan als..."
+
+msgid "Open selected record"
+msgstr "Geselecteerde opname openen"
+
+#, c-format
+msgid "%u Hz, %u channels, %u frames"
+msgstr "%u Hz, %u kanalen, %u frames"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Cannot read the session."
+msgstr "Kan de sessie niet lezen."
+
+msgid "Checking the recording..."
+msgstr "Opname controleren..."
+
+msgid "Choose recording..."
+msgstr "Opname kiezen..."
+
+msgid "Choose the original audio. The session will open only if its checksum matches."
+msgstr "Kies de oorspronkelijke audio. De sessie wordt alleen geopend als de controlesom overeenkomt."
+
+msgid "Invalid session size."
+msgstr "Ongeldige sessiegrootte."
+
+msgid "Locate session recording"
+msgstr "Sessieopname zoeken"
+
+msgid "Select the saved WAV excerpt used by this session."
+msgstr "Kies het opgeslagen WAV-fragment dat in deze sessie is gebruikt."
+
+msgid "This recording does not match the session. Choose another file."
+msgstr "Deze opname hoort niet bij de sessie. Kies een ander bestand."
+
+msgid "Add to batch"
+msgstr "Aan batch toevoegen"
+
+msgid "Down"
+msgstr "Omlaag"
+
+msgid "Join complete MZF, M12 or MZT files without changing program bytes or speeds."
+msgstr "Voeg volledige MZF-, M12- of MZT-bestanden samen zonder de programmabytes of snelheden te wijzigen."
+
+msgid "Open as new tape"
+msgstr "Als nieuwe band openen"
+
+msgid "Open multiple files"
+msgstr "Meerdere bestanden openen"
+
+msgid "Open separately"
+msgstr "Afzonderlijk openen"
+
+msgid "Preparing a combined image..."
+msgstr "Samengevoegde kopie voorbereiden..."
+
+msgid "Preview combined tape"
+msgstr "Samengevoegde band bekijken"
+
+#, c-format
+msgid "Tape order (%zu)"
+msgstr "Bandvolgorde (%zu)"
+
+msgid "Up"
+msgstr "Omhoog"
+
+msgid "Use ROM-800-NOMINAL for single MZF, UNICMT for MZT and a 1000 ms pause for ZX TAP. Keep existing TMZ and TZX blocks."
+msgstr "Gebruik ROM-800-NOMINAL voor losse MZF-bestanden, UNICMT voor MZT en 1000 ms pauze voor ZX TAP. Behoud bestaande TMZ- en TZX-blokken."
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Baud"
+msgstr "Baud"
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "Default (1:1)"
+msgstr "Standaard (1:1)"
+
+#, c-format
+msgid "Evidence: %s"
+msgstr "Onderbouwing: %s"
+
+msgid "Include preloader"
+msgstr "Voorlader opnemen"
+
+msgid "Leader pulses"
+msgstr "Aanlooppulsen"
+
+msgid "Long H/L (us)"
+msgstr "Lang H/L (us)"
+
+msgid "MZF profile"
+msgstr "MZF-profiel"
+
+msgid "Omit"
+msgstr "Overslaan"
+
+msgid "Profile default"
+msgstr "Standaard van profiel"
+
+msgid "ROM (22000 / 11000)"
+msgstr "ROM (22000 / 11000)"
+
+msgid "ROM-800-NOMINAL for single programs, UNICMT for multi-record tapes."
+msgstr "ROM-800-NOMINAL voor één programma, UNICMT voor banden met meerdere opnamen."
+
+msgid "Short (11000 / 5500)"
+msgstr "Kort (11000 / 5500)"
+
+msgid "Short H/L (us)"
+msgstr "Kort H/L (us)"
+
+msgid "Speed"
+msgstr "Snelheid"
+
+msgid "TurboCopy ratio"
+msgstr "TurboCopy-verhouding"
+
+msgid "Action"
+msgstr "Actie"
+
+msgid "Apply target"
+msgstr "Doel toepassen"
+
+msgid "Call"
+msgstr "Aanroep"
+
+#, c-format
+msgid "Change target from index %u. Current target: %d. This changes the recording."
+msgstr "Doel vanaf index %u wijzigen. Huidig doel: %d. Dit wijzigt de opname."
+
+msgid "From"
+msgstr "Van"
+
+msgid "Incoming / outgoing only"
+msgstr "Alleen inkomend / uitgaand"
+
+msgid "Index"
+msgstr "Index"
+
+msgid "Issue"
+msgstr "Probleem"
+
+msgid "Jump"
+msgstr "Sprong"
+
+msgid "Length (s)"
+msgstr "Duur (s)"
+
+#, c-format
+msgid "Links: %zu   Warnings: %u   Selected: %u"
+msgstr "Verwijzingen: %zu   Waarschuwingen: %u   Selectie: %u"
+
+msgid "New index"
+msgstr "Nieuwe index"
+
+msgid "No matching control links."
+msgstr "Geen overeenkomende besturingsverwijzingen."
+
+msgid "Return"
+msgstr "Terugkeer"
+
+msgid "Select"
+msgstr "Selectie"
+
+msgid "Select an occurrence to seek to its exact position. Stops are single points."
+msgstr "Kies een voorkomen om naar de exacte positie te gaan. Elke stop is één punt."
+
+msgid "Set..."
+msgstr "Instellen..."
+
+msgid "Show prepared signal occurrences"
+msgstr "Voorkomens in voorbereid signaal tonen"
+
+msgid "Static links by physical index. Normal steps to the next block are hidden. Signal shows actual playback."
+msgstr "Statische verwijzingen per fysieke index. Gewone stappen naar het volgende blok zijn verborgen. Signaal toont de werkelijke weergave."
+
+msgid "To"
+msgstr "Naar"
+
+msgid "Warnings only"
+msgstr "Alleen waarschuwingen"
+
+msgid "About TapeMZ!"
+msgstr "Over TapeMZ!"
+
+msgid "Additional audio codecs enabled through libsndfile."
+msgstr "Extra audiocodecs ingeschakeld via libsndfile."
+
+msgid "Additional audio codecs unavailable in this build."
+msgstr "Extra audiocodecs zijn niet beschikbaar in deze versie."
+
+msgid "Close help"
+msgstr "Help sluiten"
+
+msgid "Copy diagnostics"
+msgstr "Diagnose kopiëren"
+
+msgid "Diagnostics copied."
+msgstr "Diagnose gekopieerd."
+
+msgid "Libraries"
+msgstr "Bibliotheken"
+
+msgid "Project website"
+msgstr "Projectwebsite"
+
+msgid "Space"
+msgstr "Spatie"
+
+msgid "TapeMZ! help"
+msgstr "Help bij TapeMZ!"
+
+msgid "Third-party licenses"
+msgstr "Licenties van derden"
+
+#, c-format
+msgid "%u B at %08Xh   %s"
+msgstr "%u B op %08Xh   %s"
+
+#, c-format
+msgid "%u entries"
+msgstr "%u items"
+
+#, c-format
+msgid "%u issues"
+msgstr "%u problemen"
+
+#, c-format
+msgid "%zu / %u entries"
+msgstr "%zu / %u items"
+
+#, c-format
+msgid "%zu selected"
+msgstr "%zu geselecteerd"
+
+msgid "Actual"
+msgstr "Werkelijk"
+
+msgid "Analyze and recover..."
+msgstr "Analyseren en herstellen..."
+
+msgid "Append from system clipboard"
+msgstr "Toevoegen van systeemklembord"
+
+msgid "Audacity labels"
+msgstr "Audacity-labels"
+
+msgid "Audio recording"
+msgstr "Geluidsopname"
+
+msgid "Available bytes"
+msgstr "Beschikbare bytes"
+
+msgid "BASIC"
+msgstr "BASIC"
+
+msgid "BASIC DATA"
+msgstr "BASIC-GEGEVENS"
+
+#, c-format
+msgid "BLOCK %u"
+msgstr "BLOK %u"
+
+msgid "BYTES"
+msgstr "BYTES"
+
+msgid "Binary"
+msgstr "Binair"
+
+msgid "Bit depth"
+msgstr "Bitdiepte"
+
+msgid "Byte"
+msgstr "Byte"
+
+msgid "CURSOR"
+msgstr "CURSOR"
+
+msgid "Cancel import"
+msgstr "Importeren annuleren"
+
+msgid "Cancel opening"
+msgstr "Openen annuleren"
+
+msgid "Cancel save"
+msgstr "Opslaan annuleren"
+
+msgid "Cannot index the decoded audio."
+msgstr "Kan de gedecodeerde audio niet indexeren."
+
+msgid "Cannot read the chunks."
+msgstr "Kan de segmenten niet lezen."
+
+msgid "Cannot save desktop settings."
+msgstr "Kan de instellingen niet opslaan."
+
+msgid "Channels"
+msgstr "Kanalen"
+
+msgid "Character array"
+msgstr "Tekenmatrix"
+
+#, c-format
+msgid "Chunk ID: %04Xh"
+msgstr "Segment-ID: %04Xh"
+
+#, c-format
+msgid "Chunks: %u"
+msgstr "Segmenten: %u"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Comparison"
+msgstr "Vergelijking"
+
+msgid "Copied to the tape clipboard."
+msgstr "Naar het bandklembord gekopieerd."
+
+msgid "Copy hex"
+msgstr "Hex kopiëren"
+
+msgid "Copy selection"
+msgstr "Selectie kopiëren"
+
+msgid "Copy to system clipboard"
+msgstr "Naar systeemklembord kopiëren"
+
+msgid "Could not read the entire file."
+msgstr "Kan het bestand niet volledig lezen."
+
+msgid "Current"
+msgstr "Huidig"
+
+#, c-format
+msgid "Data: %zu bytes"
+msgstr "Gegevens: %zu bytes"
+
+msgid "Declared"
+msgstr "Opgegeven"
+
+#, c-format
+msgid "Decoded frames: %u"
+msgstr "Gedecodeerde frames: %u"
+
+#, c-format
+msgid "ENTRY %u"
+msgstr "ITEM %u"
+
+msgid "EXEC"
+msgstr "EXEC"
+
+msgid "End (s)"
+msgstr "Einde (s)"
+
+msgid "End frame"
+msgstr "Eindframe"
+
+msgid "Enter a valid pattern."
+msgstr "Voer een geldig patroon in."
+
+msgid "Entries"
+msgstr "Items"
+
+#, c-format
+msgid "Entry %u / %u"
+msgstr "Item %u / %u"
+
+msgid "Entry ID"
+msgstr "Item-ID"
+
+msgid "Excerpt"
+msgstr "Fragment"
+
+msgid "Expected bytes"
+msgstr "Verwachte bytes"
+
+#, c-format
+msgid "Expected: %u bytes"
+msgstr "Verwacht: %u bytes"
+
+msgid "Export markers..."
+msgstr "Markeringen exporteren..."
+
+msgid "Extract DAT"
+msgstr "DAT uitpakken"
+
+msgid "Extract chunk"
+msgstr "Segment uitpakken"
+
+msgid "Extract payload"
+msgstr "Inhoud uitpakken"
+
+msgid "FILE POSITION"
+msgstr "BESTANDSPOSITIE"
+
+msgid "Find duplicates in this tape"
+msgstr "Duplicaten op deze band zoeken"
+
+msgid "Find text"
+msgstr "Tekst zoeken"
+
+msgid "First frame"
+msgstr "Eerste frame"
+
+msgid "First minute"
+msgstr "Eerste minuut"
+
+#, c-format
+msgid "Flag: %02Xh"
+msgstr "Vlag: %02Xh"
+
+msgid "Frames"
+msgstr "Frames"
+
+msgid "Go to offset"
+msgstr "Ga naar offset"
+
+msgid "Hex bytes"
+msgstr "Hexbytes"
+
+msgid "Identical document bytes"
+msgstr "Identieke documentbytes"
+
+msgid "Import markers..."
+msgstr "Markeringen importeren..."
+
+msgid "Insert from system clipboard"
+msgstr "Invoegen van systeemklembord"
+
+msgid "Inspect issue"
+msgstr "Probleem onderzoeken"
+
+msgid "Issues"
+msgstr "Problemen"
+
+msgid "Last minute"
+msgstr "Laatste minuut"
+
+msgid "Length"
+msgstr "Lengte"
+
+msgid "Locate on both signals"
+msgstr "In beide signalen zoeken"
+
+msgid "Long"
+msgstr "Lang"
+
+msgid "MZF HEADER"
+msgstr "MZF-KOP"
+
+msgid "MZF program"
+msgstr "MZF-programma"
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "NAME"
+msgstr "NAAM"
+
+msgid "Next entry"
+msgstr "Volgend item"
+
+msgid "No blocks"
+msgstr "Geen blokken"
+
+msgid "No issues"
+msgstr "Geen problemen"
+
+msgid "No issues found."
+msgstr "Geen problemen gevonden."
+
+msgid "No match in this range."
+msgstr "Geen resultaat in dit bereik."
+
+msgid "No matching entries."
+msgstr "Geen overeenkomende items."
+
+msgid "Number array"
+msgstr "Getallenmatrix"
+
+msgid "Offset outside this range."
+msgstr "Offset buiten dit bereik."
+
+msgid "Open as new WAV"
+msgstr "Als nieuwe WAV openen"
+
+msgid "Open full WAV"
+msgstr "Volledige WAV openen"
+
+msgid "Open recording range"
+msgstr "Opnamebereik openen"
+
+msgid "Open selection as WAV"
+msgstr "Selectie als WAV openen"
+
+msgid "Open session..."
+msgstr "Sessie openen..."
+
+msgid "Original container"
+msgstr "Oorspronkelijke container"
+
+#, c-format
+msgid "Parameters: %04Xh %04Xh"
+msgstr "Parameters: %04Xh %04Xh"
+
+#, c-format
+msgid "Parts    %u"
+msgstr "Delen    %u"
+
+msgid "Paste after this row"
+msgstr "Na deze rij plakken"
+
+msgid "Paste at end"
+msgstr "Aan het einde plakken"
+
+#, c-format
+msgid "Payload: %u bytes"
+msgstr "Inhoud: %u bytes"
+
+msgid "Previous entry"
+msgstr "Vorig item"
+
+msgid "Raw bytes"
+msgstr "Ruwe bytes"
+
+msgid "Reading and indexing"
+msgstr "Lezen en indexeren"
+
+msgid "Recording settings"
+msgstr "Opname-instellingen"
+
+msgid "Result"
+msgstr "Resultaat"
+
+msgid "Retry import"
+msgstr "Opnieuw importeren"
+
+msgid "Review XOR"
+msgstr "XOR controleren"
+
+msgid "Review size..."
+msgstr "Grootte controleren..."
+
+msgid "SOURCE"
+msgstr "BRON"
+
+msgid "START"
+msgstr "START"
+
+msgid "STATUS"
+msgstr "STATUS"
+
+msgid "Save WAV first..."
+msgstr "Eerst WAV opslaan..."
+
+#, c-format
+msgid "Save changes to %s?"
+msgstr "Wijzigingen in %s opslaan?"
+
+msgid "Save export report (JSON)..."
+msgstr "Exportrapport opslaan (JSON)..."
+
+#, c-format
+msgid "Save markers for %s in a session?"
+msgstr "Markeringen voor %s in een sessie opslaan?"
+
+msgid "Save recovered WAV..."
+msgstr "Herstelde WAV opslaan..."
+
+msgid "Save report..."
+msgstr "Rapport opslaan..."
+
+msgid "Save selection..."
+msgstr "Selectie opslaan..."
+
+msgid "Save session..."
+msgstr "Sessie opslaan..."
+
+msgid "Select all visible"
+msgstr "Alle zichtbare selecteren"
+
+msgid "Session and markers"
+msgstr "Sessie en markeringen"
+
+msgid "Short"
+msgstr "Kort"
+
+msgid "Show report"
+msgstr "Rapport tonen"
+
+#, c-format
+msgid "Snapshot: %s, %u bytes"
+msgstr "Momentopname: %s, %u bytes"
+
+msgid "Source file"
+msgstr "Bronbestand"
+
+msgid "Source frames"
+msgstr "Bronframes"
+
+msgid "Source size"
+msgstr "Brongrootte"
+
+msgid "TAPE STRUCTURE"
+msgstr "BANDSTRUCTUUR"
+
+msgid "TYPE"
+msgstr "TYPE"
+
+msgid "Tape exceeds 128 MiB."
+msgstr "Band is groter dan 128 MiB."
+
+msgid "Tape images"
+msgstr "Bandimages"
+
+msgid "Toggle inspector"
+msgstr "Inspectievenster wisselen"
+
+msgid "UNICMT / µs"
+msgstr "UNICMT / µs"
+
+msgid "Unsaved changes"
+msgstr "Niet-opgeslagen wijzigingen"
+
+msgid "Untitled"
+msgstr "Naamloos"
+
+msgid "Usage: tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [file ...]"
+msgstr "Gebruik: tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [bestand ...]"
+
+msgid "Use prepared sound"
+msgstr "Voorbereid geluid gebruiken"
+
+msgid "Version"
+msgstr "Versie"
+
+msgid "WAV recording"
+msgstr "WAV-opname"
+
+msgid "Working WAV"
+msgstr "Werk-WAV"
+
+msgid "Writing and verifying"
+msgstr "Schrijven en controleren"
+
+#, c-format
+msgid "XOR: %02Xh / %02Xh"
+msgstr "XOR: %02Xh / %02Xh"
+
+msgid "ZX TAP"
+msgstr "ZX TAP"
+
+msgid "ZX data"
+msgstr "ZX-gegevens"
+
+msgid "ZX header"
+msgstr "ZX-kop"
+
+msgid "ZX interpretation"
+msgstr "ZX-interpretatie"
+
+#, c-format
+msgid "%u Hz, %u channels, %u bits. Total: %u frames (%.3f s)."
+msgstr "%u Hz, %u kanalen, %u bits. Totaal: %u frames (%.3f s)."
+
+#, c-format
+msgid "%u frames, %.3f s. Times in this copy start at zero."
+msgstr "%u frames, %.3f s. De tijd in deze kopie begint bij nul."
+
+msgid "A session is already waiting for this recording."
+msgstr "Er wacht al een sessie op deze opname."
+
+msgid "Cannot build the tape index. Check available memory and the 262144 entry limit."
+msgstr "Kan de bandindex niet maken. Controleer het vrije geheugen en de limiet van 262144 items."
+
+msgid "Cannot read desktop settings. This session will not overwrite them."
+msgstr "Kan de bureaubladinstellingen niet lezen. Deze sessie zal ze niet overschrijven."
+
+msgid "Cannot save this session. Check the recording and marker names."
+msgstr "Kan deze sessie niet opslaan. Controleer de opname en de namen van de markeringen."
+
+msgid "Check chunk IDs. Gaps are not filled and all chunks are kept in tape order."
+msgstr "Controleer de segment-ID's. Gaten blijven open en de segmenten behouden hun volgorde op de band."
+
+#, c-format
+msgid "Choose up to %u frames (%.3f s). The end frame is excluded."
+msgstr "Kies maximaal %u frames (%.3f s). Het eindframe telt niet mee."
+
+msgid "Copied to the system clipboard. Keep this instance open until you paste."
+msgstr "Naar het systeemklembord gekopieerd. Houd deze instantie open tot je hebt geplakt."
+
+msgid "DAT excludes IDs and keeps all 256 bytes per chunk, including padding."
+msgstr "DAT laat de ID's weg en behoudt alle 256 bytes per segment, inclusief opvulling."
+
+#, c-format
+msgid "Different monitor rates: %u and %u Hz"
+msgstr "Verschillende monitorfrequenties: %u en %u Hz"
+
+msgid "Drop at the line to move on this tape."
+msgstr "Zet neer op de lijn om op deze band te verplaatsen."
+
+msgid "Drop here to append to the end of the tape"
+msgstr "Zet hier neer om aan het bandeinde toe te voegen"
+
+msgid "Drop on another tape to copy after a row or on the bottom bar to append."
+msgstr "Zet neer op een andere band om na een rij te kopiëren of op de onderste balk om achteraan toe te voegen."
+
+msgid "Each duplicate points to an earlier occurrence. Open another tape to compare documents."
+msgstr "Elk duplicaat verwijst naar een eerdere vermelding. Open een andere band om documenten te vergelijken."
+
+msgid "Finish the current file selection first."
+msgstr "Rond eerst de bestandskeuze af."
+
+#, c-format
+msgid "First different byte or end: %08Xh    %zu / %zu bytes"
+msgstr "Eerste afwijkende byte of einde: %08Xh    %zu / %zu bytes"
+
+msgid "Hide identical entries at the same position"
+msgstr "Identieke items op dezelfde positie verbergen"
+
+#, c-format
+msgid "Identical U8 monitor signals: %u samples at %u Hz"
+msgstr "Identieke U8-monitorsignalen: %u samples bij %u Hz"
+
+msgid "No matching data block directly after this header."
+msgstr "Geen bijbehorend gegevensblok direct na deze kop."
+
+msgid "Not enough memory to copy the export report."
+msgstr "Onvoldoende geheugen om het exportrapport te kopiëren."
+
+msgid "Only sample data and format are copied. Source metadata and cues stay in the original."
+msgstr "Alleen samples en formaat worden gekopieerd. Metadata en markeringen blijven in het origineel."
+
+msgid "Open a .tmzsession file and choose its recording, or pass the recording first. Use F1 for the manual or Shift+F1 for shortcuts."
+msgstr "Open een .tmzsession en kies de opname of geef eerst de opname op. F1: handleiding, Shift+F1: sneltoetsen."
+
+#, c-format
+msgid "Possible interrupted recording: %u complete frames. Use only for PCM16 recordings without trailing metadata. Extra chunks would be treated as sound."
+msgstr "Mogelijk onderbroken opname: %u volledige frames. Alleen voor PCM16 zonder metadata achteraan. Extra segmenten zouden als geluid worden gelezen."
+
+msgid "Prepare both signals to compare the monitor samples."
+msgstr "Bereid beide signalen voor om de monitorsamples te vergelijken."
+
+#, c-format
+msgid "Rows: %zu   (zero-based physical indices)"
+msgstr "Rijen: %zu   (fysieke indices vanaf nul)"
+
+msgid "Save the current markers before opening another session."
+msgstr "Sla de markeringen op voor je een andere sessie opent."
+
+msgid "Select a non-empty range within the size limit."
+msgstr "Kies een niet-leeg bereik binnen de limiet."
+
+msgid "Select a smaller range to open in the editor (128 MiB)."
+msgstr "Kies een kleiner bereik voor de editor (128 MiB)."
+
+msgid "Structural checks do not verify playback. Save changes to a new file."
+msgstr "Structuurcontroles testen het afspelen niet. Sla wijzigingen op in een nieuw bestand."
+
+msgid "The WAV is a decoded working copy. Hexdump also shows the original container."
+msgstr "De WAV is een gedecodeerde werkkopie. De hexdump toont ook de oorspronkelijke container."
+
+msgid "The export preview changed or closed. Prepare the export again."
+msgstr "Het voorbeeld is gewijzigd of gesloten. Bereid de export opnieuw voor."
+
+msgid "The file contains incomplete or invalid entries. Your current tape was kept."
+msgstr "Het bestand bevat onvolledige of ongeldige items. De huidige band is behouden."
+
+msgid "The file is no longer a tape of the same format. Open it separately to inspect it."
+msgstr "Het bestand heeft niet meer hetzelfde bandformaat. Open het apart voor controle."
+
+msgid "The file size changed while reading."
+msgstr "De bestandsgrootte is tijdens het lezen gewijzigd."
+
+msgid "The open recording differs from the selected file. Reopen it before loading the session."
+msgstr "De open opname wijkt af van het gekozen bestand. Open de opname opnieuw voor je de sessie laadt."
+
+#, c-format
+msgid "The size field matches the last address (%04Xh). Check before converting."
+msgstr "Het grootteveld komt overeen met het laatste adres (%04Xh). Controleer dit voor de conversie."
+
+msgid "The source file remains unchanged."
+msgstr "Het bronbestand blijft ongewijzigd."
+
+msgid "The source tape changed. Drag the entry again."
+msgstr "De bronband is gewijzigd. Sleep het item opnieuw."
+
+msgid "The tape changed during reload. Your current tape was kept."
+msgstr "Band gewijzigd tijdens herladen. De huidige band is behouden."
+
+#, c-format
+msgid "U8 monitor: first difference at sample %u (%.6f s)"
+msgstr "U8-monitor: eerste verschil bij sample %u (%.6f s)"
+
+msgid "UniCMT ignores the leading speed header."
+msgstr "UniCMT negeert de eerste snelheidskop."
+
+msgid "Uses the current mono signal before monitor gain. Tape stops become continuous audio. Prepare again to apply changed settings."
+msgstr "Gebruikt het huidige monosignaal vóór de monitorversterking. Het geluid loopt door bij bandstops. Bereid opnieuw voor na wijzigingen."
+
+msgid "Wait for the current operation before editing."
+msgstr "Wacht tot de bewerking klaar is voor je gaat bewerken."
+
+msgid "Wait for the current operation before opening a session."
+msgstr "Wacht tot de bewerking klaar is voor je een sessie opent."
+
+msgid "XOR covers the flag, payload and checksum. It cannot locate a bad byte."
+msgstr "XOR omvat de vlag, gegevens en controlesom. Het kan een foute byte niet lokaliseren."
+
+msgid "Clipboard format does not match this tape. Use Export to convert it first."
+msgstr "Het klembordformaat past niet bij deze band. Converteer het eerst via Exporteren."
+
+#, c-format
+msgid "Clipboard: %s"
+msgstr "Klembord: %s"
+
+#, c-format
+msgid "Comment preview: %s"
+msgstr "Voorbeeld opmerking: %s"
+
+msgid "Copy all"
+msgstr "Alles kopiëren"
+
+msgid "Copy as MZF"
+msgstr "Als MZF kopiëren"
+
+msgid "Copy binary"
+msgstr "Binair kopiëren"
+
+msgid "Copy entries here or in another open document to combine tapes."
+msgstr "Kopieer items hier of in een ander open document om banden te combineren."
+
+msgid "Copy entry"
+msgstr "Item kopiëren"
+
+msgid "Could not copy tape entries to the system clipboard."
+msgstr "Kan geen banditems naar het systeemklembord kopiëren."
+
+#, c-format
+msgid "Declared: %u B    Available: %u B"
+msgstr "Opgegeven: %u B    Beschikbaar: %u B"
+
+msgid "Dismiss"
+msgstr "Sluiten"
+
+msgid "Drag a complete entry to a different editable tape."
+msgstr "Sleep een volledig item naar een andere bewerkbare band."
+
+msgid "Duplicate"
+msgstr "Dupliceren"
+
+msgid "Edit body byte"
+msgstr "Inhoudsbyte bewerken"
+
+msgid "Insert after"
+msgstr "Invoegen na"
+
+msgid "Japanese character set"
+msgstr "Japanse tekenset"
+
+msgid "Keep control blocks and intervening entries together."
+msgstr "Houd stuurblokken en tussenliggende items bijeen."
+
+msgid "MZF import uses ROM-800-NOMINAL for one program or UNICMT for a tape."
+msgstr "MZF-import gebruikt ROM-800-NOMINAL voor één programma of UNICMT voor een band."
+
+msgid "Name (16 bytes)"
+msgstr "Naam (16 bytes)"
+
+msgid "New name bytes"
+msgstr "Nieuwe naambytes"
+
+msgid "No valid TapeMZ! entries on the system clipboard."
+msgstr "Geen geldige TapeMZ!-items op het systeemklembord."
+
+msgid "Open as new MZF"
+msgstr "Als nieuwe MZF openen"
+
+msgid "Open both sides"
+msgstr "Beide kanten openen"
+
+msgid "Open corrected MZF"
+msgstr "Gecorrigeerde MZF openen"
+
+msgid "Original name bytes"
+msgstr "Oorspronkelijke naambytes"
+
+#, c-format
+msgid "%zu / 16 B + 0D terminator"
+msgstr "%zu / 16 B + afsluiting 0D"
+
+msgid "A single MZF program can hold at most 65535 bytes."
+msgstr "Eén MZF-programma bevat maximaal 65535 bytes."
+
+#, c-format
+msgid "A: %u entries    B: %u entries"
+msgstr "A: %u items    B: %u items"
+
+msgid "Add comment"
+msgstr "Opmerking toevoegen"
+
+msgid "An extra Machine Info block will restore the clock at the start of B."
+msgstr "Een extra Machine Info-blok herstelt de klok aan het begin van B."
+
+msgid "Apply byte"
+msgstr "Byte toepassen"
+
+msgid "Apply header and body"
+msgstr "Kop en inhoud toepassen"
+
+msgid "Block 10h may contain non-ZX data. The first and last bytes are excluded."
+msgstr "Blok 10h kan ook andere gegevens dan ZX bevatten. De eerste en laatste byte zijn uitgesloten."
+
+#, c-format
+msgid "Body: %zu bytes"
+msgstr "Inhoud: %zu bytes"
+
+#, c-format
+msgid "Byte at %08Xh: %02Xh -> %02Xh"
+msgstr "Byte op %08Xh: %02Xh -> %02Xh"
+
+msgid "Cancel split"
+msgstr "Splitsen annuleren"
+
+msgid "Cannot insert a legacy snapshot or reserved TZX block into TMZ."
+msgstr "Kan geen oude momentopname of gereserveerd TZX-blok invoegen in TMZ."
+
+msgid "Changing the checksum cannot repair lost data. Only use this for a ZX block after checking its contents."
+msgstr "De controlesom wijzigen herstelt geen verloren gegevens. Gebruik dit alleen voor een ZX-blok na controle van de inhoud."
+
+msgid "Check split"
+msgstr "Splitsing controleren"
+
+msgid "Check the field ranges and address space."
+msgstr "Controleer de veldgrenzen en adresruimte."
+
+msgid "Clear clipboard"
+msgstr "Klembord wissen"
+
+msgid "Overwrite nonstandard name data"
+msgstr "Afwijkende naamgegevens overschrijven"
+
+msgid "Recalculate ZX XOR"
+msgstr "ZX-XOR herberekenen"
+
+msgid "Replace ZX checksum only"
+msgstr "Alleen ZX-controlesom vervangen"
+
+msgid "Replace all 104 comment bytes"
+msgstr "Alle 104 commentaarbytes vervangen"
+
+msgid "Replace body from clipboard and recalculate size"
+msgstr "Inhoud vervangen uit klembord en grootte herberekenen"
+
+msgid "Replace name"
+msgstr "Naam vervangen"
+
+msgid "Select complete tape entries first."
+msgstr "Selecteer eerst volledige banditems."
+
+msgid "Side B starts with the selected entry. Both sides open as new documents. Check playback and loaders separately."
+msgstr "Kant B begint bij het gekozen item. Beide kanten openen als nieuwe documenten. Controleer afspelen en laders afzonderlijk."
+
+#, c-format
+msgid "Size field %04Xh matches the inclusive end address: %04Xh + %u - 1."
+msgstr "Grootteveld %04Xh komt overeen met het laatste adres: %04Xh + %u - 1."
+
+msgid "Split into sides A and B"
+msgstr "Splitsen in kant A en B"
+
+msgid "The body does not fit the MZF size or address space."
+msgstr "Inhoud past niet in de MZF-grootte of adresruimte."
+
+msgid "The selection changed. Repeat the edit."
+msgstr "Selectie gewijzigd. Herhaal de bewerking."
+
+msgid "The system clipboard transfer limit is 64 MiB."
+msgstr "De overdrachtslimiet voor het systeemklembord is 64 MiB."
+
+msgid "The tape clipboard is empty."
+msgstr "Het bandklembord is leeg."
+
+msgid "This area may contain loader code or binary data. The unused bytes will be cleared."
+msgstr "Dit gebied kan laadcode of binaire gegevens bevatten. Ongebruikte bytes worden gewist."
+
+msgid "This may be an incomplete recording. The new MZF will use the available body length. No missing bytes will be added. Timing and other entries are omitted."
+msgstr "De opname is mogelijk onvolledig. De nieuwe MZF gebruikt de beschikbare lengte zonder ontbrekende bytes aan te vullen. Timing en andere items vervallen."
+
+msgid "Unchanged"
+msgstr "Ongewijzigd"
+
+#, c-format
+msgid "Up and Down move blocks %u to %u together."
+msgstr "Omhoog en Omlaag verplaatsen blokken %u tot en met %u samen."
+
+msgid "Use the measured length in a separate copy"
+msgstr "Gemeten lengte in een aparte kopie gebruiken"
+
+#, c-format
+msgid "ZX XOR: %02Xh   Calculated: %02Xh"
+msgstr "ZX XOR: %02Xh   Berekend: %02Xh"
+
+#, c-format
+msgid "ZX XOR: %02Xh -> %02Xh"
+msgstr "ZX XOR: %02Xh -> %02Xh"
+
+msgid "ZX block"
+msgstr "ZX-blok"
+
+msgid "entries"
+msgstr "items"
+
+msgid "Add 1 to 255 valid archive fields."
+msgstr "Voeg 1 tot 255 geldige archiefvelden toe."
+
+msgid "Add field"
+msgstr "Veld toevoegen"
+
+msgid "Add or update the field before saving the block."
+msgstr "Voeg het veld toe of werk het bij voor je het blok opslaat."
+
+msgid "After selection"
+msgstr "Na selectie"
+
+msgid "All four lengths are required. The speed byte will be set to zero."
+msgstr "Alle vier lengtes zijn vereist. De snelheidsbyte wordt nul."
+
+msgid "Apply block timing"
+msgstr "Bloktijden toepassen"
+
+msgid "Apply part changes"
+msgstr "Deelwijzigingen toepassen"
+
+msgid "Apply recording format"
+msgstr "Opnameformaat toepassen"
+
+msgid "Apply to this clock region"
+msgstr "Op dit klokgebied toepassen"
+
+msgid "Archive info"
+msgstr "Archiefinfo"
+
+#, c-format
+msgid "Before: %u Hz   After: %u Hz"
+msgstr "Voor: %u Hz   Na: %u Hz"
+
+msgid "Block index"
+msgstr "Blokindex"
+
+msgid "Block timing"
+msgstr "Bloktijden"
+
+msgid "Block type"
+msgstr "Bloktype"
+
+msgid "Changing the recording does not install a loader. Apply any pending timing edits first."
+msgstr "Een opname wijzigen installeert geen lader. Pas eerst de gewijzigde tijden toe."
+
+msgid "Check the duration, count and ASCII text."
+msgstr "Controleer duur, aantal en ASCII-tekst."
+
+#, c-format
+msgid "Current reader: %s. Short, long and period margins: %.2f / %.2f / %.2f us"
+msgstr "Huidige lezer: %s. Marges kort, lang en periode: %.2f / %.2f / %.2f us"
+
+msgid "Custom pulses"
+msgstr "Eigen pulsen"
+
+#, c-format
+msgid "Default clock for indices %u to %u in physical order. Explicit part timebases take priority. Branches may change the playback order."
+msgstr "Standaardklok voor indices %u tot en met %u in fysieke volgorde. Expliciete tijdbases per deel gaan voor. Sprongen kunnen de afspeelvolgorde veranderen."
+
+msgid "Deselect"
+msgstr "Deselecteren"
+
+msgid "Edit timing"
+msgstr "Tijden bewerken"
+
+msgid "End of tape"
+msgstr "Bandeinde"
+
+msgid "Field"
+msgstr "Veld"
+
+msgid "Fixed by TIMEBASE"
+msgstr "Vast via TIMEBASE"
+
+msgid "Inherited from Machine Info"
+msgstr "Overgenomen van Machine Info"
+
+msgid "Insert at"
+msgstr "Invoegen op"
+
+msgid "Insert block"
+msgstr "Blok invoegen"
+
+msgid "Long high (0.1 us)"
+msgstr "Lang hoog (0,1 us)"
+
+msgid "Long low (0.1 us)"
+msgstr "Lang laag (0,1 us)"
+
+msgid "Low margin"
+msgstr "Kleine marge"
+
+msgid "MZ file parts"
+msgstr "MZ-bestandsdelen"
+
+msgid "Manual timing clears the block profile and its arguments. Other tags are preserved. Check playback after the edit."
+msgstr "Handmatige tijden wissen het blokprofiel en de argumenten. Andere tags blijven behouden. Controleer het afspelen."
+
+msgid "Message"
+msgstr "Bericht"
+
+msgid "Milliseconds"
+msgstr "Milliseconden"
+
+msgid "Nominal"
+msgstr "Nominaal"
+
+msgid "Only existing fields can be changed. Switching part or reader rate resets pending edits."
+msgstr "Alleen bestaande velden zijn te wijzigen. Een ander deel of andere leessnelheid wist openstaande wijzigingen."
+
+msgid "Part"
+msgstr "Deel"
+
+msgid "Preserved binary field"
+msgstr "Behouden binair veld"
+
+msgid "Preview MZ file clocks"
+msgstr "Klokken MZ-bestand bekijken"
+
+msgid "Price"
+msgstr "Prijs"
+
+#, c-format
+msgid "Profile: %s"
+msgstr "Profiel: %s"
+
+msgid "Protection"
+msgstr "Beveiliging"
+
+msgid "Publisher"
+msgstr "Uitgever"
+
+msgid "Pulse count"
+msgstr "Aantal pulsen"
+
+msgid "Pulse length (T-states)"
+msgstr "Pulslengte (T-staten)"
+
+msgid "Pure tone"
+msgstr "Zuivere toon"
+
+msgid "Reader Hz"
+msgstr "Lezer Hz"
+
+msgid "Reader margins in us: short, long, period"
+msgstr "Marges in us: kort, lang, periode"
+
+msgid "Recalculate the pilot, sync and data pulses at 3.5 MHz. Review the values before applying."
+msgstr "Bereken piloot-, sync- en gegevenspulsen opnieuw bij 3,5 MHz. Controleer voor toepassing."
+
+msgid "Recording format"
+msgstr "Opnameformaat"
+
+msgid "Recording format and speed"
+msgstr "Opnameformaat en snelheid"
+
+msgid "Remove field"
+msgstr "Veld verwijderen"
+
+msgid "Replace block"
+msgstr "Blok vervangen"
+
+msgid "Replace custom pulses"
+msgstr "Eigen pulsen vervangen"
+
+msgid "Reset fields"
+msgstr "Velden herstellen"
+
+msgid "Reset timing"
+msgstr "Tijden herstellen"
+
+msgid "Seconds"
+msgstr "Seconden"
+
+msgid "Set pulse lengths..."
+msgstr "Pulslengtes instellen..."
+
+msgid "Short high (0.1 us)"
+msgstr "Kort hoog (0,1 us)"
+
+msgid "Short low (0.1 us)"
+msgstr "Kort laag (0,1 us)"
+
+msgid "Sinclair speed"
+msgstr "Sinclair-snelheid"
+
+msgid "Start of tape"
+msgstr "Bandbegin"
+
+msgid "TLV entries (* required)"
+msgstr "TLV-items (* verplicht)"
+
+msgid "Text (ASCII)"
+msgstr "Tekst (ASCII)"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Unreadable"
+msgstr "Onleesbaar"
+
+msgid "Update field"
+msgstr "Veld bijwerken"
+
+msgid "Use custom timing"
+msgstr "Eigen tijden gebruiken"
+
+msgid "Year"
+msgstr "Jaar"
+
+msgid "Zero gap and pulse values use the format defaults."
+msgstr "Bij nul voor pauzes en pulsen gelden de standaardwaarden van het formaat."
+
+msgid "Replaces the current list and settings. Review all paths before preparing."
+msgstr "Vervangt de huidige lijst en instellingen. Controleer alle paden voor de voorbereiding."
+
+msgid "Require successful MZF / MZT decoding"
+msgstr "Geslaagde MZF/MZT-decodering vereisen"
+
+msgid "Resume by skipping byte-identical outputs"
+msgstr "Hervatten en byte voor byte identieke uitvoer overslaan"
+
+msgid "Saved"
+msgstr "Opgeslagen"
+
+msgid "Select branches from the last preview (shared by identical tapes)"
+msgstr "Kies vertakkingen uit het laatste voorbeeld (gedeeld door identieke banden)"
+
+msgid "Selecting paths..."
+msgstr "Paden kiezen..."
+
+msgid "Source"
+msgstr "Bron"
+
+msgid "Synthesis rate"
+msgstr "Synthesefrequentie"
+
+msgid "TapeMZ! batch plan"
+msgstr "TapeMZ!-batchplan"
+
+msgid "Treat matching MZF sizes as end addresses"
+msgstr "Overeenkomende MZF-groottes als eindadressen gebruiken"
+
+msgid "Write pending files"
+msgstr "Wachtende bestanden schrijven"
+
+msgid "Writing verified files"
+msgstr "Geverifieerde bestanden schrijven"
+
+#, c-format
+msgid "%u of %u"
+msgstr "%u van %u"
+
+msgid "Audio to TMZ"
+msgstr "Audio naar TMZ"
+
+msgid "Back to inputs"
+msgstr "Terug naar invoer"
+
+msgid "Cancelled."
+msgstr "Geannuleerd."
+
+msgid "Extract each MZF"
+msgstr "Elke MZF uitpakken"
+
+msgid "Failed inputs only"
+msgstr "Alleen mislukte invoer"
+
+msgid "File conversions can change timing, omit metadata or discard unsupported entries. Existing files are never replaced."
+msgstr "Conversie kan tijden wijzigen, metadata weglaten of niet-ondersteunde items verwijderen. Bestaande bestanden worden nooit vervangen."
+
+msgid "I accept these outputs and listed losses"
+msgstr "Ik aanvaard deze uitvoer en de vermelde verliezen"
+
+msgid "Includes file paths. Use a new name."
+msgstr "Bevat bestandspaden. Gebruik een nieuwe naam."
+
+msgid "Name: {stem}, {index}, {side}"
+msgstr "Naam: {stem}, {index}, {side}"
+
+msgid "Only for type 01h when the size equals start + available bytes - 1. Check all warnings before writing."
+msgstr "Alleen voor type 01h als grootte = start + beschikbare bytes - 1. Lees alle waarschuwingen voor het schrijven."
+
+msgid "Output"
+msgstr "Uitvoer"
+
+#, c-format
+msgid "Pending: %u (%.2f MiB)    Saved: %u    Errors: %u"
+msgstr "In wachtrij: %u (%.2f MiB)    Opgeslagen: %u    Fouten: %u"
+
+msgid "Preparing outputs"
+msgstr "Uitvoer voorbereiden"
+
+msgid "Ready"
+msgstr "Gereed"
+
+msgid "Above 128 MiB, open a RIFF WAV recording with PCM or float samples."
+msgstr "Open boven 128 MiB een RIFF WAV met PCM- of floatsamples."
+
+msgid "Expected a non-empty file."
+msgstr "Een niet-leeg bestand werd verwacht."
+
+msgid "Expected mono or stereo WAV with PCM or IEEE float samples."
+msgstr "Mono- of stereo-WAV met PCM- of IEEE-floatsamples verwacht."
+
+msgid "Incomplete WAV frames."
+msgstr "Onvolledige WAV-frames."
+
+msgid "Invalid RIFF length."
+msgstr "Ongeldige RIFF-lengte."
+
+msgid "Invalid WAV chunk header."
+msgstr "Ongeldige WAV-segmentkop."
+
+msgid "Invalid WAV format chunk."
+msgstr "Ongeldig WAV-formaatsegment."
+
+msgid "Invalid or oversized recording range."
+msgstr "Ongeldig of te groot opnamebereik."
+
+msgid "Multiple WAV data chunks are not supported."
+msgstr "Meerdere WAV-gegevenssegmenten worden niet ondersteund."
+
+msgid "Recording changed while reading."
+msgstr "Opname gewijzigd tijdens het lezen."
+
+msgid "Recording changed. Reopen it before choosing the range."
+msgstr "Opname gewijzigd. Open deze opnieuw voor je het bereik kiest."
+
+msgid "Truncated WAV chunk."
+msgstr "Afgekapt WAV-segment."
+
+#, c-format
+msgid "%s: %u blocks. Import only, loading was not tested."
+msgstr "%s: %u blokken. Alleen import, laden niet getest."
+
+msgid "Cannot create a separate session."
+msgstr "Kan geen aparte sessie maken."
+
+msgid "Cannot request the emulator tape list."
+msgstr "Kan de bandlijst niet bij de emulator opvragen."
+
+msgid "Cannot save a working copy."
+msgstr "Kan geen werkkopie opslaan."
+
+msgid "Check import"
+msgstr "Import controleren"
+
+msgid "Check the emulator folder and tape format."
+msgstr "Controleer de emulatormap en het bandformaat."
+
+msgid "Emulator could not open this tape."
+msgstr "De emulator kon deze band niet openen."
+
+msgid "Emulator did not finish in 30 seconds."
+msgstr "De emulator was na 30 seconden niet klaar."
+
+msgid "Emulator folder"
+msgstr "Emulatormap"
+
+msgid "Emulator inspection requires RapidJSON."
+msgstr "Emulatorcontrole vereist RapidJSON."
+
+msgid "Emulator reported a different tape path."
+msgstr "De emulator meldde een ander bandpad."
+
+msgid "Emulator response too large."
+msgstr "Antwoord van emulator te groot."
+
+msgid "Emulator started."
+msgstr "Emulator gestart."
+
+msgid "Machine"
+msgstr "Computer"
+
+msgid "No valid cassette response from this emulator version."
+msgstr "Geen geldig cassetteantwoord van deze emulatorversie."
+
+msgid "Open in emulator"
+msgstr "In emulator openen"
+
+msgid "Partial list returned by emulator."
+msgstr "De emulator gaf een gedeeltelijke lijst terug."
+
+msgid "Reserved TZX blocks may be misread as MZ data by the emulator."
+msgstr "De emulator kan gereserveerde TZX-blokken aanzien voor MZ-gegevens."
+
+msgid "Result belongs to another revision."
+msgstr "Resultaat hoort bij een andere revisie."
+
+msgid "The emulator did not report an inserted tape."
+msgstr "De emulator meldde geen geplaatste band."
+
+msgid "Use a trusted emulator. A separate tape copy is inserted in STOP, without booting or pressing Play. Session files remain on disk."
+msgstr "Gebruik een vertrouwde emulator. Een bandkopie wordt in STOP geplaatst zonder op te starten of op Play te drukken. Sessiebestanden blijven op schijf."
+
+msgid "Waiting for the emulator..."
+msgstr "Wachten op de emulator..."
+
+msgid " Existing output matches byte for byte."
+msgstr " Bestaande uitvoer is byte voor byte gelijk."
+
+msgid "Audio verification failed: "
+msgstr "Audiocontrole mislukt: "
+
+msgid "Cannot create a temporary batch file."
+msgstr "Kan geen tijdelijk batchbestand maken."
+
+msgid "Cannot identify Select source."
+msgstr "Kan Select-bron niet bepalen."
+
+msgid "Cannot read staged data."
+msgstr "Kan tijdelijke gegevens niet lezen."
+
+msgid "Cannot recognize this tape."
+msgstr "Band niet herkend."
+
+msgid "Cannot verify the corrected MZF."
+msgstr "Kan gecorrigeerde MZF niet controleren."
+
+msgid "Check data at frame "
+msgstr "Controleer gegevens bij frame "
+
+msgid "Choose a tape format and source files."
+msgstr "Kies een bandformaat en bronbestanden."
+
+msgid "Choose an output folder."
+msgstr "Kies een uitvoermap."
+
+msgid "Clock, signal level and playback state can carry across tape boundaries. Check the combined signal."
+msgstr "Klok, signaalniveau en afspeelstatus kunnen tussen banden behouden blijven. Controleer het gecombineerde signaal."
+
+msgid "Combined image exceeds 128 MiB or 262144 entries."
+msgstr "Gecombineerd beeld overschrijdt 128 MiB of 262144 items."
+
+msgid "Combined record boundaries changed."
+msgstr "Grenzen van samengevoegde opnamen zijn gewijzigd."
+
+msgid "Combining would change UniCMT timing. Use TMZ instead."
+msgstr "Samenvoegen zou UniCMT-tijden wijzigen. Gebruik TMZ."
+
+msgid "Expected a readable file up to 128 MiB."
+msgstr "Leesbaar bestand tot 128 MiB verwacht."
+
+msgid "Go back to inputs and choose the Select branches."
+msgstr "Ga terug naar de invoer en kies de Select-vertakkingen."
+
+msgid "Header and body only. Timing is omitted."
+msgstr "Alleen kop en inhoud. Tijden vervallen."
+
+msgid "Incomplete input file."
+msgstr "Onvolledig invoerbestand."
+
+msgid "Incomplete program or trailing speed header."
+msgstr "Onvolledig programma of snelheidskop aan het einde."
+
+msgid "Invalid Select menu."
+msgstr "Ongeldig Select-menu."
+
+msgid "Invalid combined record."
+msgstr "Ongeldige gecombineerde opname."
+
+msgid "Invalid output name. Use {stem}, {side} or {index}, without a path."
+msgstr "Ongeldige uitvoernaam. Gebruik {stem}, {side} of {index} zonder pad."
+
+msgid "MZT assembly requires MZF, M12 or MZT files."
+msgstr "Voor MZT zijn MZF-, M12- of MZT-bestanden nodig."
+
+msgid "No complete MZF programs."
+msgstr "Geen volledige MZF-programma's."
+
+msgid "No output data."
+msgstr "Geen uitvoergegevens."
+
+msgid "Only detected records are saved."
+msgstr "Alleen gedetecteerde opnamen worden opgeslagen."
+
+msgid "Only the rendered signal is included."
+msgstr "Alleen het gegenereerde signaal is opgenomen."
+
+msgid "Original timing and routing are not stored."
+msgstr "Originele tijden en routes worden niet opgeslagen."
+
+msgid "Pauses and control flow are omitted."
+msgstr "Pauzes en stroombesturing vervallen."
+
+msgid "Possible end address replaced with the measured MZF length. "
+msgstr "Mogelijk eindadres vervangen door de gemeten MZF-lengte. "
+
+msgid "Preview stopped. Only completed items are shown."
+msgstr "Voorbeeld gestopt. Alleen voltooide items worden getoond."
+
+msgid "Select index "
+msgstr "Select-index "
+
+msgid "Skipped entries: "
+msgstr "Overgeslagen items: "
+
+msgid "Stopped. Completed files remain on disk."
+msgstr "Gestopt. Voltooide bestanden blijven op schijf."
+
+msgid "Temporary storage is full or unavailable."
+msgstr "Tijdelijke opslag vol of niet beschikbaar."
+
+msgid "Too many batch outputs."
+msgstr "Te veel batchuitvoer."
+
+msgid "Too many name collisions."
+msgstr "Te veel naamconflicten."
+
+msgid "Unknown filename placeholder."
+msgstr "Onbekende plaatshouder in bestandsnaam."
+
+msgid "Unsupported batch target."
+msgstr "Niet-ondersteund batchdoel."
+
+msgid "Use non-empty tape images. Decode recordings in Recovery first."
+msgstr "Gebruik niet-lege bandbeelden. Decodeer opnamen eerst in Herstel."
+
+msgid "Verified programs: "
+msgstr "Geverifieerde programma's: "
+
+msgid "Cannot save plan. Use a new name and check the size limit (16 MiB)."
+msgstr "Kan plan niet opslaan. Kies een nieuwe naam en controleer de limiet (16 MiB)."
+
+msgid "Choose files, a folder and a naming pattern first."
+msgstr "Kies eerst bestanden, map en naampatroon."
+
+msgid "Invalid or unsupported batch plan."
+msgstr "Ongeldig of niet-ondersteund batchplan."
+
+msgid "Invalid path or plan too large."
+msgstr "Ongeldig pad of te groot plan."
+
+msgid "This plan requires audio codecs."
+msgstr "Voor dit plan zijn audiocodecs nodig."
+
+msgid "Too many Select branches."
+msgstr "Te veel Select-vertakkingen."
+
+msgid "Body slice"
+msgstr "Deel van inhoud"
+
+msgid "CPU clock (Hz)"
+msgstr "CPU-klok (Hz)"
+
+msgid "Cannot create the recording block."
+msgstr "Kan opnameblok niet maken."
+
+msgid "Cannot preserve all parts of this block."
+msgstr "Kan niet alle blokdelen behouden."
+
+msgid "Confirm replacement of the custom pulses."
+msgstr "Bevestig het vervangen van eigen pulsen."
+
+msgid "Copies"
+msgstr "Kopieën"
+
+msgid "Copy separation"
+msgstr "Afstand tussen kopieën"
+
+msgid "Custom pulses require Normal, Turbo or Fast IPL and four lengths from 1 to 65535."
+msgstr "Eigen pulsen vereisen Normal, Turbo of Fast IPL en vier lengtes van 1 tot 65535."
+
+msgid "End bits"
+msgstr "Eindbits"
+
+msgid "End pattern"
+msgstr "Eindpatroon"
+
+msgid "Final long mark"
+msgstr "Laatste lange markering"
+
+msgid "Final long pulses"
+msgstr "Lange eindpulsen"
+
+msgid "First half of one"
+msgstr "Eerste helft van één"
+
+msgid "First half of zero"
+msgstr "Eerste helft van nul"
+
+msgid "Flag byte"
+msgstr "Vlagbyte"
+
+msgid "Initial level"
+msgstr "Beginniveau"
+
+msgid "Inline data"
+msgstr "Ingesloten gegevens"
+
+msgid "Invalid MZ file block."
+msgstr "Ongeldig MZ-bestandsblok."
+
+msgid "Invalid block metadata."
+msgstr "Ongeldige blokmetadata."
+
+msgid "Invalid machine or pulse set."
+msgstr "Ongeldige computer of pulsset."
+
+msgid "Invalid parameter width or value."
+msgstr "Ongeldige parameterbreedte of waarde."
+
+msgid "Invalid part index."
+msgstr "Ongeldige deelindex."
+
+msgid "LSB first"
+msgstr "LSB eerst"
+
+msgid "Leader count"
+msgstr "Aantal aanlooppulsen"
+
+msgid "Long first (ticks)"
+msgstr "Lang 1 (tikken)"
+
+msgid "Long gap (pulses)"
+msgstr "Lange pauze (pulsen)"
+
+msgid "Long marks"
+msgstr "Lange markeringen"
+
+msgid "Long second (ticks)"
+msgstr "Lang 2 (tikken)"
+
+msgid "No changes."
+msgstr "Geen wijzigingen."
+
+msgid "One pulse (T-states)"
+msgstr "Eén-puls (T-staten)"
+
+msgid "Outside the selected clock region."
+msgstr "Buiten het gekozen klokgebied."
+
+msgid "Pause (ticks)"
+msgstr "Pauze (tikken)"
+
+msgid "Pause level"
+msgstr "Pauzeniveau"
+
+msgid "Pilot bits"
+msgstr "Pilootbits"
+
+msgid "Pilot count"
+msgstr "Aantal pilootpulsen"
+
+msgid "Pilot pattern"
+msgstr "Pilootpatroon"
+
+msgid "Pilot pulse (T-states)"
+msgstr "Pilootpuls (T-staten)"
+
+msgid "Pulse (T-states)"
+msgstr "Puls (T-staten)"
+
+msgid "Pulse set"
+msgstr "Pulsset"
+
+msgid "ROM version"
+msgstr "ROM-versie"
+
+msgid "Reader N"
+msgstr "Lezer N"
+
+msgid "Reader routine"
+msgstr "Leesroutine"
+
+msgid "Second half of one"
+msgstr "Tweede helft van één"
+
+msgid "Second half of zero"
+msgstr "Tweede helft van nul"
+
+msgid "Select a TMZ file block."
+msgstr "Kies een TMZ-bestandsblok."
+
+msgid "Select a complete 40h or 41h program."
+msgstr "Kies een volledig 40h- of 41h-programma."
+
+msgid "Select a supported timing block."
+msgstr "Kies een ondersteund timingblok."
+
+msgid "Select a valid clock and a following MZ file block."
+msgstr "Kies een geldige klok en een volgend MZ-bestandsblok."
+
+msgid "Short first (ticks)"
+msgstr "Kort 1 (tikken)"
+
+msgid "Short gap (pulses)"
+msgstr "Korte pauze (pulsen)"
+
+msgid "Short marks"
+msgstr "Korte markeringen"
+
+msgid "Short second (ticks)"
+msgstr "Kort 2 (tikken)"
+
+msgid "Signal level"
+msgstr "Signaalniveau"
+
+msgid "Start bits"
+msgstr "Startbits"
+
+msgid "Stop flag"
+msgstr "Stopvlag"
+
+msgid "Sync 1 (T-states)"
+msgstr "Sync 1 (T-staten)"
+
+msgid "Sync 2 (T-states)"
+msgstr "Sync 2 (T-staten)"
+
+msgid "Sync bits"
+msgstr "Sync-bits"
+
+msgid "Sync pattern"
+msgstr "Sync-patroon"
+
+msgid "T-states per sample"
+msgstr "T-staten per sample"
+
+msgid "The part has changed."
+msgstr "Het deel is gewijzigd."
+
+msgid "Timebase (Hz)"
+msgstr "Tijdbasis (Hz)"
+
+msgid "Trailing short pulses"
+msgstr "Korte eindpulsen"
+
+msgid "Unknown source"
+msgstr "Onbekende bron"
+
+msgid "Unsupported recording format or speed."
+msgstr "Opnameformaat of snelheid niet ondersteund."
+
+msgid "Used bits in last byte"
+msgstr "Gebruikte bits in laatste byte"
+
+msgid "Zero pulse (T-states)"
+msgstr "Nulpuls (T-staten)"
+
+msgid "A jump, call or selection would lose its target."
+msgstr "Een sprong, aanroep of keuze zou zijn doel verliezen."
+
+msgid "Append control blocks as a complete tape."
+msgstr "Voeg stuurblokken toe als volledige band."
+
+msgid "Both sides need at least one entry."
+msgstr "Beide kanten vereisen minstens één item."
+
+msgid "CMTSPEED requires timing controls."
+msgstr "CMTSPEED vereist tijdinstellingen."
+
+msgid "Cannot edit a control boundary alone."
+msgstr "Kan een besturingsgrens niet afzonderlijk bewerken."
+
+msgid "Cannot move a group or loop across this control block."
+msgstr "Een groep of lus kan dit stuurblok niet passeren."
+
+msgid "Cannot move past the end of the tape."
+msgstr "Kan niet voorbij het bandeinde verplaatsen."
+
+msgid "Cannot rebuild the tape index."
+msgstr "Kan bandindex niet opnieuw maken."
+
+msgid "Cannot represent character at position "
+msgstr "Teken niet weer te geven op positie "
+
+msgid "Change exceeds the undo memory limit."
+msgstr "Wijziging overschrijdt geheugenlimiet voor ongedaan maken."
+
+msgid "Check the ZX checksum option."
+msgstr "Controleer de ZX-controlesomoptie."
+
+msgid "Do not branch across a loop boundary."
+msgstr "Spring niet over een lusgrens."
+
+msgid "Do not separate a CMTSPEED header from its program."
+msgstr "Scheid een CMTSPEED-kop niet van het programma."
+
+msgid "Expected a TMZ or TZX tape."
+msgstr "TMZ- of TZX-band verwacht."
+
+msgid "Expected complete entries."
+msgstr "Volledige items verwacht."
+
+msgid "Invalid Machine Info or changed extension data."
+msgstr "Ongeldige Machine Info of gewijzigde extensiegegevens."
+
+msgid "Invalid byte offset or value."
+msgstr "Ongeldige bytepositie of waarde."
+
+msgid "Invalid control block."
+msgstr "Ongeldig stuurblok."
+
+msgid "Invalid relative target or distance."
+msgstr "Ongeldig relatief doel of ongeldige afstand."
+
+msgid "Invalid selection or destination."
+msgstr "Ongeldige selectie of bestemming."
+
+msgid "Invalid source ranges for the inserted records."
+msgstr "Ongeldige bronbereiken voor ingevoegde items."
+
+msgid "Keep calls and returns on the same side."
+msgstr "Houd aanroepen en terugkeer op dezelfde kant."
+
+msgid "Keep the ZX header and data together."
+msgstr "Houd ZX-kop en gegevens bijeen."
+
+msgid "Loop end without loop start."
+msgstr "Luseinde zonder begin."
+
+msgid "Maximum field length in bytes: "
+msgstr "Maximale veldlengte in bytes: "
+
+msgid "Mismatched group or loop."
+msgstr "Groep of lus komt niet overeen."
+
+msgid "Missing container header."
+msgstr "Containerkop ontbreekt."
+
+msgid "No ZX checksum to update."
+msgstr "Geen ZX-controlesom om bij te werken."
+
+msgid "No history in that direction."
+msgstr "Geen geschiedenis in die richting."
+
+msgid "No more entry identifiers available."
+msgstr "Geen item-ID's meer beschikbaar."
+
+msgid "Read-only format."
+msgstr "Alleen-lezenformaat."
+
+msgid "Replacement requires exactly one record."
+msgstr "Vervangen vereist precies één item."
+
+msgid "Resolve invalid entries first."
+msgstr "Los eerst ongeldige items op."
+
+msgid "Select a complete group or loop to move its control blocks."
+msgstr "Selecteer de hele groep of lus om de stuurblokken te verplaatsen."
+
+msgid "Select a complete program or ZX block."
+msgstr "Kies een volledig programma of ZX-blok."
+
+msgid "Select a different target on this tape."
+msgstr "Kies een ander doel op deze band."
+
+msgid "Select a valid jump, call or menu entry."
+msgstr "Kies een geldige sprong, aanroep of menuoptie."
+
+msgid "Select an entry first."
+msgstr "Selecteer eerst een item."
+
+msgid "Side B would lose its UniCMT speed. Convert to TMZ before splitting."
+msgstr "Kant B zou de UniCMT-snelheid verliezen. Converteer voor het splitsen naar TMZ."
+
+msgid "Tape must contain 1 byte to 128 MiB."
+msgstr "De band moet 1 byte tot 128 MiB bevatten."
+
+msgid "Target beyond the signed 16-bit range."
+msgstr "Doel buiten het bereik van 16 bits met teken."
+
+msgid "The tape contains an incomplete or invalid entry."
+msgstr "De band bevat een onvolledig of ongeldig item."
+
+msgid "This change would alter UniCMT timing for another program."
+msgstr "Dit zou de UniCMT-tijden van een ander programma wijzigen."
+
+msgid "This move would cross a group, loop or clock boundary."
+msgstr "Deze verplaatsing kruist een groeps-, lus- of klokgrens."
+
+msgid "Unclosed group or loop."
+msgstr "Groep of lus niet afgesloten."
+
+msgid "Unclosed loop."
+msgstr "Lus niet afgesloten."
+
+msgid "Unexpected record boundaries."
+msgstr "Onverwachte recordgrenzen."
+
+msgid "Cannot compute the collection fingerprint."
+msgstr "Kan vingerafdruk van collectie niet berekenen."
+
+msgid "Different"
+msgstr "Verschillend"
+
+msgid "Filter the collection to fit the 64 MiB CSV limit."
+msgstr "Filter de collectie tot de CSV binnen 64 MiB past."
+
+msgid "First occurrence"
+msgstr "Eerste vermelding"
+
+msgid "Invalid block"
+msgstr "Ongeldig blok"
+
+msgid "Possible end address"
+msgstr "Mogelijk eindadres"
+
+msgid "Same entry"
+msgstr "Zelfde item"
+
+msgid "The collection exceeds 262144 rows. Select fewer files."
+msgstr "Collectie groter dan 262144 rijen. Kies minder bestanden."
+
+msgid "Trailing bytes"
+msgstr "Resterende bytes"
+
+msgid "Truncated"
+msgstr "Afgekapt"
+
+msgid "Unpaired"
+msgstr "Ongepaard"
+
+msgid "Unparsed"
+msgstr "Niet geanalyseerd"
+
+msgid "XOR mismatch"
+msgstr "XOR wijkt af"
+
+msgid "Expected a label file up to 2 MiB and a valid recording."
+msgstr "Labelbestand tot 2 MiB en geldige opname verwacht."
+
+msgid "Invalid label or recording range at line"
+msgstr "Ongeldig label of opnamebereik op regel"
+
+msgid "Invalid or unsupported TapeMZ! session."
+msgstr "Ongeldige of niet-ondersteunde TapeMZ!-sessie."
+
+msgid "No labels found."
+msgstr "Geen labels gevonden."
+
+msgid "This session belongs to a different recording. Open the matching source first."
+msgstr "Deze sessie hoort bij een andere opname. Open eerst de juiste bron."
+
+msgid "A decoded record cannot be stored as TMZ."
+msgstr "Kan een gedecodeerde opname niet als TMZ opslaan."
+
+msgid "Analysis requires mono or stereo at 8 to 384 kHz."
+msgstr "Analyse vereist mono of stereo van 8 tot 384 kHz."
+
+msgid "Analyze this recording first."
+msgstr "Analyseer deze opname eerst."
+
+msgid "Cannot extend this scan history."
+msgstr "Kan de analysegeschiedenis niet uitbreiden."
+
+msgid "Cannot read the audio channel."
+msgstr "Kan audiokanaal niet lezen."
+
+msgid "Cannot represent an unknown interval as direct recording."
+msgstr "Kan een onbekend interval niet weergeven als directe opname."
+
+msgid "Checksum mismatch"
+msgstr "Controlesom wijkt af"
+
+msgid "Direct recording"
+msgstr "Directe opname"
+
+msgid "Failed"
+msgstr "Mislukt"
+
+msgid "Fewer programs recovered. Previous results kept."
+msgstr "Minder programma's hersteld. Vorige resultaten behouden."
+
+msgid "Invalid WAV, truncated data or unavailable channel."
+msgstr "Ongeldige WAV, afgekorte gegevens of kanaal niet beschikbaar."
+
+msgid "Invalid sample range."
+msgstr "Ongeldig samplebereik."
+
+msgid "Missing WAV format chunk."
+msgstr "WAV-formaatsegment ontbreekt."
+
+msgid "N/A"
+msgstr "N.v.t."
+
+msgid "No usable replacement. Previous results kept."
+msgstr "Geen bruikbare vervanging. Vorige resultaten behouden."
+
+msgid "Select a range inside the previous scan."
+msgstr "Kies een bereik binnen de vorige analyse."
+
+msgid "Select at most 64 million frames per analysis."
+msgstr "Kies maximaal 64 miljoen frames per analyse."
+
+msgid "Selection cuts through a record. Include the whole record."
+msgstr "De selectie doorsnijdt een opname. Neem de hele opname op."
+
+msgid "copies differ"
+msgstr "kopieën verschillen"
+
+msgid "Audio output exceeds the size limit or cannot be written."
+msgstr "Audio-uitvoer te groot of niet te schrijven."
+
+msgid "Cannot finalize audio output."
+msgstr "Kan audio-uitvoer niet voltooien."
+
+msgid "Cannot initialize audio encoder."
+msgstr "Kan audio-encoder niet initialiseren."
+
+msgid "Cannot read audio format, channels or sample rate."
+msgstr "Kan audioformaat, kanalen of samplefrequentie niet lezen."
+
+msgid "FLAC export requires integer PCM of at most 24 bits."
+msgstr "FLAC-export vereist gehele PCM-samples van maximaal 24 bits."
+
+msgid "Incomplete audio data."
+msgstr "Onvolledige audiogegevens."
+
+msgid "Invalid audio file size."
+msgstr "Ongeldige grootte van audiobestand."
+
+msgid "Lossy source. Compression may have shifted pulse edges."
+msgstr "Bron met verlies. Compressie kan pulsflanken hebben verschoven."
+
+msgid "This build does not include libsndfile."
+msgstr "Deze versie bevat geen libsndfile."
+
+msgid "Unsupported audio conversion."
+msgstr "Audioconversie niet ondersteund."
+
+msgid "Unsupported sample encoding."
+msgstr "Samplecodering niet ondersteund."
+
+msgid "Branch leaves a loop"
+msgstr "Vertakking verlaat lus"
+
+msgid "Empty loop"
+msgstr "Lege lus"
+
+msgid "Invalid Select menu"
+msgstr "Ongeldig Select-menu"
+
+msgid "Invalid call sequence"
+msgstr "Ongeldige aanroepreeks"
+
+msgid "Invalid jump"
+msgstr "Ongeldige sprong"
+
+msgid "Invalid loop count"
+msgstr "Ongeldig aantal herhalingen"
+
+msgid "Loop end without loop start"
+msgstr "Luseinde zonder begin"
+
+msgid "Loop nesting limit exceeded"
+msgstr "Te veel geneste lussen"
+
+msgid "No Call block on this tape"
+msgstr "Geen Call-blok op deze band"
+
+msgid "No Return block on this tape"
+msgstr "Geen Return-blok op deze band"
+
+msgid "Self reference"
+msgstr "Zelfverwijzing"
+
+msgid "Target inside a different loop"
+msgstr "Doel in een andere lus"
+
+msgid "Target outside the tape"
+msgstr "Doel buiten de band"
+
+msgid "Too many links. The list is incomplete."
+msgstr "Te veel koppelingen. Lijst is onvolledig."
+
+msgid "Unclosed loop"
+msgstr "Onafgesloten lus"
+
+msgid "I/O error"
+msgstr "I/O-fout"
+
+msgid "checksum mismatch"
+msgstr "controlesom wijkt af"
+
+msgid "data decoding failed"
+msgstr "decoderen mislukt"
+
+msgid "incomplete data block"
+msgstr "onvolledig gegevensblok"
+
+msgid "invalid parameter"
+msgstr "ongeldige parameter"
+
+msgid "memory allocation failed"
+msgstr "geheugentoewijzing mislukt"
+
+msgid "no detectable signal in WAV"
+msgstr "geen detecteerbaar signaal in WAV"
+
+msgid "no leader tone found"
+msgstr "geen aanlooptoon gevonden"
+
+msgid "output buffer overflow"
+msgstr "uitvoerbuffer overgelopen"
+
+msgid "success"
+msgstr "geslaagd"
+
+msgid "tapemark detection failed"
+msgstr "bandmarkering niet gedetecteerd"
+
+msgid "unknown tape format"
+msgstr "onbekend bandformaat"
+
+msgid "unsupported WAV format"
+msgstr "WAV-formaat niet ondersteund"
+
+msgid "An unused speed header will not produce audio."
+msgstr "Een ongebruikte snelheidskop levert geen geluid op."
+
+msgid "Audio exceeds 256 MiB. Select a shorter range."
+msgstr "Audio groter dan 256 MiB. Kies een korter bereik."
+
+msgid "BSD / BRD data cannot be stored as an ordinary MZF. Use Extract DAT."
+msgstr "BSD / BRD past niet in een gewone MZF. Gebruik DAT uitpakken."
+
+msgid "Block data exceeds the memory limit."
+msgstr "Blokgegevens overschrijden de geheugenlimiet."
+
+msgid "Body length differs from the MZF header."
+msgstr "Inhoudslengte wijkt af van MZF-kop."
+
+msgid "Body lengths differ."
+msgstr "Inhoudslengtes verschillen."
+
+msgid "Cannot allocate BASIC chunks."
+msgstr "Onvoldoende geheugen voor BASIC-segmenten."
+
+msgid "Cannot index decoded data."
+msgstr "Kan gedecodeerde gegevens niet indexeren."
+
+msgid "Cannot open the encoded waveform."
+msgstr "Kan gecodeerde golfvorm niet openen."
+
+msgid "Cannot upgrade this MZ block."
+msgstr "Kan dit MZ-blok niet bijwerken."
+
+msgid "Choose a branch in Signal or Export before rendering."
+msgstr "Kies voor het genereren een vertakking in Signaal of Exporteren."
+
+msgid "Choose a valid MZF source."
+msgstr "Kies een geldige MZF-bron."
+
+msgid "Converted MZ blocks use version 1.1 timing. Verify playback before replacing the original."
+msgstr "Geconverteerde MZ-blokken gebruiken tijden van versie 1.1. Test het afspelen voordat je het origineel vervangt."
+
+msgid "Converter busy. Retry paste when conversion finishes."
+msgstr "Converter bezet. Plak opnieuw na de conversie."
+
+msgid "Converter busy. Try again when conversion finishes."
+msgstr "Converter bezet. Probeer opnieuw na de conversie."
+
+msgid "Could not encode WAV."
+msgstr "WAV-codering mislukt."
+
+msgid "Extra decoded program."
+msgstr "Extra gedecodeerd programma."
+
+msgid "First differing body byte: "
+msgstr "Eerste afwijkende inhoudsbyte: "
+
+msgid "First differing header byte: "
+msgstr "Eerste afwijkende kopbyte: "
+
+msgid "Incomplete decoded program."
+msgstr "Onvolledig gedecodeerd programma."
+
+msgid "Incomplete or invalid record. Select a complete record instead."
+msgstr "Onvolledig of ongeldig item. Kies een volledig item."
+
+msgid "Incomplete signal."
+msgstr "Onvolledig signaal."
+
+msgid "Invalid Select block."
+msgstr "Ongeldig Select-blok."
+
+msgid "Invalid audio selection."
+msgstr "Ongeldige audioselectie."
+
+msgid "Invalid jump or call target."
+msgstr "Ongeldig sprong- of aanroepdoel."
+
+msgid "Invalid loop count or depth."
+msgstr "Ongeldig aantal lussen of diepte."
+
+msgid "Invalid original program."
+msgstr "Ongeldig origineel programma."
+
+msgid "Invalid range or recording parameters."
+msgstr "Ongeldig bereik of opnameparameters."
+
+msgid "Invalid timing parameters."
+msgstr "Ongeldige tijdparameters."
+
+msgid "Missing decoded program."
+msgstr "Gedecodeerd programma ontbreekt."
+
+msgid "No compatible MZF records."
+msgstr "Geen compatibele MZF-items."
+
+msgid "No data blocks in this range."
+msgstr "Geen gegevensblokken in dit bereik."
+
+msgid "No playable audio in this range."
+msgstr "Geen afspeelbaar geluid in dit bereik."
+
+msgid "No programs to verify."
+msgstr "Geen programma's om te controleren."
+
+msgid "No standard speed ZX blocks."
+msgstr "Geen ZX-blokken op standaardsnelheid."
+
+msgid "Original ZX checksum mismatch preserved."
+msgstr "Oorspronkelijke ZX-controlesomfout behouden."
+
+msgid "Playback occurrence limit reached."
+msgstr "Limiet voor herhalingen bereikt."
+
+msgid "Playback step limit reached."
+msgstr "Limiet voor afspeelstappen bereikt."
+
+msgid "Program bytes match but the decoder reported recovery or unclassified data."
+msgstr "Programmabytes komen overeen maar de decoder meldt herstel of ongeclassificeerde gegevens."
+
+msgid "Reserved TZX blocks and snapshots cannot be interpreted as MZ data. Export as TZX."
+msgstr "Gereserveerde TZX-blokken en momentopnamen kunnen niet als MZ-gegevens worden gelezen. Exporteer als TZX."
+
+msgid "Routing and group blocks require the surrounding tape."
+msgstr "Route- en groepsblokken vereisen de rest van de band."
+
+msgid "Select a WAV recording first."
+msgstr "Kies eerst een WAV-opname."
+
+msgid "Select requires a branch choice."
+msgstr "Kies een vertakking voor Select."
+
+msgid "Select requires the surrounding tape."
+msgstr "Select vereist de rest van de band."
+
+msgid "Signal exceeds the memory limit."
+msgstr "Signaal overschrijdt de geheugenlimiet."
+
+msgid "Some legacy blocks cannot be upgraded and have been preserved."
+msgstr "Enkele oude blokken konden niet worden bijgewerkt en zijn behouden."
+
+msgid "Source index"
+msgstr "Bronindex"
+
+msgid "Source index "
+msgstr "Bronindex "
+
+msgid "Stop commands will be continued immediately in WAV."
+msgstr "WAV gaat bij stopopdrachten direct verder."
+
+msgid "TZX cannot represent MZ extensions."
+msgstr "TZX kan MZ-extensies niet weergeven."
+
+msgid "The encoder changed the audio length or rate."
+msgstr "De encoder heeft de audiolengte of frequentie gewijzigd."
+
+msgid "Unbalanced playback stack."
+msgstr "Afspeelstapel uit balans."
+
+msgid "Unexpected signal format."
+msgstr "Onverwacht signaalformaat."
+
+msgid "Unknown target machine."
+msgstr "Onbekende doelcomputer."
+
+msgid "Unrecognized input format."
+msgstr "Invoerformaat niet herkend."
+
+msgid "Unsupported playback block."
+msgstr "Afspeelblok niet ondersteund."
+
+msgid "Unsupported sample rate."
+msgstr "Samplefrequentie niet ondersteund."
+
+msgid "Use the UNICMT profile for tapes with speed headers."
+msgstr "Gebruik UNICMT voor banden met snelheidskoppen."
+
+msgid "Compare, batch conversion or recording"
+msgstr "Vergelijken, batchconversie of opname"
+
+msgid "Control flow and targets in TZX or TMZ"
+msgstr "Besturing en doelen in TZX of TMZ"
+
+msgid "Digitize and recover"
+msgstr "Digitaliseren en herstellen"
+
+msgid "Documents up to 128 MiB and 262144 entries. Synthesized mono audio up to 256 MiB. For larger RIFF WAV files, Open offers a range in seconds or frames. Save the excerpt before creating a session."
+msgstr "Documenten tot 128 MiB en 262144 items. Gegenereerd monogeluid tot 256 MiB. Voor grotere RIFF WAV-bestanden biedt Openen een bereik in seconden of frames. Sla het fragment op voor je een sessie maakt."
+
+msgid "Double-click a row in Report to inspect the affected bytes. A checksum mismatch identifies only the checked range. The damaged byte remains unknown."
+msgstr "Dubbelklik op een rij in Rapport om de betrokken bytes te bekijken. Een afwijkende controlesom wijst alleen het gecontroleerde bereik aan. De beschadigde byte blijft onbekend."
+
+msgid "Drag the divider beside the inspector to resize it. Double-click to restore automatic width. Records, Hexdump and Report remember separate widths on each display."
+msgstr "Sleep de scheiding naast het infopaneel om de breedte te wijzigen. Dubbelklik voor automatische breedte. Items, Hexdump en Rapport onthouden elk hun breedte per scherm."
+
+msgid "Edit and compare"
+msgstr "Bewerken en vergelijken"
+
+msgid "Entry ID follows a record when it moves. Copies get new IDs. IDs apply only to the open document. Hover over the source file to see its original path, SHA-256 and byte range. The JSON catalog omits local paths."
+msgstr "De ID volgt het verplaatste item. Kopieën krijgen nieuwe ID's. Ze gelden alleen in het open document. Wijs het bronbestand aan voor het oorspronkelijke pad, SHA-256 en bytebereik. De JSON-catalogus laat lokale paden weg."
+
+msgid "Extract the selected MZF"
+msgstr "Gekozen MZF uitpakken"
+
+msgid "Filter records or find bytes in Hexdump"
+msgstr "Items filteren of bytes zoeken in Hexdump"
+
+msgid "Formats and limits"
+msgstr "Formaten en limieten"
+
+msgid "From program to cassette"
+msgstr "Van programma naar cassette"
+
+msgid "Go to hexadecimal offset in Hexdump"
+msgstr "Naar hexadecimale positie in Hexdump"
+
+msgid "1. Open an MZF or MZT. Choose Signal, a recording profile and a sample rate. Prepare the signal, then press Play."
+msgstr "1. Open een MZF of MZT. Kies onder Signaal een opnameprofiel en samplefrequentie. Klik op Signaal voorbereiden en dan op Afspelen."
+
+msgid "2. Drag on the waveform to select a range. Use Ctrl + wheel to zoom and Shift + wheel to scroll. A tape stop waits for Resume."
+msgstr "2. Sleep over de golfvorm om een bereik te kiezen. Ctrl + wiel zoomt, Shift + wiel scrolt. Klik na een bandstop op Hervatten."
+
+msgid "3. Choose Export and preview the conversion. Review the warnings and save to a new file. To test the recording, open the prepared sound as WAV and run Recovery."
+msgstr "3. Bekijk de conversie onder Exporteren. Lees de waarschuwingen en sla op in een nieuw bestand. Open voor een test het voorbereide geluid als WAV en start Herstel."
+
+msgid "After preparing an export, save its JSON report to record the exact input and output hashes, settings, playback route and warnings. The report describes the preview even if you cancel saving the file."
+msgstr "Sla na de voorbereiding het JSON-rapport op met de hashes van invoer en uitvoer, instellingen, afspeelroute en waarschuwingen. Het beschrijft het voorbeeld ook als je het opslaan annuleert."
+
+msgid "Batch conversion and emulation"
+msgstr "Batchconversie en emulatie"
+
+msgid "Between separate instances, Ctrl+Shift+C replaces the system clipboard. Keep the source open. In Records, right-click the destination row to insert or use Ctrl+Shift+Insert to append. The limit is 64 MiB."
+msgstr "Tussen instanties vervangt Ctrl+Shift+C het systeemklembord. Laat de bron open. Klik in Items met rechts op de doelrij om in te voegen of gebruik Ctrl+Shift+Insert om achteraan toe te voegen. Limiet 64 MiB."
+
+msgid "Choose File > Cassette labels to save printable HTML. Select another open tape for side B. The list follows physical order and includes unsaved edits. Print at 100% without browser headers or footers."
+msgstr "Bestand > Cassettelabels slaat afdrukbare HTML op. Kies een andere open band voor kant B. De lijst volgt de fysieke volgorde en bevat niet-opgeslagen wijzigingen. Druk af op 100% zonder kop- of voettekst van de browser."
+
+msgid "Compare looks for duplicate entries, matching programs and differences in timing or bytes. The signal comparison uses prepared mono audio."
+msgstr "Vergelijken zoekt dubbele items, gelijke programma's en afwijkende tijden of bytes. De signaalvergelijking gebruikt het voorbereide monogeluid."
+
+msgid "In Hexdump, select Entire file to include the container header. Ctrl+G expects a hexadecimal file offset. Click a byte or its ASCII character to inspect the value."
+msgstr "Kies Hele bestand in Hexdump voor de containerkop. Ctrl+G verwacht een hexadecimale bestandspositie. Klik op een byte of ASCII-teken om de waarde te bekijken."
+
+msgid "In Recovery, analyze the selection. Check both checksums, gaps and byte sources. Recovery can fill missing data with zeros. Open the recovered tape as a separate TMZ."
+msgstr "Analyseer de selectie in Herstel. Controleer beide controlesommen, gaten en bytebronnen. Ontbrekende gegevens kunnen met nullen worden gevuld. Open de herstelde band als aparte TMZ."
+
+msgid "In the file browser, Ctrl+F focuses the filter and Ctrl+L focuses the file or folder name. Typing a new name replaces the selection. Enter accepts an existing folder or a file name."
+msgstr "In de bestandskiezer activeert Ctrl+F het filter en Ctrl+L de bestands- of mapnaam. Een nieuwe naam vervangt de selectie. Enter accepteert een bestaande map of een bestandsnaam."
+
+msgid "In the file browser, double-click a folder, edit the path or search by name. Use + under Bookmarks to remember a folder. Ctrl and Shift select multiple files."
+msgstr "Dubbelklik in de bestandskiezer op een map, bewerk het pad of zoek op naam. Gebruik + onder Bladwijzers om een map te onthouden. Ctrl en Shift selecteren meerdere bestanden."
+
+msgid "On macOS, use Cmd wherever the menus and this guide show Ctrl, including Cmd+S and Cmd+click."
+msgstr "Gebruik op macOS Cmd waar de menu's en deze handleiding Ctrl aangeven, ook voor Cmd+S en Cmd+klik."
+
+msgid "Keyboard shortcuts"
+msgstr "Sneltoetsen"
+
+msgid "MZF, M12, MZT, TMZ, TZX, ZX TAP and WAV. A .tap extension alone does not identify a tape format. Some TZX blocks are available for inspection only."
+msgstr "MZF, M12, MZT, TMZ, TZX, ZX TAP en WAV. Alleen de extensie .tap bepaalt het formaat niet. Sommige TZX-blokken zijn alleen te bekijken."
+
+msgid "Next / previous match in Hexdump"
+msgstr "Volgende / vorige treffer in Hexdump"
+
+msgid "On the same tape, drop above or below a row to move the selection in tape order. The line marks the insertion point. Select whole groups and loops. Ctrl+Z reverses the entire move."
+msgstr "Zet op dezelfde band boven of onder een rij neer om de selectie in bandvolgorde te verplaatsen. De lijn toont de invoegpositie. Selecteer hele groepen en lussen. Ctrl+Z maakt de hele verplaatsing ongedaan."
+
+msgid "Open Batch conversion, add files and review the output paths before starting. The batch reads saved files. Save any pending changes first."
+msgstr "Open Batchconversie, voeg bestanden toe en controleer de uitvoerpaden vooraf. De batch leest opgeslagen bestanden. Sla wijzigingen eerst op."
+
+msgid "Open Edit to reorder, split or combine tapes. Copy all, switch documents and append to join them. Apply a change before selecting another entry."
+msgstr "Open Bewerken om banden te herschikken, splitsen of combineren. Kies Alles kopiëren, wissel van document en kies Toevoegen. Pas wijzigingen toe voor je een ander item kiest."
+
+msgid "Open File > Settings. Language controls the interface. Encoding changes how Sharp names are displayed. Neither option changes the tape."
+msgstr "Open Bestand > Instellingen. Taal regelt de interface en Codering de weergave van Sharp-namen. De band blijft ongewijzigd."
+
+msgid "Open a tape or drop files into the window. Switch documents with the selector in the top bar. An asterisk marks unsaved edits."
+msgstr "Open een band of sleep bestanden in het venster. Wissel van document via de bovenste balk. Een sterretje markeert niet-opgeslagen wijzigingen."
+
+msgid "Open or close a document"
+msgstr "Document openen of sluiten"
+
+msgid "Play or pause"
+msgstr "Afspelen of pauzeren"
+
+msgid "Press Ctrl+P to search all open tapes by file name or path. Use Up and Down to select a result, Enter to switch or Escape to cancel."
+msgstr "Ctrl+P zoekt in alle open banden op bestandsnaam of pad. Kies met Omhoog en Omlaag, wissel met Enter of annuleer met Escape."
+
+msgid "Preview UI scale from 75% to 150% in steps of 5%. Drag the slider, type a value or use the arrow keys, Home and End. Double-click the track to return to 100%."
+msgstr "Bekijk de schaal van 75% tot 150% in stappen van 5%. Sleep de schuif, typ een waarde of gebruik de pijltjes, Home en End. Dubbelklik op de balk voor 100%."
+
+msgid "Quit and review unsaved documents"
+msgstr "Afsluiten en niet-opgeslagen documenten controleren"
+
+msgid "Record to a new WAV or open an audio file. Keep the original recording. In Signal, select the channel and a range that includes the leader."
+msgstr "Neem een nieuwe WAV op of open een audiobestand. Bewaar het origineel. Kies onder Signaal het kanaal en een bereik met de aanlooptoon."
+
+msgid "Records and blocks"
+msgstr "Items en blokken"
+
+msgid "Save a session to keep the selection, markers and current detection settings. Open the .tmzsession file and choose the matching recording if requested."
+msgstr "Sla een sessie op om selectie, markeringen en detectie-instellingen te behouden. Open het .tmzsession-bestand en kies indien gevraagd de juiste opname."
+
+msgid "Save applies the settings to other instances using the same folder. Cancel discards the draft. The location of the settings file is shown in the dialog."
+msgstr "Opslaan past de instellingen ook toe op instanties met dezelfde map. Annuleren verwerpt het ontwerp. Het venster toont de locatie van het instellingenbestand."
+
+msgid "Save asks before replacing an edited tape and checks the original content. Save As switches to a new file. Save Copy As keeps the current path and unsaved changes. For audio, save the excerpt first, then save markers in a separate session."
+msgstr "Opslaan controleert het origineel en vraagt toestemming voor vervanging. Opslaan als wisselt naar het nieuwe bestand. Kopie opslaan als behoudt het pad en de niet-opgeslagen wijzigingen. Sla bij audio eerst het fragment op en dan de markeringen in een aparte sessie."
+
+msgid "Save tape or audio session"
+msgstr "Band of audiosessie opslaan"
+
+msgid "Select or drop multiple files to reorder them before opening, combining or adding them to a batch."
+msgstr "Kies of sleep meerdere bestanden om ze te ordenen voor je ze opent, combineert of aan een batch toevoegt."
+
+msgid "Set selection start or end"
+msgstr "Begin of einde van selectie instellen"
+
+msgid "Settings and privacy"
+msgstr "Instellingen en privacy"
+
+msgid "The bottom map shows byte positions. Use Signal for time positions. Stops, loops and branches can change the playback time."
+msgstr "De onderste kaart toont byteposities. Gebruik Signaal voor tijden. Stops, lussen en vertakkingen kunnen de speelduur wijzigen."
+
+msgid "Undo or redo a tape edit"
+msgstr "Bandbewerking ongedaan maken of herhalen"
+
+msgid "Use Ctrl+click to toggle entries and Shift+click to select a range. Ctrl+A selects all visible rows. Drag the selection or use Ctrl+C and Ctrl+V to copy entries in tape order. Changing the filter clears the group."
+msgstr "Ctrl+klik wisselt items, Shift+klik selecteert een bereik en Ctrl+A alle zichtbare rijen. Sleep of gebruik Ctrl+C en Ctrl+V om in bandvolgorde te kopiëren. Een ander filter wist de groepsselectie."
+
+msgid "Use Emulator to test a separate copy. The emulator must be installed separately. An emulator test cannot confirm playback on physical hardware."
+msgstr "Gebruik Emulator om een aparte kopie te testen. Installeer de emulator apart. Een test bevestigt niet dat afspelen op echte hardware werkt."
+
+msgid "Use F5 to reload a tape image from disk in its current window. Reloading clears undo history. If the file cannot be read or its format changes, the current tape stays open."
+msgstr "F5 herlaadt de band van schijf in hetzelfde venster en wist de geschiedenis. Bij leesfouten of een gewijzigd formaat blijft de huidige band open."
+
+msgid "Use Get MZF to extract a complete program. If its body is shorter than declared, check Report before attempting recovery."
+msgstr "MZF uitpakken haalt een volledig programma op. Controleer Rapport voor herstel als de inhoud korter is dan opgegeven."
+
+msgid "Use Index collection to search saved tapes without an output folder. Same MZF compares header and body hashes. Same body ignores headers. Save filtered CSV includes file names without directories."
+msgstr "Collectie indexeren doorzoekt opgeslagen banden zonder uitvoermap. Zelfde MZF vergelijkt de hashes van kop en inhoud. Zelfde gegevens negeert de kop. Selectie als CSV opslaan bevat bestandsnamen zonder mappen."
+
+msgid "Use New Tape > BASIC data from file to wrap up to 65024 bytes in a new TMZ. Choose BSD or BRD and check the name and padding before creating the tape. Extracted data includes the padding."
+msgstr "Nieuwe band > BASIC-gegevens uit bestand plaatst tot 65024 bytes in een nieuwe TMZ. Kies BSD of BRD en controleer naam en opvulling vooraf. Uitgepakte gegevens bevatten de opvulling."
+
+msgid "Use Reanalyze and keep surrounding records to retry a full record. Save the session after scanning. In Recovery, Repeat saved analysis runs the stored passes again."
+msgstr "Gebruik Opnieuw scannen met behoud van omliggende opnamen om een volledige opname opnieuw te proberen. Sla daarna de sessie op. In Herstel voert Opgeslagen analyse herhalen de bewaarde stappen opnieuw uit."
+
+msgid "Use View > Arrange windows on this display to bring the windows of this instance together. They tile if space permits and overlap otherwise."
+msgstr "Weergave > Vensters op dit scherm rangschikken brengt de vensters van deze instantie samen. Ze staan naast elkaar als er ruimte is en overlappen anders."
+
+msgid "Use View to move a tape to a new window or return it to the main window. Hold Shift when opening a recent file to request a separate window. Closing the main window quits TapeMZ!."
+msgstr "Gebruik Weergave om een band naar een nieuw venster of terug naar het hoofdvenster te verplaatsen. Houd Shift vast bij een recent bestand voor een apart venster. Het hoofdvenster sluiten beëindigt TapeMZ!."
+
+msgid "Use the left Alt key with Ctrl+S to save a copy. Right Alt is reserved for typing characters with AltGr."
+msgstr "Gebruik linker Alt met Ctrl+S om een kopie op te slaan. Rechter Alt is voor AltGr-tekens."
+
+msgid "View > BASIC listing reads a type 05h program as 1Z-016. Click a line for its bytes. Save listing writes a readable text copy. Keep the original program for loading."
+msgstr "Weergave > BASIC-lijst leest een programma van type 05h als 1Z-016. Klik op een regel voor de bytes. Lijst opslaan maakt een tekstkopie. Bewaar het origineel voor het laden."
+
+msgid "View > Reset layout centers all windows on this display and restores inspector visibility and widths. It keeps your scale and open tapes."
+msgstr "Weergave > Indeling herstellen centreert alle vensters op dit scherm en herstelt de zichtbaarheid en breedtes van het infopaneel. Schaal en open banden blijven behouden."
+
+msgid "View > Z80 disassembly reads a program linearly. Start uses the load address, Exec selects the entry point when available. Change the base or byte offset in hex. Click an instruction to select its bytes in Hexdump."
+msgstr "Weergave > Z80-disassemblage leest het programma lineair. Begin gebruikt het laadadres, Exec het startpunt indien beschikbaar. Wijzig basis of bytepositie hexadecimaal. Klik op een instructie voor de bytes in Hexdump."
+
+msgid "Scan waveform"
+msgstr "Golfvorm inlezen"
+
+msgid "For a long WAV, scan the waveform to see both channels. Drag to select a range or enter exact frame numbers."
+msgstr "Lees bij een lang WAV-bestand de golfvorm in om beide kanalen te zien. Sleep om een bereik te selecteren of voer de exacte framenummers in."
+
+msgid "Include the recording filename in the session"
+msgstr "Bestandsnaam van de opname opnemen in de sessie"
+
+msgid "To move a session and its audio together, include the recording filename when saving. Keep both files in one folder. Check the suggested file before opening it."
+msgstr "Sla de bestandsnaam van de opname op om de sessie samen met de audio te verplaatsen. Bewaar beide bestanden in dezelfde map. Controleer het voorgestelde bestand voor het openen."
+
+msgid "Remove selected entries?"
+msgstr "Geselecteerde items verwijderen?"
+
+msgid "Review and remove the selected entries. Undo restores the whole selection in one step."
+msgstr "Controleer en verwijder de geselecteerde items. Met Ongedaan maken herstel je alle verwijderde items in één stap."
+
+msgid "Archive Info"
+msgstr "Archiefinformatie"
+
+msgid "CSW Recording"
+msgstr "CSW-opname"
+
+msgid "Call Sequence"
+msgstr "Aanroep van reeks"
+
+msgid "Custom Info"
+msgstr "Aangepaste informatie"
+
+msgid "Direct Recording"
+msgstr "Directe opname"
+
+msgid "Generalized Data"
+msgstr "Gegeneraliseerde gegevens"
+
+msgid "Glue Block"
+msgstr "Verbindingsblok"
+
+msgid "Group End"
+msgstr "Groepseinde"
+
+msgid "Group Start"
+msgstr "Groepsbegin"
+
+msgid "Hardware Type"
+msgstr "Hardwaretype"
+
+msgid "Jump to Block"
+msgstr "Sprong naar blok"
+
+msgid "Loop End"
+msgstr "Luseinde"
+
+msgid "Loop Start"
+msgstr "Lusbegin"
+
+msgid "MZ BASIC Data"
+msgstr "MZ BASIC-gegevens"
+
+msgid "MZ Extra Body"
+msgstr "Extra MZ-gegevensdeel"
+
+msgid "MZ File"
+msgstr "MZ-bestand"
+
+msgid "MZ Loader"
+msgstr "MZ-lader"
+
+msgid "MZ Machine Info"
+msgstr "MZ-computerinformatie"
+
+msgid "MZ Standard Data"
+msgstr "Standaard MZ-gegevens"
+
+msgid "MZ Turbo Data"
+msgstr "MZ-turbogegevens"
+
+msgid "Message Block"
+msgstr "Berichtblok"
+
+msgid "Pause / Stop the Tape"
+msgstr "Pauze / bandstop"
+
+msgid "Pulse Sequence"
+msgstr "Pulsreeks"
+
+msgid "Pure Data"
+msgstr "Zuivere gegevens"
+
+msgid "Pure Tone"
+msgstr "Zuivere toon"
+
+msgid "Return from Sequence"
+msgstr "Terugkeer uit reeks"
+
+msgid "Select Block"
+msgstr "Blokkeuze"
+
+msgid "Set Signal Level"
+msgstr "Signaalniveau instellen"
+
+msgid "Snapshot (legacy)"
+msgstr "Momentopname (oud formaat)"
+
+msgid "Standard Speed Data"
+msgstr "Gegevens op standaardsnelheid"
+
+msgid "Stop the Tape if 48K"
+msgstr "Bandstop in 48K-modus"
+
+msgid "Text Description"
+msgstr "Tekstbeschrijving"
+
+msgid "Turbo Speed Data"
+msgstr "Gegevens op turbosnelheid"
+
+msgid "Add a marker at the current position in a recording"
+msgstr "Markering toevoegen op de huidige positie in de opname"
+
+msgid "Drag either end of the selection. Hold Alt to ignore markers, block boundaries and nearby pulse edges."
+msgstr "Sleep een van de uiteinden van de selectie. Houd Alt ingedrukt om markeringen, blokgrenzen en nabije pulsflanken te negeren."
+
+msgid "Marker"
+msgstr "Markering"
+
+msgid "The recording already has 4096 markers."
+msgstr "De opname bevat al 4096 markeringen."
+
+msgid "Put MZF"
+msgstr "MZF invoegen"
+
+msgid "The target tape changed. Select the programs again."
+msgstr "De doelband is gewijzigd. Selecteer de programma's opnieuw."
+
+msgid "Use ROM-800-NOMINAL for a single program and UNICMT for MZT."
+msgstr "Voor één programma wordt ROM-800-NOMINAL gebruikt en voor MZT wordt UNICMT gebruikt."
+
+msgid "Measure both sides"
+msgstr "Beide kanten meten"
+
+msgid "Minutes per side"
+msgstr "Minuten per kant"
+
+#, c-format
+msgid "Over capacity by %.3f s"
+msgstr "Capaciteit met %.3f s overschreden"
+
+msgid "Recording time exceeds the frame limit."
+msgstr "De opname overschrijdt het maximale aantal frames."
+
+#, c-format
+msgid "Remaining: %.3f s"
+msgstr "Resterend: %.3f s"
+
+msgid "Rendered"
+msgstr "Gegenereerd signaal"
+
+msgid "Samples"
+msgstr "Samples"
+
+msgid "Mute"
+msgstr "Dempen"
+
+msgid "Unmute"
+msgstr "Geluid aan"
+
+msgid "After preparing the signal, the inspector shows the first playback time and number of visits. Click a column heading to sort, reverse and return to tape order."
+msgstr "Na het voorbereiden van het signaal toont het infovenster de eerste afspeeltijd en het aantal keren dat het blok wordt afgespeeld. Klik op een kolomkop om te sorteren, de volgorde om te keren en de bandvolgorde te herstellen."
+
+msgid "Double-click the waveform to select the interval between markers or block boundaries. Alt disables snapping. Back restores the previous view. The speaker button mutes playback without changing the export."
+msgstr "Dubbelklik op de golfvorm om het bereik tussen markeringen of blokgrenzen te selecteren. Alt schakelt uitlijnen uit. Terug herstelt de vorige weergave. De luidsprekerknop dempt het geluid zonder de export te wijzigen."
+
+msgid "Drop MZF, M12 or MZT files onto a row in tape order with no filter. The line shows where the previewed programs will go after confirmation."
+msgstr "Sleep MZF-, M12- of MZT-bestanden naar een rij in de ongefilterde bandvolgorde. De lijn toont waar de programma's uit het voorbeeld na bevestiging komen."
+
+msgid "Use the arrow keys to move through rows. Hold Shift to extend the selection. Enter opens the bytes of the current row."
+msgstr "Gebruik de pijltjestoetsen om van rij te wisselen. Houd Shift ingedrukt om de selectie uit te breiden. Enter toont de bytes van de huidige rij."
+
+msgid "A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."
+msgstr "Een aparte uitgang is aanvankelijk gedempt. Selecteer een kort fragment, stel het niveau in en schakel het geluid in om te testen. Het geëxporteerde geluid blijft ongewijzigd."
+
+msgid "Playback device disconnected. Choose an output before continuing."
+msgstr "Afspeelapparaat losgekoppeld. Kies een uitgang voordat u doorgaat."
+
+msgid "Playback output"
+msgstr "Audio-uitgang"
+
+msgid "System default"
+msgstr "Systeemstandaard"
+
+msgid "Drag across bytes or use Shift with the arrow keys to select a range. Ctrl+C copies the selection as hex text."
+msgstr "Sleep over de bytes of gebruik Shift met de pijltoetsen om een bereik te selecteren. Ctrl+C kopieert de selectie als hexadecimale tekst."
+
+msgid "In Hex mode, A? ?? ?F matches AB 11 AF. Each question mark stands for one hex digit. The character set on the right does not affect the search."
+msgstr "In de Hex-modus komt A? ?? ?F overeen met AB 11 AF. Elk vraagteken staat voor één hexadecimaal cijfer. De tekenset rechts heeft geen invloed op de zoekopdracht."
+
+msgid "Back (Alt+Left)"
+msgstr "Terug (Alt+Links)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Vooruit (Alt+Rechts)"
+
+msgid "Parent folder (Alt+Up)"
+msgstr "Bovenliggende map (Alt+Omhoog)"
+
+msgid "Refresh folder (F5)"
+msgstr "Map vernieuwen (F5)"
+
+msgid "Show names starting with a dot (Ctrl+H)"
+msgstr "Namen die met een punt beginnen tonen (Ctrl+H)"
+
+msgid "Keep the unused low bits of the last byte unchanged."
+msgstr "Laat de ongebruikte lage bits van de laatste byte ongewijzigd."
+
+msgid "Raw bit data. The first and last bytes are editable. No checksum is recalculated."
+msgstr "Ruwe bitgegevens. De eerste en laatste byte zijn bewerkbaar. De controlesom wordt niet opnieuw berekend."
+
+msgid "Group name (ASCII)"
+msgstr "Groepsnaam (ASCII)"
+
+msgid "Loop repetitions"
+msgstr "Aantal lusgangen"
+
+msgid "Alt+Left and Alt+Right follow folder history. Alt+Up opens the parent folder. F5 refreshes the list. Ctrl+H shows or hides names starting with a dot."
+msgstr "Alt+Links en Alt+Rechts doorlopen de mapgeschiedenis. Alt+Omhoog opent de bovenliggende map. F5 vernieuwt de lijst. Ctrl+H toont of verbergt namen die met een punt beginnen."
+
+msgid "Ctrl+Z and Ctrl+Y undo and redo the last 16 marker edits. Importing a list counts as one edit. Loading a session clears this history."
+msgstr "Ctrl+Z en Ctrl+Y maken de laatste 16 markeringswijzigingen ongedaan of voeren ze opnieuw uit. Een lijst importeren telt als één wijziging. Een sessie laden wist deze geschiedenis."
+
+msgid "In Export, Ctrl+Shift+Enter focuses the confirmation box if a conversion needs approval. Read the warnings, press Space to accept, then use the shortcut again."
+msgstr "Bij exporteren verplaatst Ctrl+Shift+Enter de focus naar het bevestigingsvak als de conversie toestemming vereist. Lees de waarschuwingen, druk op de spatiebalk om akkoord te gaan en gebruik de sneltoets opnieuw."
+
+msgid "In blocks 11h, 14h and 15h, edit only the used bits in the last byte. No checksum is recalculated."
+msgstr "Bewerk in blokken 11h, 14h en 15h alleen de gebruikte bits van de laatste byte. De controlesom wordt niet opnieuw berekend."
+
+msgid "Select the start of a group to rename it in ASCII. Select the start of a loop to change its repetition count in Block timing."
+msgstr "Kies het begin van een groep om de naam in ASCII te wijzigen. Kies het begin van een lus om het aantal herhalingen bij de bloktiming te wijzigen."
+
+msgid "Locate file..."
+msgstr "Bestand zoeken..."
+
+msgid "Suggest a balanced split"
+msgstr "Evenwichtige verdeling voorstellen"
+
+msgid "No automatic split found. Select the start of side B manually."
+msgstr "Geen automatische verdeling gevonden. Kies het begin van kant B handmatig."
+
+msgid "Choose Suggest a balanced split to place the start of side B by playing time. Check both lengths and any loader dependencies before opening the two sides."
+msgstr "Kies Evenwichtige verdeling voorstellen om het begin van kant B te bepalen op basis van de speelduur. Controleer de duur van beide kanten en de afhankelijkheden van de laadprogramma's voordat u de kanten opent."
+
+msgid "Group or loop"
+msgstr "Groep of lus"
+
+msgid "First block index"
+msgstr "Index van het eerste blok"
+
+msgid "Last block index (inclusive)"
+msgstr "Index van het laatste blok (inclusief)"
+
+msgid "Create group"
+msgstr "Groep maken"
+
+msgid "Create loop"
+msgstr "Lus maken"
+
+msgid "Remove markers and keep contents"
+msgstr "Markeringen verwijderen en inhoud behouden"
+
+msgid "Insert Machine Info before selection"
+msgstr "Machinegegevens vóór selectie invoegen"
+
+msgid "Invalid or unsupported ZIP archive."
+msgstr "Ongeldig of niet-ondersteund ZIP-archief."
+
+msgid "No supported tape files in the ZIP archive."
+msgstr "Geen ondersteunde bandbestanden in het ZIP-archief."
+
+msgid "Open from ZIP"
+msgstr "Openen vanuit ZIP"
+
+msgid "Opened a working copy. The ZIP archive will not be modified."
+msgstr "Werkkopie geopend. Het ZIP-archief blijft ongewijzigd."
+
+msgid "Open as new ZX TAP"
+msgstr "Openen als nieuwe ZX TAP"
+
+msgid "ZX block (10h)"
+msgstr "ZX-blok (10h)"
+
+msgid "ZX header (CODE)"
+msgstr "ZX-kop (CODE)"
+
+msgid "Use 1 to 65533 bytes. CODE needs a name of 1 to 10 ASCII characters and must fit in 64 KiB."
+msgstr "Gebruik 1 tot 65533 bytes. CODE vereist een naam van 1 tot 10 ASCII-tekens en moet binnen 64 KiB passen."
+
+msgid "Include unfinalized frames"
+msgstr "Niet-afgesloten frames opnemen"
+
+msgid "Open a ZIP file, filter the list and choose a tape. Save the working copy as a separate file. The archive stays unchanged."
+msgstr "Open een ZIP-bestand, filter de lijst en kies een band. Bewaar de werkkopie in een apart bestand. Het archief blijft ongewijzigd."
+
+msgid "Open a BIN file to create a ZX TAP. To insert a ZX block, enter hex bytes or copy binary data. CODE adds a header and a load address. The machine code is not translated."
+msgstr "Open een BIN-bestand om een ZX TAP te maken. Voer hexadecimale bytes in of kopieer binaire gegevens voor een ZX-blok. CODE voegt een kop met laadadres toe. De machinecode blijft ongewijzigd."
+
+msgid "Record up to 2000 MiB per WAV. Above 128 MiB, open a range. Include unfinalized frames only for interrupted PCM16 recordings without trailing metadata."
+msgstr "Neem tot 2000 MiB per WAV op. Open boven 128 MiB een fragment. Neem niet-afgesloten frames alleen op bij onderbroken PCM16-opnamen zonder metagegevens achter de audio."
+
+msgid "Proposed"
+msgstr "Voorstel"
+
+msgid "Jump or selection menu"
+msgstr "Sprong of keuzemenu"
+
+msgid "Remove this branch block"
+msgstr "Dit vertakkingsblok verwijderen"
+
+msgid "Insert before #%u. Enter current block indices. Existing links keep their targets."
+msgstr "Invoegen vóór #%u. Voer de huidige bloknummers in. Bestaande verwijzingen behouden hun doelen."
+
+msgid "Diagram"
+msgstr "Diagram"
+
+msgid "System language selects the first supported language from your system at startup. The manual uses the same language. If none matches, TapeMZ! uses English."
+msgstr "Met de systeemstandaard kiest TapeMZ! bij het opstarten de eerste ondersteunde systeemtaal. De handleiding gebruikt dezelfde taal. Als geen taal overeenkomt, gebruikt TapeMZ! Engels."
+
+msgid "System language"
+msgstr "Systeemtaal"
+
+msgid "Choose side A or B for {side}."
+msgstr "Kies kant A of B voor {side}."
+
+msgid "Use the arrows to reorder inputs. In output names, {stem} is the source name without its extension, {index} starts at 1 and {side} requires A or B on each row."
+msgstr "Gebruik de pijlen om de invoer te herschikken. In uitvoernamen is {stem} de bronnaam zonder extensie, begint {index} bij 1 en vereist {side} A of B op elke rij."
+
+msgid "Add folder..."
+msgstr "Map toevoegen..."
+
+msgid "Include subfolders"
+msgstr "Inclusief submappen"
+
+msgid "Too many input paths or folder names."
+msgstr "Te veel invoerpaden of mapnamen."
+
+msgid "Name collision"
+msgstr "Naamconflict"
+
+msgid "The requested name was taken. A number was added."
+msgstr "De gevraagde naam was bezet. Er is een nummer toegevoegd."
+
+msgid "Opening a file discards all pending outputs."
+msgstr "Als u een bestand opent, vervalt alle nog niet opgeslagen uitvoer."
+
+msgid "Open source report"
+msgstr "Bronrapport openen"
+
+msgid "Open saved file"
+msgstr "Opgeslagen bestand openen"
+
+msgid "Save results CSV..."
+msgstr "Resultaten als CSV opslaan..."
+
+msgid "Report saved."
+msgstr "Rapport opgeslagen."
+
+msgid "The batch report exceeds 64 MiB."
+msgstr "Het batchrapport is groter dan 64 MiB."
+
+msgid "Use Add folder to include tapes and recordings. Enable Include subfolders before choosing the folder to scan its subfolders too."
+msgstr "Gebruik Map toevoegen om banden en opnamen toe te voegen. Schakel Submappen opnemen in voordat u de map kiest om ook submappen te doorzoeken."
+
+msgid "Details shows paths and warnings. Save results CSV records the current state of each output without writing pending files. Check diagnostic messages before sharing the report."
+msgstr "Details toont paden en waarschuwingen. Het CSV-rapport legt de status van elke uitvoer vast zonder wachtende bestanden te schrijven. Controleer de meldingen voordat u het rapport deelt."
+
+msgid "Edit current menu"
+msgstr "Huidig menu bewerken"
+
+msgid "Apply menu changes"
+msgstr "Menuwijzigingen toepassen"
+
+msgid "Editing requires valid targets and non-empty ASCII labels."
+msgstr "Bewerken vereist geldige doelen en niet-lege ASCII-labels."
+
+msgid "Runs"
+msgstr "Werkt"
+
+msgid "Uses hardware"
+msgstr "Gebruikt de hardware"
+
+msgid "Runs without using hardware"
+msgstr "Werkt zonder de hardware te gebruiken"
+
+msgid "Incompatible"
+msgstr "Niet compatibel"
+
+msgid "Add 1 to 255 entries. Type and ID must be hexadecimal bytes (00-FF)."
+msgstr "Voeg 1 tot 255 items toe. Type en ID moeten hexadecimale bytes zijn (00-FF)."
+
+msgid "Only the data after the identifier and length can be edited. Application checksums are not updated."
+msgstr "Alleen gegevens na de identificatie en lengte kunnen worden bewerkt. Controlesommen van de toepassing worden niet bijgewerkt."
+
+msgid "In Recovery or Audio to TMZ, try 0.25 next to Schmitt trigger if noise hides a program. Check the decoded data. Batch plans remember the detection settings."
+msgstr "Als ruis een programma verbergt, probeer dan 0.25 naast de Schmitt-trigger in Herstel of Audio naar TMZ. Controleer de gedecodeerde gegevens. Batchplannen bewaren de detectie-instellingen."
+
+msgid "Opening files from the desktop reuses the running instance for this profile. Use --new-process to start separately."
+msgstr "Bestanden van het bureaublad openen in de actieve instantie van dit profiel. Gebruik --new-process voor een aparte instantie."
+
+msgid "When the main window already has a tape, Open and Open Recent use a new window. To do this just once, hold Shift when choosing a recent tape."
+msgstr "Als het hoofdvenster al een band bevat, gebruiken Openen en Recente bestanden een nieuw venster. Houd Shift ingedrukt bij het kiezen van een recente band om dit eenmalig te doen."
+
+msgid "These tapes have unsaved changes:"
+msgstr "Deze banden hebben niet-opgeslagen wijzigingen:"
+
+msgid "Discard All"
+msgstr "Alles verwerpen"
+
+msgid "Save All"
+msgstr "Alles opslaan"
+
+msgid "Unapplied values"
+msgstr "Niet-toegepaste waarden"
+
+msgid "Apply"
+msgstr "Toepassen"
+
+msgid "The values entered for this entry were not applied. Apply them before opening another entry?"
+msgstr "De ingevoerde waarden voor dit item zijn niet toegepast. Toepassen voordat een ander item wordt geopend?"
+
+msgid "This command would discard the values entered in Edit that were not applied yet."
+msgstr "Deze opdracht zou de in Bewerken ingevoerde, nog niet toegepaste waarden verwerpen."
+
+msgid "Values entered in Edit were not applied yet. Saving applies them first."
+msgstr "In Bewerken ingevoerde waarden zijn nog niet toegepast. Bij opslaan worden ze eerst toegepast."
+
+msgid "Several forms have unapplied values. Apply or discard them first."
+msgstr "Meerdere formulieren hebben niet-toegepaste waarden. Pas ze eerst toe of verwerp ze."
+
+msgid "The values cannot be applied. Check the fields and confirmations."
+msgstr "De waarden kunnen niet worden toegepast. Controleer de velden en bevestigingen."
+
+msgid "An unfinished copy is in the way. Another save is running, or an earlier one was interrupted. Check this file and remove it, then save again:"
+msgstr "Een onvoltooide kopie staat in de weg. Er wordt nu ook opgeslagen of een eerdere opslag is onderbroken. Controleer en verwijder dit bestand en sla opnieuw op:"
+
+msgid "A file with this name already exists. Choose another name."
+msgstr "Er bestaat al een bestand met deze naam. Kies een andere naam."
+
+msgid "The original file is no longer there. Use Save As to keep your changes."
+msgstr "Het originele bestand is er niet meer. Gebruik Opslaan als om je wijzigingen te bewaren."
+
+msgid "Another program changed the original file. Use Save As to keep your changes."
+msgstr "Een ander programma heeft het originele bestand gewijzigd. Gebruik Opslaan als om je wijzigingen te bewaren."
+
+msgid "The original is a link or has more names, so it cannot be replaced. Use Save As to keep your changes."
+msgstr "Het origineel is een koppeling of heeft meer namen en kan niet worden vervangen. Gebruik Opslaan als om je wijzigingen te bewaren."
+
+msgid "The original was lost while it was being replaced. Your changes are complete in this file:"
+msgstr "Het origineel ging verloren tijdens het vervangen. Je wijzigingen staan volledig in dit bestand:"
+
+msgid "Cannot save the output. Check the folder, its permissions and free space."
+msgstr "Kan de uitvoer niet opslaan. Controleer de map, de rechten en de vrije ruimte."
+
+msgid "Clear the filter text."
+msgstr "Filtertekst wissen."
+
+msgid "Deselect all shown rows."
+msgstr "Alle getoonde rijen deselecteren."
+
+msgid "Select all shown rows."
+msgstr "Alle getoonde rijen selecteren."
+
+msgid "OK##ui_modal_ok"
+msgstr "OK##ui_modal_ok"
+
+msgid "Cancel##ui_modal_cancel"
+msgstr "Annuleren##ui_modal_cancel"
+
+msgid "Follow##ui_follow"
+msgstr "Volgen##ui_follow"
+
+msgid "Keep the table at the newest row. Scrolling up switches it off."
+msgstr "Houdt de tabel bij de nieuwste rij. Omhoog scrollen schakelt dit uit."
+
+msgid "Browse..."
+msgstr "Bladeren..."
+
+msgid "Apply to all remaining files"
+msgstr "Toepassen op alle resterende bestanden"
+
+msgid "Copy"
+msgstr "Kopiëren"
+
+msgid "Current name"
+msgstr "Huidige naam"
+
+msgid "Don't Save"
+msgstr "Niet opslaan"
+
+msgid "File already exists"
+msgstr "Bestand bestaat al"
+
+msgid "File changed on disk"
+msgstr "Bestand op de schijf gewijzigd"
+
+msgid "Move anyway"
+msgstr "Toch verplaatsen"
+
+msgid "Move files"
+msgstr "Bestanden verplaatsen"
+
+msgid "OK##dlg_error_ok"
+msgstr "OK##dlg_error_ok"
+
+msgid "OK##dlg_form_ok"
+msgstr "OK##dlg_form_ok"
+
+msgid "OK##dlg_rename_ok"
+msgstr "OK##dlg_rename_ok"
+
+msgid "Overwrite"
+msgstr "Overschrijven"
+
+msgid "Overwriting it discards those changes."
+msgstr "Door het te overschrijven gaan die wijzigingen verloren."
+
+msgid "Reason"
+msgstr "Reden"
+
+msgid "Rename keeps both files: the new one gets a ~N suffix."
+msgstr "Hernoemen behoudt beide bestanden: het nieuwe krijgt het achtervoegsel ~N."
+
+msgid "Rename keeps both files: the new one is saved as %s."
+msgstr "Hernoemen behoudt beide bestanden: het nieuwe wordt opgeslagen als %s."
+
+msgid "Skip"
+msgstr "Overslaan"
+
+msgid "The file is also open in another window."
+msgstr "Het bestand is ook geopend in een ander venster."
+
+msgid "The file on disk has changed since it was loaded."
+msgstr "Het bestand op de schijf is gewijzigd sinds het is geladen."
+
+msgid "Cannot open a new window"
+msgstr "Kan geen nieuw venster openen"
+
+msgid "Drag and drop failed"
+msgstr "Slepen en neerzetten mislukt"
+
+msgid "FAILED"
+msgstr "MISLUKT"
+
+msgid "Open failed"
+msgstr "Openen mislukt"
+
+msgid "Put failed"
+msgstr "Import mislukt"
+
+msgid "Reload failed"
+msgstr "Herladen mislukt"
+
+msgid "Save Copy As"
+msgstr "Kopie opslaan als"
+
+msgid "Cannot create the tape"
+msgstr "Kan de band niet maken"
+
+msgid "Cannot load the labels"
+msgstr "Kan de labels niet laden"
+
+msgid "Cannot load the session"
+msgstr "Kan de sessie niet laden"
+
+msgid "Drag and drop"
+msgstr "Slepen en neerzetten"
+
+msgid "Edit failed"
+msgstr "Bewerken mislukt"
+
+msgid "Export failed"
+msgstr "Exporteren mislukt"
+
+msgid "Load labels"
+msgstr "Labels laden"
+
+msgid "Load session"
+msgstr "Sessie laden"
+
+msgid "No tape loaded"
+msgstr "Geen band geladen"
+
+msgid "Paste"
+msgstr "Plakken"
+
+msgid "Paste failed"
+msgstr "Plakken mislukt"
+
+msgid "Recording failed"
+msgstr "Opname mislukt"
+
+msgid "Remove failed"
+msgstr "Verwijderen mislukt"
+
+msgid "Settings error"
+msgstr "Fout in de instellingen"
+
+msgid "Info, entries, signal or report"
+msgstr "Info, items, signaal of rapport"
+
+msgid "Hexdump or edit"
+msgstr "Hexdump of bewerken"
+
+msgid "Recovery, export or emulator"
+msgstr "Herstel, exporteren of emulator"
+
+msgid "Previous or next entry in Hexdump"
+msgstr "Vorig of volgend item in Hexdump"
+
+msgid "This file is a link or has more names, so it cannot be replaced. Choose another name."
+msgstr "Dit bestand is een koppeling of heeft meerdere namen en kan niet worden vervangen. Kies een andere naam."
+
+msgid "This file is open in a window of this program. Close it there first, or choose another name."
+msgstr "Dit bestand is geopend in een venster van dit programma. Sluit het daar eerst of kies een andere naam."
+
+msgid "This file needs the extension %s. With another one it would open as a different format."
+msgstr "Dit bestand heeft de extensie %s nodig. Met een andere zou het als een ander formaat worden geopend."
+
+msgid "Ctrl+S writes straight to the open file. If another program has changed it, you choose Cancel, Save As or Overwrite. A file open in another window is never replaced."
+msgstr "Ctrl+S schrijft direct naar het geopende bestand. Als een ander programma het heeft gewijzigd, kiest u Annuleren, Opslaan als of Overschrijven. Een bestand dat in een ander venster is geopend, wordt nooit vervangen."
+
+msgid "Copy: %s"
+msgstr "Kopiëren: %s"
+
+msgid "Move: %s"
+msgstr "Verplaatsen: %s"
+
+msgid "Hold Ctrl to move to the other tape instead of copying."
+msgstr "Houd Ctrl ingedrukt om naar de andere band te verplaatsen in plaats van te kopiëren."
+
+msgid "Edit on the source tape has values that were not applied. Apply or discard them first."
+msgstr "Bewerken op de bronband bevat niet-toegepaste waarden. Pas ze eerst toe of verwerp ze."
+
+msgid "Invalid MZF name."
+msgstr "Ongeldige MZF-naam."
+
+msgid "Rename failed"
+msgstr "Hernoemen mislukt"
+
+msgid "Select a complete program."
+msgstr "Kies een volledig programma."
+
+msgid "Some characters of the current name cannot be shown here. Renaming replaces them."
+msgstr "Sommige tekens van de huidige naam kunnen hier niet worden getoond. Bij hernoemen worden ze vervangen."
+
+msgid "The unused bytes of the name hold other data. Renaming overwrites them."
+msgstr "De ongebruikte bytes van de naam bevatten andere gegevens. Bij hernoemen worden ze overschreven."
+
+msgid "This block also holds a loader with its own copy of the name. Rename the MZF program and convert it again."
+msgstr "Dit blok bevat ook een lader met een eigen kopie van de naam. Hernoem het MZF-programma en converteer het opnieuw."
+
+msgid "This block stores the recorded checksum of its header. A new name would not match it."
+msgstr "Dit blok bewaart de opgenomen controlesom van de header. Een nieuwe naam zou er niet mee overeenkomen."
+
+msgid "Drag an entry to a row in another tape to insert a copy after that row. Hold Ctrl to move it instead. Drop on the bottom bar to append. Each tape has its own Ctrl+Z."
+msgstr "Sleep een item naar een rij op een andere band om er een kopie achter te plaatsen. Houd Ctrl ingedrukt om het te verplaatsen. Zet het neer op de onderste balk om het achteraan toe te voegen. Elke band heeft een eigen Ctrl+Z."
+
+msgid "Open Records or Blocks with Ctrl+2. Filter the list with Ctrl+F. Select an entry to inspect its size and status. Press Enter to see its bytes."
+msgstr "Ctrl+2 opent Items of Blokken. Filter met Ctrl+F. Selecteer een item voor de grootte en status. Druk op Enter voor de bytes."
+
+msgid "Double-click a program in an MZF or MZT to save it to a file. Double-click a TMZ or TZX block to see its bytes. F2 renames a program, Enter confirms the new name. Name bytes in Hexdump selects all 17 bytes of the name."
+msgstr "Dubbelklik op een programma in een MZF of MZT om het in een bestand op te slaan. Bij een TMZ- of TZX-blok toont dubbelklikken de bytes. F2 hernoemt een programma, Enter bevestigt de naam. Naambytes in Hexdump selecteert alle 17 bytes."
+
+msgid "The source file would stay empty. Copy the entries without Ctrl and close the source tape instead."
+msgstr "Het bronbestand zou leeg blijven. Kopieer de items zonder Ctrl en sluit de bronband."
+
+msgid "Damaged settings file renamed to desktop.conf.bad, a new one will be used."
+msgstr "Beschadigd instellingenbestand hernoemd naar desktop.conf.bad, er wordt een nieuw gebruikt."
+
+msgid "Recent files and folders are remembered after exit. Turn off the history option to keep them only until TapeMZ! closes. Clear the list in File > Open Recent."
+msgstr "Recente bestanden en mappen blijven na afsluiten bewaard. Schakel geschiedenis uit om ze alleen te bewaren tot TapeMZ! sluit. Wis de lijst via Bestand > Recent openen."
+
+msgid "Find"
+msgstr "Zoeken"
+
+msgid "Find bytes or text (Ctrl+F)"
+msgstr "Bytes of tekst zoeken (Ctrl+F)"
+
+msgid "Modified"
+msgstr "Gewijzigd"
+
+msgid "Next match (F3)"
+msgstr "Volgende treffer (F3)"
+
+msgid "Previous match (Shift+F3)"
+msgstr "Vorige treffer (Shift+F3)"
+
+msgid "Revert"
+msgstr "Terugzetten"
+
+msgid "Write"
+msgstr "Schrijven"
+
+msgid "Apply or discard the values entered in Edit first."
+msgstr "Pas eerst de waarden in Bewerken toe of verwerp ze."
+
+msgid "Bytes changed in Hexdump were not written yet. Saving writes them first."
+msgstr "In Hexdump gewijzigde bytes zijn nog niet geschreven. Opslaan schrijft ze eerst."
+
+msgid "Change bytes directly in the listing."
+msgstr "Bytes direct in de weergave wijzigen."
+
+msgid "Character"
+msgstr "Teken"
+
+msgid "Character %s is not in the %s set."
+msgstr "Teken %s zit niet in de set %s."
+
+msgid "DISPLAY"
+msgstr "WEERGAVE"
+
+msgid "Discard the changed bytes."
+msgstr "Gewijzigde bytes verwerpen."
+
+msgid "Headers and block parameters are changed in Edit."
+msgstr "Headers en blokparameters wijzigt u in Bewerken."
+
+msgid "The bytes of this entry cannot be edited."
+msgstr "De bytes van dit item kunnen niet worden gewijzigd."
+
+msgid "The changed bytes are not on the tape yet. Write them first?"
+msgstr "De gewijzigde bytes staan nog niet op de tape. Eerst schrijven?"
+
+msgid "The checksum is recalculated when the changes are written."
+msgstr "De controlesom wordt herberekend bij het schrijven van de wijzigingen."
+
+msgid "This byte belongs to the file structure and cannot be edited."
+msgstr "Deze byte hoort bij de bestandsstructuur en kan niet worden gewijzigd."
+
+msgid "This checksum does not match the data. Correct it in Edit."
+msgstr "Deze controlesom klopt niet met de gegevens. Corrigeer hem in Bewerken."
+
+msgid "This command would discard the bytes changed in Hexdump that were not written yet."
+msgstr "Deze opdracht zou in Hexdump gewijzigde, nog niet geschreven bytes verwerpen."
+
+msgid "This file has no entries whose bytes can be edited."
+msgstr "Dit bestand heeft geen items met wijzigbare bytes."
+
+msgid "Type hex digits, or characters after Tab. Ctrl+Enter writes the changes, Esc ends editing."
+msgstr "Typ hexcijfers, of tekens na Tab. Ctrl+Enter schrijft de wijzigingen, Esc stopt."
+
+msgid "Unwritten bytes"
+msgstr "Niet-geschreven bytes"
+
+msgid "Write the changed bytes to the tape (Ctrl+Enter)."
+msgstr "Gewijzigde bytes naar de tape schrijven (Ctrl+Enter)."
+
+msgid "Edit in Hexdump changes program data directly in the listing. Headers and checksums stay locked. Write puts all changed bytes on the tape as one undo step, saving the file does it too."
+msgstr "Bewerken in Hexdump wijzigt programmagegevens direct in de weergave. Headers en controlesommen blijven vergrendeld. Schrijven zet alle gewijzigde bytes in één stap op de tape, het bestand opslaan doet dat ook."
+
+msgid "Write the bytes changed in Hexdump"
+msgstr "In Hexdump gewijzigde bytes schrijven"
+
+msgid "Switch between digits and characters while editing in Hexdump"
+msgstr "Wisselen tussen cijfers en tekens tijdens bewerken in Hexdump"
+
+msgid "Exit"
+msgstr "Afsluiten"
+
+msgid "File and Windows"
+msgstr "Bestand en vensters"
+
+msgid "Keyboard Shortcuts..."
+msgstr "Sneltoetsen..."
+
+msgid "Panels"
+msgstr "Panelen"
+
+msgid "Project Website"
+msgstr "Projectwebsite"
+
+msgid "Report a Bug"
+msgstr "Een fout melden"
+
+msgid "Close Tape"
+msgstr "Band sluiten"
+
+msgid "No unsaved changes."
+msgstr "Geen niet-opgeslagen wijzigingen."
+
+msgid "Not available for this tape format."
+msgstr "Niet beschikbaar voor dit bandformaat."
+
+msgid "Nothing to redo."
+msgstr "Niets om opnieuw uit te voeren."
+
+msgid "Nothing to undo."
+msgstr "Niets om ongedaan te maken."
+
+msgid "Playback and signal"
+msgstr "Afspelen en signaal"
+
+msgid "Select a program first."
+msgstr "Selecteer eerst een programma."
+
+msgid "Select entries first."
+msgstr "Selecteer eerst items."
+
+msgid "Select one program first."
+msgstr "Selecteer eerst één programma."
+
+msgid "DISCLAIMER"
+msgstr "DISCLAIMER"
+
+msgid "Always work on a copy of your tape file, never on the original."
+msgstr "Werk altijd met een kopie van het bandbestand, nooit met het origineel."
+
+msgid "The author provides no warranty and accepts no liability for data loss or damage. Distributed under the GPLv3 license."
+msgstr "De auteur geeft geen garantie en is niet aansprakelijk voor verlies of beschadiging van gegevens. Verspreid onder de GPLv3-licentie."
+
+#, c-format
+msgid "Checked at %s"
+msgstr "Gecontroleerd om %s"

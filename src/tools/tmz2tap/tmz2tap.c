@@ -1,14 +1,14 @@
 /**
  * @file   tmz2tap.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.0.0
- * @brief  Konverzni utility TMZ/TZX -> TAP (ZX Spectrum).
+ * @version 1.1.0
+ * @brief  Převod TMZ/TZX -> TAP (ZX Spectrum).
  *
- * Nacte TMZ nebo TZX soubor, najde vsechny TZX bloky 0x10
- * (Standard Speed Data) a extrahuje z nich data do TAP formatu.
- * TAP format: sekvence bloku, kazdy = 2B delka LE + data.
+ * Načte TMZ nebo TZX soubor, najde všechny TZX bloky 0x10
+ * (Standard Speed Data) a extrahuje z nich data do TAP formátu.
+ * TAP formát obsahuje posloupnost bloků, každý má 2B délku LE + data.
  *
- * @par Pouziti:
+ * @par Použití:
  * @code
  *   tmz2tap input.tzx output.tap
  * @endcode
@@ -37,20 +37,21 @@
  */
 
 #include <stdio.h>
+#include "../common/cli_output.h"
 #include <stdlib.h>
 #include <string.h>
 
 #include "libs/tmz/tmz.h"
 #include "libs/tzx/tzx.h"
 
-/** @brief Verze programu tmz2tap (z @version v hlavicce souboru). */
-#define TMZ2TAP_VERSION  "1.0.0"
+/** @brief Verze programu tmz2tap (z @version v hlavičce souboru). */
+#define TMZ2TAP_VERSION  "1.1.0"
 
 
 /**
- * @brief Vrati textovy popis TAP flag bajtu.
+ * @brief Vrátí textový popis TAP flag bajtu.
  * @param flag Flag bajt (0x00 = header, 0xFF = data).
- * @return Staticky retezec s popisem.
+ * @return Statický řetězec s popisem.
  */
 static const char* tap_flag_name ( uint8_t flag ) {
     if ( flag == 0x00 ) return "header";
@@ -60,7 +61,7 @@ static const char* tap_flag_name ( uint8_t flag ) {
 
 
 /**
- * @brief Vypise verze vsech pouzitych knihoven na stdout.
+ * @brief Vypíše verze všech použitých knihoven na stdout.
  */
 static void print_lib_versions ( void ) {
     printf ( "Library versions:\n" );
@@ -70,8 +71,8 @@ static void print_lib_versions ( void ) {
 
 
 /**
- * @brief Vypise napovedu programu.
- * @param prog_name Nazev spusteneho programu (argv[0]).
+ * @brief Vypíše nápovědu programu.
+ * @param prog_name Název spuštěného programu (argv[0]).
  */
 static void print_usage ( const char *prog_name ) {
     fprintf ( stderr, "Usage: %s <input.tmz|input.tzx> <output.tap>\n\n", prog_name );
@@ -84,15 +85,17 @@ static void print_usage ( const char *prog_name ) {
 
 
 /**
- * @brief Hlavni funkce - extrakce TAP z TMZ/TZX.
+ * @brief Extrakce TAP z TMZ/TZX.
  *
- * Nacte TMZ/TZX soubor, projde vsechny bloky a kazdy blok 0x10
- * (Standard Speed Data) zapise do TAP souboru jako TAP blok
- * (2B delka LE + data).
+ * Načte TMZ/TZX soubor, projde všechny bloky a každý blok 0x10
+ * (Standard Speed Data) zapíše do TAP souboru jako TAP blok
+ * (2B délka LE + data).
  *
- * @param argc Pocet argumentu.
- * @param argv Pole argumentu.
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
+ * @param argc Počet argumentů.
+ * @param argv Pole argumentů platné po dobu volání.
+ * @return EXIT_SUCCESS po zveřejnění, EXIT_FAILURE při chybě čtení, zápisu či kolizi cest.
+ * @pre Platné argumenty procesu, stabilní adresář. Výstup nesmí být vstupním souborem.
+ * @post Informace zapisuje na stdout, chyby na stderr. Při chybě převodu původní cíl zachová.
  */
 int main ( int argc, char *argv[] ) {
 
@@ -101,7 +104,7 @@ int main ( int argc, char *argv[] ) {
         return EXIT_FAILURE;
     }
 
-    /* parsovani argumentu */
+    /* zpracování argumentů */
     const char *input_file = NULL;
     const char *output_file = NULL;
     int positional = 0;
@@ -132,7 +135,7 @@ int main ( int argc, char *argv[] ) {
         return EXIT_FAILURE;
     }
 
-    /* nacteni TMZ/TZX souboru */
+    /* načtení TMZ/TZX souboru */
     st_HANDLER in_handler;
     st_DRIVER in_driver;
     generic_driver_file_init ( &in_driver );
@@ -153,7 +156,7 @@ int main ( int argc, char *argv[] ) {
         return EXIT_FAILURE;
     }
 
-    /* spocitat 0x10 bloky */
+    /* spočítat bloky 0x10 */
     uint32_t tap_count = 0;
     for ( uint32_t i = 0; i < file->block_count; i++ ) {
         if ( file->blocks[i].id == TZX_BLOCK_ID_STANDARD_SPEED ) {
@@ -167,15 +170,16 @@ int main ( int argc, char *argv[] ) {
         return EXIT_FAILURE;
     }
 
-    /* otevrit vystupni soubor */
-    FILE *f_out = fopen ( output_file, "wb" );
+    /* založit pracovní soubor */
+    CliOutput output;
+    FILE *f_out = cli_output_begin ( &output, input_file, output_file );
     if ( !f_out ) {
         fprintf ( stderr, "Error: cannot create output file '%s'\n", output_file );
         tzx_free ( file );
         return EXIT_FAILURE;
     }
 
-    /* extrahovat bloky 0x10 do TAP formatu */
+    /* extrahovat bloky 0x10 do TAP formátu */
     printf ( "Extracting from: %s (%s, v%u.%u, %u blocks)\n\n",
              input_file,
              file->is_tmz ? "TMZ" : "TZX",
@@ -213,7 +217,7 @@ int main ( int argc, char *argv[] ) {
         if ( fwrite ( len_buf, 1, 2, f_out ) != 2 ||
              fwrite ( block->data + 4, 1, data_len, f_out ) != data_len ) {
             fprintf ( stderr, "Error: write failed at block %u\n", i );
-            fclose ( f_out );
+            cli_output_finish ( &output, 0 );
             tzx_free ( file );
             return EXIT_FAILURE;
         }
@@ -226,7 +230,11 @@ int main ( int argc, char *argv[] ) {
         total_bytes += 2 + data_len;
     }
 
-    fclose ( f_out );
+    if ( cli_output_finish ( &output, extracted != 0 ) != EXIT_SUCCESS ) {
+        fprintf ( stderr, "Error: cannot finish output file '%s'\n", output_file );
+        tzx_free ( file );
+        return EXIT_FAILURE;
+    }
 
     printf ( "\nExtracted %u TAP block(s), %u bytes total.\n", extracted, total_bytes );
     printf ( "Output: %s\n", output_file );

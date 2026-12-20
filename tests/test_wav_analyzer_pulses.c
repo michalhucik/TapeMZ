@@ -17,7 +17,9 @@
  *    frekvence, pulzy s nulovou délkou (přeskočí se, sousední pulzy téže
  *    úrovně se sloučí).
  *
- * Spouštět z build/.
+ * Spouštět z adresáře sestavení.
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -56,13 +58,13 @@ static int g_failures = 0;
 
 /** @brief Nahrávky pro test shody (cesty relativně k build/). */
 static const char *g_wav_files[] = {
-    "../tstdata/tc-normal1.wav",            /* NORMAL 1:1 až 5:4, zapisovač TurboCopy */
-    "../tstdata/ic-normal.wav",             /* NORMAL Intercopy 1200 až 3200 Bd */
-    "../tstdata/tc-loader-all.wav",         /* TurboCopy TURBO (předzavaděč) */
-    "../tstdata/basic-bsd-incomplete.wav",  /* poškozený záznam: BSD bez konce */
-    "../tstdata/ic-cpmcmt.wav",             /* CPM-TAPE (Manchester) */
-    "../tstdata/mzftools-fsk-s1.wav",       /* FSK (úroveň rychlosti podle frekvence) */
-    "../tstdata/mzftools-direct.wav",       /* DIRECT (dekodér po vzorcích) */
+    TSTDATA_DIR "/tc-normal1.wav",            /* NORMAL 1:1 až 5:4, zapisovač TurboCopy */
+    TSTDATA_DIR "/ic-normal.wav",             /* NORMAL Intercopy 1200 až 3200 Bd */
+    TSTDATA_DIR "/tc-loader-all.wav",         /* TurboCopy TURBO (předzavaděč) */
+    TSTDATA_DIR "/basic-bsd-incomplete.wav",  /* poškozený záznam: BSD bez konce */
+    TSTDATA_DIR "/ic-cpmcmt.wav",             /* CPM-TAPE (Manchester) */
+    TSTDATA_DIR "/mzftools-fsk-s1.wav",       /* FSK (úroveň rychlosti podle frekvence) */
+    TSTDATA_DIR "/mzftools-direct.wav",       /* DIRECT (dekodér po vzorcích) */
 };
 
 /** @brief Počet nahrávek testu shody. */
@@ -335,7 +337,39 @@ static void check_single_normal ( const char *label, const st_WAV_ANALYZER_RESUL
 
 
 /**
- * @brief Signál ROM (2x hlavička + 2x tělo) při dané frekvenci převedený na pulzy se dekóduje beze ztráty.
+ * @brief Souhrn volání pozorovatele pro jedinou synchronní analýzu.
+ * @invariant count je index následující události, added neobsahuje doplňkové hledání.
+ */
+typedef struct st_TEST_TONE_TRACE {
+    uint32_t count; /**< Dosud přijaté události. */
+    uint32_t added; /**< Souběžně oznámené záznamy hlavního průchodu. */
+    int invalid; /**< Nenulové při rozporu v pořadí nebo klasifikaci. */
+} st_TEST_TONE_TRACE;
+
+/**
+ * @brief Ověří návaznost událostí a vazbu přijatého tónu na záznam.
+ * @param context Vypůjčený platný ukazatel na st_TEST_TONE_TRACE.
+ * @param index Pořadí tónu od nuly.
+ * @param outcome Rozhodnutí hlavního průchodu.
+ * @param error Diagnostika pokusu, při přeskočení musí být WAV_ANALYZER_OK.
+ * @param added Počet nových záznamů.
+ * @pre Volá analyzátor ve stejném vlákně bez souběžné změny souhrnu.
+ * @post Aktualizuje počítadla, případnou chybu trvale zaznamená v invalid.
+ */
+static void observe_tone ( void *context, uint32_t index, en_WAV_LEADER_OUTCOME outcome,
+                           en_WAV_ANALYZER_ERROR error, uint32_t added ) {
+    st_TEST_TONE_TRACE *trace = context;
+    if ( index != trace->count || ( outcome == WAV_LEADER_DECODED ) != ( added != 0 ) ||
+         ( ( outcome == WAV_LEADER_CONSUMED || outcome == WAV_LEADER_CPM ) && error != WAV_ANALYZER_OK ) ) {
+        trace->invalid = 1;
+    }
+    trace->count++;
+    trace->added += added;
+}
+
+/**
+ * @brief Ověří bezeztrátové dekódování signálu ROM s pozorovatelem i bez něj.
+ * @post Výsledek porovnání započítá do g_failures, uvolní oba výsledky i pulzy.
  * @param rate Vzorkovací frekvence (Hz).
  */
 static void test_fine_time ( uint32_t rate ) {
@@ -366,6 +400,13 @@ static void test_fine_time ( uint32_t rate ) {
     if ( err == WAV_ANALYZER_OK ) {
         CHECK ( r.sample_rate == rate, "%s: result sample_rate %u", label, r.sample_rate );
         check_single_normal ( label, &r, &m );
+        st_TEST_TONE_TRACE trace = { 0 };
+        st_WAV_ANALYZER_RESULT observed;
+        err = wav_analyzer_observe_pulses ( &seq, &config, &observed, observe_tone, &trace );
+        CHECK ( err == WAV_ANALYZER_OK && !trace.invalid && trace.count == r.leaders.count && trace.added == 1,
+                "%s: one event per leader and one decoded record", label );
+        if ( err == WAV_ANALYZER_OK ) compare_results ( label, &r, &observed );
+        wav_analyzer_result_destroy ( &observed );
         wav_analyzer_result_destroy ( &r );
     }
     wav_pulse_sequence_destroy ( &seq );
@@ -390,33 +431,33 @@ typedef struct st_HWH_CASE {
 
 /** @brief Záznamy uložení testovacího MZF (ref/emutest.mzf) různými programy. */
 static const st_HWH_CASE g_hwh_cases[] = {
-    { "../tstdata/ref/rom800-save-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_UNKNOWN, 0, 0, 0 },
-    { "../tstdata/ref/tc121-2to1-loaderN-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_TURBOCOPY, 2, 1, 0 },
-    { "../tstdata/ref/tc121-3to1-loaderY-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_TURBOCOPY, 3, 1, 0 },
-    { "../tstdata/ref/tc121-3to2-loaderN-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_TURBOCOPY, 3, 2, 0 },
-    { "../tstdata/ref/tc121-7to3-loaderN-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_TURBOCOPY, 7, 3, 0 },
-    { "../tstdata/ref/tc121-8to3-loaderN-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_TURBOCOPY, 8, 3, 0 },
-    { "../tstdata/ref/tc121-9to7-loaderN-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_TURBOCOPY, 9, 7, 0 },
-    { "../tstdata/ref/ic102-normal-600-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_INTERCOPY, 0, 0, 600 },
-    { "../tstdata/ref/ic102-normal-1200-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_UNKNOWN, 0, 0, 0 },
-    { "../tstdata/ref/ic102-normal-2400-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_INTERCOPY, 0, 0, 2400 },
-    { "../tstdata/ref/ic102-normal-2800-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_INTERCOPY, 0, 0, 2800 },
-    { "../tstdata/ref/ic102-normal-3200-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_INTERCOPY, 0, 0, 3200 },
-    { "../tstdata/ref/ic102-turbo-600-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_INTERCOPY, 0, 0, 600 },
-    { "../tstdata/ref/ic102-turbo-1200-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_INTERCOPY, 0, 0, 1200 },
-    { "../tstdata/ref/ic102-turbo-2400-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_INTERCOPY, 0, 0, 2400 },
-    { "../tstdata/ref/ic102-turbo-2800-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_INTERCOPY, 0, 0, 2800 },
-    { "../tstdata/ref/ic102-turbo-3200-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_INTERCOPY, 0, 0, 3200 },
-    { "../tstdata/ref/ic102-fastipl-600-emutest.hwh", WAV_TAPE_FORMAT_FASTIPL, WAV_WRITER_INTERCOPY, 0, 0, 600 },
-    { "../tstdata/ref/ic102-fastipl-1200-emutest.hwh", WAV_TAPE_FORMAT_FASTIPL, WAV_WRITER_INTERCOPY, 0, 0, 1200 },
-    { "../tstdata/ref/ic102-fastipl-2400-emutest.hwh", WAV_TAPE_FORMAT_FASTIPL, WAV_WRITER_INTERCOPY, 0, 0, 2400 },
-    { "../tstdata/ref/ic102-fastipl-2800-emutest.hwh", WAV_TAPE_FORMAT_FASTIPL, WAV_WRITER_INTERCOPY, 0, 0, 2800 },
-    { "../tstdata/ref/ic102-fastipl-3200-emutest.hwh", WAV_TAPE_FORMAT_FASTIPL, WAV_WRITER_INTERCOPY, 0, 0, 3200 },
-    { "../tstdata/ref/ic102-cpm-1500-emutest.hwh", WAV_TAPE_FORMAT_CPM_TAPE, WAV_WRITER_UNKNOWN, 0, 0, 0 },
-    { "../tstdata/ref/ic102-cpm-2400-emutest.hwh", WAV_TAPE_FORMAT_CPM_TAPE, WAV_WRITER_UNKNOWN, 0, 0, 0 },
-    { "../tstdata/ref/ic102-cpm-2800-emutest.hwh", WAV_TAPE_FORMAT_CPM_TAPE, WAV_WRITER_UNKNOWN, 0, 0, 0 },
-    { "../tstdata/ref/ic102-cpm-3200-emutest.hwh", WAV_TAPE_FORMAT_CPM_TAPE, WAV_WRITER_UNKNOWN, 0, 0, 0 },
-    { "../tstdata/ref/ic102-cpm-3600-emutest.hwh", WAV_TAPE_FORMAT_CPM_TAPE, WAV_WRITER_UNKNOWN, 0, 0, 0 },
+    { TSTDATA_DIR "/ref/rom800-save-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_UNKNOWN, 0, 0, 0 },
+    { TSTDATA_DIR "/ref/tc121-2to1-loaderN-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_TURBOCOPY, 2, 1, 0 },
+    { TSTDATA_DIR "/ref/tc121-3to1-loaderY-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_TURBOCOPY, 3, 1, 0 },
+    { TSTDATA_DIR "/ref/tc121-3to2-loaderN-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_TURBOCOPY, 3, 2, 0 },
+    { TSTDATA_DIR "/ref/tc121-7to3-loaderN-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_TURBOCOPY, 7, 3, 0 },
+    { TSTDATA_DIR "/ref/tc121-8to3-loaderN-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_TURBOCOPY, 8, 3, 0 },
+    { TSTDATA_DIR "/ref/tc121-9to7-loaderN-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_TURBOCOPY, 9, 7, 0 },
+    { TSTDATA_DIR "/ref/ic102-normal-600-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_INTERCOPY, 0, 0, 600 },
+    { TSTDATA_DIR "/ref/ic102-normal-1200-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_UNKNOWN, 0, 0, 0 },
+    { TSTDATA_DIR "/ref/ic102-normal-2400-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_INTERCOPY, 0, 0, 2400 },
+    { TSTDATA_DIR "/ref/ic102-normal-2800-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_INTERCOPY, 0, 0, 2800 },
+    { TSTDATA_DIR "/ref/ic102-normal-3200-emutest.hwh", WAV_TAPE_FORMAT_NORMAL, WAV_WRITER_INTERCOPY, 0, 0, 3200 },
+    { TSTDATA_DIR "/ref/ic102-turbo-600-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_INTERCOPY, 0, 0, 600 },
+    { TSTDATA_DIR "/ref/ic102-turbo-1200-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_INTERCOPY, 0, 0, 1200 },
+    { TSTDATA_DIR "/ref/ic102-turbo-2400-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_INTERCOPY, 0, 0, 2400 },
+    { TSTDATA_DIR "/ref/ic102-turbo-2800-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_INTERCOPY, 0, 0, 2800 },
+    { TSTDATA_DIR "/ref/ic102-turbo-3200-emutest.hwh", WAV_TAPE_FORMAT_TURBO, WAV_WRITER_INTERCOPY, 0, 0, 3200 },
+    { TSTDATA_DIR "/ref/ic102-fastipl-600-emutest.hwh", WAV_TAPE_FORMAT_FASTIPL, WAV_WRITER_INTERCOPY, 0, 0, 600 },
+    { TSTDATA_DIR "/ref/ic102-fastipl-1200-emutest.hwh", WAV_TAPE_FORMAT_FASTIPL, WAV_WRITER_INTERCOPY, 0, 0, 1200 },
+    { TSTDATA_DIR "/ref/ic102-fastipl-2400-emutest.hwh", WAV_TAPE_FORMAT_FASTIPL, WAV_WRITER_INTERCOPY, 0, 0, 2400 },
+    { TSTDATA_DIR "/ref/ic102-fastipl-2800-emutest.hwh", WAV_TAPE_FORMAT_FASTIPL, WAV_WRITER_INTERCOPY, 0, 0, 2800 },
+    { TSTDATA_DIR "/ref/ic102-fastipl-3200-emutest.hwh", WAV_TAPE_FORMAT_FASTIPL, WAV_WRITER_INTERCOPY, 0, 0, 3200 },
+    { TSTDATA_DIR "/ref/ic102-cpm-1500-emutest.hwh", WAV_TAPE_FORMAT_CPM_TAPE, WAV_WRITER_UNKNOWN, 0, 0, 0 },
+    { TSTDATA_DIR "/ref/ic102-cpm-2400-emutest.hwh", WAV_TAPE_FORMAT_CPM_TAPE, WAV_WRITER_UNKNOWN, 0, 0, 0 },
+    { TSTDATA_DIR "/ref/ic102-cpm-2800-emutest.hwh", WAV_TAPE_FORMAT_CPM_TAPE, WAV_WRITER_UNKNOWN, 0, 0, 0 },
+    { TSTDATA_DIR "/ref/ic102-cpm-3200-emutest.hwh", WAV_TAPE_FORMAT_CPM_TAPE, WAV_WRITER_UNKNOWN, 0, 0, 0 },
+    { TSTDATA_DIR "/ref/ic102-cpm-3600-emutest.hwh", WAV_TAPE_FORMAT_CPM_TAPE, WAV_WRITER_UNKNOWN, 0, 0, 0 },
 };
 
 /** @brief Počet záznamů hran. */
@@ -488,11 +529,11 @@ static int hwh_to_pulses ( const char *path, st_WAV_PULSE_SEQUENCE *seq ) {
 static void test_hwh ( const st_HWH_CASE *c, uint32_t rate ) {
     /* referenční MZF: hlavička 128 B + tělo */
     static uint8_t ref[128 + 65536];
-    FILE *f = fopen ( "../tstdata/ref/emutest.mzf", "rb" );
+    FILE *f = fopen ( TSTDATA_DIR "/ref/emutest.mzf", "rb" );
     size_t ref_size = f ? fread ( ref, 1, sizeof ( ref ), f ) : 0;
     if ( f ) fclose ( f );
     if ( ref_size <= 128 ) {
-        CHECK ( 0, "%s: reference ../tstdata/ref/emutest.mzf loaded", c->path );
+        CHECK ( 0, "%s: reference %s/ref/emutest.mzf loaded", c->path, TSTDATA_DIR );
         return;
     }
 
@@ -760,9 +801,38 @@ static void test_zero_pulses ( void ) {
 }
 
 
+/**
+ * @brief Ověří přesné pozice hran po úvodním tichu, polaritu a nerovné prahy.
+ * @pre Samostatný běh testu v jediném vlákně.
+ * @post Uvolní všechny sekvence, selhání zaznamená do g_failures.
+ */
+static void test_hysteresis ( void ) {
+    const double input[] = { 0, .01, -.01, .5, 0, -.2, -.5, .2, .5, 0 };
+    for ( int inverted = 0; inverted <= 1; ++inverted ) {
+        st_WAV_PULSE_SEQUENCE seq = { 0 };
+        en_WAV_ANALYZER_ERROR err = wav_pulse_extract_schmitt (
+            input, 10, 48000, inverted ? WAV_SIGNAL_POLARITY_INVERTED : WAV_SIGNAL_POLARITY_NORMAL,
+            .5, -.2, &seq );
+        CHECK ( err == WAV_ANALYZER_OK && seq.count == 3 &&
+                seq.pulses[0].level == !inverted && seq.pulses[0].duration_samples == ( inverted ? 6u : 5u ) &&
+                seq.pulses[1].level == inverted && seq.pulses[1].duration_samples == ( inverted ? 1u : 3u ) &&
+                seq.pulses[2].level == !inverted && seq.pulses[2].duration_samples == ( inverted ? 3u : 2u ),
+                "Schmitt: initial silence, unequal thresholds, inverted=%d", inverted );
+        wav_pulse_sequence_destroy ( &seq );
+    }
+    st_WAV_PULSE_SEQUENCE seq = { 0 };
+    CHECK ( wav_pulse_extract_schmitt ( input, 3, 44100, WAV_SIGNAL_POLARITY_NORMAL, .1, -.1, &seq ) == WAV_ANALYZER_OK &&
+            seq.count == 1 && !seq.pulses[0].level && seq.pulses[0].duration_samples == 3,
+            "Schmitt: quiet input retains its duration" );
+    wav_pulse_sequence_destroy ( &seq );
+}
+
+/** @brief Spustí testy hran, časování, dekódování a srovnání s WAV.
+ * @return Nula při úspěchu, jinak nenulový kód. Výsledky vypíše na stdout. */
 int main ( void ) {
     printf ( "=== wav_analyzer_analyze_pulses ===\n" );
 
+    test_hysteresis ();
     test_limits ();
 
     test_fine_time ( 17721600 );   /* GDGCLK MZ-800 */

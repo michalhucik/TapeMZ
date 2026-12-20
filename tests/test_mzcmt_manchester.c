@@ -4,6 +4,8 @@
  *         posloupnost bitů, kontexty a hodnota bitu, přenos součtu, délky dat
  *         0/1/2, validace, reference Pezik (model, přesně na T) a Intercopy
  *         (záznam z emulátoru, s tolerancí) a převod na vzorky.
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -360,7 +362,7 @@ static int load_hwh ( const char *path, st_HALVES *out, int *first_level ) {
  * @param hdr Hlavička 128 B. @param body Tělo (1024 B). @return Délka těla, 0 při chybě.
  */
 static uint32_t load_emutest ( uint8_t *hdr, uint8_t *body ) {
-    FILE *f = fopen ( "../tstdata/ref/emutest.mzf", "rb" );
+    FILE *f = fopen ( TSTDATA_DIR "/ref/emutest.mzf", "rb" );
     if ( !f ) return 0;
     size_t a = fread ( hdr, 1, 128, f );
     uint32_t fsize = ( uint32_t ) hdr[0x12] | ( uint32_t ) hdr[0x13] << 8;
@@ -377,8 +379,8 @@ static void test_ref_pezik ( void ) {
     CHECK ( size == 1024, "load emutest.mzf" );
     if ( size != 1024 ) return;
     static const struct { uint32_t n; const char *path; } refs[] = {
-        { 43, "../tstdata/ref/pezik20a-2400-emutest-model.hwh" },
-        { 28, "../tstdata/ref/pezik20a-3200-emutest-model.hwh" },
+        { 43, TSTDATA_DIR "/ref/pezik20a-2400-emutest-model.hwh" },
+        { 28, TSTDATA_DIR "/ref/pezik20a-3200-emutest-model.hwh" },
     };
     for ( size_t r = 0; r < 2; r++ ) {
         st_MZCMT_MANCH_PARAMS ph, pb;
@@ -412,7 +414,7 @@ static void test_ref_intercopy ( void ) {
     if ( size != 1024 ) return;
     hdr[0x11] = 0x0D;   /* Intercopy zapsal hlavičku, jak ji načetl (jako test_tmz_profile.c) */
     int first = 0;
-    if ( load_hwh ( "../tstdata/ref/ic102-cpm-2400-emutest.hwh", &g_b, &first ) != EXIT_SUCCESS ) {
+    if ( load_hwh ( TSTDATA_DIR "/ref/ic102-cpm-2400-emutest.hwh", &g_b, &first ) != EXIT_SUCCESS ) {
         CHECK ( 0, "load Intercopy reference" );
         return;
     }

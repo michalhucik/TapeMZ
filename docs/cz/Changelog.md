@@ -1,5 +1,35 @@
 # Changelog
 
+## Připravované vydání 1.3.0
+
+Proti vydání 1.2.1 nástroje bezpečněji zapisují a `tmz2wav` přehraje blok TZX 19h. Nově přibylo grafické
+rozhraní TapeMZ!, zatím jako vývojová verze 0.1.0-dev.
+
+### Nástroje
+
+- Všechny zapisující nástroje ukládají nejdřív do pracovního souboru vedle cíle (`*.tapemz-part`) a cíl nahradí
+  až po úplném zápisu. Při chybě zápisu zůstane původní soubor beze změny.
+- Převod do vlastního vstupu se odmítne. Ve vydání 1.2.1 si vstup mohly přepsat tmz2wav, tmz2tap, tmzconv,
+  dat2bsd, bsd2dat a s volbou pro přepis i tmz2mzf a wav2tmz. Původní soubor smí přepsat jen tmzedit.
+- Odmítne se i zápis přes symbolický odkaz a nahrazení souboru s více pevnými odkazy.
+- tmz2wav přehraje blok TZX 19h (Generalized Data): pilot i datové symboly. Dřív skončil hlášením
+  "Unsupported block type".
+- wav2tmz `--schmitt`: opravená polarita signálu a délka úvodního pulzu (wav_analyzer).
+- extract_preloader uloží tělo i hlavičku, nebo při chybě ani jedno.
+- Verze nástrojů: mzf2tmz 1.13.0, tmz2mzf 1.5.0, tmz2wav 1.4.0, wav2tmz 2.14.0, tap2tmz 1.1.0, tmz2tap 1.1.0,
+  tmzconv 1.2.0, tmzedit 1.8.0, dat2bsd 1.2.0, bsd2dat 1.3.0, tmzinfo 1.7.2 (beze změny).
+
+### Grafické rozhraní TapeMZ!
+
+- Otevírá TMZ, TZX, TAP, MZF, MZT i nahrávky WAV, každou pásku v samostatném okně nebo kartě.
+- Seznam záznamů s přehráváním, úpravami, kopírováním a přesunem mezi páskami, panely pro signál, kontrolu,
+  Hexdump, obnovu poškozených nahrávek a export.
+- Angličtina a deset dalších jazyků. Popis je v příručce `gui-tapemz.md`.
+
+### Knihovny
+
+Verze: cmt_stream v2.2.0, generic_driver v2.3.0, tmz v1.15.0, tzx v1.5.0, wav_analyzer v1.16.1.
+
 ## 2026-12-09
 
 ### Vydání 1.2.1

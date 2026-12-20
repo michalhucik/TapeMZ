@@ -1,5 +1,5 @@
-# Překlad a testy na Linuxu a ve Windows (MSYS2 UCRT64).
-# Testy, které potřebují adresář tstdata/, vypíšou SKIP a skončí úspěšně.
+# Překlad CLI i GUI na třech platformách. Grafické testy mají vlastní displej v Linuxu,
+# macOS navíc sestaví a spustí TapeMZ.app.
 name: CI
 
 on:
@@ -18,16 +18,147 @@ jobs:
   linux:
     name: Linux (GCC)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
+    env:
+      PYTHON: /usr/bin/python3
+      SDL_TAG: release-3.4.22
+      SDL_PREFIX: ${{ github.workspace }}/.deps
+      SDL_VIDEO_DRIVER: x11
+      LIBGL_ALWAYS_SOFTWARE: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - name: Install build and X11 dependencies
+        run: |
+          sudo apt-get update
+          # Balíky od libx11-dev dál jsou pro překlad SDL3 (X11 a Wayland),
+          # xvfb a libgl1-mesa-dri pro spuštění GUI bez obrazovky.
+          sudo apt-get install -y build-essential cmake gettext git ninja-build libssl-dev libsndfile1-dev zlib1g-dev rapidjson-dev \
+            libgl-dev libegl-dev libx11-dev libxext-dev libxrandr-dev \
+            libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev \
+            libxkbcommon-dev libwayland-dev wayland-protocols \
+            fonts-noto-cjk python3-markdown xvfb xauth x11-utils x11-xkb-utils libgl1-mesa-dri
+
+      - name: Cache SDL3
+        id: sdl-cache
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.SDL_PREFIX }}
+          key: linux-sdl3-${{ runner.os }}-${{ runner.arch }}-${{ env.SDL_TAG }}
+
+      - name: Build SDL3 from source
+        # Zdroje a build jsou mimo pracovní adresář, do cache jde jen instalace.
+        if: steps.sdl-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "$SDL_TAG" https://github.com/libsdl-org/SDL.git "$RUNNER_TEMP/SDL"
+          cmake -S "$RUNNER_TEMP/SDL" -B "$RUNNER_TEMP/SDL-build" \
+            -DSDL_SHARED=ON -DSDL_STATIC=OFF -DSDL_TEST_LIBRARY=OFF \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$SDL_PREFIX" \
+            -DCMAKE_INSTALL_LIBDIR=lib
+          cmake --build "$RUNNER_TEMP/SDL-build" -j"$(nproc)"
+          cmake --install "$RUNNER_TEMP/SDL-build"
+
+      - name: Set SDL3 paths
+        # CMake (find_package) a za běhu loader; platí pro všechny další kroky.
+        run: |
+          echo "CMAKE_PREFIX_PATH=$SDL_PREFIX" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$SDL_PREFIX/lib" >> "$GITHUB_ENV"
       - name: Show tool versions
         run: |
           gcc --version | head -1
           cmake --version | head -1
-          python3 --version
+          "$PYTHON" --version
       - name: Build and test
-        run: make test
+        run: make -k test
+
+      - name: Test GUI on an isolated display
+        run: xvfb-run -a -s "-screen 0 1600x1000x24" make test-gui test-gui-package
+      - name: Test native windows, input and clipboard
+        run: make test-gui-x11
+
+  macos:
+    name: macOS (Clang)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install dependencies
+        run: |
+          brew install cmake ninja gettext coreutils sdl3 openssl@3 libsndfile rapidjson
+          echo "CMAKE_PREFIX_PATH=$(brew --prefix gettext):$(brew --prefix openssl@3)" >> "$GITHUB_ENV"
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          # převod dokumentace do HTML (make docs-html)
+          python3 -m pip install --break-system-packages markdown
+      - name: Test libraries and CLI, build GUI and probe
+        run: make -k test locale-test gui gui-probe
+
+      - name: Build TapeMZ.app
+        # Konec výpisu při chybě jako anotace, log sám je jen pro přihlášené.
+        run: |
+          set -o pipefail
+          make portable-mac 2>&1 | tee mac.log || {
+            tail -n 9 mac.log | while IFS= read -r line; do echo "::error::${line}"; done; exit 1; }
+          grep -E 'Bundled|Requires' mac.log | while IFS= read -r line; do echo "::notice::${line}"; done
+
+      - name: Start TapeMZ.app
+        # Rozbalený ZIP ve složce s diakritikou, spuštění z kořene disku jako
+        # z Finderu. Do běžící aplikace nesmí být načtené nic z Homebrew.
+        run: |
+          work="$PWD"
+          dir="$RUNNER_TEMP/Stažené soubory"
+          mkdir -p "$dir" "$RUNNER_TEMP/smoke"
+          ditto -x -k portable/tapemz-gui-*-macos-*.zip "$dir"
+          app="$(echo "$dir"/tapemz-gui-*/TapeMZ.app)"
+          codesign --verify --deep --strict "$app"
+          cd /
+          shot() {
+            local out="$work/$1" lang="$2"; shift 2
+            TAPEMZ_CONFIG_DIR="$RUNNER_TEMP/smoke" TAPEMZ_LANG="$lang" TAPEMZ_SCREENSHOT="$out" DYLD_PRINT_LIBRARIES=1 \
+              "$app/Contents/MacOS/tapemz" --smoke "$@" 2> "$work/dyld.log" \
+              || { grep -v '^dyld' "$work/dyld.log" | tail -n 8 | while IFS= read -r line; do echo "::error::${line}"; done
+                   echo "::error::TapeMZ.app failed ($out)"; exit 1; }
+            file "$out" | grep -q 'PC bitmap' || { echo "::error::$out is not a BMP"; exit 1; }
+            if grep -E '/opt/homebrew|/usr/local' "$work/dyld.log"; then
+              echo "::error::TapeMZ.app loads Homebrew libraries"; exit 1
+            fi
+          }
+          shot smoke-empty.bmp en
+          shot smoke-mzt.bmp cs "$work/tests/data/speed_2x.mzt"
+          shot smoke-tmz.bmp ja "$work/tests/data/rom-800-exact.tmz"
+
+      - name: Open files in TapeMZ.app as Finder does
+        # `open -a` předá soubor přes LaunchServices jako dvojklik nebo puštění
+        # na ikonu: poprvé program spustí, podruhé dostane soubor běžící program.
+        # Že ho otevřel, je vidět v posledních souborech, které si program pamatuje.
+        run: |
+          app="$(echo "$RUNNER_TEMP/Stažené soubory"/tapemz-gui-*/TapeMZ.app)"
+          cfg="$RUNNER_TEMP/cfg"; mkdir -p "$cfg"
+          opened() {
+            for _ in $(seq 40); do grep -q "$1" "$cfg/desktop.conf" && return 0; sleep 0.5; done
+            echo "::error::TapeMZ.app did not open $1"
+            { pgrep -lx tapemz; ls "$cfg"; tail -n 5 "$RUNNER_TEMP/app.log"; } 2>&1 | while IFS= read -r line; do echo "::warning::${line}"; done
+            exit 1
+          }
+          open --env TAPEMZ_CONFIG_DIR="$cfg" --stderr "$RUNNER_TEMP/app.log" -a "$app" tests/data/emutest.mzf
+          opened emutest.mzf
+          first="$(pgrep -x tapemz)"
+          open -a "$app" tests/data/rom-800-exact.tmz tests/data/speed_2x.mzt
+          opened rom-800-exact.tmz
+          opened speed_2x.mzt
+          test "$(pgrep -x tapemz)" = "$first" || { echo "::error::a second process was started"; exit 1; }
+          screencapture -x smoke-open.png || true
+          pkill -x tapemz
+
+      - name: Keep TapeMZ.app and the screenshots
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: gui-macos
+          path: |
+            smoke-*.bmp
+            smoke-*.png
+            portable/tapemz-gui-*-macos-*.zip
+          if-no-files-found: ignore
 
   windows:
     name: Windows (MSYS2 UCRT64)
@@ -37,7 +168,7 @@ jobs:
       run:
         shell: msys2 {0}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
@@ -47,10 +178,22 @@ jobs:
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-cmake
             mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-markdown
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-gettext-runtime
+            mingw-w64-ucrt-x86_64-gettext-tools
+            mingw-w64-ucrt-x86_64-sdl3
+            mingw-w64-ucrt-x86_64-libsndfile
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-rapidjson
       - name: Show tool versions
         run: |
           gcc --version | head -1
           cmake --version | head -1
           python3 --version || python --version
       - name: Build and test
-        run: make test
+        run: make -k test
+      - name: Build GUI and probe, test translations
+        run: make locale-test gui gui-probe
+      - name: Verify the portable GUI directory and build its archive
+        run: make release-gui

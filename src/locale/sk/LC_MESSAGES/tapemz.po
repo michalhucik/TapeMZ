@@ -1,0 +1,4513 @@
+# Překlady TapeMZ! se společnými výrazy z mzdisku.
+msgid ""
+msgstr ""
+"Project-Id-Version: TapeMZ 0.1.0-dev\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TapeMZ\n"
+"PO-Revision-Date: 2026-12-16 07:00+0100\n"
+"Language-Team: Slovak\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "All files"
+msgstr "Všetky súbory"
+
+msgid "Append"
+msgstr "Pridanie"
+
+msgid "Author"
+msgstr "Autor"
+
+msgid "Batch conversion"
+msgstr "Dávkový prevod"
+
+msgid "Batch conversion..."
+msgstr "Dávkový prevod..."
+
+msgid "Block"
+msgstr "Blok"
+
+msgid "Blocks"
+msgstr "Bloky"
+
+msgid "Body"
+msgstr "Telo"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Clear"
+msgstr "Vymazať"
+
+msgid "Close"
+msgstr "Zavrieť"
+
+msgid "Comment"
+msgstr "Komentár"
+
+msgid "Compare"
+msgstr "Porovnať"
+
+msgid "Custom"
+msgstr "Vlastná"
+
+msgid "DATA"
+msgstr "DÁTA"
+
+msgid "Details"
+msgstr "Podrobnosti"
+
+msgid "Discard"
+msgstr "Zahodiť"
+
+msgid "Edit"
+msgstr "Editácia"
+
+msgid "Emulator"
+msgstr "Emulátor"
+
+msgid "Encoding"
+msgstr "Kódovanie"
+
+msgid "Entire file"
+msgstr "Celý súbor"
+
+msgid "Exec"
+msgstr "Exec"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "File"
+msgstr "Súbor"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Format"
+msgstr "Formát"
+
+msgid "Gap"
+msgstr "Medzera"
+
+msgid "Get MZF"
+msgstr "Extrahovať MZF"
+
+msgid "Header"
+msgstr "Hlavička"
+
+msgid "Help"
+msgstr "Pomoc"
+
+msgid "Hexdump"
+msgstr "Hexdump"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Inspector"
+msgstr "Inšpektor"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Name"
+msgstr "Názov"
+
+msgid "Name encoding"
+msgstr "Kódovanie názvov"
+
+msgid "New Tape"
+msgstr "Nová páska"
+
+msgid "New Tape..."
+msgstr "Nová páska..."
+
+msgid "Next"
+msgstr "Ďalší"
+
+msgid "OFFSET"
+msgstr "OFFSET"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Offset"
+msgstr "Offset"
+
+msgid "Open"
+msgstr "Otvoriť"
+
+msgid "Open Folder"
+msgstr "Otvoriť adresár"
+
+msgid "Open Recent"
+msgstr "Otvoriť nedávne"
+
+msgid "Origin"
+msgstr "Počiatok"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Play"
+msgstr "Prehrať"
+
+msgid "Previous"
+msgstr "Predchádzajúci"
+
+msgid "Raw"
+msgstr "Surový"
+
+msgid "Record audio"
+msgstr "Nahrať zvuk"
+
+msgid "Record audio..."
+msgstr "Nahrať zvuk..."
+
+msgid "Records"
+msgstr "Záznamy"
+
+msgid "Recovery"
+msgstr "Obnova"
+
+msgid "Redo"
+msgstr "Znova"
+
+msgid "Remember recent paths after exit"
+msgstr "Zapamätať posledné cesty po ukončení"
+
+msgid "Rename"
+msgstr "Premenovať"
+
+msgid "Report"
+msgstr "Správa"
+
+msgid "Reset Settings..."
+msgstr "Obnoviť predvolené..."
+
+msgid "Restore defaults"
+msgstr "Obnoviť predvolené"
+
+msgid "Save"
+msgstr "Uložiť"
+
+msgid "Save As"
+msgstr "Uložiť ako"
+
+msgid "Save As..."
+msgstr "Uložiť ako..."
+
+msgid "Save failed"
+msgstr "Ukladanie zlyhalo"
+
+msgid "Selection"
+msgstr "Výber"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "Settings folder"
+msgstr "Priečinok nastavení"
+
+msgid "Settings..."
+msgstr "Nastavenia..."
+
+msgid "Signal"
+msgstr "Signál"
+
+msgid "Size mismatch"
+msgstr "Nesúhlasí veľkosť"
+
+msgid "Start"
+msgstr "Začiatok"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "TAPE"
+msgstr "PÁSKA"
+
+msgid "TOOLS"
+msgstr "NÁSTROJE"
+
+msgid "Tape"
+msgstr "Páska"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "UI scale"
+msgstr "Mierka rozhrania"
+
+msgid "Undo"
+msgstr "Späť"
+
+msgid "Unknown"
+msgstr "Neznáme"
+
+msgid "Value"
+msgstr "Hodnota"
+
+msgid "View"
+msgstr "Zobrazenie"
+
+msgid "View bytes"
+msgstr "Zobraziť bajty"
+
+msgid "Word LE"
+msgstr "Slovo LE"
+
+msgid "Zoom to selection"
+msgstr "Priblížiť výber"
+
+msgid "User Manual"
+msgstr "Používateľská príručka"
+
+msgid "New Window"
+msgstr "Nové okno"
+
+msgid "Recent"
+msgstr "Nedávne"
+
+msgid "Size"
+msgstr "Veľkosť"
+
+msgid "Duplicate Process"
+msgstr "Nová inštancia aplikácie"
+
+msgid "Shift+click to open in a new window"
+msgstr "Shift+klik otvorí v novom okne"
+
+msgid "About TapeMZ!..."
+msgstr "O aplikácii TapeMZ!..."
+
+msgid "Arrange windows on this display"
+msgstr "Usporiadať okná na tomto monitore"
+
+msgid "Cannot open folder."
+msgstr "Priečinok sa nedá otvoriť."
+
+msgid "Clear recent files"
+msgstr "Vymazať zoznam nedávnych súborov"
+
+msgid "Control flow"
+msgstr "Riadenie toku"
+
+msgid "Export..."
+msgstr "Exportovať..."
+
+msgid "Filter by file name or path"
+msgstr "Filtrovať podľa názvu súboru alebo cesty"
+
+msgid "MZF from binary..."
+msgstr "MZF z binárneho súboru..."
+
+msgid "Move to New Window"
+msgstr "Presunúť do nového okna"
+
+msgid "No matching tapes."
+msgstr "Žiadna páska nezodpovedá filtru."
+
+msgid "No recent files"
+msgstr "Žiadne nedávne súbory"
+
+msgid "Open tapes in new windows"
+msgstr "Otvárať pásky v nových oknách"
+
+msgid "Records / Blocks"
+msgstr "Záznamy / Bloky"
+
+msgid "Reload"
+msgstr "Načítať znova"
+
+msgid "Reload from disk"
+msgstr "Načítať znova z disku"
+
+msgid "Reload from disk?"
+msgstr "Načítať znova z disku?"
+
+msgid "Reloading discards edits and undo history. The file on disk will not be changed."
+msgstr "Opätovným načítaním zahodíš úpravy aj históriu zmien. Súbor na disku sa nezmení."
+
+msgid "Reset Settings"
+msgstr "Obnoviť nastavenia"
+
+msgid "Reset window size and scale"
+msgstr "Obnoviť veľkosť a mierku okna"
+
+msgid "Restore defaults? Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
+msgstr "Obnoviť predvolené nastavenia? Nedávne súbory, zapamätané priečinky a záložky zostanú zachované. Po uložení sa pri ďalšom spustení obnoví rozloženie okien."
+
+msgid "Return to Main Window"
+msgstr "Vrátiť do hlavného okna"
+
+msgid "Save Copy As..."
+msgstr "Uložiť kópiu ako..."
+
+msgid "Save to restore the default window layout on the next start."
+msgstr "Po uložení sa pri ďalšom spustení obnoví predvolené rozloženie okien."
+
+msgid "Select folder"
+msgstr "Vybrať priečinok"
+
+msgid "Settings are read-only."
+msgstr "Nastavenia sú len na čítanie."
+
+msgid "Switch tape"
+msgstr "Prepnúť pásku"
+
+msgid "Unsaved tapes only"
+msgstr "Iba neuložené pásky"
+
+msgid "Up / Down to select    Enter to switch    Esc to cancel"
+msgstr "Hore / dole vyberie    Enter prepne    Esc zruší"
+
+msgid "Wait for pending operations to finish."
+msgstr "Počkaj na dokončenie prebiehajúcich operácií."
+
+msgid "Are you sure you want to overwrite it?"
+msgstr "Naozaj ho chceš prepísať?"
+
+msgid "Bookmarks"
+msgstr "Záložky"
+
+msgid "Confirm"
+msgstr "Potvrdiť"
+
+msgid "Create Directory"
+msgstr "Vytvoriť priečinok"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Devices"
+msgstr "Zariadenia"
+
+msgid "Directory Path:"
+msgstr "Cesta k priečinku:"
+
+msgid "Edit path\nYou can also right click on path buttons"
+msgstr "Upraviť cestu\nMôžeš tiež kliknúť pravým tlačidlom na tlačidlá cesty"
+
+msgid "File Name:"
+msgstr "Názov súboru:"
+
+msgid "File name"
+msgstr "Názov súboru"
+
+msgid "Places"
+msgstr "Miesta"
+
+msgid "Reset search"
+msgstr "Vymazať vyhľadávanie"
+
+msgid "Reset to current directory"
+msgstr "Vrátiť sa do aktuálneho priečinka"
+
+msgid "The selected file already exists!"
+msgstr "Vybraný súbor už existuje!"
+
+msgid "B"
+msgstr "B"
+
+msgid "KiB"
+msgstr "KiB"
+
+msgid "MiB"
+msgstr "MiB"
+
+msgid "GiB"
+msgstr "GiB"
+
+msgid "Name bytes"
+msgstr "Bajty názvu"
+
+msgid "Clear recent folders"
+msgstr "Vymazať nedávne priečinky"
+
+msgid "Page"
+msgstr "Strana"
+
+msgid "Add marker"
+msgstr "Pridať značku"
+
+msgid "Add region"
+msgstr "Pridať oblasť"
+
+msgid "Clear selection"
+msgstr "Zrušiť výber"
+
+msgid "Click to seek. Drag to select. Ctrl + wheel to zoom."
+msgstr "Kliknutím sa presuniete, ťahaním vyberiete úsek. Ctrl + koliesko zmení priblíženie."
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "End (exclusive)"
+msgstr "Koniec (bez tejto vzorky)"
+
+msgid "Exact range..."
+msgstr "Presný rozsah..."
+
+msgid "First sample"
+msgstr "Prvá vzorka"
+
+msgid "Fit"
+msgstr "Prispôsobiť"
+
+msgid "Invalid range."
+msgstr "Neplatný rozsah."
+
+msgid "Loop"
+msgstr "Slučka"
+
+msgid "Marker name"
+msgstr "Názov značky"
+
+msgid "Monitor volume only"
+msgstr "Len hlasitosť odposluchu"
+
+msgid "Next block"
+msgstr "Nasledujúci blok"
+
+msgid "Previous block"
+msgstr "Predchádzajúci blok"
+
+msgid "Remove"
+msgstr "Odstrániť"
+
+msgid "Repeat"
+msgstr "Opakovať"
+
+msgid "Resume"
+msgstr "Pokračovať"
+
+#, c-format
+msgid "Selected: %s - %s (%u samples)"
+msgstr "Výber: %s - %s (počet vzoriek: %u)"
+
+msgid "Set in"
+msgstr "Nastaviť začiatok"
+
+msgid "Set out"
+msgstr "Nastaviť koniec"
+
+msgid "Stop"
+msgstr "Zastaviť"
+
+#, c-format
+msgid "Total samples: %u"
+msgstr "Celkový počet vzoriek: %u"
+
+msgid "Cannot create a new recording at this path."
+msgstr "Na tejto ceste sa nedá vytvoriť nahrávka."
+
+msgid "Cannot finalize the WAV. Keep the file for recovery."
+msgstr "Súbor WAV sa nepodarilo dokončiť. Ponechajte ho na obnovu."
+
+msgid "Cannot update the recording on disk."
+msgstr "Nahrávku na disku sa nepodarilo aktualizovať."
+
+msgid "Cannot write the WAV header."
+msgstr "Hlavičku WAV sa nepodarilo zapísať."
+
+msgid "Choose a new file for the recording."
+msgstr "Vyberte nový súbor pre nahrávku."
+
+msgid "Choose file and record..."
+msgstr "Vybrať súbor a nahrávať..."
+
+msgid "Default recording device"
+msgstr "Predvolené nahrávacie zariadenie"
+
+#, c-format
+msgid "Device: %u Hz, %u channel(s)"
+msgstr "Zariadenie: %u Hz, počet kanálov: %u"
+
+#, c-format
+msgid "Disk space available: %.1f MiB"
+msgstr "Voľné miesto na disku: %.1f MiB"
+
+msgid "Finalizing recording..."
+msgstr "Dokončuje sa nahrávka..."
+
+msgid "Incomplete audio frame."
+msgstr "Neúplný zvukový rámec."
+
+msgid "Invalid output path or PCM format."
+msgstr "Neplatná výstupná cesta alebo formát PCM."
+
+msgid "Left"
+msgstr "Ľavý"
+
+msgid "Mono"
+msgstr "Mono"
+
+msgid "No samples were recorded."
+msgstr "Nenahrali sa žiadne vzorky."
+
+#, c-format
+msgid "PCM16, up to %.1f min per file (2000 MiB)"
+msgstr "PCM16, najviac %.1f min na súbor (2000 MiB)"
+
+#, c-format
+msgid "PCM16: %u Hz, %u channel(s), %.2f s"
+msgstr "PCM16: %u Hz, počet kanálov: %u, %.2f s"
+
+msgid "Recording input disconnected."
+msgstr "Vstup nahrávania bol odpojený."
+
+msgid "Recording input stopped supplying samples."
+msgstr "Vstup nahrávania prestal dodávať vzorky."
+
+msgid "Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."
+msgstr "Nahrávanie sa začne po výbere nového súboru WAV. Odposluch je vypnutý. Po dosiahnutí limitu veľkosti sa nahrávanie zastaví."
+
+msgid "Recording write failed. Check free disk space."
+msgstr "Zápis nahrávky zlyhal. Skontrolujte voľné miesto na disku."
+
+msgid "Refresh devices"
+msgstr "Obnoviť zariadenia"
+
+msgid "Right"
+msgstr "Pravý"
+
+msgid "Sample rate"
+msgstr "Vzorkovacia frekvencia"
+
+#, c-format
+msgid "Samples at limits: %u"
+msgstr "Vzorky na hraniciach rozsahu: %u"
+
+msgid "Stereo"
+msgstr "Stereo"
+
+msgid "Stop and open WAV"
+msgstr "Zastaviť a otvoriť WAV"
+
+#, c-format
+msgid "Time to size limit: %.1f min"
+msgstr "Čas do dosiahnutia limitu: %.1f min"
+
+msgid "8-bit samples are stored as 16-bit integers."
+msgstr "8-bitové vzorky sa ukladajú ako 16-bitové celé čísla."
+
+msgid "Accept conversion and listed losses"
+msgstr "Súhlasím s prevodom a uvedenými stratami"
+
+msgid "All program headers and bodies match. This does not test a real recorder or ROM."
+msgstr "Všetky hlavičky aj telá programov sa zhodujú. Test neoveruje skutočný magnetofón ani ROM."
+
+msgid "Audio / mono"
+msgstr "Zvuk / mono"
+
+msgid "Audio format"
+msgstr "Formát zvuku"
+
+#, c-format
+msgid "Audio verification incomplete: %s"
+msgstr "Neúplné overenie zvuku: %s"
+
+msgid "Building diagnostics"
+msgstr "Príprava diagnostiky"
+
+msgid "Channel"
+msgstr "Kanál"
+
+msgid "Choose a branch"
+msgstr "Vybrať vetvu"
+
+msgid "Converted to 46h"
+msgstr "Prevedené na 46h"
+
+#, c-format
+msgid "Decoded programs matching byte for byte: %u"
+msgstr "Dekódované programy zhodné bajt po bajte: %u"
+
+msgid "Decoding records"
+msgstr "Dekódovanie záznamov"
+
+msgid "Detecting pulses"
+msgstr "Hľadanie impulzov"
+
+#, c-format
+msgid "Duration: %.3f s"
+msgstr "Trvanie: %.3f s"
+
+msgid "Extracts programs in file order. Original pulses, pauses and routing are not stored."
+msgstr "Vyberie programy v poradí zo súboru. Pôvodné impulzy, pauzy ani trasa prehrávania sa neuložia."
+
+msgid "Filtering samples"
+msgstr "Filtrovanie vzoriek"
+
+#, c-format
+msgid "Frames [%u, %u), %zu bytes"
+msgstr "Rámce [%u, %u), %zu bajtov"
+
+#, c-format
+msgid "Index %u"
+msgstr "Index %u"
+
+#, c-format
+msgid "Index %u    %02Xh    %s"
+msgstr "Index %u    %02Xh    %s"
+
+#, c-format
+msgid "Index %u at %08Xh"
+msgstr "Index %u na pozícii %08Xh"
+
+#, c-format
+msgid "Invalid Select at index %u"
+msgstr "Neplatný blok Select na indexe %u"
+
+msgid "Invert polarity"
+msgstr "Obrátiť polaritu"
+
+msgid "Isolated block. The preceding signal level and machine context are not applied."
+msgstr "Samostatný blok. Predchádzajúca úroveň signálu a nastavenie počítača sa nepoužijú."
+
+msgid "Keeps all channels and the sample rate. Selections and conversions omit auxiliary chunks."
+msgstr "Zachová všetky kanály aj vzorkovaciu frekvenciu. Výber a prevod vynechajú pomocné bloky."
+
+msgid "Kept"
+msgstr "Ponechané"
+
+msgid "MZ extensions cannot be saved as standard TZX."
+msgstr "Rozšírenia MZ sa nedajú uložiť ako štandardné TZX."
+
+#, c-format
+msgid "Omitted entries: %zu"
+msgstr "Vynechané položky: %zu"
+
+msgid "Only standard ZX blocks are copied. Pauses and control flow are lost."
+msgstr "Kopírujú sa iba štandardné bloky ZX. Pauzy a riadenie priebehu sa stratia."
+
+msgid "Open as new TMZ"
+msgstr "Otvoriť ako nové TMZ"
+
+#, c-format
+msgid "Output: %zu bytes"
+msgstr "Výstup: %zu bajtov"
+
+msgid "Pause (ms)"
+msgstr "Pauza (ms)"
+
+msgid "Prepare full recording"
+msgstr "Pripraviť celú nahrávku"
+
+msgid "Prepare selection"
+msgstr "Pripraviť výber"
+
+msgid "Prepare signal"
+msgstr "Pripraviť signál"
+
+msgid "Preview export"
+msgstr "Náhľad exportu"
+
+#, c-format
+msgid "Processing source index %u"
+msgstr "Spracovanie zdrojového indexu %u"
+
+msgid "Release audio"
+msgstr "Uvoľniť zvuk"
+
+#, c-format
+msgid "Rendered: %.2f s"
+msgstr "Vytvorené: %.2f s"
+
+msgid "Renders a single linear waveform. Timing is quantized to the selected rate."
+msgstr "Vytvorí jeden súvislý priebeh. Časovanie sa zaokrúhli podľa zvolenej vzorkovacej frekvencie."
+
+msgid "Save as new file..."
+msgstr "Uložiť ako nový súbor..."
+
+msgid "Save as..."
+msgstr "Uložiť ako..."
+
+msgid "Select at index"
+msgstr "Select na indexe"
+
+msgid "Selected entry only"
+msgstr "Iba vybraná položka"
+
+msgid "Target"
+msgstr "Cieľ"
+
+msgid "Upgrade details"
+msgstr "Podrobnosti prevodu"
+
+msgid "Upgrade legacy blocks to 46h"
+msgstr "Previesť staršie bloky na 46h"
+
+#, c-format
+msgid "Upgraded: %zu   Kept legacy: %zu"
+msgstr "Prevedené: %zu   Ponechané v starom formáte: %zu"
+
+msgid "Uses the MZ-800 SANE defaults and 1:1 fallback speed. Other blocks stay in place."
+msgstr "Použije predvolené hodnoty MZ-800 SANE a náhradnú rýchlosť 1:1. Ostatné bloky zostanú na mieste."
+
+msgid "Verify by decoding the exported audio"
+msgstr "Overiť dekódovaním exportovaného zvuku"
+
+msgid "Waiting"
+msgstr "Čaká sa"
+
+msgid "Drag to resize the inspector. Double-click to restore automatic width."
+msgstr "Potiahnutím zmeníte šírku inšpektora. Dvojklik obnoví automatickú šírku."
+
+msgid "Reset inspector widths on this display"
+msgstr "Obnoviť šírky inšpektora na tomto displeji"
+
+msgid "Tape images and recordings for Sharp MZ computers"
+msgstr "Obrazy pások a nahrávky pre počítače Sharp MZ"
+
+msgid "Open Tape..."
+msgstr "Otvoriť pásku..."
+
+msgid "DROP FILES HERE"
+msgstr "SEM PRESUŇTE SÚBORY"
+
+msgid "Recent files"
+msgstr "Nedávne súbory"
+
+msgid "Remove from history"
+msgstr "Odstrániť z histórie"
+
+msgid "BASIC data from file..."
+msgstr "Dáta BASIC zo súboru..."
+
+msgid "BASIC data from file"
+msgstr "Dáta BASIC zo súboru"
+
+msgid "Binary data"
+msgstr "Binárne dáta"
+
+msgid "Name (ASCII)"
+msgstr "Názov (ASCII)"
+
+msgid "Create TMZ"
+msgstr "Vytvoriť TMZ"
+
+msgid "File type"
+msgstr "Typ súboru"
+
+msgid "Machine tag"
+msgstr "Označenie stroja"
+
+msgid "Generic"
+msgstr "Všeobecné"
+
+msgid "Reading..."
+msgstr "Čítanie..."
+
+msgid "Padding is kept when extracting the data."
+msgstr "Pri extrakcii dát sa výplň zachová."
+
+#, c-format
+msgid "BASIC-1Z016: %zu bytes, %zu chunks, %zu padding bytes."
+msgstr "BASIC-1Z016: %zu bajtov, %zu častí, %zu bajtov výplne."
+
+msgid "Metadata only. This tag has no effect on timing."
+msgstr "Iba metadáta. Táto značka nemá vplyv na časovanie."
+
+msgid "Cannot open the data file."
+msgstr "Dátový súbor sa nedá otvoriť."
+
+msgid "BASIC data cannot exceed 65024 bytes."
+msgstr "Dáta BASIC nesmú presiahnuť 65024 bajtov."
+
+msgid "Enter 1 to 16 printable ASCII characters."
+msgstr "Zadajte 1 až 16 tlačiteľných znakov ASCII."
+
+msgid "Reset layout"
+msgstr "Obnoviť rozloženie"
+
+msgid "Index collection"
+msgstr "Vytvoriť katalóg zbierky"
+
+msgid "Indexing collection"
+msgstr "Vytváranie katalógu zbierky"
+
+#, c-format
+msgid "Collection: %zu files, %zu of %zu entries"
+msgstr "Súbory v zbierke: %zu, položky: %zu z %zu"
+
+msgid "All entries"
+msgstr "Všetky položky"
+
+msgid "Same MZF"
+msgstr "Zhodný MZF"
+
+msgid "Same body"
+msgstr "Zhodné telo"
+
+msgid "Errors"
+msgstr "Chyby"
+
+msgid "File, name, format or SHA-256"
+msgstr "Súbor, názov, formát alebo SHA-256"
+
+msgid "Collection saved."
+msgstr "Katalóg zbierky uložený."
+
+msgid "Counts include all matching SHA-256 entries, even hidden rows. Click a file to open it."
+msgstr "Počty zahŕňajú všetky zhodné odtlačky SHA-256 vrátane skrytých riadkov. Kliknutím na súbor ho otvoríš."
+
+msgid "Back"
+msgstr "Späť"
+
+msgid "Save filtered CSV..."
+msgstr "Uložiť výber do CSV..."
+
+msgid "Read error"
+msgstr "Chyba čítania"
+
+msgid "The tape differs from the collection. Rebuild the index before selecting an entry."
+msgstr "Páska sa líši od katalógu. Pred výberom položky aktualizuj katalóg."
+
+msgid "Add files..."
+msgstr "Pridať súbory..."
+
+msgid "Load plan..."
+msgstr "Načítať plán..."
+
+msgid "Output folder..."
+msgstr "Výstupný priečinok..."
+
+msgid "Prepare preview"
+msgstr "Pripraviť náhľad"
+
+msgid "Save plan..."
+msgstr "Uložiť plán..."
+
+msgid "Select an existing folder."
+msgstr "Vyber existujúci priečinok."
+
+#, c-format
+msgid "Source files: %zu"
+msgstr "Zdrojové súbory: %zu"
+
+msgid "Cassette labels"
+msgstr "Štítky kazety"
+
+msgid "Cassette labels..."
+msgstr "Štítky kazety..."
+
+msgid "Cassette title"
+msgstr "Názov kazety"
+
+msgid "Single side"
+msgstr "Jedna strana"
+
+msgid "Mark this side as B"
+msgstr "Označiť túto stranu ako B"
+
+msgid "Include the list of physical entries"
+msgstr "Pripojiť zoznam fyzických záznamov"
+
+msgid "Width (mm)"
+msgstr "Šírka (mm)"
+
+msgid "Height (mm)"
+msgstr "Výška (mm)"
+
+msgid "Save printable HTML..."
+msgstr "Uložiť HTML na tlač..."
+
+msgid "Width 40-100 mm, height 8-30 mm. Use 100% print scale. Long titles may be shortened on the labels."
+msgstr "Šírka 40-100 mm, výška 8-30 mm. Pri tlači nastav mierku 100%. Dlhé názvy sa môžu skrátiť."
+
+msgid "Enter a cassette title and check the label size."
+msgstr "Zadaj názov kazety a skontroluj rozmery štítka."
+
+msgid "Print up to 10000 entries or choose labels only."
+msgstr "Vytlač najviac 10000 záznamov alebo iba štítky."
+
+msgid "Select a non-empty tape image for each side."
+msgstr "Pre každú stranu vyber neprázdny obraz pásky."
+
+msgid "BASIC listing (1Z-016)"
+msgstr "Výpis BASICu (1Z-016)"
+
+msgid "Z80 disassembly"
+msgstr "Disassemblovanie Z80"
+
+msgid "Select a complete type 05h program with valid line lengths and a final zero word."
+msgstr "Vyberte úplný program typu 05h s platnými dĺžkami riadkov a koncovým nulovým slovom."
+
+msgid "Assumes 1Z-016. Click a line to inspect its bytes. Unknown bytes appear as {XX}."
+msgstr "Výklad podľa 1Z-016. Kliknutím na riadok zobrazíte jeho bajty. Neznáme bajty sú zapísané ako {XX}."
+
+#, c-format
+msgid "Escaped bytes: %u"
+msgstr "Bajty zapísané číselne: %u"
+
+msgid "Save listing..."
+msgstr "Uložiť výpis..."
+
+msgid "Select a complete MZF program, a ZX data block with a valid XOR or a binary file up to 64 KiB."
+msgstr "Vyberte úplný program MZF, dátový blok ZX s platným XOR alebo binárny súbor do 64 KiB."
+
+msgid "Base (hex)"
+msgstr "Základ (hex)"
+
+msgid "Offset (hex)"
+msgstr "Posun (hex)"
+
+msgid "The offset must be inside the body and the last address must fit in 16 bits."
+msgstr "Posun musí byť v tele a posledná adresa sa musí zmestiť do 16 bitov."
+
+msgid "Linear view. Data may look like code. Click a line to inspect its bytes."
+msgstr "Lineárny výpis. Dáta môžu vyzerať ako kód. Kliknutím na riadok zobrazíte jeho bajty."
+
+msgid "Incomplete instruction at the end of the body."
+msgstr "Neúplná inštrukcia na konci tela."
+
+msgid "Undocumented instruction or ignored prefix."
+msgstr "Nedokumentovaná inštrukcia alebo ignorovaná predpona."
+
+#, c-format
+msgid "Files selected: %zu"
+msgstr "Vybrané súbory: %zu"
+
+msgid "Pulse histogram and leaders"
+msgstr "Histogram impulzov a zavádzacie tóny"
+
+#, c-format
+msgid "%.2f to %.2f us: %.0f pulses"
+msgstr "%.2f až %.2f µs: %.0f impulzov"
+
+#, c-format
+msgid "%.2f to %.2f us, bin %.1f us, outside %u"
+msgstr "%.2f až %.2f µs, trieda %.1f µs, mimo %u"
+
+#, c-format
+msgid "Peak %.2f us"
+msgstr "Vrchol %.2f µs"
+
+#, c-format
+msgid "Estimated threshold %.2f us"
+msgstr "Odhadovaný prah %.2f µs"
+
+msgid "These decisions describe the main scan. Additional passes may recover more programs."
+msgstr "Tieto výsledky opisujú hlavný priechod. Ďalšie priechody môžu obnoviť viac programov."
+
+msgid "Start (s)"
+msgstr "Začiatok (s)"
+
+msgid "Pulses"
+msgstr "Impulzy"
+
+msgid "Mean (us)"
+msgstr "Priemer (µs)"
+
+msgid "Std. dev. (us)"
+msgstr "Smer. odch. (µs)"
+
+msgid "Main scan"
+msgstr "Hlavný priechod"
+
+msgid "Record found"
+msgstr "Nájdený záznam"
+
+msgid "Already processed"
+msgstr "Už spracované"
+
+msgid "Inside CPM-TAPE"
+msgstr "Vnútri CPM-TAPE"
+
+msgid "Rejected"
+msgstr "Odmietnuté"
+
+#, c-format
+msgid "Records added: %u"
+msgstr "Pridané záznamy: %u"
+
+msgid "Read"
+msgstr "Prečítané"
+
+msgid "Copy 2"
+msgstr "Kópia 2"
+
+msgid "Zero fill"
+msgstr "Doplnené nuly"
+
+msgid "Bad checksum"
+msgstr "Chybný kontrolný súčet"
+
+#, c-format
+msgid "Outside export: %u frames (%.4f s). Gaps can include silence."
+msgstr "Mimo exportu: %u rámcov (%.4f s). Medzery môžu obsahovať ticho."
+
+msgid "Gaps and overlaps"
+msgstr "Medzery a prekrytia"
+
+msgid "Overlap"
+msgstr "Prekrytie"
+
+msgid "Header recovered from copy 2."
+msgstr "Hlavička obnovená z kópie 2."
+
+msgid "Header size estimated from the body."
+msgstr "Veľkosť v hlavičke odhadnutá podľa tela."
+
+#, c-format
+msgid "Copies differ at %u bytes despite valid checksums."
+msgstr "Kópie sa líšia v %u bajtoch napriek platným kontrolným súčtom."
+
+#, c-format
+msgid "Body: %u B, copy 2: %u B, zero fill: %u B"
+msgstr "Telo: %u B, kópia 2: %u B, doplnené nuly: %u B"
+
+msgid "Body byte sources"
+msgstr "Pôvod bajtov tela"
+
+msgid "Export byte map..."
+msgstr "Exportovať mapu bajtov..."
+
+#, c-format
+msgid "Monitor peak %.3f    DC %+.4f    At limits %u"
+msgstr "Špička odposluchu %.3f    DC %+.4f    Na hranici %u"
+
+msgid "Detection and recovery settings"
+msgstr "Detekcia a obnova"
+
+msgid "Remove DC"
+msgstr "Odstrániť DC"
+
+msgid "High pass"
+msgstr "Horný priepust"
+
+msgid "Normalize"
+msgstr "Normalizovať"
+
+msgid "Schmitt trigger"
+msgstr "Schmittov obvod"
+
+msgid "Threshold"
+msgstr "Prah"
+
+msgid "Pulse tolerance"
+msgstr "Tolerancia impulzov"
+
+msgid "Measured timing"
+msgstr "Namerané časovanie"
+
+msgid "Keep unknown intervals"
+msgstr "Zachovať neznáme úseky"
+
+msgid "Recover header"
+msgstr "Obnoviť hlavičku"
+
+msgid "Recover body"
+msgstr "Obnoviť telo"
+
+msgid "Recover BSD"
+msgstr "Obnoviť BSD"
+
+msgid "Recovery can produce incomplete or incorrect data. Verify checksums before use."
+msgstr "Obnova môže vytvoriť neúplné alebo nesprávne dáta. Pred použitím skontrolujte kontrolné súčty."
+
+#, c-format
+msgid "Saved scan passes: %zu"
+msgstr "Uložené priechody: %zu"
+
+msgid "Repeat saved analysis"
+msgstr "Zopakovať uloženú analýzu"
+
+msgid "Analyze all"
+msgstr "Analyzovať všetko"
+
+msgid "Analyze selection"
+msgstr "Analyzovať výber"
+
+msgid "Drag across the signal to limit analysis to part of the recording."
+msgstr "Ťahaním po signáli obmedzíte analýzu na časť nahrávky."
+
+msgid "Retry with Schmitt trigger (0.25)"
+msgstr "Skúsiť s hysteréziou (0,25)"
+
+msgid "Uses the previous frame range and the current channel, polarity and filter settings."
+msgstr "Použije predošlý rozsah rámcov a aktuálny kanál, polaritu a nastavenia filtrov."
+
+msgid "Reanalyze and keep surrounding records"
+msgstr "Zopakovať analýzu a zachovať okolité záznamy"
+
+msgid "This replaces whole records inside the selection. Analyze selection starts a separate result list."
+msgstr "Nahradí celé záznamy vo výbere. Analýza výberu otvorí samostatný zoznam výsledkov."
+
+#, c-format
+msgid "Combined coverage [%u, %u), retries: %u"
+msgstr "Celkové pokrytie [%u, %u), opakovania: %u"
+
+msgid "Pulse diagnostics describe the last selection. Save the combined TMZ separately from the session."
+msgstr "Diagnostika impulzov opisuje posledný výber. Kombinované TMZ uložte samostatne od relácie."
+
+#, c-format
+msgid "Last scan: channel %u, frames [%u, %u), %u pulses, %u leaders"
+msgstr "Posledný priechod: kanál %u, rámce [%u, %u), impulzy: %u, tóny: %u"
+
+#, c-format
+msgid "Schmitt threshold: %.2f"
+msgstr "Prah hysterézie: %.2f"
+
+msgid "No records detected. Check the channel, polarity and detection settings."
+msgstr "Nenašli sa žiadne záznamy. Skontrolujte kanál, polaritu a nastavenia detekcie."
+
+msgid "Unavailable"
+msgstr "Nedostupné"
+
+msgid "Check data"
+msgstr "Skontrolovať dáta"
+
+msgid "Decoded"
+msgstr "Dekódované"
+
+#, c-format
+msgid "Scan pass %u, source channel %u"
+msgstr "Priechod %u, zdrojový kanál %u"
+
+#, c-format
+msgid "Frames [%u, %u)    Short / long: %.2f / %.2f us"
+msgstr "Rámce [%u, %u)    Krátky / dlhý: %.2f / %.2f µs"
+
+#, c-format
+msgid "Read %u of %u bytes"
+msgstr "Prečítané %u z %u bajtov"
+
+msgid "Export labels..."
+msgstr "Exportovať popisky..."
+
+msgid "TMZ contains the listed records. Gaps, waveform and timing may change. Check damaged records and second copies."
+msgstr "TMZ obsahuje uvedené záznamy. Medzery, priebeh signálu a časovanie sa môžu zmeniť. Skontrolujte poškodené záznamy a druhé kópie."
+
+msgid "I have reviewed the results"
+msgstr "Skontroloval som výsledky"
+
+msgid "Open as TMZ"
+msgstr "Otvoriť ako TMZ"
+
+msgid "Save TMZ as..."
+msgstr "Uložiť TMZ ako..."
+
+msgid "Open selected record"
+msgstr "Otvoriť vybraný záznam"
+
+#, c-format
+msgid "%u Hz, %u channels, %u frames"
+msgstr "%u Hz, počet kanálov %u, počet rámcov %u"
+
+msgid "Audio"
+msgstr "Zvuk"
+
+msgid "Cannot read the session."
+msgstr "Reláciu nemožno prečítať."
+
+msgid "Checking the recording..."
+msgstr "Overujem nahrávku..."
+
+msgid "Choose recording..."
+msgstr "Vybrať nahrávku..."
+
+msgid "Choose the original audio. The session will open only if its checksum matches."
+msgstr "Vyberte pôvodnú nahrávku. Relácia sa otvorí iba pri zhode kontrolného súčtu."
+
+msgid "Invalid session size."
+msgstr "Neplatná veľkosť relácie."
+
+msgid "Locate session recording"
+msgstr "Nájsť nahrávku relácie"
+
+msgid "Select the saved WAV excerpt used by this session."
+msgstr "Vyberte uložený výrez WAV použitý v tejto relácii."
+
+msgid "This recording does not match the session. Choose another file."
+msgstr "Nahrávka nezodpovedá relácii. Vyberte iný súbor."
+
+msgid "Add to batch"
+msgstr "Pridať do dávky"
+
+msgid "Down"
+msgstr "Nadol"
+
+msgid "Join complete MZF, M12 or MZT files without changing program bytes or speeds."
+msgstr "Spojiť celé súbory MZF, M12 alebo MZT bez zmeny bajtov či rýchlostí programov."
+
+msgid "Open as new tape"
+msgstr "Otvoriť ako novú pásku"
+
+msgid "Open multiple files"
+msgstr "Otvoriť viac súborov"
+
+msgid "Open separately"
+msgstr "Otvoriť samostatne"
+
+msgid "Preparing a combined image..."
+msgstr "Pripravujem spoločný obraz..."
+
+msgid "Preview combined tape"
+msgstr "Náhľad spojenej pásky"
+
+#, c-format
+msgid "Tape order (%zu)"
+msgstr "Poradie na páske (%zu)"
+
+msgid "Up"
+msgstr "Nahor"
+
+msgid "Use ROM-800-NOMINAL for single MZF, UNICMT for MZT and a 1000 ms pause for ZX TAP. Keep existing TMZ and TZX blocks."
+msgstr "Použiť ROM-800-NOMINAL pre jednotlivé MZF, UNICMT pre MZT a pauzu 1000 ms pre ZX TAP. Zachovať existujúce bloky TMZ a TZX."
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "Baud"
+msgstr "Baudy"
+
+msgid "Default"
+msgstr "Predvolené"
+
+msgid "Default (1:1)"
+msgstr "Predvolené (1:1)"
+
+#, c-format
+msgid "Evidence: %s"
+msgstr "Podklad: %s"
+
+msgid "Include preloader"
+msgstr "Zahrnúť predzavádzač"
+
+msgid "Leader pulses"
+msgstr "Zavádzacie impulzy"
+
+msgid "Long H/L (us)"
+msgstr "Dlhý H/L (us)"
+
+msgid "MZF profile"
+msgstr "Profil MZF"
+
+msgid "Omit"
+msgstr "Vynechať"
+
+msgid "Profile default"
+msgstr "Predvoľba profilu"
+
+msgid "ROM (22000 / 11000)"
+msgstr "ROM (22000 / 11000)"
+
+msgid "ROM-800-NOMINAL for single programs, UNICMT for multi-record tapes."
+msgstr "ROM-800-NOMINAL pre jednotlivé programy, UNICMT pre pásky s viacerými záznamami."
+
+msgid "Short (11000 / 5500)"
+msgstr "Krátky (11000 / 5500)"
+
+msgid "Short H/L (us)"
+msgstr "Krátky H/L (us)"
+
+msgid "Speed"
+msgstr "Rýchlosť"
+
+msgid "TurboCopy ratio"
+msgstr "Pomer TurboCopy"
+
+msgid "Action"
+msgstr "Akcia"
+
+msgid "Apply target"
+msgstr "Použiť cieľ"
+
+msgid "Call"
+msgstr "Volanie"
+
+#, c-format
+msgid "Change target from index %u. Current target: %d. This changes the recording."
+msgstr "Zmeniť cieľ z indexu %u. Aktuálny cieľ: %d. Zmení sa tým nahrávka."
+
+msgid "From"
+msgstr "Od"
+
+msgid "Incoming / outgoing only"
+msgstr "Iba prichádzajúce / odchádzajúce"
+
+msgid "Index"
+msgstr "Index"
+
+msgid "Issue"
+msgstr "Problém"
+
+msgid "Jump"
+msgstr "Skok"
+
+msgid "Length (s)"
+msgstr "Dĺžka (s)"
+
+#, c-format
+msgid "Links: %zu   Warnings: %u   Selected: %u"
+msgstr "Odkazy: %zu   Varovania: %u   Výber: %u"
+
+msgid "New index"
+msgstr "Nový index"
+
+msgid "No matching control links."
+msgstr "Žiadne zodpovedajúce riadiace odkazy."
+
+msgid "Return"
+msgstr "Návrat"
+
+msgid "Select"
+msgstr "Výber"
+
+msgid "Select an occurrence to seek to its exact position. Stops are single points."
+msgstr "Vyberte výskyt na presun na presnú pozíciu. Zastavenia sú jednotlivé body."
+
+msgid "Set..."
+msgstr "Nastaviť..."
+
+msgid "Show prepared signal occurrences"
+msgstr "Zobraziť výskyty v pripravenom signáli"
+
+msgid "Static links by physical index. Normal steps to the next block are hidden. Signal shows actual playback."
+msgstr "Statické odkazy podľa fyzického indexu. Bežné prechody na ďalší blok sú skryté. Signál zobrazuje skutočný priebeh prehrávania."
+
+msgid "To"
+msgstr "Do"
+
+msgid "Warnings only"
+msgstr "Iba varovania"
+
+msgid "About TapeMZ!"
+msgstr "O programe TapeMZ!"
+
+msgid "Additional audio codecs enabled through libsndfile."
+msgstr "Ďalšie zvukové kodeky sú zapnuté cez libsndfile."
+
+msgid "Additional audio codecs unavailable in this build."
+msgstr "V tomto zostavení nie sú dostupné ďalšie zvukové kodeky."
+
+msgid "Close help"
+msgstr "Zavrieť pomocníka"
+
+msgid "Copy diagnostics"
+msgstr "Kopírovať diagnostiku"
+
+msgid "Diagnostics copied."
+msgstr "Diagnostika skopírovaná."
+
+msgid "Libraries"
+msgstr "Knižnice"
+
+msgid "Project website"
+msgstr "Web projektu"
+
+msgid "Space"
+msgstr "Medzerník"
+
+msgid "TapeMZ! help"
+msgstr "Pomocník TapeMZ!"
+
+msgid "Third-party licenses"
+msgstr "Licencie tretích strán"
+
+#, c-format
+msgid "%u B at %08Xh   %s"
+msgstr "%u B na %08Xh   %s"
+
+#, c-format
+msgid "%u entries"
+msgstr "Položky: %u"
+
+#, c-format
+msgid "%u issues"
+msgstr "Problémy: %u"
+
+#, c-format
+msgid "%zu / %u entries"
+msgstr "Položky: %zu / %u"
+
+#, c-format
+msgid "%zu selected"
+msgstr "Vybrané: %zu"
+
+msgid "Actual"
+msgstr "Skutočné"
+
+msgid "Analyze and recover..."
+msgstr "Analyzovať a obnoviť..."
+
+msgid "Append from system clipboard"
+msgstr "Pripojiť zo systémovej schránky"
+
+msgid "Audacity labels"
+msgstr "Značky Audacity"
+
+msgid "Audio recording"
+msgstr "Zvuková nahrávka"
+
+msgid "Available bytes"
+msgstr "Dostupné bajty"
+
+msgid "BASIC"
+msgstr "BASIC"
+
+msgid "BASIC DATA"
+msgstr "DÁTA BASIC"
+
+#, c-format
+msgid "BLOCK %u"
+msgstr "BLOK %u"
+
+msgid "BYTES"
+msgstr "BAJTY"
+
+msgid "Binary"
+msgstr "Binárne"
+
+msgid "Bit depth"
+msgstr "Bitová hĺbka"
+
+msgid "Byte"
+msgstr "Bajt"
+
+msgid "CURSOR"
+msgstr "KURZOR"
+
+msgid "Cancel import"
+msgstr "Zrušiť import"
+
+msgid "Cancel opening"
+msgstr "Zrušiť otvorenie"
+
+msgid "Cancel save"
+msgstr "Zrušiť uloženie"
+
+msgid "Cannot index the decoded audio."
+msgstr "Dekódovaný zvuk nemožno indexovať."
+
+msgid "Cannot read the chunks."
+msgstr "Časti nemožno prečítať."
+
+msgid "Cannot save desktop settings."
+msgstr "Nastavenia nemožno uložiť."
+
+msgid "Channels"
+msgstr "Kanály"
+
+msgid "Character array"
+msgstr "Pole znakov"
+
+#, c-format
+msgid "Chunk ID: %04Xh"
+msgstr "ID časti: %04Xh"
+
+#, c-format
+msgid "Chunks: %u"
+msgstr "Časti: %u"
+
+msgid "Code"
+msgstr "Kód"
+
+msgid "Comparison"
+msgstr "Porovnanie"
+
+msgid "Copied to the tape clipboard."
+msgstr "Skopírované do schránky pásky."
+
+msgid "Copy hex"
+msgstr "Kopírovať hex"
+
+msgid "Copy selection"
+msgstr "Kopírovať výber"
+
+msgid "Copy to system clipboard"
+msgstr "Kopírovať do systémovej schránky"
+
+msgid "Could not read the entire file."
+msgstr "Nepodarilo sa prečítať celý súbor."
+
+msgid "Current"
+msgstr "Aktuálne"
+
+#, c-format
+msgid "Data: %zu bytes"
+msgstr "Dáta: %zu bajtov"
+
+msgid "Declared"
+msgstr "Deklarované"
+
+#, c-format
+msgid "Decoded frames: %u"
+msgstr "Dekódované rámce: %u"
+
+#, c-format
+msgid "ENTRY %u"
+msgstr "POLOŽKA %u"
+
+msgid "EXEC"
+msgstr "EXEC"
+
+msgid "End (s)"
+msgstr "Koniec (s)"
+
+msgid "End frame"
+msgstr "Koncový rámec"
+
+msgid "Enter a valid pattern."
+msgstr "Zadajte platný vzor."
+
+msgid "Entries"
+msgstr "Položky"
+
+#, c-format
+msgid "Entry %u / %u"
+msgstr "Položka %u / %u"
+
+msgid "Entry ID"
+msgstr "ID položky"
+
+msgid "Excerpt"
+msgstr "Výrez"
+
+msgid "Expected bytes"
+msgstr "Očakávané bajty"
+
+#, c-format
+msgid "Expected: %u bytes"
+msgstr "Očakávané: %u bajtov"
+
+msgid "Export markers..."
+msgstr "Exportovať značky..."
+
+msgid "Extract DAT"
+msgstr "Vybrať DAT"
+
+msgid "Extract chunk"
+msgstr "Vybrať časť"
+
+msgid "Extract payload"
+msgstr "Vybrať dáta"
+
+msgid "FILE POSITION"
+msgstr "POZÍCIA V SÚBORE"
+
+msgid "Find duplicates in this tape"
+msgstr "Nájsť duplicity na tejto páske"
+
+msgid "Find text"
+msgstr "Nájsť text"
+
+msgid "First frame"
+msgstr "Prvý rámec"
+
+msgid "First minute"
+msgstr "Prvá minúta"
+
+#, c-format
+msgid "Flag: %02Xh"
+msgstr "Príznak: %02Xh"
+
+msgid "Frames"
+msgstr "Rámce"
+
+msgid "Go to offset"
+msgstr "Prejsť na posun"
+
+msgid "Hex bytes"
+msgstr "Hex bajty"
+
+msgid "Identical document bytes"
+msgstr "Zhodné bajty dokumentov"
+
+msgid "Import markers..."
+msgstr "Importovať značky..."
+
+msgid "Insert from system clipboard"
+msgstr "Vložiť zo systémovej schránky"
+
+msgid "Inspect issue"
+msgstr "Preskúmať problém"
+
+msgid "Issues"
+msgstr "Problémy"
+
+msgid "Last minute"
+msgstr "Posledná minúta"
+
+msgid "Length"
+msgstr "Dĺžka"
+
+msgid "Locate on both signals"
+msgstr "Nájsť v oboch signáloch"
+
+msgid "Long"
+msgstr "Dlhý"
+
+msgid "MZF HEADER"
+msgstr "HLAVIČKA MZF"
+
+msgid "MZF program"
+msgstr "Program MZF"
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "NAME"
+msgstr "NÁZOV"
+
+msgid "Next entry"
+msgstr "Ďalšia položka"
+
+msgid "No blocks"
+msgstr "Žiadne bloky"
+
+msgid "No issues"
+msgstr "Bez problémov"
+
+msgid "No issues found."
+msgstr "Nenašli sa žiadne problémy."
+
+msgid "No match in this range."
+msgstr "V tomto rozsahu nie je zhoda."
+
+msgid "No matching entries."
+msgstr "Žiadne zodpovedajúce položky."
+
+msgid "Number array"
+msgstr "Pole čísel"
+
+msgid "Offset outside this range."
+msgstr "Posun mimo rozsahu."
+
+msgid "Open as new WAV"
+msgstr "Otvoriť ako nový WAV"
+
+msgid "Open full WAV"
+msgstr "Otvoriť celý WAV"
+
+msgid "Open recording range"
+msgstr "Otvoriť rozsah nahrávky"
+
+msgid "Open selection as WAV"
+msgstr "Otvoriť výber ako WAV"
+
+msgid "Open session..."
+msgstr "Otvoriť reláciu..."
+
+msgid "Original container"
+msgstr "Pôvodný kontajner"
+
+#, c-format
+msgid "Parameters: %04Xh %04Xh"
+msgstr "Parametre: %04Xh %04Xh"
+
+#, c-format
+msgid "Parts    %u"
+msgstr "Časti    %u"
+
+msgid "Paste after this row"
+msgstr "Vložiť za tento riadok"
+
+msgid "Paste at end"
+msgstr "Vložiť na koniec"
+
+#, c-format
+msgid "Payload: %u bytes"
+msgstr "Dáta: %u bajtov"
+
+msgid "Previous entry"
+msgstr "Predchádzajúca položka"
+
+msgid "Raw bytes"
+msgstr "Surové bajty"
+
+msgid "Reading and indexing"
+msgstr "Čítanie a indexovanie"
+
+msgid "Recording settings"
+msgstr "Nastavenia nahrávania"
+
+msgid "Result"
+msgstr "Výsledok"
+
+msgid "Retry import"
+msgstr "Zopakovať import"
+
+msgid "Review XOR"
+msgstr "Skontrolovať XOR"
+
+msgid "Review size..."
+msgstr "Skontrolovať veľkosť..."
+
+msgid "SOURCE"
+msgstr "ZDROJ"
+
+msgid "START"
+msgstr "ŠTART"
+
+msgid "STATUS"
+msgstr "STAV"
+
+msgid "Save WAV first..."
+msgstr "Najprv uložiť WAV..."
+
+#, c-format
+msgid "Save changes to %s?"
+msgstr "Uložiť zmeny v %s?"
+
+msgid "Save export report (JSON)..."
+msgstr "Uložiť správu o exporte (JSON)..."
+
+#, c-format
+msgid "Save markers for %s in a session?"
+msgstr "Uložiť značky pre %s do relácie?"
+
+msgid "Save recovered WAV..."
+msgstr "Uložiť obnovený WAV..."
+
+msgid "Save report..."
+msgstr "Uložiť správu..."
+
+msgid "Save selection..."
+msgstr "Uložiť výber..."
+
+msgid "Save session..."
+msgstr "Uložiť reláciu..."
+
+msgid "Select all visible"
+msgstr "Vybrať všetky viditeľné"
+
+msgid "Session and markers"
+msgstr "Relácia a značky"
+
+msgid "Short"
+msgstr "Krátky"
+
+msgid "Show report"
+msgstr "Zobraziť správu"
+
+#, c-format
+msgid "Snapshot: %s, %u bytes"
+msgstr "Snímka: %s, %u bajtov"
+
+msgid "Source file"
+msgstr "Zdrojový súbor"
+
+msgid "Source frames"
+msgstr "Zdrojové rámce"
+
+msgid "Source size"
+msgstr "Veľkosť zdroja"
+
+msgid "TAPE STRUCTURE"
+msgstr "ŠTRUKTÚRA PÁSKY"
+
+msgid "TYPE"
+msgstr "TYP"
+
+msgid "Tape exceeds 128 MiB."
+msgstr "Páska presahuje 128 MiB."
+
+msgid "Tape images"
+msgstr "Obrazy pások"
+
+msgid "Toggle inspector"
+msgstr "Prepnúť inšpektor"
+
+msgid "UNICMT / µs"
+msgstr "UNICMT / µs"
+
+msgid "Unsaved changes"
+msgstr "Neuložené zmeny"
+
+msgid "Untitled"
+msgstr "Bez názvu"
+
+msgid "Usage: tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [file ...]"
+msgstr "Použitie: tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [súbor ...]"
+
+msgid "Use prepared sound"
+msgstr "Použiť pripravený zvuk"
+
+msgid "Version"
+msgstr "Verzia"
+
+msgid "WAV recording"
+msgstr "Nahrávka WAV"
+
+msgid "Working WAV"
+msgstr "Pracovný WAV"
+
+msgid "Writing and verifying"
+msgstr "Zápis a overenie"
+
+#, c-format
+msgid "XOR: %02Xh / %02Xh"
+msgstr "XOR: %02Xh / %02Xh"
+
+msgid "ZX TAP"
+msgstr "ZX TAP"
+
+msgid "ZX data"
+msgstr "Dáta ZX"
+
+msgid "ZX header"
+msgstr "Hlavička ZX"
+
+msgid "ZX interpretation"
+msgstr "Výklad ZX"
+
+#, c-format
+msgid "%u Hz, %u channels, %u bits. Total: %u frames (%.3f s)."
+msgstr "%u Hz, kanály: %u, bity: %u. Celkom: %u rámcov (%.3f s)."
+
+#, c-format
+msgid "%u frames, %.3f s. Times in this copy start at zero."
+msgstr "%u rámcov, %.3f s. Časy v tejto kópii začínajú od nuly."
+
+msgid "A session is already waiting for this recording."
+msgstr "Na túto nahrávku už čaká relácia."
+
+msgid "Cannot build the tape index. Check available memory and the 262144 entry limit."
+msgstr "Index pásky sa nedá vytvoriť. Skontrolujte voľnú pamäť a limit 262144 položiek."
+
+msgid "Cannot read desktop settings. This session will not overwrite them."
+msgstr "Nastavenia pracovnej plochy sa nedajú načítať. Táto relácia ich neprepíše."
+
+msgid "Cannot save this session. Check the recording and marker names."
+msgstr "Relácia sa nedá uložiť. Skontrolujte nahrávku a názvy značiek."
+
+msgid "Check chunk IDs. Gaps are not filled and all chunks are kept in tape order."
+msgstr "Skontrolujte ID častí. Medzery sa nevypĺňajú a časti zostanú v poradí na páske."
+
+#, c-format
+msgid "Choose up to %u frames (%.3f s). The end frame is excluded."
+msgstr "Vyberte najviac %u rámcov (%.3f s). Koncový rámec nie je zahrnutý."
+
+msgid "Copied to the system clipboard. Keep this instance open until you paste."
+msgstr "Skopírované do systémovej schránky. Nechajte túto inštanciu otvorenú až do vloženia."
+
+msgid "DAT excludes IDs and keeps all 256 bytes per chunk, including padding."
+msgstr "DAT vynechá ID a zachová všetkých 256 bajtov každej časti vrátane výplne."
+
+#, c-format
+msgid "Different monitor rates: %u and %u Hz"
+msgstr "Odlišné frekvencie príposluchu: %u a %u Hz"
+
+msgid "Drop at the line to move on this tape."
+msgstr "Pustením na čiare presuniete na tejto páske."
+
+msgid "Drop here to append to the end of the tape"
+msgstr "Pustením sem pridáte na koniec pásky"
+
+msgid "Drop on another tape to copy after a row or on the bottom bar to append."
+msgstr "Pustením na inej páske skopírujete za riadok, na spodnej lište pridáte na koniec."
+
+msgid "Each duplicate points to an earlier occurrence. Open another tape to compare documents."
+msgstr "Každý duplikát odkazuje na skorší výskyt. Na porovnanie dokumentov otvorte inú pásku."
+
+msgid "Finish the current file selection first."
+msgstr "Najprv dokončite výber súborov."
+
+#, c-format
+msgid "First different byte or end: %08Xh    %zu / %zu bytes"
+msgstr "Prvý odlišný bajt alebo koniec: %08Xh    %zu / %zu bajtov"
+
+msgid "Hide identical entries at the same position"
+msgstr "Skryť zhodné položky na rovnakej pozícii"
+
+#, c-format
+msgid "Identical U8 monitor signals: %u samples at %u Hz"
+msgstr "Zhodné signály príposluchu U8: %u vzoriek pri %u Hz"
+
+msgid "No matching data block directly after this header."
+msgstr "Hneď za touto hlavičkou nie je zodpovedajúci dátový blok."
+
+msgid "Not enough memory to copy the export report."
+msgstr "Nedostatok pamäte na skopírovanie správy o exporte."
+
+msgid "Only sample data and format are copied. Source metadata and cues stay in the original."
+msgstr "Kopírujú sa len vzorky a formát. Metadáta a značky zostávajú v origináli."
+
+msgid "Open a .tmzsession file and choose its recording, or pass the recording first. Use F1 for the manual or Shift+F1 for shortcuts."
+msgstr "Otvorte súbor .tmzsession a vyberte nahrávku alebo najprv zadajte nahrávku. F1: príručka, Shift+F1: skratky."
+
+#, c-format
+msgid "Possible interrupted recording: %u complete frames. Use only for PCM16 recordings without trailing metadata. Extra chunks would be treated as sound."
+msgstr "Možné prerušenie nahrávania: %u úplných rámcov. Len pre PCM16 bez koncových metadát. Ďalšie časti by sa považovali za zvuk."
+
+msgid "Prepare both signals to compare the monitor samples."
+msgstr "Na porovnanie vzoriek príposluchu pripravte oba signály."
+
+#, c-format
+msgid "Rows: %zu   (zero-based physical indices)"
+msgstr "Riadky: %zu   (fyzické indexy od nuly)"
+
+msgid "Save the current markers before opening another session."
+msgstr "Pred otvorením inej relácie uložte aktuálne značky."
+
+msgid "Select a non-empty range within the size limit."
+msgstr "Vyberte neprázdny rozsah v rámci limitu."
+
+msgid "Select a smaller range to open in the editor (128 MiB)."
+msgstr "Na otvorenie v editore vyberte menší rozsah (128 MiB)."
+
+msgid "Structural checks do not verify playback. Save changes to a new file."
+msgstr "Kontroly štruktúry neoverujú prehrávanie. Uložte zmeny do nového súboru."
+
+msgid "The WAV is a decoded working copy. Hexdump also shows the original container."
+msgstr "WAV je dekódovaná pracovná kópia. Hexadecimálny výpis ukazuje aj pôvodný kontajner."
+
+msgid "The export preview changed or closed. Prepare the export again."
+msgstr "Náhľad sa zmenil alebo zatvoril. Pripravte export znova."
+
+msgid "The file contains incomplete or invalid entries. Your current tape was kept."
+msgstr "Súbor obsahuje neúplné alebo neplatné položky. Aktuálna páska zostala zachovaná."
+
+msgid "The file is no longer a tape of the same format. Open it separately to inspect it."
+msgstr "Súbor už nemá rovnaký formát pásky. Otvorte ho samostatne na kontrolu."
+
+msgid "The file size changed while reading."
+msgstr "Veľkosť súboru sa počas čítania zmenila."
+
+msgid "The open recording differs from the selected file. Reopen it before loading the session."
+msgstr "Otvorená nahrávka sa líši od zvoleného súboru. Pred načítaním relácie ju znova otvorte."
+
+#, c-format
+msgid "The size field matches the last address (%04Xh). Check before converting."
+msgstr "Pole veľkosti zodpovedá poslednej adrese (%04Xh). Pred prevodom ho skontrolujte."
+
+msgid "The source file remains unchanged."
+msgstr "Zdrojový súbor zostane nezmenený."
+
+msgid "The source tape changed. Drag the entry again."
+msgstr "Zdrojová páska sa zmenila. Presuňte položku znova."
+
+msgid "The tape changed during reload. Your current tape was kept."
+msgstr "Páska sa počas načítania zmenila. Aktuálna páska zostala zachovaná."
+
+#, c-format
+msgid "U8 monitor: first difference at sample %u (%.6f s)"
+msgstr "Príposluch U8: prvý rozdiel pri vzorke %u (%.6f s)"
+
+msgid "UniCMT ignores the leading speed header."
+msgstr "UniCMT ignoruje úvodnú hlavičku rýchlosti."
+
+msgid "Uses the current mono signal before monitor gain. Tape stops become continuous audio. Prepare again to apply changed settings."
+msgstr "Používa aktuálny mono signál pred zosilnením príposluchu. Pri zastaveniach pásky zvuk pokračuje. Po zmene nastavení zopakujte prípravu."
+
+msgid "Wait for the current operation before editing."
+msgstr "Pred úpravou počkajte na dokončenie operácie."
+
+msgid "Wait for the current operation before opening a session."
+msgstr "Pred otvorením relácie počkajte na dokončenie operácie."
+
+msgid "XOR covers the flag, payload and checksum. It cannot locate a bad byte."
+msgstr "XOR zahŕňa príznak, dáta aj kontrolný súčet. Nedokáže určiť polohu chybného bajtu."
+
+msgid "Clipboard format does not match this tape. Use Export to convert it first."
+msgstr "Formát schránky nezodpovedá páske. Najprv ho preveďte pomocou exportu."
+
+#, c-format
+msgid "Clipboard: %s"
+msgstr "Schránka: %s"
+
+#, c-format
+msgid "Comment preview: %s"
+msgstr "Náhľad komentára: %s"
+
+msgid "Copy all"
+msgstr "Kopírovať všetko"
+
+msgid "Copy as MZF"
+msgstr "Kopírovať ako MZF"
+
+msgid "Copy binary"
+msgstr "Kopírovať binárne"
+
+msgid "Copy entries here or in another open document to combine tapes."
+msgstr "Na spojenie pások skopírujte položky tu alebo v inom otvorenom dokumente."
+
+msgid "Copy entry"
+msgstr "Kopírovať položku"
+
+msgid "Could not copy tape entries to the system clipboard."
+msgstr "Položky pásky sa nepodarilo skopírovať do systémovej schránky."
+
+#, c-format
+msgid "Declared: %u B    Available: %u B"
+msgstr "Uvedené: %u B    Dostupné: %u B"
+
+msgid "Dismiss"
+msgstr "Zavrieť"
+
+msgid "Drag a complete entry to a different editable tape."
+msgstr "Presuňte celú položku na inú upraviteľnú pásku."
+
+msgid "Duplicate"
+msgstr "Duplikovať"
+
+msgid "Edit body byte"
+msgstr "Upraviť bajt tela"
+
+msgid "Insert after"
+msgstr "Vložiť za"
+
+msgid "Japanese character set"
+msgstr "Japonská znaková sada"
+
+msgid "Keep control blocks and intervening entries together."
+msgstr "Ponechajte riadiace bloky a položky medzi nimi spolu."
+
+msgid "MZF import uses ROM-800-NOMINAL for one program or UNICMT for a tape."
+msgstr "Import MZF používa ROM-800-NOMINAL pre jeden program alebo UNICMT pre pásku."
+
+msgid "Name (16 bytes)"
+msgstr "Názov (16 bajtov)"
+
+msgid "New name bytes"
+msgstr "Nové bajty názvu"
+
+msgid "No valid TapeMZ! entries on the system clipboard."
+msgstr "V systémovej schránke nie sú platné položky TapeMZ!."
+
+msgid "Open as new MZF"
+msgstr "Otvoriť ako nový MZF"
+
+msgid "Open both sides"
+msgstr "Otvoriť obe strany"
+
+msgid "Open corrected MZF"
+msgstr "Otvoriť opravený MZF"
+
+msgid "Original name bytes"
+msgstr "Pôvodné bajty názvu"
+
+#, c-format
+msgid "%zu / 16 B + 0D terminator"
+msgstr "%zu / 16 B + ukončenie 0D"
+
+msgid "A single MZF program can hold at most 65535 bytes."
+msgstr "Jeden program MZF môže mať najviac 65535 bajtov."
+
+#, c-format
+msgid "A: %u entries    B: %u entries"
+msgstr "A: %u položiek    B: %u položiek"
+
+msgid "Add comment"
+msgstr "Pridať komentár"
+
+msgid "An extra Machine Info block will restore the clock at the start of B."
+msgstr "Ďalší blok Machine Info obnoví takt na začiatku B."
+
+msgid "Apply byte"
+msgstr "Použiť bajt"
+
+msgid "Apply header and body"
+msgstr "Použiť hlavičku a telo"
+
+msgid "Block 10h may contain non-ZX data. The first and last bytes are excluded."
+msgstr "Blok 10h môže obsahovať aj iné dáta než ZX. Prvý a posledný bajt sú vylúčené."
+
+#, c-format
+msgid "Body: %zu bytes"
+msgstr "Telo: %zu bajtov"
+
+#, c-format
+msgid "Byte at %08Xh: %02Xh -> %02Xh"
+msgstr "Bajt na %08Xh: %02Xh -> %02Xh"
+
+msgid "Cancel split"
+msgstr "Zrušiť rozdelenie"
+
+msgid "Cannot insert a legacy snapshot or reserved TZX block into TMZ."
+msgstr "Do TMZ sa nedá vložiť staršia snímka ani vyhradený blok TZX."
+
+msgid "Changing the checksum cannot repair lost data. Only use this for a ZX block after checking its contents."
+msgstr "Zmena kontrolného súčtu neobnoví stratené dáta. Použite len pri bloku ZX po kontrole obsahu."
+
+msgid "Check split"
+msgstr "Overiť rozdelenie"
+
+msgid "Check the field ranges and address space."
+msgstr "Skontrolujte rozsahy polí a adresný priestor."
+
+msgid "Clear clipboard"
+msgstr "Vyprázdniť schránku"
+
+msgid "Overwrite nonstandard name data"
+msgstr "Prepísať neštandardné dáta názvu"
+
+msgid "Recalculate ZX XOR"
+msgstr "Prepočítať ZX XOR"
+
+msgid "Replace ZX checksum only"
+msgstr "Nahradiť len kontrolný súčet ZX"
+
+msgid "Replace all 104 comment bytes"
+msgstr "Nahradiť všetkých 104 bajtov komentára"
+
+msgid "Replace body from clipboard and recalculate size"
+msgstr "Nahradiť telo zo schránky a prepočítať veľkosť"
+
+msgid "Replace name"
+msgstr "Nahradiť názov"
+
+msgid "Select complete tape entries first."
+msgstr "Najprv vyberte celé položky pásky."
+
+msgid "Side B starts with the selected entry. Both sides open as new documents. Check playback and loaders separately."
+msgstr "Strana B začína vybratou položkou. Obe strany sa otvoria ako nové dokumenty. Prehrávanie a zavádzače skontrolujte samostatne."
+
+#, c-format
+msgid "Size field %04Xh matches the inclusive end address: %04Xh + %u - 1."
+msgstr "Pole veľkosti %04Xh zodpovedá poslednej adrese: %04Xh + %u - 1."
+
+msgid "Split into sides A and B"
+msgstr "Rozdeliť na strany A a B"
+
+msgid "The body does not fit the MZF size or address space."
+msgstr "Telo presahuje veľkosť MZF alebo adresný priestor."
+
+msgid "The selection changed. Repeat the edit."
+msgstr "Výber sa zmenil. Zopakujte úpravu."
+
+msgid "The system clipboard transfer limit is 64 MiB."
+msgstr "Limit prenosu cez systémovú schránku je 64 MiB."
+
+msgid "The tape clipboard is empty."
+msgstr "Schránka pásky je prázdna."
+
+msgid "This area may contain loader code or binary data. The unused bytes will be cleared."
+msgstr "Táto oblasť môže obsahovať kód zavádzača alebo binárne dáta. Nepoužité bajty sa vymažú."
+
+msgid "This may be an incomplete recording. The new MZF will use the available body length. No missing bytes will be added. Timing and other entries are omitted."
+msgstr "Nahrávka môže byť neúplná. Nový MZF použije dostupnú dĺžku tela bez doplnenia chýbajúcich bajtov. Časovanie a ďalšie položky sa vynechajú."
+
+msgid "Unchanged"
+msgstr "Bez zmeny"
+
+#, c-format
+msgid "Up and Down move blocks %u to %u together."
+msgstr "Hore a Dole presunú bloky %u až %u spolu."
+
+msgid "Use the measured length in a separate copy"
+msgstr "Použiť nameranú dĺžku v samostatnej kópii"
+
+#, c-format
+msgid "ZX XOR: %02Xh   Calculated: %02Xh"
+msgstr "ZX XOR: %02Xh   Vypočítané: %02Xh"
+
+#, c-format
+msgid "ZX XOR: %02Xh -> %02Xh"
+msgstr "ZX XOR: %02Xh -> %02Xh"
+
+msgid "ZX block"
+msgstr "Blok ZX"
+
+msgid "entries"
+msgstr "položiek"
+
+msgid "Add 1 to 255 valid archive fields."
+msgstr "Pridajte 1 až 255 platných polí archívu."
+
+msgid "Add field"
+msgstr "Pridať pole"
+
+msgid "Add or update the field before saving the block."
+msgstr "Pred uložením bloku pridajte alebo aktualizujte pole."
+
+msgid "After selection"
+msgstr "Za výber"
+
+msgid "All four lengths are required. The speed byte will be set to zero."
+msgstr "Vyžadujú sa všetky štyri dĺžky. Bajt rýchlosti sa vynuluje."
+
+msgid "Apply block timing"
+msgstr "Použiť časovanie bloku"
+
+msgid "Apply part changes"
+msgstr "Použiť zmeny časti"
+
+msgid "Apply recording format"
+msgstr "Použiť formát záznamu"
+
+msgid "Apply to this clock region"
+msgstr "Použiť na túto oblasť taktu"
+
+msgid "Archive info"
+msgstr "Informácie o archíve"
+
+#, c-format
+msgid "Before: %u Hz   After: %u Hz"
+msgstr "Pred: %u Hz   Po: %u Hz"
+
+msgid "Block index"
+msgstr "Index bloku"
+
+msgid "Block timing"
+msgstr "Časovanie bloku"
+
+msgid "Block type"
+msgstr "Typ bloku"
+
+msgid "Changing the recording does not install a loader. Apply any pending timing edits first."
+msgstr "Zmena záznamu nenainštaluje zavádzač. Najprv použite čakajúce úpravy časovania."
+
+msgid "Check the duration, count and ASCII text."
+msgstr "Skontrolujte trvanie, počet a text ASCII."
+
+#, c-format
+msgid "Current reader: %s. Short, long and period margins: %.2f / %.2f / %.2f us"
+msgstr "Aktuálna čítačka: %s. Rezervy krátkeho, dlhého impulzu a periódy: %.2f / %.2f / %.2f us"
+
+msgid "Custom pulses"
+msgstr "Vlastné impulzy"
+
+#, c-format
+msgid "Default clock for indices %u to %u in physical order. Explicit part timebases take priority. Branches may change the playback order."
+msgstr "Predvolený takt pre indexy %u až %u vo fyzickom poradí. Výslovné časové základne častí majú prednosť. Vetvenie môže zmeniť poradie prehrávania."
+
+msgid "Deselect"
+msgstr "Zrušiť výber"
+
+msgid "Edit timing"
+msgstr "Upraviť časovanie"
+
+msgid "End of tape"
+msgstr "Koniec pásky"
+
+msgid "Field"
+msgstr "Pole"
+
+msgid "Fixed by TIMEBASE"
+msgstr "Pevne dané TIMEBASE"
+
+msgid "Inherited from Machine Info"
+msgstr "Prevzaté z Machine Info"
+
+msgid "Insert at"
+msgstr "Vložiť na"
+
+msgid "Insert block"
+msgstr "Vložiť blok"
+
+msgid "Long high (0.1 us)"
+msgstr "Dlhý vysoký (0,1 us)"
+
+msgid "Long low (0.1 us)"
+msgstr "Dlhý nízky (0,1 us)"
+
+msgid "Low margin"
+msgstr "Malá rezerva"
+
+msgid "MZ file parts"
+msgstr "Časti súboru MZ"
+
+msgid "Manual timing clears the block profile and its arguments. Other tags are preserved. Check playback after the edit."
+msgstr "Ručné časovanie vymaže profil bloku a jeho argumenty. Ostatné značky zostanú. Skontrolujte prehrávanie."
+
+msgid "Message"
+msgstr "Správa"
+
+msgid "Milliseconds"
+msgstr "Milisekundy"
+
+msgid "Nominal"
+msgstr "Nominálne"
+
+msgid "Only existing fields can be changed. Switching part or reader rate resets pending edits."
+msgstr "Meniť možno iba existujúce polia. Zmena časti alebo frekvencie čítačky zruší čakajúce úpravy."
+
+msgid "Part"
+msgstr "Časť"
+
+msgid "Preserved binary field"
+msgstr "Zachované binárne pole"
+
+msgid "Preview MZ file clocks"
+msgstr "Náhľad taktov súboru MZ"
+
+msgid "Price"
+msgstr "Cena"
+
+#, c-format
+msgid "Profile: %s"
+msgstr "Profil: %s"
+
+msgid "Protection"
+msgstr "Ochrana"
+
+msgid "Publisher"
+msgstr "Vydavateľ"
+
+msgid "Pulse count"
+msgstr "Počet impulzov"
+
+msgid "Pulse length (T-states)"
+msgstr "Dĺžka impulzu (takty T)"
+
+msgid "Pure tone"
+msgstr "Čistý tón"
+
+msgid "Reader Hz"
+msgstr "Čítačka Hz"
+
+msgid "Reader margins in us: short, long, period"
+msgstr "Rezervy v us: krátky, dlhý, perióda"
+
+msgid "Recalculate the pilot, sync and data pulses at 3.5 MHz. Review the values before applying."
+msgstr "Prepočítať pilotné, synchronizačné a dátové impulzy pri 3,5 MHz. Pred použitím skontrolujte hodnoty."
+
+msgid "Recording format"
+msgstr "Formát záznamu"
+
+msgid "Recording format and speed"
+msgstr "Formát a rýchlosť záznamu"
+
+msgid "Remove field"
+msgstr "Odstrániť pole"
+
+msgid "Replace block"
+msgstr "Nahradiť blok"
+
+msgid "Replace custom pulses"
+msgstr "Nahradiť vlastné impulzy"
+
+msgid "Reset fields"
+msgstr "Obnoviť polia"
+
+msgid "Reset timing"
+msgstr "Obnoviť časovanie"
+
+msgid "Seconds"
+msgstr "Sekundy"
+
+msgid "Set pulse lengths..."
+msgstr "Nastaviť dĺžky impulzov..."
+
+msgid "Short high (0.1 us)"
+msgstr "Krátky vysoký (0,1 us)"
+
+msgid "Short low (0.1 us)"
+msgstr "Krátky nízky (0,1 us)"
+
+msgid "Sinclair speed"
+msgstr "Rýchlosť Sinclair"
+
+msgid "Start of tape"
+msgstr "Začiatok pásky"
+
+msgid "TLV entries (* required)"
+msgstr "Položky TLV (* povinné)"
+
+msgid "Text (ASCII)"
+msgstr "Text (ASCII)"
+
+msgid "Title"
+msgstr "Názov"
+
+msgid "Unreadable"
+msgstr "Nečitateľné"
+
+msgid "Update field"
+msgstr "Aktualizovať pole"
+
+msgid "Use custom timing"
+msgstr "Použiť vlastné časovanie"
+
+msgid "Year"
+msgstr "Rok"
+
+msgid "Zero gap and pulse values use the format defaults."
+msgstr "Nulové hodnoty medzier a impulzov používajú predvolené hodnoty formátu."
+
+msgid "Replaces the current list and settings. Review all paths before preparing."
+msgstr "Nahradí aktuálny zoznam a nastavenia. Pred prípravou skontrolujte všetky cesty."
+
+msgid "Require successful MZF / MZT decoding"
+msgstr "Vyžadovať úspešné dekódovanie MZF / MZT"
+
+msgid "Resume by skipping byte-identical outputs"
+msgstr "Pokračovať s vynechaním bajtovo zhodných výstupov"
+
+msgid "Saved"
+msgstr "Uložené"
+
+msgid "Select branches from the last preview (shared by identical tapes)"
+msgstr "Vyberte vetvy z posledného náhľadu (spoločné pre zhodné pásky)"
+
+msgid "Selecting paths..."
+msgstr "Výber ciest..."
+
+msgid "Source"
+msgstr "Zdroj"
+
+msgid "Synthesis rate"
+msgstr "Frekvencia syntézy"
+
+msgid "TapeMZ! batch plan"
+msgstr "Plán dávky TapeMZ!"
+
+msgid "Treat matching MZF sizes as end addresses"
+msgstr "Zodpovedajúce veľkosti MZF považovať za koncové adresy"
+
+msgid "Write pending files"
+msgstr "Zapísať čakajúce súbory"
+
+msgid "Writing verified files"
+msgstr "Zápis overených súborov"
+
+#, c-format
+msgid "%u of %u"
+msgstr "%u z %u"
+
+msgid "Audio to TMZ"
+msgstr "Zvuk do TMZ"
+
+msgid "Back to inputs"
+msgstr "Späť na vstupy"
+
+msgid "Cancelled."
+msgstr "Zrušené."
+
+msgid "Extract each MZF"
+msgstr "Extrahovať každý MZF"
+
+msgid "Failed inputs only"
+msgstr "Len neúspešné vstupy"
+
+msgid "File conversions can change timing, omit metadata or discard unsupported entries. Existing files are never replaced."
+msgstr "Prevod môže zmeniť časovanie, vynechať metadáta alebo zahodiť nepodporované položky. Existujúce súbory sa nikdy nenahradia."
+
+msgid "I accept these outputs and listed losses"
+msgstr "Súhlasím s výstupmi a uvedenými stratami"
+
+msgid "Includes file paths. Use a new name."
+msgstr "Obsahuje cesty k súborom. Použite nový názov."
+
+msgid "Name: {stem}, {index}, {side}"
+msgstr "Názov: {stem}, {index}, {side}"
+
+msgid "Only for type 01h when the size equals start + available bytes - 1. Check all warnings before writing."
+msgstr "Len pre typ 01h, ak veľkosť = začiatok + dostupné bajty - 1. Pred zápisom skontrolujte všetky upozornenia."
+
+msgid "Output"
+msgstr "Výstup"
+
+#, c-format
+msgid "Pending: %u (%.2f MiB)    Saved: %u    Errors: %u"
+msgstr "Čaká: %u (%.2f MiB)    Uložené: %u    Chyby: %u"
+
+msgid "Preparing outputs"
+msgstr "Príprava výstupov"
+
+msgid "Ready"
+msgstr "Pripravené"
+
+msgid "Above 128 MiB, open a RIFF WAV recording with PCM or float samples."
+msgstr "Nad 128 MiB otvorte nahrávku RIFF WAV so vzorkami PCM alebo s pohyblivou čiarkou."
+
+msgid "Expected a non-empty file."
+msgstr "Očakáva sa neprázdny súbor."
+
+msgid "Expected mono or stereo WAV with PCM or IEEE float samples."
+msgstr "Očakáva sa mono alebo stereo WAV so vzorkami PCM alebo IEEE s pohyblivou čiarkou."
+
+msgid "Incomplete WAV frames."
+msgstr "Neúplné rámce WAV."
+
+msgid "Invalid RIFF length."
+msgstr "Neplatná dĺžka RIFF."
+
+msgid "Invalid WAV chunk header."
+msgstr "Neplatná hlavička časti WAV."
+
+msgid "Invalid WAV format chunk."
+msgstr "Neplatná časť formátu WAV."
+
+msgid "Invalid or oversized recording range."
+msgstr "Neplatný alebo príliš veľký rozsah nahrávky."
+
+msgid "Multiple WAV data chunks are not supported."
+msgstr "Viac dátových častí WAV nie je podporovaných."
+
+msgid "Recording changed while reading."
+msgstr "Nahrávka sa počas čítania zmenila."
+
+msgid "Recording changed. Reopen it before choosing the range."
+msgstr "Nahrávka sa zmenila. Pred výberom rozsahu ju znova otvorte."
+
+msgid "Truncated WAV chunk."
+msgstr "Skrátená časť WAV."
+
+#, c-format
+msgid "%s: %u blocks. Import only, loading was not tested."
+msgstr "%s: %u blokov. Len import, načítanie sa netestovalo."
+
+msgid "Cannot create a separate session."
+msgstr "Nedá sa vytvoriť samostatná relácia."
+
+msgid "Cannot request the emulator tape list."
+msgstr "Nedá sa vyžiadať zoznam pások z emulátora."
+
+msgid "Cannot save a working copy."
+msgstr "Nedá sa uložiť pracovná kópia."
+
+msgid "Check import"
+msgstr "Overiť import"
+
+msgid "Check the emulator folder and tape format."
+msgstr "Skontrolujte priečinok emulátora a formát pásky."
+
+msgid "Emulator could not open this tape."
+msgstr "Emulátor nedokázal otvoriť túto pásku."
+
+msgid "Emulator did not finish in 30 seconds."
+msgstr "Emulátor neskončil do 30 sekúnd."
+
+msgid "Emulator folder"
+msgstr "Priečinok emulátora"
+
+msgid "Emulator inspection requires RapidJSON."
+msgstr "Kontrola cez emulátor vyžaduje RapidJSON."
+
+msgid "Emulator reported a different tape path."
+msgstr "Emulátor oznámil inú cestu k páske."
+
+msgid "Emulator response too large."
+msgstr "Odpoveď emulátora je príliš veľká."
+
+msgid "Emulator started."
+msgstr "Emulátor spustený."
+
+msgid "Machine"
+msgstr "Počítač"
+
+msgid "No valid cassette response from this emulator version."
+msgstr "Táto verzia emulátora nevrátila platnú odpoveď o kazete."
+
+msgid "Open in emulator"
+msgstr "Otvoriť v emulátore"
+
+msgid "Partial list returned by emulator."
+msgstr "Emulátor vrátil neúplný zoznam."
+
+msgid "Reserved TZX blocks may be misread as MZ data by the emulator."
+msgstr "Emulátor môže vyhradené bloky TZX chybne čítať ako dáta MZ."
+
+msgid "Result belongs to another revision."
+msgstr "Výsledok patrí inej verzii."
+
+msgid "The emulator did not report an inserted tape."
+msgstr "Emulátor neoznámil vloženú pásku."
+
+msgid "Use a trusted emulator. A separate tape copy is inserted in STOP, without booting or pressing Play. Session files remain on disk."
+msgstr "Použite dôveryhodný emulátor. Samostatná kópia pásky sa vloží v stave STOP bez zavádzania či stlačenia Play. Súbory relácie zostanú na disku."
+
+msgid "Waiting for the emulator..."
+msgstr "Čaká sa na emulátor..."
+
+msgid " Existing output matches byte for byte."
+msgstr " Existujúci výstup sa zhoduje bajt po bajte."
+
+msgid "Audio verification failed: "
+msgstr "Overenie zvuku zlyhalo: "
+
+msgid "Cannot create a temporary batch file."
+msgstr "Nedá sa vytvoriť dočasný súbor dávky."
+
+msgid "Cannot identify Select source."
+msgstr "Nedá sa určiť zdroj Select."
+
+msgid "Cannot read staged data."
+msgstr "Pripravené dáta sa nedajú čítať."
+
+msgid "Cannot recognize this tape."
+msgstr "Páska sa nedá rozpoznať."
+
+msgid "Cannot verify the corrected MZF."
+msgstr "Opravený MZF sa nedá overiť."
+
+msgid "Check data at frame "
+msgstr "Skontrolujte dáta v rámci "
+
+msgid "Choose a tape format and source files."
+msgstr "Vyberte formát pásky a zdrojové súbory."
+
+msgid "Choose an output folder."
+msgstr "Vyberte výstupný priečinok."
+
+msgid "Clock, signal level and playback state can carry across tape boundaries. Check the combined signal."
+msgstr "Takt, úroveň signálu a stav prehrávania môžu prejsť na ďalšiu pásku. Skontrolujte spojený signál."
+
+msgid "Combined image exceeds 128 MiB or 262144 entries."
+msgstr "Spojený obraz presahuje 128 MiB alebo 262144 položiek."
+
+msgid "Combined record boundaries changed."
+msgstr "Hranice spojených záznamov sa zmenili."
+
+msgid "Combining would change UniCMT timing. Use TMZ instead."
+msgstr "Spojenie by zmenilo časovanie UniCMT. Použite TMZ."
+
+msgid "Expected a readable file up to 128 MiB."
+msgstr "Očakáva sa čitateľný súbor do 128 MiB."
+
+msgid "Go back to inputs and choose the Select branches."
+msgstr "Vráťte sa na vstupy a vyberte vetvy Select."
+
+msgid "Header and body only. Timing is omitted."
+msgstr "Len hlavička a telo. Časovanie sa vynechá."
+
+msgid "Incomplete input file."
+msgstr "Neúplný vstupný súbor."
+
+msgid "Incomplete program or trailing speed header."
+msgstr "Neúplný program alebo koncová hlavička rýchlosti."
+
+msgid "Invalid Select menu."
+msgstr "Neplatná ponuka Select."
+
+msgid "Invalid combined record."
+msgstr "Neplatný spojený záznam."
+
+msgid "Invalid output name. Use {stem}, {side} or {index}, without a path."
+msgstr "Neplatný názov výstupu. Použite {stem}, {side} alebo {index} bez cesty."
+
+msgid "MZT assembly requires MZF, M12 or MZT files."
+msgstr "Zostavenie MZT vyžaduje súbory MZF, M12 alebo MZT."
+
+msgid "No complete MZF programs."
+msgstr "Žiadne úplné programy MZF."
+
+msgid "No output data."
+msgstr "Žiadne výstupné dáta."
+
+msgid "Only detected records are saved."
+msgstr "Uložia sa len rozpoznané záznamy."
+
+msgid "Only the rendered signal is included."
+msgstr "Zahrnutý je iba vytvorený signál."
+
+msgid "Original timing and routing are not stored."
+msgstr "Pôvodné časovanie a trasy sa neukladajú."
+
+msgid "Pauses and control flow are omitted."
+msgstr "Pauzy a riadenie toku sa vynechajú."
+
+msgid "Possible end address replaced with the measured MZF length. "
+msgstr "Možná koncová adresa nahradená nameranou dĺžkou MZF. "
+
+msgid "Preview stopped. Only completed items are shown."
+msgstr "Náhľad zastavený. Vidno len dokončené položky."
+
+msgid "Select index "
+msgstr "Index Select "
+
+msgid "Skipped entries: "
+msgstr "Vynechané položky: "
+
+msgid "Stopped. Completed files remain on disk."
+msgstr "Zastavené. Dokončené súbory zostanú na disku."
+
+msgid "Temporary storage is full or unavailable."
+msgstr "Dočasné úložisko je plné alebo nedostupné."
+
+msgid "Too many batch outputs."
+msgstr "Priveľa výstupov dávky."
+
+msgid "Too many name collisions."
+msgstr "Priveľa kolízií názvov."
+
+msgid "Unknown filename placeholder."
+msgstr "Neznámy zástupný symbol v názve súboru."
+
+msgid "Unsupported batch target."
+msgstr "Nepodporovaný cieľ dávky."
+
+msgid "Use non-empty tape images. Decode recordings in Recovery first."
+msgstr "Použite neprázdne obrazy pások. Nahrávky najprv dekódujte v Obnove."
+
+msgid "Verified programs: "
+msgstr "Overené programy: "
+
+msgid "Cannot save plan. Use a new name and check the size limit (16 MiB)."
+msgstr "Plán sa nedá uložiť. Použite nový názov a skontrolujte limit (16 MiB)."
+
+msgid "Choose files, a folder and a naming pattern first."
+msgstr "Najprv vyberte súbory, priečinok a vzor názvu."
+
+msgid "Invalid or unsupported batch plan."
+msgstr "Neplatný alebo nepodporovaný plán dávky."
+
+msgid "Invalid path or plan too large."
+msgstr "Neplatná cesta alebo príliš veľký plán."
+
+msgid "This plan requires audio codecs."
+msgstr "Tento plán vyžaduje zvukové kodeky."
+
+msgid "Too many Select branches."
+msgstr "Priveľa vetiev Select."
+
+msgid "Body slice"
+msgstr "Úsek tela"
+
+msgid "CPU clock (Hz)"
+msgstr "Takt CPU (Hz)"
+
+msgid "Cannot create the recording block."
+msgstr "Blok záznamu sa nedá vytvoriť."
+
+msgid "Cannot preserve all parts of this block."
+msgstr "Nedajú sa zachovať všetky časti bloku."
+
+msgid "Confirm replacement of the custom pulses."
+msgstr "Potvrďte nahradenie vlastných impulzov."
+
+msgid "Copies"
+msgstr "Kópie"
+
+msgid "Copy separation"
+msgstr "Odstup kópií"
+
+msgid "Custom pulses require Normal, Turbo or Fast IPL and four lengths from 1 to 65535."
+msgstr "Vlastné impulzy vyžadujú Normal, Turbo alebo Fast IPL a štyri dĺžky od 1 do 65535."
+
+msgid "End bits"
+msgstr "Koncové bity"
+
+msgid "End pattern"
+msgstr "Koncový vzor"
+
+msgid "Final long mark"
+msgstr "Posledná dlhá značka"
+
+msgid "Final long pulses"
+msgstr "Koncové dlhé impulzy"
+
+msgid "First half of one"
+msgstr "Prvá polovica jednotky"
+
+msgid "First half of zero"
+msgstr "Prvá polovica nuly"
+
+msgid "Flag byte"
+msgstr "Bajt príznaku"
+
+msgid "Initial level"
+msgstr "Počiatočná úroveň"
+
+msgid "Inline data"
+msgstr "Vložené dáta"
+
+msgid "Invalid MZ file block."
+msgstr "Neplatný blok súboru MZ."
+
+msgid "Invalid block metadata."
+msgstr "Neplatné metadáta bloku."
+
+msgid "Invalid machine or pulse set."
+msgstr "Neplatný počítač alebo sada impulzov."
+
+msgid "Invalid parameter width or value."
+msgstr "Neplatná šírka alebo hodnota parametra."
+
+msgid "Invalid part index."
+msgstr "Neplatný index časti."
+
+msgid "LSB first"
+msgstr "Najprv LSB"
+
+msgid "Leader count"
+msgstr "Počet úvodných impulzov"
+
+msgid "Long first (ticks)"
+msgstr "Dlhý prvý (takty)"
+
+msgid "Long gap (pulses)"
+msgstr "Dlhá medzera (impulzy)"
+
+msgid "Long marks"
+msgstr "Dlhé značky"
+
+msgid "Long second (ticks)"
+msgstr "Dlhý druhý (takty)"
+
+msgid "No changes."
+msgstr "Bez zmien."
+
+msgid "One pulse (T-states)"
+msgstr "Impulz jednotky (takty T)"
+
+msgid "Outside the selected clock region."
+msgstr "Mimo zvolenej oblasti taktu."
+
+msgid "Pause (ticks)"
+msgstr "Pauza (takty)"
+
+msgid "Pause level"
+msgstr "Úroveň pauzy"
+
+msgid "Pilot bits"
+msgstr "Pilotné bity"
+
+msgid "Pilot count"
+msgstr "Počet pilotných impulzov"
+
+msgid "Pilot pattern"
+msgstr "Pilotný vzor"
+
+msgid "Pilot pulse (T-states)"
+msgstr "Pilotný impulz (takty T)"
+
+msgid "Pulse (T-states)"
+msgstr "Impulz (takty T)"
+
+msgid "Pulse set"
+msgstr "Sada impulzov"
+
+msgid "ROM version"
+msgstr "Verzia ROM"
+
+msgid "Reader N"
+msgstr "Čítačka N"
+
+msgid "Reader routine"
+msgstr "Čítacia rutina"
+
+msgid "Second half of one"
+msgstr "Druhá polovica jednotky"
+
+msgid "Second half of zero"
+msgstr "Druhá polovica nuly"
+
+msgid "Select a TMZ file block."
+msgstr "Vyberte blok súboru TMZ."
+
+msgid "Select a complete 40h or 41h program."
+msgstr "Vyberte úplný program 40h alebo 41h."
+
+msgid "Select a supported timing block."
+msgstr "Vyberte podporovaný blok časovania."
+
+msgid "Select a valid clock and a following MZ file block."
+msgstr "Vyberte platný takt a nasledujúci blok súboru MZ."
+
+msgid "Short first (ticks)"
+msgstr "Krátky prvý (takty)"
+
+msgid "Short gap (pulses)"
+msgstr "Krátka medzera (impulzy)"
+
+msgid "Short marks"
+msgstr "Krátke značky"
+
+msgid "Short second (ticks)"
+msgstr "Krátky druhý (takty)"
+
+msgid "Signal level"
+msgstr "Úroveň signálu"
+
+msgid "Start bits"
+msgstr "Úvodné bity"
+
+msgid "Stop flag"
+msgstr "Príznak zastavenia"
+
+msgid "Sync 1 (T-states)"
+msgstr "Synchr. 1 (takty T)"
+
+msgid "Sync 2 (T-states)"
+msgstr "Synchr. 2 (takty T)"
+
+msgid "Sync bits"
+msgstr "Synchronizačné bity"
+
+msgid "Sync pattern"
+msgstr "Synchronizačný vzor"
+
+msgid "T-states per sample"
+msgstr "Takty T na vzorku"
+
+msgid "The part has changed."
+msgstr "Časť sa zmenila."
+
+msgid "Timebase (Hz)"
+msgstr "Časová základňa (Hz)"
+
+msgid "Trailing short pulses"
+msgstr "Koncové krátke impulzy"
+
+msgid "Unknown source"
+msgstr "Neznámy zdroj"
+
+msgid "Unsupported recording format or speed."
+msgstr "Nepodporovaný formát alebo rýchlosť záznamu."
+
+msgid "Used bits in last byte"
+msgstr "Použité bity posledného bajtu"
+
+msgid "Zero pulse (T-states)"
+msgstr "Impulz nuly (takty T)"
+
+msgid "A jump, call or selection would lose its target."
+msgstr "Skok, volanie alebo výber by stratil cieľ."
+
+msgid "Append control blocks as a complete tape."
+msgstr "Pripojte riadiace bloky ako celú pásku."
+
+msgid "Both sides need at least one entry."
+msgstr "Obe strany potrebujú aspoň jednu položku."
+
+msgid "CMTSPEED requires timing controls."
+msgstr "CMTSPEED vyžaduje ovládanie časovania."
+
+msgid "Cannot edit a control boundary alone."
+msgstr "Samotnú hranicu riadenia nemožno upraviť."
+
+msgid "Cannot move a group or loop across this control block."
+msgstr "Skupinu ani slučku nemožno presunúť cez tento riadiaci blok."
+
+msgid "Cannot move past the end of the tape."
+msgstr "Nemožno presunúť za koniec pásky."
+
+msgid "Cannot rebuild the tape index."
+msgstr "Index pásky sa nedá obnoviť."
+
+msgid "Cannot represent character at position "
+msgstr "Znak sa nedá vyjadriť na pozícii "
+
+msgid "Change exceeds the undo memory limit."
+msgstr "Zmena prekračuje limit pamäte pre návrat zmien."
+
+msgid "Check the ZX checksum option."
+msgstr "Skontrolujte voľbu kontrolného súčtu ZX."
+
+msgid "Do not branch across a loop boundary."
+msgstr "Neskáčte cez hranicu slučky."
+
+msgid "Do not separate a CMTSPEED header from its program."
+msgstr "Neoddeľujte hlavičku CMTSPEED od programu."
+
+msgid "Expected a TMZ or TZX tape."
+msgstr "Očakáva sa páska TMZ alebo TZX."
+
+msgid "Expected complete entries."
+msgstr "Očakávajú sa úplné položky."
+
+msgid "Invalid Machine Info or changed extension data."
+msgstr "Neplatný blok Machine Info alebo zmenené dáta rozšírenia."
+
+msgid "Invalid byte offset or value."
+msgstr "Neplatná pozícia alebo hodnota bajtu."
+
+msgid "Invalid control block."
+msgstr "Neplatný riadiaci blok."
+
+msgid "Invalid relative target or distance."
+msgstr "Neplatný relatívny cieľ alebo vzdialenosť."
+
+msgid "Invalid selection or destination."
+msgstr "Neplatný výber alebo cieľ."
+
+msgid "Invalid source ranges for the inserted records."
+msgstr "Neplatné zdrojové rozsahy vložených záznamov."
+
+msgid "Keep calls and returns on the same side."
+msgstr "Volania a návraty ponechajte na rovnakej strane."
+
+msgid "Keep the ZX header and data together."
+msgstr "Hlavičku a dáta ZX ponechajte spolu."
+
+msgid "Loop end without loop start."
+msgstr "Koniec slučky bez začiatku."
+
+msgid "Maximum field length in bytes: "
+msgstr "Maximálna dĺžka poľa v bajtoch: "
+
+msgid "Mismatched group or loop."
+msgstr "Nesúlad skupiny alebo slučky."
+
+msgid "Missing container header."
+msgstr "Chýba hlavička kontajnera."
+
+msgid "No ZX checksum to update."
+msgstr "Nie je čo aktualizovať v kontrolnom súčte ZX."
+
+msgid "No history in that direction."
+msgstr "V tomto smere nie je história."
+
+msgid "No more entry identifiers available."
+msgstr "Ďalšie identifikátory položiek nie sú dostupné."
+
+msgid "Read-only format."
+msgstr "Formát len na čítanie."
+
+msgid "Replacement requires exactly one record."
+msgstr "Nahradenie vyžaduje presne jeden záznam."
+
+msgid "Resolve invalid entries first."
+msgstr "Najprv vyriešte neplatné položky."
+
+msgid "Select a complete group or loop to move its control blocks."
+msgstr "Na presun riadiacich blokov vyberte celú skupinu alebo slučku."
+
+msgid "Select a complete program or ZX block."
+msgstr "Vyberte úplný program alebo blok ZX."
+
+msgid "Select a different target on this tape."
+msgstr "Vyberte iný cieľ na tejto páske."
+
+msgid "Select a valid jump, call or menu entry."
+msgstr "Vyberte platný skok, volanie alebo položku ponuky."
+
+msgid "Select an entry first."
+msgstr "Najprv vyberte položku."
+
+msgid "Side B would lose its UniCMT speed. Convert to TMZ before splitting."
+msgstr "Strana B by stratila rýchlosť UniCMT. Pred rozdelením preveďte na TMZ."
+
+msgid "Tape must contain 1 byte to 128 MiB."
+msgstr "Páska musí mať od 1 bajtu do 128 MiB."
+
+msgid "Target beyond the signed 16-bit range."
+msgstr "Cieľ je mimo rozsahu 16 bitov so znamienkom."
+
+msgid "The tape contains an incomplete or invalid entry."
+msgstr "Páska obsahuje neúplnú alebo neplatnú položku."
+
+msgid "This change would alter UniCMT timing for another program."
+msgstr "Zmena by ovplyvnila časovanie UniCMT iného programu."
+
+msgid "This move would cross a group, loop or clock boundary."
+msgstr "Presun by prekročil hranicu skupiny, slučky alebo taktu."
+
+msgid "Unclosed group or loop."
+msgstr "Neuzavretá skupina alebo slučka."
+
+msgid "Unclosed loop."
+msgstr "Neuzavretá slučka."
+
+msgid "Unexpected record boundaries."
+msgstr "Neočakávané hranice záznamov."
+
+msgid "Cannot compute the collection fingerprint."
+msgstr "Nedá sa vypočítať odtlačok zbierky."
+
+msgid "Different"
+msgstr "Odlišné"
+
+msgid "Filter the collection to fit the 64 MiB CSV limit."
+msgstr "Filtrujte zbierku, aby sa CSV zmestil do 64 MiB."
+
+msgid "First occurrence"
+msgstr "Prvý výskyt"
+
+msgid "Invalid block"
+msgstr "Neplatný blok"
+
+msgid "Possible end address"
+msgstr "Možná koncová adresa"
+
+msgid "Same entry"
+msgstr "Rovnaká položka"
+
+msgid "The collection exceeds 262144 rows. Select fewer files."
+msgstr "Zbierka presahuje 262144 riadkov. Vyberte menej súborov."
+
+msgid "Trailing bytes"
+msgstr "Zvyšné bajty"
+
+msgid "Truncated"
+msgstr "Skrátené"
+
+msgid "Unpaired"
+msgstr "Bez páru"
+
+msgid "Unparsed"
+msgstr "Nespracované"
+
+msgid "XOR mismatch"
+msgstr "Nesúlad XOR"
+
+msgid "Expected a label file up to 2 MiB and a valid recording."
+msgstr "Očakáva sa súbor značiek do 2 MiB a platná nahrávka."
+
+msgid "Invalid label or recording range at line"
+msgstr "Neplatná značka alebo rozsah nahrávky na riadku"
+
+msgid "Invalid or unsupported TapeMZ! session."
+msgstr "Neplatná alebo nepodporovaná relácia TapeMZ!."
+
+msgid "No labels found."
+msgstr "Nenašli sa žiadne značky."
+
+msgid "This session belongs to a different recording. Open the matching source first."
+msgstr "Táto relácia patrí inej nahrávke. Najprv otvorte zodpovedajúci zdroj."
+
+msgid "A decoded record cannot be stored as TMZ."
+msgstr "Dekódovaný záznam sa nedá uložiť ako TMZ."
+
+msgid "Analysis requires mono or stereo at 8 to 384 kHz."
+msgstr "Analýza vyžaduje mono alebo stereo od 8 do 384 kHz."
+
+msgid "Analyze this recording first."
+msgstr "Najprv analyzujte túto nahrávku."
+
+msgid "Cannot extend this scan history."
+msgstr "História analýzy sa nedá rozšíriť."
+
+msgid "Cannot read the audio channel."
+msgstr "Zvukový kanál sa nedá čítať."
+
+msgid "Cannot represent an unknown interval as direct recording."
+msgstr "Neznámy interval sa nedá vyjadriť priamym záznamom."
+
+msgid "Checksum mismatch"
+msgstr "Nesúlad kontrolného súčtu"
+
+msgid "Direct recording"
+msgstr "Priamy záznam"
+
+msgid "Failed"
+msgstr "Zlyhalo"
+
+msgid "Fewer programs recovered. Previous results kept."
+msgstr "Obnovilo sa menej programov. Predchádzajúce výsledky zostali zachované."
+
+msgid "Invalid WAV, truncated data or unavailable channel."
+msgstr "Neplatný WAV, skrátené dáta alebo nedostupný kanál."
+
+msgid "Invalid sample range."
+msgstr "Neplatný rozsah vzoriek."
+
+msgid "Missing WAV format chunk."
+msgstr "Chýba časť formátu WAV."
+
+msgid "N/A"
+msgstr "Nedostupné"
+
+msgid "No usable replacement. Previous results kept."
+msgstr "Bez použiteľnej náhrady. Predchádzajúce výsledky zostali zachované."
+
+msgid "Select a range inside the previous scan."
+msgstr "Vyberte rozsah v predchádzajúcej analýze."
+
+msgid "Select at most 64 million frames per analysis."
+msgstr "Vyberte najviac 64 miliónov rámcov na analýzu."
+
+msgid "Selection cuts through a record. Include the whole record."
+msgstr "Výber pretína záznam. Zahrňte celý záznam."
+
+msgid "copies differ"
+msgstr "kópie sa líšia"
+
+msgid "Audio output exceeds the size limit or cannot be written."
+msgstr "Zvukový výstup presahuje limit alebo sa nedá zapísať."
+
+msgid "Cannot finalize audio output."
+msgstr "Zvukový výstup sa nedá dokončiť."
+
+msgid "Cannot initialize audio encoder."
+msgstr "Zvukový kodér sa nedá spustiť."
+
+msgid "Cannot read audio format, channels or sample rate."
+msgstr "Nedá sa načítať formát zvuku, kanály alebo vzorkovacia frekvencia."
+
+msgid "FLAC export requires integer PCM of at most 24 bits."
+msgstr "Export FLAC vyžaduje celočíselný PCM do 24 bitov."
+
+msgid "Incomplete audio data."
+msgstr "Neúplné zvukové dáta."
+
+msgid "Invalid audio file size."
+msgstr "Neplatná veľkosť zvukového súboru."
+
+msgid "Lossy source. Compression may have shifted pulse edges."
+msgstr "Stratový zdroj. Kompresia mohla posunúť hrany impulzov."
+
+msgid "This build does not include libsndfile."
+msgstr "Toto zostavenie neobsahuje libsndfile."
+
+msgid "Unsupported audio conversion."
+msgstr "Nepodporovaný prevod zvuku."
+
+msgid "Unsupported sample encoding."
+msgstr "Nepodporované kódovanie vzoriek."
+
+msgid "Branch leaves a loop"
+msgstr "Vetva opúšťa slučku"
+
+msgid "Empty loop"
+msgstr "Prázdna slučka"
+
+msgid "Invalid Select menu"
+msgstr "Neplatná ponuka Select"
+
+msgid "Invalid call sequence"
+msgstr "Neplatná postupnosť volaní"
+
+msgid "Invalid jump"
+msgstr "Neplatný skok"
+
+msgid "Invalid loop count"
+msgstr "Neplatný počet opakovaní"
+
+msgid "Loop end without loop start"
+msgstr "Koniec slučky bez začiatku"
+
+msgid "Loop nesting limit exceeded"
+msgstr "Prekročený limit vnorenia slučiek"
+
+msgid "No Call block on this tape"
+msgstr "Na páske nie je blok Call"
+
+msgid "No Return block on this tape"
+msgstr "Na páske nie je blok Return"
+
+msgid "Self reference"
+msgstr "Odkaz na seba"
+
+msgid "Target inside a different loop"
+msgstr "Cieľ v inej slučke"
+
+msgid "Target outside the tape"
+msgstr "Cieľ mimo pásky"
+
+msgid "Too many links. The list is incomplete."
+msgstr "Priveľa odkazov. Zoznam je neúplný."
+
+msgid "Unclosed loop"
+msgstr "Neuzavretá slučka"
+
+msgid "I/O error"
+msgstr "Chyba vstupu alebo výstupu"
+
+msgid "checksum mismatch"
+msgstr "nesúlad kontrolného súčtu"
+
+msgid "data decoding failed"
+msgstr "dekódovanie dát zlyhalo"
+
+msgid "incomplete data block"
+msgstr "neúplný dátový blok"
+
+msgid "invalid parameter"
+msgstr "neplatný parameter"
+
+msgid "memory allocation failed"
+msgstr "pridelenie pamäte zlyhalo"
+
+msgid "no detectable signal in WAV"
+msgstr "vo WAV sa nenašiel signál"
+
+msgid "no leader tone found"
+msgstr "nenašiel sa úvodný tón"
+
+msgid "output buffer overflow"
+msgstr "pretečenie výstupnej pamäte"
+
+msgid "success"
+msgstr "úspech"
+
+msgid "tapemark detection failed"
+msgstr "rozpoznanie značky pásky zlyhalo"
+
+msgid "unknown tape format"
+msgstr "neznámy formát pásky"
+
+msgid "unsupported WAV format"
+msgstr "nepodporovaný formát WAV"
+
+msgid "An unused speed header will not produce audio."
+msgstr "Nepoužitá hlavička rýchlosti nevytvorí zvuk."
+
+msgid "Audio exceeds 256 MiB. Select a shorter range."
+msgstr "Zvuk presahuje 256 MiB. Vyberte kratší rozsah."
+
+msgid "BSD / BRD data cannot be stored as an ordinary MZF. Use Extract DAT."
+msgstr "Dáta BSD / BRD sa nedajú uložiť ako bežný MZF. Použite extrakciu DAT."
+
+msgid "Block data exceeds the memory limit."
+msgstr "Dáta bloku presahujú limit pamäte."
+
+msgid "Body length differs from the MZF header."
+msgstr "Dĺžka tela nezodpovedá hlavičke MZF."
+
+msgid "Body lengths differ."
+msgstr "Dĺžky tiel sa líšia."
+
+msgid "Cannot allocate BASIC chunks."
+msgstr "Nedostatok pamäte pre časti BASIC."
+
+msgid "Cannot index decoded data."
+msgstr "Dekódované dáta sa nedajú indexovať."
+
+msgid "Cannot open the encoded waveform."
+msgstr "Zakódovaný priebeh sa nedá otvoriť."
+
+msgid "Cannot upgrade this MZ block."
+msgstr "Tento blok MZ nemožno aktualizovať."
+
+msgid "Choose a branch in Signal or Export before rendering."
+msgstr "Pred vytvorením signálu vyberte vetvu v paneli Signál alebo Export."
+
+msgid "Choose a valid MZF source."
+msgstr "Vyberte platný zdroj MZF."
+
+msgid "Converted MZ blocks use version 1.1 timing. Verify playback before replacing the original."
+msgstr "Prevedené bloky MZ používajú časovanie verzie 1.1. Pred nahradením originálu overte prehrávanie."
+
+msgid "Converter busy. Retry paste when conversion finishes."
+msgstr "Prevodník je zaneprázdnený. Po prevode zopakujte vloženie."
+
+msgid "Converter busy. Try again when conversion finishes."
+msgstr "Prevodník je zaneprázdnený. Skúste znova po prevode."
+
+msgid "Could not encode WAV."
+msgstr "WAV sa nepodarilo zakódovať."
+
+msgid "Extra decoded program."
+msgstr "Ďalší dekódovaný program."
+
+msgid "First differing body byte: "
+msgstr "Prvý odlišný bajt tela: "
+
+msgid "First differing header byte: "
+msgstr "Prvý odlišný bajt hlavičky: "
+
+msgid "Incomplete decoded program."
+msgstr "Neúplný dekódovaný program."
+
+msgid "Incomplete or invalid record. Select a complete record instead."
+msgstr "Neúplný alebo neplatný záznam. Vyberte celý záznam."
+
+msgid "Incomplete signal."
+msgstr "Neúplný signál."
+
+msgid "Invalid Select block."
+msgstr "Neplatný blok Select."
+
+msgid "Invalid audio selection."
+msgstr "Neplatný výber zvuku."
+
+msgid "Invalid jump or call target."
+msgstr "Neplatný cieľ skoku alebo volania."
+
+msgid "Invalid loop count or depth."
+msgstr "Neplatný počet alebo hĺbka slučiek."
+
+msgid "Invalid original program."
+msgstr "Neplatný pôvodný program."
+
+msgid "Invalid range or recording parameters."
+msgstr "Neplatný rozsah alebo parametre nahrávky."
+
+msgid "Invalid timing parameters."
+msgstr "Neplatné parametre časovania."
+
+msgid "Missing decoded program."
+msgstr "Chýba dekódovaný program."
+
+msgid "No compatible MZF records."
+msgstr "Žiadne kompatibilné záznamy MZF."
+
+msgid "No data blocks in this range."
+msgstr "V rozsahu nie sú dátové bloky."
+
+msgid "No playable audio in this range."
+msgstr "V rozsahu nie je prehrateľný zvuk."
+
+msgid "No programs to verify."
+msgstr "Žiadne programy na overenie."
+
+msgid "No standard speed ZX blocks."
+msgstr "Žiadne bloky ZX so štandardnou rýchlosťou."
+
+msgid "Original ZX checksum mismatch preserved."
+msgstr "Pôvodný nesúlad súčtu ZX zostal zachovaný."
+
+msgid "Playback occurrence limit reached."
+msgstr "Dosiahnutý limit výskytov pri prehrávaní."
+
+msgid "Playback step limit reached."
+msgstr "Dosiahnutý limit krokov prehrávania."
+
+msgid "Program bytes match but the decoder reported recovery or unclassified data."
+msgstr "Bajty programu sa zhodujú, ale dekodér hlásil obnovu alebo nezaradené dáta."
+
+msgid "Reserved TZX blocks and snapshots cannot be interpreted as MZ data. Export as TZX."
+msgstr "Vyhradené bloky TZX a snímky nemožno čítať ako dáta MZ. Exportujte ako TZX."
+
+msgid "Routing and group blocks require the surrounding tape."
+msgstr "Bloky trás a skupín vyžadujú okolitú pásku."
+
+msgid "Select a WAV recording first."
+msgstr "Najprv vyberte nahrávku WAV."
+
+msgid "Select requires a branch choice."
+msgstr "Select vyžaduje voľbu vetvy."
+
+msgid "Select requires the surrounding tape."
+msgstr "Select vyžaduje okolitú pásku."
+
+msgid "Signal exceeds the memory limit."
+msgstr "Signál presahuje limit pamäte."
+
+msgid "Some legacy blocks cannot be upgraded and have been preserved."
+msgstr "Niektoré staré bloky nemožno aktualizovať a zostali zachované."
+
+msgid "Source index"
+msgstr "Zdrojový index"
+
+msgid "Source index "
+msgstr "Zdrojový index "
+
+msgid "Stop commands will be continued immediately in WAV."
+msgstr "Vo WAV sa po zastavení ihneď pokračuje."
+
+msgid "TZX cannot represent MZ extensions."
+msgstr "TZX nedokáže vyjadriť rozšírenia MZ."
+
+msgid "The encoder changed the audio length or rate."
+msgstr "Kodér zmenil dĺžku alebo frekvenciu zvuku."
+
+msgid "Unbalanced playback stack."
+msgstr "Nevyvážený zásobník prehrávania."
+
+msgid "Unexpected signal format."
+msgstr "Neočakávaný formát signálu."
+
+msgid "Unknown target machine."
+msgstr "Neznámy cieľový počítač."
+
+msgid "Unrecognized input format."
+msgstr "Nerozpoznaný formát vstupu."
+
+msgid "Unsupported playback block."
+msgstr "Nepodporovaný blok prehrávania."
+
+msgid "Unsupported sample rate."
+msgstr "Nepodporovaná vzorkovacia frekvencia."
+
+msgid "Use the UNICMT profile for tapes with speed headers."
+msgstr "Pre pásky s hlavičkami rýchlosti použite profil UNICMT."
+
+msgid "Compare, batch conversion or recording"
+msgstr "Porovnanie, dávkový prevod alebo nahrávanie"
+
+msgid "Control flow and targets in TZX or TMZ"
+msgstr "Riadenie toku a ciele v TZX alebo TMZ"
+
+msgid "Digitize and recover"
+msgstr "Digitalizácia a obnova"
+
+msgid "Documents up to 128 MiB and 262144 entries. Synthesized mono audio up to 256 MiB. For larger RIFF WAV files, Open offers a range in seconds or frames. Save the excerpt before creating a session."
+msgstr "Dokumenty do 128 MiB a 262144 položiek. Vytvorený mono zvuk do 256 MiB. Pri väčších RIFF WAV možno pri otvorení vybrať rozsah v sekundách alebo rámcoch. Pred vytvorením relácie výrez uložte."
+
+msgid "Double-click a row in Report to inspect the affected bytes. A checksum mismatch identifies only the checked range. The damaged byte remains unknown."
+msgstr "Dvojklikom na riadok v paneli Správa preskúmate príslušné bajty. Nesúlad súčtu označí len kontrolovaný rozsah. Chybný bajt zostáva neznámy."
+
+msgid "Drag the divider beside the inspector to resize it. Double-click to restore automatic width. Records, Hexdump and Report remember separate widths on each display."
+msgstr "Ťahaním oddeľovača vedľa inšpektora zmeníte šírku. Dvojklik obnoví automatickú šírku. Záznamy, Hexdump a Správa si pamätajú samostatné šírky na každom displeji."
+
+msgid "Edit and compare"
+msgstr "Úpravy a porovnanie"
+
+msgid "Entry ID follows a record when it moves. Copies get new IDs. IDs apply only to the open document. Hover over the source file to see its original path, SHA-256 and byte range. The JSON catalog omits local paths."
+msgstr "ID zostáva pri presune záznamu. Kópie získajú nové ID. Platia iba v otvorenom dokumente. Ukážte na zdrojový súbor pre pôvodnú cestu, SHA-256 a rozsah bajtov. Katalóg JSON vynecháva miestne cesty."
+
+msgid "Extract the selected MZF"
+msgstr "Extrahovať vybraný MZF"
+
+msgid "Filter records or find bytes in Hexdump"
+msgstr "Filtrovať záznamy alebo hľadať bajty v Hexdump"
+
+msgid "Formats and limits"
+msgstr "Formáty a limity"
+
+msgid "From program to cassette"
+msgstr "Od programu ku kazete"
+
+msgid "Go to hexadecimal offset in Hexdump"
+msgstr "Prejsť na šestnástkovú pozíciu v Hexdump"
+
+msgid "1. Open an MZF or MZT. Choose Signal, a recording profile and a sample rate. Prepare the signal, then press Play."
+msgstr "1. Otvorte MZF alebo MZT. V paneli Signál vyberte profil záznamu a vzorkovaciu frekvenciu. Stlačte Pripraviť signál a potom Prehrať."
+
+msgid "2. Drag on the waveform to select a range. Use Ctrl + wheel to zoom and Shift + wheel to scroll. A tape stop waits for Resume."
+msgstr "2. Ťahaním po priebehu vyberte rozsah. Ctrl + koliesko mení priblíženie, Shift + koliesko posúva. Po zastavení pásky stlačte Pokračovať."
+
+msgid "3. Choose Export and preview the conversion. Review the warnings and save to a new file. To test the recording, open the prepared sound as WAV and run Recovery."
+msgstr "3. V paneli Export zobrazte náhľad prevodu. Skontrolujte upozornenia a uložte do nového súboru. Na skúšku otvorte pripravený zvuk ako WAV a spustite panel Obnova."
+
+msgid "After preparing an export, save its JSON report to record the exact input and output hashes, settings, playback route and warnings. The report describes the preview even if you cancel saving the file."
+msgstr "Po príprave exportu uložte správu JSON s odtlačkami vstupu a výstupu, nastaveniami, trasou prehrávania a upozorneniami. Správa opisuje náhľad aj po zrušení uloženia súboru."
+
+msgid "Batch conversion and emulation"
+msgstr "Dávkový prevod a emulácia"
+
+msgid "Between separate instances, Ctrl+Shift+C replaces the system clipboard. Keep the source open. In Records, right-click the destination row to insert or use Ctrl+Shift+Insert to append. The limit is 64 MiB."
+msgstr "Medzi inštanciami Ctrl+Shift+C nahradí obsah systémovej schránky. Nechajte zdroj otvorený. V paneli Záznamy kliknite pravým tlačidlom na cieľový riadok na vloženie alebo pridajte na koniec cez Ctrl+Shift+Insert. Limit je 64 MiB."
+
+msgid "Choose File > Cassette labels to save printable HTML. Select another open tape for side B. The list follows physical order and includes unsaved edits. Print at 100% without browser headers or footers."
+msgstr "Súbor > Štítky kazety uloží HTML na tlač. Pre stranu B vyberte inú otvorenú pásku. Zoznam dodrží fyzické poradie aj neuložené úpravy. Tlačte pri 100% bez hlavičky a päty prehliadača."
+
+msgid "Compare looks for duplicate entries, matching programs and differences in timing or bytes. The signal comparison uses prepared mono audio."
+msgstr "Porovnať hľadá duplikáty, zhodné programy a rozdiely v časovaní alebo bajtoch. Porovnanie signálov používa pripravený mono zvuk."
+
+msgid "In Hexdump, select Entire file to include the container header. Ctrl+G expects a hexadecimal file offset. Click a byte or its ASCII character to inspect the value."
+msgstr "V paneli Hexdump vyberte Celý súbor aj s hlavičkou kontajnera. Ctrl+G očakáva šestnástkovú pozíciu v súbore. Kliknutím na bajt alebo znak ASCII preskúmate hodnotu."
+
+msgid "In Recovery, analyze the selection. Check both checksums, gaps and byte sources. Recovery can fill missing data with zeros. Open the recovered tape as a separate TMZ."
+msgstr "V paneli Obnova analyzujte výber. Skontrolujte oba súčty, medzery a zdroje bajtov. Chýbajúce dáta sa môžu doplniť nulami. Obnovenú pásku otvorte ako samostatný TMZ."
+
+msgid "In the file browser, Ctrl+F focuses the filter and Ctrl+L focuses the file or folder name. Typing a new name replaces the selection. Enter accepts an existing folder or a file name."
+msgstr "V prehliadači Ctrl+F aktivuje filter a Ctrl+L názov súboru alebo priečinka. Nový názov nahradí výber. Enter prijme existujúci priečinok alebo názov súboru."
+
+msgid "In the file browser, double-click a folder, edit the path or search by name. Use + under Bookmarks to remember a folder. Ctrl and Shift select multiple files."
+msgstr "V prehliadači dvakrát kliknite na priečinok, upravte cestu alebo hľadajte podľa názvu. Pomocou + v časti Záložky si zapamätáte priečinok. Ctrl a Shift vyberú viac súborov."
+
+msgid "On macOS, use Cmd wherever the menus and this guide show Ctrl, including Cmd+S and Cmd+click."
+msgstr "Na macOS používajte namiesto Ctrl v ponukách a v tejto príručke kláves Cmd. Platí to aj pre Cmd+S a Cmd+kliknutie."
+
+msgid "Keyboard shortcuts"
+msgstr "Klávesové skratky"
+
+msgid "MZF, M12, MZT, TMZ, TZX, ZX TAP and WAV. A .tap extension alone does not identify a tape format. Some TZX blocks are available for inspection only."
+msgstr "MZF, M12, MZT, TMZ, TZX, ZX TAP a WAV. Samotná prípona .tap neurčuje formát. Niektoré bloky TZX možno iba prezerať."
+
+msgid "Next / previous match in Hexdump"
+msgstr "Ďalšia / predchádzajúca zhoda v Hexdump"
+
+msgid "On the same tape, drop above or below a row to move the selection in tape order. The line marks the insertion point. Select whole groups and loops. Ctrl+Z reverses the entire move."
+msgstr "Na rovnakej páske pustite výber nad alebo pod riadkom. Poradie na páske sa zachová. Čiara označuje miesto vloženia. Vyberajte celé skupiny a slučky. Ctrl+Z vráti celý presun."
+
+msgid "Open Batch conversion, add files and review the output paths before starting. The batch reads saved files. Save any pending changes first."
+msgstr "Otvorte Dávkový prevod, pridajte súbory a pred spustením skontrolujte výstupné cesty. Dávka číta uložené súbory. Najprv uložte zmeny."
+
+msgid "Open Edit to reorder, split or combine tapes. Copy all, switch documents and append to join them. Apply a change before selecting another entry."
+msgstr "V paneli Editácia zmeníte poradie, rozdelíte alebo spojíte pásky. Zvoľte Kopírovať všetko, prepnite dokument a vyberte Pridanie. Pred výberom inej položky použite zmeny."
+
+msgid "Open File > Settings. Language controls the interface. Encoding changes how Sharp names are displayed. Neither option changes the tape."
+msgstr "Otvorte Súbor > Nastavenia. Jazyk ovláda rozhranie a Kódovanie zobrazenie názvov Sharp. Páska sa nemení."
+
+msgid "Open a tape or drop files into the window. Switch documents with the selector in the top bar. An asterisk marks unsaved edits."
+msgstr "Otvorte pásku alebo pustite súbory do okna. Dokumenty prepínajte výberom v hornej lište. Hviezdička označuje neuložené zmeny."
+
+msgid "Open or close a document"
+msgstr "Otvoriť alebo zavrieť dokument"
+
+msgid "Play or pause"
+msgstr "Prehrať alebo pozastaviť"
+
+msgid "Press Ctrl+P to search all open tapes by file name or path. Use Up and Down to select a result, Enter to switch or Escape to cancel."
+msgstr "Ctrl+P hľadá vo všetkých otvorených páskach podľa názvu alebo cesty. Šípkami hore a dole vyberte výsledok, Enter prepne, Escape zruší."
+
+msgid "Preview UI scale from 75% to 150% in steps of 5%. Drag the slider, type a value or use the arrow keys, Home and End. Double-click the track to return to 100%."
+msgstr "Náhľad mierky od 75% do 150% po 5%. Presuňte posuvník, zadajte hodnotu alebo použite šípky, Home a End. Dvojklik na dráhu vráti 100%."
+
+msgid "Quit and review unsaved documents"
+msgstr "Ukončiť a skontrolovať neuložené dokumenty"
+
+msgid "Record to a new WAV or open an audio file. Keep the original recording. In Signal, select the channel and a range that includes the leader."
+msgstr "Nahrajte nový WAV alebo otvorte zvukový súbor. Zachovajte originál. V paneli Signál vyberte kanál a rozsah vrátane úvodného tónu."
+
+msgid "Records and blocks"
+msgstr "Záznamy a bloky"
+
+msgid "Save a session to keep the selection, markers and current detection settings. Open the .tmzsession file and choose the matching recording if requested."
+msgstr "Uložením relácie zachováte výber, značky a nastavenia detekcie. Otvorte súbor .tmzsession a na vyžiadanie vyberte zodpovedajúcu nahrávku."
+
+msgid "Save applies the settings to other instances using the same folder. Cancel discards the draft. The location of the settings file is shown in the dialog."
+msgstr "Uložiť použije nastavenia aj v ostatných inštanciách s rovnakým priečinkom. Zrušiť zahodí návrh. Dialóg ukazuje umiestnenie súboru nastavení."
+
+msgid "Save asks before replacing an edited tape and checks the original content. Save As switches to a new file. Save Copy As keeps the current path and unsaved changes. For audio, save the excerpt first, then save markers in a separate session."
+msgstr "Uložiť overí pôvodný obsah a pred nahradením sa opýta. Uložiť ako prepne na nový súbor. Uložiť kópiu ako ponechá cestu a neuložené zmeny. Pri zvuku najprv uložte výrez a potom značky do samostatnej relácie."
+
+msgid "Save tape or audio session"
+msgstr "Uložiť pásku alebo zvukovú reláciu"
+
+msgid "Select or drop multiple files to reorder them before opening, combining or adding them to a batch."
+msgstr "Vyberte alebo pustite viac súborov a upravte poradie pred otvorením, spojením alebo pridaním do dávky."
+
+msgid "Set selection start or end"
+msgstr "Nastaviť začiatok alebo koniec výberu"
+
+msgid "Settings and privacy"
+msgstr "Nastavenia a súkromie"
+
+msgid "The bottom map shows byte positions. Use Signal for time positions. Stops, loops and branches can change the playback time."
+msgstr "Spodná mapa ukazuje pozície bajtov. Časy ukáže panel Signál. Zastavenia, slučky a vetvenie môžu zmeniť čas prehrávania."
+
+msgid "Undo or redo a tape edit"
+msgstr "Vrátiť alebo zopakovať úpravu"
+
+msgid "Use Ctrl+click to toggle entries and Shift+click to select a range. Ctrl+A selects all visible rows. Drag the selection or use Ctrl+C and Ctrl+V to copy entries in tape order. Changing the filter clears the group."
+msgstr "Ctrl+klik prepína položky, Shift+klik vyberie rozsah a Ctrl+A všetky viditeľné riadky. Ťahaním alebo cez Ctrl+C a Ctrl+V skopírujete položky v poradí na páske. Zmena filtra zruší skupinový výber."
+
+msgid "Use Emulator to test a separate copy. The emulator must be installed separately. An emulator test cannot confirm playback on physical hardware."
+msgstr "V paneli Emulátor otestujte samostatnú kópiu. Emulátor treba nainštalovať osobitne. Skúška nepotvrdí prehrávanie na fyzickom zariadení."
+
+msgid "Use F5 to reload a tape image from disk in its current window. Reloading clears undo history. If the file cannot be read or its format changes, the current tape stays open."
+msgstr "F5 znova načíta pásku z disku v rovnakom okne a vymaže históriu úprav. Ak sa súbor nedá čítať alebo zmenil formát, aktuálna páska zostane otvorená."
+
+msgid "Use Get MZF to extract a complete program. If its body is shorter than declared, check Report before attempting recovery."
+msgstr "Extrahovať MZF vyberie celý program. Ak je telo kratšie ako uvedená dĺžka, pred obnovou skontrolujte panel Správa."
+
+msgid "Use Index collection to search saved tapes without an output folder. Same MZF compares header and body hashes. Same body ignores headers. Save filtered CSV includes file names without directories."
+msgstr "Vytvoriť katalóg zbierky prehľadá uložené pásky bez výstupného priečinka. Zhodný MZF porovná odtlačky hlavičky a tela. Zhodné telo ignoruje hlavičky. Uložiť výber do CSV zahrnie názvy súborov bez priečinkov."
+
+msgid "Use New Tape > BASIC data from file to wrap up to 65024 bytes in a new TMZ. Choose BSD or BRD and check the name and padding before creating the tape. Extracted data includes the padding."
+msgstr "Nová páska > Dáta BASIC zo súboru vloží najviac 65024 bajtov do nového TMZ. Vyberte BSD alebo BRD a pred vytvorením skontrolujte názov a výplň. Extrahované dáta obsahujú výplň."
+
+msgid "Use Reanalyze and keep surrounding records to retry a full record. Save the session after scanning. In Recovery, Repeat saved analysis runs the stored passes again."
+msgstr "Na opakovanie celého záznamu použite Zopakovať analýzu a zachovať okolité záznamy. Potom uložte reláciu. V paneli Obnova spustí Zopakovať uloženú analýzu uložené priechody znova."
+
+msgid "Use View > Arrange windows on this display to bring the windows of this instance together. They tile if space permits and overlap otherwise."
+msgstr "Zobrazenie > Usporiadať okná na tomto monitore zhromaždí okná tejto inštancie. Pri dostatku miesta ich uloží vedľa seba, inak sa prekryjú."
+
+msgid "Use View to move a tape to a new window or return it to the main window. Hold Shift when opening a recent file to request a separate window. Closing the main window quits TapeMZ!."
+msgstr "Cez Zobrazenie presuniete pásku do nového okna alebo späť do hlavného. Pri otváraní nedávneho súboru podržte Shift pre samostatné okno. Zatvorením hlavného okna ukončíte TapeMZ!."
+
+msgid "Use the left Alt key with Ctrl+S to save a copy. Right Alt is reserved for typing characters with AltGr."
+msgstr "Ľavý Alt s Ctrl+S uloží kópiu. Pravý Alt je určený pre znaky AltGr."
+
+msgid "View > BASIC listing reads a type 05h program as 1Z-016. Click a line for its bytes. Save listing writes a readable text copy. Keep the original program for loading."
+msgstr "Zobrazenie > Výpis BASICu číta program typu 05h ako 1Z-016. Kliknutím na riadok zobrazíte bajty. Uložiť výpis vytvorí textovú kópiu. Na načítanie si ponechajte originál."
+
+msgid "View > Reset layout centers all windows on this display and restores inspector visibility and widths. It keeps your scale and open tapes."
+msgstr "Zobrazenie > Obnoviť rozloženie vycentruje všetky okná na tomto displeji a obnoví viditeľnosť a šírky inšpektora. Zachová mierku aj otvorené pásky."
+
+msgid "View > Z80 disassembly reads a program linearly. Start uses the load address, Exec selects the entry point when available. Change the base or byte offset in hex. Click an instruction to select its bytes in Hexdump."
+msgstr "Zobrazenie > Disassemblovanie Z80 číta program postupne. Začiatok použije adresu načítania, Exec dostupný vstupný bod. Základ alebo pozíciu zmeňte šestnástkovo. Kliknutím na inštrukciu vyberiete jej bajty v Hexdump."
+
+msgid "Scan waveform"
+msgstr "Načítať priebeh signálu"
+
+msgid "For a long WAV, scan the waveform to see both channels. Drag to select a range or enter exact frame numbers."
+msgstr "Pri dlhom WAV načítaj priebeh signálu na zobrazenie oboch kanálov. Vyber úsek ťahaním alebo zadaj presné čísla rámcov."
+
+msgid "Include the recording filename in the session"
+msgstr "Uložiť do relácie názov súboru nahrávky"
+
+msgid "To move a session and its audio together, include the recording filename when saving. Keep both files in one folder. Check the suggested file before opening it."
+msgstr "Na prenos relácie so zvukom pridaj pri ukladaní názov súboru nahrávky. Oba súbory ponechaj v rovnakom priečinku. Pred otvorením skontroluj navrhnutý súbor."
+
+msgid "Remove selected entries?"
+msgstr "Odobrať vybrané položky?"
+
+msgid "Review and remove the selected entries. Undo restores the whole selection in one step."
+msgstr "Skontroluj a odober vybrané položky. Späť vráti všetky odobraté položky v jednom kroku."
+
+msgid "Archive Info"
+msgstr "Informácie o archíve"
+
+msgid "CSW Recording"
+msgstr "Záznam CSW"
+
+msgid "Call Sequence"
+msgstr "Volanie postupnosti"
+
+msgid "Custom Info"
+msgstr "Vlastné informácie"
+
+msgid "Direct Recording"
+msgstr "Priamy záznam"
+
+msgid "Generalized Data"
+msgstr "Zovšeobecnené dáta"
+
+msgid "Glue Block"
+msgstr "Spojovací blok"
+
+msgid "Group End"
+msgstr "Koniec skupiny"
+
+msgid "Group Start"
+msgstr "Začiatok skupiny"
+
+msgid "Hardware Type"
+msgstr "Typ hardvéru"
+
+msgid "Jump to Block"
+msgstr "Skok na blok"
+
+msgid "Loop End"
+msgstr "Koniec slučky"
+
+msgid "Loop Start"
+msgstr "Začiatok slučky"
+
+msgid "MZ BASIC Data"
+msgstr "Dáta MZ BASIC"
+
+msgid "MZ Extra Body"
+msgstr "Ďalšie telo MZ"
+
+msgid "MZ File"
+msgstr "Súbor MZ"
+
+msgid "MZ Loader"
+msgstr "Zavádzač MZ"
+
+msgid "MZ Machine Info"
+msgstr "Informácie o počítači MZ"
+
+msgid "MZ Standard Data"
+msgstr "Štandardné dáta MZ"
+
+msgid "MZ Turbo Data"
+msgstr "Turbo dáta MZ"
+
+msgid "Message Block"
+msgstr "Blok správy"
+
+msgid "Pause / Stop the Tape"
+msgstr "Pauza / zastavenie pásky"
+
+msgid "Pulse Sequence"
+msgstr "Postupnosť impulzov"
+
+msgid "Pure Data"
+msgstr "Samotné dáta"
+
+msgid "Pure Tone"
+msgstr "Čistý tón"
+
+msgid "Return from Sequence"
+msgstr "Návrat z postupnosti"
+
+msgid "Select Block"
+msgstr "Výber bloku"
+
+msgid "Set Signal Level"
+msgstr "Nastavenie úrovne signálu"
+
+msgid "Snapshot (legacy)"
+msgstr "Snímka stavu (starší formát)"
+
+msgid "Standard Speed Data"
+msgstr "Dáta štandardnou rýchlosťou"
+
+msgid "Stop the Tape if 48K"
+msgstr "Zastavenie pásky v režime 48K"
+
+msgid "Text Description"
+msgstr "Textový opis"
+
+msgid "Turbo Speed Data"
+msgstr "Dáta turbo rýchlosťou"
+
+msgid "Add a marker at the current position in a recording"
+msgstr "Pridať značku na aktuálnu pozíciu v nahrávke"
+
+msgid "Drag either end of the selection. Hold Alt to ignore markers, block boundaries and nearby pulse edges."
+msgstr "Potiahni ľubovoľný okraj výberu. Podržaním Alt vypneš prichytenie k značkám, hraniciam blokov a blízkym hranám impulzov."
+
+msgid "Marker"
+msgstr "Značka"
+
+msgid "The recording already has 4096 markers."
+msgstr "Nahrávka už obsahuje 4096 značiek."
+
+msgid "Put MZF"
+msgstr "Vložiť MZF"
+
+msgid "The target tape changed. Select the programs again."
+msgstr "Cieľová páska sa zmenila. Vyberte programy znova."
+
+msgid "Use ROM-800-NOMINAL for a single program and UNICMT for MZT."
+msgstr "Pre samostatný program sa použije ROM-800-NOMINAL a pre MZT profil UNICMT."
+
+msgid "Measure both sides"
+msgstr "Zmerať obe strany"
+
+msgid "Minutes per side"
+msgstr "Minút na stranu"
+
+#, c-format
+msgid "Over capacity by %.3f s"
+msgstr "Prekročenie kapacity o %.3f s"
+
+msgid "Recording time exceeds the frame limit."
+msgstr "Dĺžka záznamu presahuje limit počtu rámcov."
+
+#, c-format
+msgid "Remaining: %.3f s"
+msgstr "Zostáva %.3f s"
+
+msgid "Rendered"
+msgstr "Vygenerovaný signál"
+
+msgid "Samples"
+msgstr "Vzorky"
+
+msgid "Mute"
+msgstr "Stlmiť"
+
+msgid "Unmute"
+msgstr "Obnoviť zvuk"
+
+msgid "After preparing the signal, the inspector shows the first playback time and number of visits. Click a column heading to sort, reverse and return to tape order."
+msgstr "Po príprave signálu ukáže inšpektor čas prvého prechodu a počet prechodov. Klikaním na hlavičku stĺpca zoznam zoradíte, obrátite poradie a vrátite sa k poradiu na páske."
+
+msgid "Double-click the waveform to select the interval between markers or block boundaries. Alt disables snapping. Back restores the previous view. The speaker button mutes playback without changing the export."
+msgstr "Dvojklikom na priebeh vyberiete interval medzi značkami alebo hranicami blokov. Alt vypne prichytenie. Späť obnoví predchádzajúci výrez. Tlačidlo reproduktora stlmí prehrávanie bez zmeny exportu."
+
+msgid "Drop MZF, M12 or MZT files onto a row in tape order with no filter. The line shows where the previewed programs will go after confirmation."
+msgstr "Presuňte súbory MZF, M12 alebo MZT na riadok zoznamu v poradí pásky bez filtra. Čiara ukazuje, kam sa po potvrdení vložia programy z náhľadu."
+
+msgid "Use the arrow keys to move through rows. Hold Shift to extend the selection. Enter opens the bytes of the current row."
+msgstr "Šípkami sa pohybujete po riadkoch. Podržaním Shift rozšírite výber. Enter zobrazí bajty aktuálneho riadka."
+
+msgid "A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."
+msgstr "Samostatný výstup je spočiatku stlmený. Vyberte krátky úsek, nastavte úroveň a na skúšku zapnite zvuk. Exportovaný zvuk sa nezmení."
+
+msgid "Playback device disconnected. Choose an output before continuing."
+msgstr "Prehrávacie zariadenie bolo odpojené. Pred pokračovaním vyberte výstup."
+
+msgid "Playback output"
+msgstr "Výstup prehrávania"
+
+msgid "System default"
+msgstr "Predvolené zariadenie systému"
+
+msgid "Drag across bytes or use Shift with the arrow keys to select a range. Ctrl+C copies the selection as hex text."
+msgstr "Potiahnutím cez bajty alebo klávesom Shift so šípkami vyberiete rozsah. Ctrl+C skopíruje výber ako hexadecimálny text."
+
+msgid "In Hex mode, A? ?? ?F matches AB 11 AF. Each question mark stands for one hex digit. The character set on the right does not affect the search."
+msgstr "V režime Hex zodpovedá vzoru A? ?? ?F napríklad AB 11 AF. Každý otáznik zastupuje jednu hexadecimálnu číslicu. Znaková sada vpravo vyhľadávanie neovplyvní."
+
+msgid "Back (Alt+Left)"
+msgstr "Späť (Alt+vľavo)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Dopredu (Alt+vpravo)"
+
+msgid "Parent folder (Alt+Up)"
+msgstr "Nadradený priečinok (Alt+hore)"
+
+msgid "Refresh folder (F5)"
+msgstr "Obnoviť obsah priečinka (F5)"
+
+msgid "Show names starting with a dot (Ctrl+H)"
+msgstr "Zobraziť názvy začínajúce bodkou (Ctrl+H)"
+
+msgid "Keep the unused low bits of the last byte unchanged."
+msgstr "Zachovajte nepoužité spodné bity posledného bajtu."
+
+msgid "Raw bit data. The first and last bytes are editable. No checksum is recalculated."
+msgstr "Bitové údaje. Možno upraviť aj prvý a posledný bajt. Kontrolný súčet sa neprepočíta."
+
+msgid "Group name (ASCII)"
+msgstr "Názov skupiny (ASCII)"
+
+msgid "Loop repetitions"
+msgstr "Počet prechodov slučkou"
+
+msgid "Alt+Left and Alt+Right follow folder history. Alt+Up opens the parent folder. F5 refreshes the list. Ctrl+H shows or hides names starting with a dot."
+msgstr "Alt+vľavo a Alt+vpravo prechádzajú históriu priečinkov. Alt+hore otvorí nadradený priečinok. F5 obnoví zoznam. Ctrl+H zobrazí alebo skryje názvy začínajúce bodkou."
+
+msgid "Ctrl+Z and Ctrl+Y undo and redo the last 16 marker edits. Importing a list counts as one edit. Loading a session clears this history."
+msgstr "Ctrl+Z a Ctrl+Y vrátia a zopakujú posledných 16 úprav značiek. Import zoznamu sa počíta ako jedna úprava. Načítanie relácie vymaže túto históriu."
+
+msgid "In Export, Ctrl+Shift+Enter focuses the confirmation box if a conversion needs approval. Read the warnings, press Space to accept, then use the shortcut again."
+msgstr "V paneli Export prejde Ctrl+Shift+Enter na potvrdzovacie pole, ak prevod vyžaduje súhlas. Prečítajte si upozornenia, potvrďte medzerníkom a použite skratku znova."
+
+msgid "In blocks 11h, 14h and 15h, edit only the used bits in the last byte. No checksum is recalculated."
+msgstr "V blokoch 11h, 14h a 15h upravujte v poslednom bajte len použité bity. Kontrolný súčet sa neprepočíta."
+
+msgid "Select the start of a group to rename it in ASCII. Select the start of a loop to change its repetition count in Block timing."
+msgstr "Na premenovanie skupiny pomocou ASCII vyberte jej začiatok. Počet prechodov slučkou upravíte v časovaní bloku po výbere začiatku slučky."
+
+msgid "Locate file..."
+msgstr "Vyhľadať súbor..."
+
+msgid "Suggest a balanced split"
+msgstr "Navrhnúť vyvážené rozdelenie"
+
+msgid "No automatic split found. Select the start of side B manually."
+msgstr "Automatické rozdelenie sa nepodarilo. Vyberte začiatok strany B ručne."
+
+msgid "Choose Suggest a balanced split to place the start of side B by playing time. Check both lengths and any loader dependencies before opening the two sides."
+msgstr "Voľbou Navrhnúť vyvážené rozdelenie umiestnite začiatok strany B podľa času prehrávania. Pred otvorením oboch strán overte ich dĺžky a závislosti zavádzačov."
+
+msgid "Group or loop"
+msgstr "Skupina alebo slučka"
+
+msgid "First block index"
+msgstr "Index prvého bloku"
+
+msgid "Last block index (inclusive)"
+msgstr "Index posledného bloku vrátane"
+
+msgid "Create group"
+msgstr "Vytvoriť skupinu"
+
+msgid "Create loop"
+msgstr "Vytvoriť slučku"
+
+msgid "Remove markers and keep contents"
+msgstr "Odstrániť značky a ponechať obsah"
+
+msgid "Insert Machine Info before selection"
+msgstr "Vložiť údaje o stroji pred výber"
+
+msgid "Invalid or unsupported ZIP archive."
+msgstr "Neplatný alebo nepodporovaný archív ZIP."
+
+msgid "No supported tape files in the ZIP archive."
+msgstr "V archíve ZIP nie sú podporované páskové súbory."
+
+msgid "Open from ZIP"
+msgstr "Otvoriť zo ZIPu"
+
+msgid "Opened a working copy. The ZIP archive will not be modified."
+msgstr "Otvorená pracovná kópia. Archív ZIP zostane bez zmeny."
+
+msgid "Open as new ZX TAP"
+msgstr "Otvoriť ako nový ZX TAP"
+
+msgid "ZX block (10h)"
+msgstr "Blok ZX (10h)"
+
+msgid "ZX header (CODE)"
+msgstr "Hlavička ZX (CODE)"
+
+msgid "Use 1 to 65533 bytes. CODE needs a name of 1 to 10 ASCII characters and must fit in 64 KiB."
+msgstr "Zadajte 1 až 65533 bajtov. CODE vyžaduje názov s 1 až 10 znakmi ASCII a musí sa zmestiť do 64 KiB."
+
+msgid "Include unfinalized frames"
+msgstr "Zahrnúť neuzavreté rámce"
+
+msgid "Open a ZIP file, filter the list and choose a tape. Save the working copy as a separate file. The archive stays unchanged."
+msgstr "Otvorte ZIP, vyfiltrujte zoznam a vyberte pásku. Pracovnú kópiu uložte do samostatného súboru. Archív zostane nezmenený."
+
+msgid "Open a BIN file to create a ZX TAP. To insert a ZX block, enter hex bytes or copy binary data. CODE adds a header and a load address. The machine code is not translated."
+msgstr "Zo súboru BIN môžete vytvoriť ZX TAP. Na vloženie bloku ZX zadajte bajty šestnástkovo alebo skopírujte binárne údaje. CODE pridá hlavičku s adresou zavedenia. Strojový kód zostane nezmenený."
+
+msgid "Record up to 2000 MiB per WAV. Above 128 MiB, open a range. Include unfinalized frames only for interrupted PCM16 recordings without trailing metadata."
+msgstr "Do jedného WAV možno nahrať až 2000 MiB. Nad 128 MiB otvorte výrez. Neuzavreté rámce zahrňte iba pri prerušených nahrávkach PCM16 bez metadát za zvukom."
+
+msgid "Proposed"
+msgstr "Návrh"
+
+msgid "Jump or selection menu"
+msgstr "Skok alebo ponuka možností"
+
+msgid "Remove this branch block"
+msgstr "Odobrať tento blok vetvenia"
+
+msgid "Insert before #%u. Enter current block indices. Existing links keep their targets."
+msgstr "Vloženie pred #%u. Zadajte súčasné čísla blokov. Doterajšie odkazy si zachovajú ciele."
+
+msgid "Diagram"
+msgstr "Schéma"
+
+msgid "System language selects the first supported language from your system at startup. The manual uses the same language. If none matches, TapeMZ! uses English."
+msgstr "Pri voľbe predvoleného jazyka systému vyberie TapeMZ! pri spustení prvý podporovaný jazyk zo zoznamu systému. Rovnaký jazyk použije aj príručka. Ak žiadny nevyhovuje, použije sa angličtina."
+
+msgid "System language"
+msgstr "Podľa systému"
+
+msgid "Choose side A or B for {side}."
+msgstr "Pre {side} vyberte stranu A alebo B."
+
+msgid "Use the arrows to reorder inputs. In output names, {stem} is the source name without its extension, {index} starts at 1 and {side} requires A or B on each row."
+msgstr "Šípkami zmeníte poradie vstupov. Vo výstupnom názve je {stem} názov zdroja bez prípony, {index} poradie od 1 a {side} vyžaduje voľbu A alebo B v každom riadku."
+
+msgid "Add folder..."
+msgstr "Pridať priečinok..."
+
+msgid "Include subfolders"
+msgstr "Vrátane podpriečinkov"
+
+msgid "Too many input paths or folder names."
+msgstr "Príliš veľa vstupných ciest alebo názvov priečinkov."
+
+msgid "Name collision"
+msgstr "Konflikt názvov"
+
+msgid "The requested name was taken. A number was added."
+msgstr "Požadovaný názov bol obsadený. K názvu sa pridalo číslo."
+
+msgid "Opening a file discards all pending outputs."
+msgstr "Otvorením súboru zahodíte všetky nezapísané výstupy."
+
+msgid "Open source report"
+msgstr "Otvoriť správu zdroja"
+
+msgid "Open saved file"
+msgstr "Otvoriť uložený súbor"
+
+msgid "Save results CSV..."
+msgstr "Uložiť výsledky do CSV..."
+
+msgid "Report saved."
+msgstr "Správa bola uložená."
+
+msgid "The batch report exceeds 64 MiB."
+msgstr "Správa o dávke presahuje 64 MiB."
+
+msgid "Use Add folder to include tapes and recordings. Enable Include subfolders before choosing the folder to scan its subfolders too."
+msgstr "Tlačidlom Pridať priečinok zahrniete pásky a nahrávky. Ak chcete prehľadať aj podpriečinky, zapnite túto voľbu pred výberom priečinka."
+
+msgid "Details shows paths and warnings. Save results CSV records the current state of each output without writing pending files. Check diagnostic messages before sharing the report."
+msgstr "Podrobnosti zobrazujú cesty a upozornenia. Uložením výsledkov do CSV zaznamenáte aktuálny stav výstupov bez zápisu čakajúcich súborov. Pred zdieľaním správy skontrolujte diagnostické hlásenia."
+
+msgid "Edit current menu"
+msgstr "Upraviť aktuálnu ponuku"
+
+msgid "Apply menu changes"
+msgstr "Použiť zmeny ponuky"
+
+msgid "Editing requires valid targets and non-empty ASCII labels."
+msgstr "Na úpravu sú potrebné platné ciele a neprázdne popisy v ASCII."
+
+msgid "Runs"
+msgstr "Funguje"
+
+msgid "Uses hardware"
+msgstr "Využíva hardvér"
+
+msgid "Runs without using hardware"
+msgstr "Funguje bez využitia hardvéru"
+
+msgid "Incompatible"
+msgstr "Nekompatibilné"
+
+msgid "Add 1 to 255 entries. Type and ID must be hexadecimal bytes (00-FF)."
+msgstr "Pridajte 1 až 255 položiek. Typ a ID zadajte šestnástkovo (00-FF)."
+
+msgid "Only the data after the identifier and length can be edited. Application checksums are not updated."
+msgstr "Upraviť možno len údaje za identifikátorom a dĺžkou. Kontrolné súčty aplikácie sa neprepočítajú."
+
+msgid "In Recovery or Audio to TMZ, try 0.25 next to Schmitt trigger if noise hides a program. Check the decoded data. Batch plans remember the detection settings."
+msgstr "Ak šum zakrýva program, pri obnove alebo prevode zvuku do TMZ skúste tlačidlo 0.25 vedľa Schmittovho obvodu. Skontrolujte dekódované údaje. Plán dávky uchová nastavenia detekcie."
+
+msgid "Opening files from the desktop reuses the running instance for this profile. Use --new-process to start separately."
+msgstr "Súbory z plochy sa otvoria v spustenej inštancii tohto profilu. Na samostatné spustenie použi --new-process."
+
+msgid "When the main window already has a tape, Open and Open Recent use a new window. To do this just once, hold Shift when choosing a recent tape."
+msgstr "Ak už je v hlavnom okne páska, príkazy Otvoriť a Otvoriť nedávne použijú nové okno. Na jednorazové otvorenie nedávnej pásky v novom okne podrž Shift."
+
+msgid "These tapes have unsaved changes:"
+msgstr "Tieto pásky majú neuložené zmeny:"
+
+msgid "Discard All"
+msgstr "Zahodiť všetko"
+
+msgid "Save All"
+msgstr "Uložiť všetko"
+
+msgid "Unapplied values"
+msgstr "Nepoužité hodnoty"
+
+msgid "Apply"
+msgstr "Použiť"
+
+msgid "The values entered for this entry were not applied. Apply them before opening another entry?"
+msgstr "Hodnoty zadané pri tejto položke neboli použité. Použiť ich pred otvorením inej položky?"
+
+msgid "This command would discard the values entered in Edit that were not applied yet."
+msgstr "Tento príkaz by zahodil hodnoty zadané v Editácii, ktoré ešte neboli použité."
+
+msgid "Values entered in Edit were not applied yet. Saving applies them first."
+msgstr "Hodnoty zadané v Editácii ešte neboli použité. Uloženie ich najprv použije."
+
+msgid "Several forms have unapplied values. Apply or discard them first."
+msgstr "Nepoužité hodnoty má viac formulárov. Najprv ich použite alebo zahoďte."
+
+msgid "The values cannot be applied. Check the fields and confirmations."
+msgstr "Hodnoty nemožno použiť. Skontrolujte polia a potvrdenia."
+
+msgid "An unfinished copy is in the way. Another save is running, or an earlier one was interrupted. Check this file and remove it, then save again:"
+msgstr "V ceste je nedokončená kópia. Práve prebieha iné ukladanie, alebo bolo skoršie prerušené. Skontrolujte tento súbor, odstráňte ho a uložte znova:"
+
+msgid "A file with this name already exists. Choose another name."
+msgstr "Súbor s týmto názvom už existuje. Zvoľte iný názov."
+
+msgid "The original file is no longer there. Use Save As to keep your changes."
+msgstr "Pôvodný súbor už na mieste nie je. Zmeny zachováte cez Uložiť ako."
+
+msgid "Another program changed the original file. Use Save As to keep your changes."
+msgstr "Pôvodný súbor zmenil iný program. Zmeny zachováte cez Uložiť ako."
+
+msgid "The original is a link or has more names, so it cannot be replaced. Use Save As to keep your changes."
+msgstr "Pôvodný súbor je odkaz alebo má viac mien, preto ho nemožno nahradiť. Zmeny zachováte cez Uložiť ako."
+
+msgid "The original was lost while it was being replaced. Your changes are complete in this file:"
+msgstr "Pôvodný súbor sa pri nahrádzaní stratil. Vaše zmeny sú celé v tomto súbore:"
+
+msgid "Cannot save the output. Check the folder, its permissions and free space."
+msgstr "Výstup nemožno uložiť. Skontrolujte priečinok, jeho oprávnenia a voľné miesto."
+
+msgid "Clear the filter text."
+msgstr "Vymazať text filtra."
+
+msgid "Deselect all shown rows."
+msgstr "Zrušiť výber všetkých zobrazených riadkov."
+
+msgid "Select all shown rows."
+msgstr "Vybrať všetky zobrazené riadky."
+
+msgid "OK##ui_modal_ok"
+msgstr "OK##ui_modal_ok"
+
+msgid "Cancel##ui_modal_cancel"
+msgstr "Zrušiť##ui_modal_cancel"
+
+msgid "Follow##ui_follow"
+msgstr "Sledovať##ui_follow"
+
+msgid "Keep the table at the newest row. Scrolling up switches it off."
+msgstr "Drží tabuľku pri najnovšom riadku. Posunom nahor sa vypne."
+
+msgid "Browse..."
+msgstr "Prehľadávať..."
+
+msgid "Apply to all remaining files"
+msgstr "Použiť pre všetky zostávajúce súbory"
+
+msgid "Copy"
+msgstr "Kopírovať"
+
+msgid "Current name"
+msgstr "Súčasný názov"
+
+msgid "Don't Save"
+msgstr "Neukladať"
+
+msgid "File already exists"
+msgstr "Súbor už existuje"
+
+msgid "File changed on disk"
+msgstr "Súbor sa na disku zmenil"
+
+msgid "Move anyway"
+msgstr "Aj tak presunúť"
+
+msgid "Move files"
+msgstr "Presun súborov"
+
+msgid "OK##dlg_error_ok"
+msgstr "OK##dlg_error_ok"
+
+msgid "OK##dlg_form_ok"
+msgstr "OK##dlg_form_ok"
+
+msgid "OK##dlg_rename_ok"
+msgstr "OK##dlg_rename_ok"
+
+msgid "Overwrite"
+msgstr "Prepisat"
+
+msgid "Overwriting it discards those changes."
+msgstr "Prepísaním sa tieto zmeny zahodia."
+
+msgid "Reason"
+msgstr "Dôvod"
+
+msgid "Rename keeps both files: the new one gets a ~N suffix."
+msgstr "Premenovať ponechá oba súbory: nový dostane príponu ~N."
+
+msgid "Rename keeps both files: the new one is saved as %s."
+msgstr "Premenovať ponechá oba súbory: nový sa uloží ako %s."
+
+msgid "Skip"
+msgstr "Preskocit"
+
+msgid "The file is also open in another window."
+msgstr "Súbor je otvorený aj v inom okne."
+
+msgid "The file on disk has changed since it was loaded."
+msgstr "Súbor na disku sa od načítania zmenil."
+
+msgid "Cannot open a new window"
+msgstr "Nové okno nie je možné otvoriť"
+
+msgid "Drag and drop failed"
+msgstr "Presunutie myšou zlyhalo"
+
+msgid "FAILED"
+msgstr "CHYBA"
+
+msgid "Open failed"
+msgstr "Otvorenie zlyhalo"
+
+msgid "Put failed"
+msgstr "Import zlyhal"
+
+msgid "Reload failed"
+msgstr "Opätovné načítanie zlyhalo"
+
+msgid "Save Copy As"
+msgstr "Uložiť kópiu ako"
+
+msgid "Cannot create the tape"
+msgstr "Pásku nemožno vytvoriť"
+
+msgid "Cannot load the labels"
+msgstr "Značky nemožno načítať"
+
+msgid "Cannot load the session"
+msgstr "Reláciu nemožno načítať"
+
+msgid "Drag and drop"
+msgstr "Presunutie myšou"
+
+msgid "Edit failed"
+msgstr "Úprava zlyhala"
+
+msgid "Export failed"
+msgstr "Export zlyhal"
+
+msgid "Load labels"
+msgstr "Načítanie značiek"
+
+msgid "Load session"
+msgstr "Načítanie relácie"
+
+msgid "No tape loaded"
+msgstr "Žiadna páska nie je načítaná"
+
+msgid "Paste"
+msgstr "Vloženie"
+
+msgid "Paste failed"
+msgstr "Vloženie zlyhalo"
+
+msgid "Recording failed"
+msgstr "Nahrávanie zlyhalo"
+
+msgid "Remove failed"
+msgstr "Odstránenie zlyhalo"
+
+msgid "Settings error"
+msgstr "Chyba nastavení"
+
+msgid "Info, entries, signal or report"
+msgstr "Informácie, záznamy, signál alebo správa"
+
+msgid "Hexdump or edit"
+msgstr "Hexdump alebo editácia"
+
+msgid "Recovery, export or emulator"
+msgstr "Obnova, export alebo emulátor"
+
+msgid "Previous or next entry in Hexdump"
+msgstr "Predchádzajúca alebo ďalšia položka v Hexdumpe"
+
+msgid "This file is a link or has more names, so it cannot be replaced. Choose another name."
+msgstr "Súbor je odkaz alebo má viac mien, preto ho nemožno nahradiť. Zvoľte iné meno."
+
+msgid "This file is open in a window of this program. Close it there first, or choose another name."
+msgstr "Súbor je otvorený v okne tohto programu. Najprv ho tam zatvorte alebo zvoľte iné meno."
+
+msgid "This file needs the extension %s. With another one it would open as a different format."
+msgstr "Súbor potrebuje príponu %s. S inou by sa otvoril ako iný formát."
+
+msgid "Ctrl+S writes straight to the open file. If another program has changed it, you choose Cancel, Save As or Overwrite. A file open in another window is never replaced."
+msgstr "Ctrl+S zapíše rovno do otvoreného súboru. Ak ho zmenil iný program, zvolíte Zrušiť, Uložiť ako alebo Prepísať. Súbor otvorený v inom okne sa nikdy nenahradí."
+
+msgid "Copy: %s"
+msgstr "Kópia: %s"
+
+msgid "Move: %s"
+msgstr "Presun: %s"
+
+msgid "Hold Ctrl to move to the other tape instead of copying."
+msgstr "S klávesom Ctrl sa na inú pásku presunie namiesto kopírovania."
+
+msgid "Edit on the source tape has values that were not applied. Apply or discard them first."
+msgstr "Editácia na zdrojovej páske má nepoužité hodnoty. Najprv ich použite alebo zahoďte."
+
+msgid "Invalid MZF name."
+msgstr "Neplatné meno MZF."
+
+msgid "Rename failed"
+msgstr "Premenovanie zlyhalo"
+
+msgid "Select a complete program."
+msgstr "Vyberte úplný program."
+
+msgid "Some characters of the current name cannot be shown here. Renaming replaces them."
+msgstr "Niektoré znaky súčasného mena tu nemožno zobraziť. Premenovanie ich nahradí."
+
+msgid "The unused bytes of the name hold other data. Renaming overwrites them."
+msgstr "Nevyužité bajty mena obsahujú iné dáta. Premenovanie ich prepíše."
+
+msgid "This block also holds a loader with its own copy of the name. Rename the MZF program and convert it again."
+msgstr "Tento blok obsahuje aj zavádzač s vlastnou kópiou mena. Premenujte program MZF a znova ho preveďte."
+
+msgid "This block stores the recorded checksum of its header. A new name would not match it."
+msgstr "Tento blok má uložený kontrolný súčet hlavičky z nahrávky. Nové meno by mu nezodpovedalo."
+
+msgid "Drag an entry to a row in another tape to insert a copy after that row. Hold Ctrl to move it instead. Drop on the bottom bar to append. Each tape has its own Ctrl+Z."
+msgstr "Presunutím položky na riadok inej pásky zaň vložíte kópiu. S klávesom Ctrl sa položka presunie. Pustením na spodnej lište pridáte na koniec. Každá páska má vlastné Ctrl+Z."
+
+msgid "Open Records or Blocks with Ctrl+2. Filter the list with Ctrl+F. Select an entry to inspect its size and status. Press Enter to see its bytes."
+msgstr "Ctrl+2 otvorí Záznamy alebo Bloky. Filtrujte cez Ctrl+F. Výber ukáže veľkosť a stav, Enter zobrazí bajty."
+
+msgid "Double-click a program in an MZF or MZT to save it to a file. Double-click a TMZ or TZX block to see its bytes. F2 renames a program, Enter confirms the new name. Name bytes in Hexdump selects all 17 bytes of the name."
+msgstr "Dvojklik na program v MZF alebo MZT ho uloží do súboru. Dvojklik na blok TMZ alebo TZX zobrazí jeho bajty. F2 premenuje program, Enter nové meno potvrdí. Bajty názvu v paneli Hexdump označia všetkých 17 bajtov mena."
+
+msgid "The source file would stay empty. Copy the entries without Ctrl and close the source tape instead."
+msgstr "Zdrojový súbor by zostal prázdny. Skopírujte položky bez klávesu Ctrl a zdrojovú pásku zatvorte."
+
+msgid "Damaged settings file renamed to desktop.conf.bad, a new one will be used."
+msgstr "Poškodený súbor nastavení je premenovaný na desktop.conf.bad, použije sa nový."
+
+msgid "Recent files and folders are remembered after exit. Turn off the history option to keep them only until TapeMZ! closes. Clear the list in File > Open Recent."
+msgstr "Nedávne súbory a priečinky sa pamätajú aj po ukončení. Po vypnutí histórie platia len do zatvorenia TapeMZ!. Zoznam vymažete v Súbor > Otvoriť nedávne."
+
+msgid "Find"
+msgstr "Hľadať"
+
+msgid "Find bytes or text (Ctrl+F)"
+msgstr "Hľadať bajty alebo text (Ctrl+F)"
+
+msgid "Modified"
+msgstr "Zmenené"
+
+msgid "Next match (F3)"
+msgstr "Ďalší nález (F3)"
+
+msgid "Previous match (Shift+F3)"
+msgstr "Predchádzajúci nález (Shift+F3)"
+
+msgid "Revert"
+msgstr "Vrátiť"
+
+msgid "Write"
+msgstr "Zapísať"
+
+msgid "Apply or discard the values entered in Edit first."
+msgstr "Najprv použite alebo zahoďte hodnoty zadané v paneli Editácia."
+
+msgid "Bytes changed in Hexdump were not written yet. Saving writes them first."
+msgstr "Bajty zmenené v Hexdumpe ešte nie sú zapísané. Uloženie ich najprv zapíše."
+
+msgid "Change bytes directly in the listing."
+msgstr "Meniť bajty priamo vo výpise."
+
+msgid "Character"
+msgstr "Znak"
+
+msgid "Character %s is not in the %s set."
+msgstr "Znak %s nie je v sade %s."
+
+msgid "DISPLAY"
+msgstr "ZOBRAZENIE"
+
+msgid "Discard the changed bytes."
+msgstr "Zahodiť zmenené bajty."
+
+msgid "Headers and block parameters are changed in Edit."
+msgstr "Hlavičky a parametre blokov sa menia v paneli Editácia."
+
+msgid "The bytes of this entry cannot be edited."
+msgstr "Bajty tejto položky sa meniť nedajú."
+
+msgid "The changed bytes are not on the tape yet. Write them first?"
+msgstr "Zmenené bajty ešte nie sú na páske. Zapísať ich najprv?"
+
+msgid "The checksum is recalculated when the changes are written."
+msgstr "Kontrolný súčet sa prepočíta pri zápise zmien."
+
+msgid "This byte belongs to the file structure and cannot be edited."
+msgstr "Tento bajt patrí k štruktúre súboru a meniť sa nedá."
+
+msgid "This checksum does not match the data. Correct it in Edit."
+msgstr "Tento kontrolný súčet nesúhlasí s dátami. Opravte ho v paneli Editácia."
+
+msgid "This command would discard the bytes changed in Hexdump that were not written yet."
+msgstr "Tento príkaz by zahodil bajty zmenené v Hexdumpe, ktoré ešte nie sú zapísané."
+
+msgid "This file has no entries whose bytes can be edited."
+msgstr "Súbor nemá položky, ktorých bajty sa dajú meniť."
+
+msgid "Type hex digits, or characters after Tab. Ctrl+Enter writes the changes, Esc ends editing."
+msgstr "Píšte šestnástkové číslice, po Tab znaky. Ctrl+Enter zmeny zapíše, Esc úpravy ukončí."
+
+msgid "Unwritten bytes"
+msgstr "Nezapísané bajty"
+
+msgid "Write the changed bytes to the tape (Ctrl+Enter)."
+msgstr "Zapísať zmenené bajty na pásku (Ctrl+Enter)."
+
+msgid "Edit in Hexdump changes program data directly in the listing. Headers and checksums stay locked. Write puts all changed bytes on the tape as one undo step, saving the file does it too."
+msgstr "Editácia v Hexdumpe mení dáta programu priamo vo výpise. Hlavičky a kontrolné súčty ostávajú zamknuté. Zapísať prenesie všetky zmenené bajty na pásku ako jeden krok histórie, uloženie súboru to urobí tiež."
+
+msgid "Write the bytes changed in Hexdump"
+msgstr "Zapísať bajty zmenené v Hexdumpe"
+
+msgid "Switch between digits and characters while editing in Hexdump"
+msgstr "Pri úpravách v Hexdumpe prepnúť číslice a znaky"
+
+msgid "Exit"
+msgstr "Ukončiť"
+
+msgid "File and Windows"
+msgstr "Súbor a okná"
+
+msgid "Keyboard Shortcuts..."
+msgstr "Klávesové skratky..."
+
+msgid "Panels"
+msgstr "Panely"
+
+msgid "Project Website"
+msgstr "Web projektu"
+
+msgid "Report a Bug"
+msgstr "Nahlásiť chybu"
+
+msgid "Close Tape"
+msgstr "Zavrieť pásku"
+
+msgid "No unsaved changes."
+msgstr "Žiadne neuložené zmeny."
+
+msgid "Not available for this tape format."
+msgstr "Pre tento formát pásky nie je k dispozícii."
+
+msgid "Nothing to redo."
+msgstr "Nie je čo opakovať."
+
+msgid "Nothing to undo."
+msgstr "Nie je čo vrátiť."
+
+msgid "Playback and signal"
+msgstr "Prehrávanie a signál"
+
+msgid "Select a program first."
+msgstr "Najprv vyberte program."
+
+msgid "Select entries first."
+msgstr "Najprv vyberte záznamy."
+
+msgid "Select one program first."
+msgstr "Najprv vyberte jeden program."
+
+msgid "DISCLAIMER"
+msgstr "UPOZORNENIE"
+
+msgid "Always work on a copy of your tape file, never on the original."
+msgstr "Pracujte vždy s kópiou súboru pásky, nikdy s originálom."
+
+msgid "The author provides no warranty and accepts no liability for data loss or damage. Distributed under the GPLv3 license."
+msgstr "Autor neposkytuje žiadnu záruku a nezodpovedá za stratu ani poškodenie dát. Šírené pod licenciou GPLv3."
+
+#, c-format
+msgid "Checked at %s"
+msgstr "Skontrolované o %s"

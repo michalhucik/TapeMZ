@@ -1,7 +1,7 @@
 /**
  * @file   tmz2mzf.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.4.1
+ * @version 1.5.0
  * @brief  Konverzni utility TMZ/TZX -> MZF.
  *
  * Nacte TMZ nebo TZX soubor, najde bloky obsahujici MZF data
@@ -19,14 +19,14 @@
  * @endcode
  *
  * @par Volby:
- * - --output <soubor>      : vystupni soubor (vychozi: odvozeno ze vstupu)
- * - --index <N>            : extrahovat jen blok na indexu N (0-based)
+ * - --output &lt;soubor&gt;      : vystupni soubor (vychozi: odvozeno ze vstupu)
+ * - --index &lt;N&gt;            : extrahovat jen blok na indexu N (0-based)
  * - --list                 : vypsat extrahovatelne bloky bez extrakce
  * - --overwrite            : povolit prepis existujiciho souboru
  * - --append               : pripojit na konec existujiciho souboru (multi-MZF)
  * - --mzt                  : všechny MZF do jednoho MZT (klasické, časování se ztratí; výchozí pro --output *.mzt)
  * - --mzt-unicmt           : MZT s hlavičkami CMTSPEED UniCMT, kde se mění rychlost (spec 10.3)
- * - --charset <mode>       : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
+ * - --charset &lt;mode&gt;       : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
  * - --version              : zobrazit verzi programu
  * - --lib-versions         : zobrazit verze knihoven
  *
@@ -50,6 +50,7 @@
  */
 
 #include <stdio.h>
+#include "../common/cli_driver.h"
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
@@ -62,7 +63,7 @@
 #include "libs/tmz/tmz_mzt.h"
 
 /** @brief Verze programu tmz2mzf (z @version v hlavicce souboru). */
-#define TMZ2MZF_VERSION  "1.4.1"
+#define TMZ2MZF_VERSION  "1.5.0"
 
 
 /**
@@ -172,23 +173,37 @@ static bool file_exists ( const char *path ) {
 }
 
 
-/**
- * @brief Zjisti velikost existujiciho souboru v bajtech.
- *
- * Pouziva fseek/ftell pro zjisteni velikosti.
- *
- * @param path Cesta k souboru.
- * @return Velikost souboru v bajtech, nebo 0 pokud soubor neexistuje ci doslo k chybe.
- *
- * @pre path != NULL.
- */
-static uint32_t get_file_size ( const char *path ) {
-    FILE *f = fopen ( path, "rb" );
-    if ( !f ) return 0;
-    fseek ( f, 0, SEEK_END );
-    long size = ftell ( f );
-    fclose ( f );
-    return ( size > 0 ) ? (uint32_t) size : 0;
+/** @brief Jeden výstup MZF včetně všech připojovaných bloků.
+ * Dokud je pending.stream nenulový, proud vlastní pending a odkazuje na něj
+ * handler s ovladačem driver. Struktura se nesmí přemístit během zápisu.
+ * Před prvním použitím musí být vynulovaná. */
+typedef struct {
+    CliOutput pending; /**< Výstup ve stabilním adresáři, vlastní pracovní soubor. */
+    st_HANDLER handler; /**< Vypůjčený proud pro zápis hlavičky a těla. */
+    st_DRIVER driver; /**< Souborový ovladač pro jediný výstup. */
+    uint32_t offset; /**< Počet úspěšně připravených bajtů včetně původního obsahu. */
+} MzfWriter;
+
+/** @brief Přenese dosavadní obsah cíle do pracovního souboru před připojením.
+ * @param writer Vypůjčený otevřený prázdný výstup s existujícím cílem.
+ * @pre Stabilní původní soubor bez souběžných změn.
+ * @post Posune offset o zkopírované bajty, při chybě musí volající výstup zrušit.
+ * @return True po úplném přečtení i zavření, jinak false včetně přetečení pozice. */
+static bool copy_prefix ( MzfWriter *writer ) {
+    FILE *old = fopen ( writer->pending.target, "rb" );
+    if ( !old ) return false;
+    uint8_t bytes[32768];
+    size_t n;
+    bool ok = true;
+    while ( ( n = fread ( bytes, 1, sizeof bytes, old ) ) != 0 ) {
+        if ( n > UINT32_MAX - writer->offset || fwrite ( bytes, 1, n, writer->pending.stream ) != n ) {
+            ok = false;
+            break;
+        }
+        writer->offset += (uint32_t) n;
+    }
+    ok = ok && feof ( old ) && !ferror ( old );
+    return fclose ( old ) == 0 && ok;
 }
 
 
@@ -218,37 +233,21 @@ static bool copy_block ( const st_TZX_BLOCK *block, st_TZX_BLOCK *copy, uint8_t 
 
 
 /**
- * @brief Extrahuje MZF soubor z TMZ bloku a ulozi ho na disk.
- *
- * Vytvori kopii bloku (kvuli destruktivnimu parsovani), extrahuje MZF
- * pres tmz_block_to_mzf() a zapise vysledek do vystupniho souboru.
- *
- * V rezimu WRITE_MODE_APPEND pripoji data na konec existujiciho souboru
- * (vytvori multi-MZF/MZT). Pokud soubor neexistuje, vytvori novy.
- *
- * V rezimu WRITE_MODE_DEFAULT odmitne prepsat existujici soubor.
- * V rezimu WRITE_MODE_OVERWRITE existujici soubor prepise.
- *
- * @param block Zdrojovy TMZ blok (0x40 nebo 0x41).
- * @param block_index Index bloku v TMZ souboru (pro diagnosticke zpravy).
- * @param output_path Cesta k vystupnimu MZF souboru.
- * @param write_mode Rezim zapisu (default/overwrite/append).
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
- *
- * @pre block != NULL, output_path != NULL.
- * @pre block->id musi byt 0x40 nebo 0x41.
+ * @brief Připraví MZF z bloku v pracovním souboru, případně za původním obsahem.
+ * @param writer Vypůjčený výstup pro jednu cestu, v režimu připojení společný pro celou skupinu.
+ * @param input_file Cesta zdrojového kontejneru, který nesmí být cílem.
+ * @param block Vypůjčený extrahovatelný blok.
+ * @param block_index Index v kontejneru pro diagnostiku.
+ * @param output_path Cesta k cíli, platná až do zveřejnění.
+ * @param write_mode Přepis, připojení nebo ochrana existujícího cíle.
+ * @pre Platné argumenty a stabilní cílový adresář bez souběžných změn.
+ * @post Při úspěchu zvýší offset. Volající musí každý otevřený výstup dokončit
+ * přes cli_output_finish(), při chybě bez zveřejnění.
+ * @return EXIT_SUCCESS po zápisu, EXIT_FAILURE při kolizi, chybě dat či zápisu.
  */
-static int extract_and_save ( const st_TZX_BLOCK *block, uint32_t block_index,
+static int extract_and_save ( MzfWriter *writer, const char *input_file,
+                              const st_TZX_BLOCK *block, uint32_t block_index,
                               const char *output_path, en_WRITE_MODE write_mode ) {
-
-    /* kontrola existence vystupniho souboru */
-    bool exists = file_exists ( output_path );
-
-    if ( exists && write_mode == WRITE_MODE_DEFAULT ) {
-        fprintf ( stderr, "Error: output file '%s' already exists (use --overwrite or --append)\n",
-                  output_path );
-        return EXIT_FAILURE;
-    }
 
     /* kopie bloku pro bezpecne parsovani */
     st_TZX_BLOCK copy;
@@ -269,24 +268,28 @@ static int extract_and_save ( const st_TZX_BLOCK *block, uint32_t block_index,
         return EXIT_FAILURE;
     }
 
-    /* urceni offsetu a rezimu otevreni souboru */
-    uint32_t write_offset = 0;
-    en_FILE_DRIVER_OPEN_MODE open_mode = FILE_DRIVER_OPMODE_W;
-
-    if ( write_mode == WRITE_MODE_APPEND && exists ) {
-        write_offset = get_file_size ( output_path );
-        open_mode = FILE_DRIVER_OPMODE_RW;
+    if ( !writer->pending.stream ) {
+        generic_driver_file_init ( &writer->driver );
+        if ( !cli_driver_begin ( &writer->pending, &writer->handler, &writer->driver, input_file, output_path ) ) {
+            fprintf ( stderr, "Error: cannot open output file '%s'\n", output_path );
+            mzf_free ( mzf );
+            return EXIT_FAILURE;
+        }
+        if ( writer->pending.exists && write_mode == WRITE_MODE_DEFAULT ) {
+            fprintf ( stderr, "Error: output file '%s' already exists (use --overwrite or --append)\n", output_path );
+            mzf_free ( mzf );
+            return EXIT_FAILURE;
+        }
+        if ( writer->pending.exists && write_mode == WRITE_MODE_APPEND && !copy_prefix ( writer ) ) {
+            fprintf ( stderr, "Error: cannot copy previous output '%s'\n", output_path );
+            mzf_free ( mzf );
+            return EXIT_FAILURE;
+        }
     }
-
-    /* otevreni vystupniho souboru a zapis MZF */
-    st_HANDLER out_handler;
-    st_DRIVER out_driver;
-    generic_driver_file_init ( &out_driver );
-
-    st_HANDLER *h_out = generic_driver_open_file ( &out_handler, &out_driver,
-                                                    (char*) output_path, open_mode );
-    if ( !h_out ) {
-        fprintf ( stderr, "Error: cannot open output file '%s'\n", output_path );
+    st_HANDLER *h_out = &writer->handler;
+    const uint32_t write_offset = writer->offset;
+    if ( UINT32_MAX - write_offset < MZF_HEADER_SIZE + (uint32_t) mzf->body_size ) {
+        fprintf ( stderr, "Error: output exceeds the MZF offset range\n" );
         mzf_free ( mzf );
         return EXIT_FAILURE;
     }
@@ -295,7 +298,6 @@ static int extract_and_save ( const st_TZX_BLOCK *block, uint32_t block_index,
     if ( mzf->header.fsize != mzf->body_size ) {
         fprintf ( stderr, "Error: block [%u]: MZF header size %u differs from body size %u\n",
                   block_index, mzf->header.fsize, mzf->body_size );
-        generic_driver_close ( h_out );
         mzf_free ( mzf );
         return EXIT_FAILURE;
     }
@@ -312,7 +314,6 @@ static int extract_and_save ( const st_TZX_BLOCK *block, uint32_t block_index,
         }
     }
 
-    generic_driver_close ( h_out );
 
     if ( mzf_err != MZF_OK ) {
         fprintf ( stderr, "Error: failed to write MZF file '%s': %s\n",
@@ -321,7 +322,7 @@ static int extract_and_save ( const st_TZX_BLOCK *block, uint32_t block_index,
         return EXIT_FAILURE;
     }
 
-    /* vypis souhrnu */
+    writer->offset += MZF_HEADER_SIZE + mzf->body_size;
     char fname[MZF_FNAME_UTF8_BUF_SIZE];
     mzf_tools_get_fname_ex ( &mzf->header, fname, sizeof ( fname ), name_encoding );
 
@@ -402,6 +403,8 @@ static void mzt_warn ( void *user, uint32_t block_index, const char *text ) {
 
 /**
  * @brief Zapíše bloky s MZF jako jeden soubor MZT (spec 10.3, tmz_mzt_export).
+ * @pre Platné vypůjčené argumenty a stabilní adresář po dobu převodu.
+ * @post Zdroj nelze přepsat. Výstup se zveřejní až po kontrole zápisu a zavření.
  *
  * @param file Načtený soubor.
  * @param input_file Vstupní cesta (pro odvození výstupu).
@@ -437,11 +440,11 @@ static int export_mzt ( const st_TZX_FILE *file, const char *input_file, const c
                   mode == TMZ_MZT_UNICMT ? "UniCMT" : "classic" );
         return EXIT_FAILURE;
     }
-    FILE *fp = fopen ( path, "wb" );
-    int ok = fp && fwrite ( data, 1, size, fp ) == size;
-    if ( fp && fclose ( fp ) != 0 ) ok = 0;
-    if ( !ok ) {
-        if ( fp ) remove ( path );   /* nenechat rozepsaný MZT */
+    CliOutput pending;
+    FILE *fp = cli_output_begin ( &pending, input_file, path );
+    int ok = fp && ( !pending.exists || write_mode == WRITE_MODE_OVERWRITE ) &&
+             size && fwrite ( data, 1, size, fp ) == size;
+    if ( !fp || cli_output_finish ( &pending, ok ) != EXIT_SUCCESS ) {
         fprintf ( stderr, "Error: cannot write output file '%s'\n", path );
         free ( data );
         return EXIT_FAILURE;
@@ -482,9 +485,12 @@ static int export_mzt ( const st_TZX_FILE *file, const char *input_file, const c
  * - Vice bloku bez --output: input_001.mzf, input_002.mzf, ...
  * - --append: vsechny bloky do jednoho souboru (--output nebo odvozeno).
  *
- * @param argc Pocet argumentu.
- * @param argv Pole argumentu.
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
+ * @param argc Počet argumentů.
+ * @param argv Pole argumentů vypůjčené od systému.
+ * @pre Stabilní adresář a cesty po dobu převodu.
+ * @post K původnímu obsahu připojí všechny vybrané bloky najednou. Při exportu
+ * do více souborů zůstanou již dokončené výstupy zachované.
+ * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě včetně zavření souboru.
  */
 int main ( int argc, char *argv[] ) {
 
@@ -595,6 +601,11 @@ int main ( int argc, char *argv[] ) {
     }
 
     /* MZT (spec 10.3): jeden výstupní soubor z bloků s MZF */
+    if ( output_file && strlen ( output_file ) >= MAX_PATH_LENGTH ) {
+        fprintf ( stderr, "Error: output path too long\n" );
+        tzx_free ( file );
+        return EXIT_FAILURE;
+    }
     if ( mzt_mode < 0 && output_file && has_extension ( output_file, ".mzt" ) ) mzt_mode = TMZ_MZT_CLASSIC;
     if ( mzt_mode >= 0 ) {
         int rc = export_mzt ( file, input_file, output_file, ( en_TMZ_MZT_MODE ) mzt_mode, write_mode,
@@ -730,7 +741,8 @@ int main ( int argc, char *argv[] ) {
     bool single_output = ( write_mode == WRITE_MODE_APPEND ) ||
                           ( target_count == 1 );
 
-    /* extrahovat vybrany blok nebo vsechny */
+    MzfWriter writer = { 0 };
+    char output_path[MAX_PATH_LENGTH];
     uint32_t processed = 0;   /* zpracované bloky (i neúspěšné); číslování výstupních souborů jde podle nich */
     uint32_t failed = 0;   /* bloky, které nešlo extrahovat */
     for ( uint32_t i = 0; i < file->block_count; i++ ) {
@@ -744,7 +756,6 @@ int main ( int argc, char *argv[] ) {
         }
 
         /* sestavit vystupni cestu */
-        char output_path[MAX_PATH_LENGTH];
         if ( single_output ) {
             /* jediny soubor - pouzit presny nazev nebo odvozit ze vstupu */
             if ( output_file ) {
@@ -759,26 +770,26 @@ int main ( int argc, char *argv[] ) {
                        basename, processed + 1 );
         }
 
-        /*
-         * V append rezimu: prvni blok pouziva APPEND (pripoji na konec),
-         * dalsi bloky taky APPEND (kazdy se pripoji za predchozi).
-         *
-         * V overwrite rezimu: prvni blok pouziva OVERWRITE,
-         * pri vice souborech kazdy ma svuj soubor.
-         *
-         * V append rezimu s vice bloky do jednoho souboru:
-         * prvni blok muze prepsat (pokud soubor neexistuje, vytvori novy),
-         * dalsi se pripoji.
-         */
-        en_WRITE_MODE block_write_mode = write_mode;
-
-        if ( extract_and_save ( &file->blocks[i], i, output_path, block_write_mode ) != EXIT_SUCCESS ) {
+        int ok = extract_and_save ( &writer, input_file, &file->blocks[i], i, output_path, write_mode ) == EXIT_SUCCESS;
+        processed++;
+        if ( write_mode != WRITE_MODE_APPEND && writer.pending.stream ) {
+            if ( cli_output_finish ( &writer.pending, ok ) != EXIT_SUCCESS && ok ) {
+                fprintf ( stderr, "Error: cannot finish '%s'\n", output_path );
+                ok = 0;
+            }
+            writer.offset = 0;
+        }
+        if ( !ok ) {
             result = EXIT_FAILURE;
             failed++;
+            if ( write_mode == WRITE_MODE_APPEND ) break;
         }
-
-        processed++;
         if ( selected_index >= 0 ) break;
+    }
+    if ( writer.pending.stream && cli_output_finish ( &writer.pending, !failed ) != EXIT_SUCCESS ) {
+        fprintf ( stderr, "Error: append cancelled for '%s'\n", output_path );
+        result = EXIT_FAILURE;
+        failed = processed;
     }
 
     if ( failed ) printf ( "\nExtracted %u MZF file(s), %u failed.\n", processed - failed, failed );

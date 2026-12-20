@@ -102,7 +102,9 @@ static uint32_t ref_rd32 ( const uint8_t *b ) {
 }
 
 /**
- * @brief Načte .hwh a vrátí půlvlny v T.
+ * @brief Načte .hwh a vrátí půlvlny v T. Odmítne nulový dělitel v hlavičce.
+ * @pre Platné výstupní ukazatele, prázdné pole out.
+ * @post Soubor uzavře i při chybě. Částečně načtená data uvolňuje volající.
  * @param path Soubor.
  * @param out Výstup (volající uvolní out->v).
  * @param[out] first_level Úroveň první půlvlny záznamu (úrovně se střídají).
@@ -118,6 +120,10 @@ static int ref_load_hwh ( const char *path, st_REF_ARR *out, int *first_level ) 
     }
     uint32_t n = ref_rd32 ( h + 4 );
     uint32_t div = ref_rd32 ( h + 12 );
+    if ( !div ) {
+        fclose ( f );
+        return EXIT_FAILURE;
+    }
     *first_level = h[16] ? 1 : 0;
     for ( uint32_t i = 0; i < n; i++ ) {
         uint8_t b[4];
@@ -138,11 +144,15 @@ static int ref_load_hwh ( const char *path, st_REF_ARR *out, int *first_level ) 
  * @param exact 1 = shoda na T, 0 = meze TurboCopy.
  * @param mutate 1 = před generováním změnit SHORT druhou půlvlnu o 1, 2 = převrátit úrovně generovaných
  *        půlvln (ověření, že test umí selhat).
- * @param failures Čítač selhání (zvýší se o každou neshodu).
+ * @param failures Čítač skutečných chyb včetně neúplných referencí a chyb generování.
+ * @param differences Při negativní kontrole čítač naměřených neshod, jinak NULL.
  * @param label Popis do výpisu.
+ * @pre Platné vstupy, nenulový failures a výhradní přístup ke statickým parametrům.
+ * @post Diagnostiku zapíše na stdout. Chyba přípravy dat nezvyšuje differences.
+ * Vstupní blok zůstane nezměněný, dočasná data se uvolní.
  */
 static void ref_compare_block ( const st_TZX_BLOCK *b, const char *hwh_path, int exact, int mutate,
-                                int *failures, const char *label ) {
+                                int *failures, int *differences, const char *label ) {
     st_REF_ARR r = { 0 };
     st_TMZ_MZFILE mf;
     if ( tmz_mzfile_parse ( b, &mf ) != TZX_OK ) {
@@ -186,7 +196,7 @@ static void ref_compare_block ( const st_TZX_BLOCK *b, const char *hwh_path, int
             mp.pause = 0;
             if ( mutate == 1 ) mp.half2[0]++;
             tbase = mp.timebase;
-            plevel = mzcmt_manch_first_level ( &mp, data, size );
+            plevel = data && pe == TMZ_PART_OK ? mzcmt_manch_first_level ( &mp, data, size ) : 0;
         } else {
             pe = tmz_part_fm_decode ( mf.parts[k].tlv, mf.parts[k].tlv_length, 3546895, &p, &c );
             p.pause = 0;   /* pauza splývá s druhou půlvlnou posledního pulzu, srovnává se bez ní */
@@ -226,18 +236,24 @@ static void ref_compare_block ( const st_TZX_BLOCK *b, const char *hwh_path, int
                 if ( fabs ( d ) > worst ) worst = fabs ( d );
             }
         }
+        /* Negativní kontrola má význam jen u dvojice porovnatelných průběhů. */
+        const int measured = ok && m > 1;
+        const char *mismatch = measured && differences ? "EXPECTED DIFFERENCE" : "FAIL";
         int pass;
         if ( exact ) {
-            pass = ok && same_len && mism == 0 && lvl_mism == 0;
-            printf ( "%s: %s part %u: %u halves, exact on T (%d mismatches, %u level mismatches)\n", pass ? "OK" : "FAIL",
+            pass = measured && same_len && mism == 0 && lvl_mism == 0;
+            printf ( "%s: %s part %u: %u halves, exact on T (%d mismatches, %u level mismatches)\n", pass ? "OK" : mismatch,
                      label, k, g.n, mism, lvl_mism );
         } else {
             double mean_units = m > 1 ? ( sum / ( m - 1 ) ) / ( REF_CPU_HZ / tbase ) : 0;
-            pass = ok && same_len && fabs ( mean_units ) <= 0.05 && worst <= 30.0 && lvl_mism == 0;
+            pass = measured && same_len && fabs ( mean_units ) <= 0.05 && worst <= 30.0 && lvl_mism == 0;
             printf ( "%s: %s part %u: %u halves, mean %.4f units, max |dev| %.1f T, %u level mismatches\n",
-                     pass ? "OK" : "FAIL", label, k, g.n, mean_units, worst, lvl_mism );
+                     pass ? "OK" : mismatch, label, k, g.n, mean_units, worst, lvl_mism );
         }
-        if ( !pass ) ( *failures )++;
+        if ( !pass ) {
+            if ( measured && differences ) ( *differences )++;
+            else ( *failures )++;
+        }
         free ( g.v );
         free ( gl.v );
     }
@@ -259,9 +275,13 @@ static void ref_compare_block ( const st_TZX_BLOCK *b, const char *hwh_path, int
  * @param exact 1 = shoda na T, 0 = meze jako ref_compare_block (průměr do
  *        0,05 T, každá půlvlna kromě první do 30 T).
  * @param failures Čítač selhání.
+ * @param differences Při negativní kontrole čítač naměřených neshod, jinak NULL.
  * @param label Popis do výpisu.
+ * @pre Platné vstupy, nenulový failures a výhradní přístup ke statickým parametrům.
+ * @post Diagnostiku zapíše na stdout. Chyba přípravy dat nezvyšuje differences.
+ * Vstupní blok zůstane nezměněný, dočasná data se uvolní.
  */
-__attribute__ ( ( unused ) ) static void ref_compare_concat ( const st_TZX_BLOCK *b, const char *hwh_path, int exact, int *failures, const char *label ) {
+__attribute__ ( ( unused ) ) static void ref_compare_concat ( const st_TZX_BLOCK *b, const char *hwh_path, int exact, int *failures, int *differences, const char *label ) {
     st_REF_ARR r = { 0 }, g = { 0 }, gl = { 0 };
     st_TMZ_MZFILE mf;
     int first_level = 1;
@@ -307,10 +327,14 @@ __attribute__ ( ( unused ) ) static void ref_compare_concat ( const st_TZX_BLOCK
         }
     }
     int same_len = g.n == r.n || g.n == r.n + 1 || g.n + 1 == r.n;
-    int pass = ok && same_len && lvl == 0 && ( exact ? mism == 0 : ( m > 1 && sum / ( m - 1 ) <= 0.05 && worst <= 30.0 ) );
-    printf ( "%s: %s: %u halves vs %u, %u mismatches on T, max |dev| %.1f T, %u level mismatches\n", pass ? "OK" : "FAIL",
+    const int measured = ok && m > 1;
+    int pass = measured && same_len && lvl == 0 && ( exact ? mism == 0 : ( m > 1 && sum / ( m - 1 ) <= 0.05 && worst <= 30.0 ) );
+    printf ( "%s: %s: %u halves vs %u, %u mismatches on T, max |dev| %.1f T, %u level mismatches\n", pass ? "OK" : measured && differences ? "EXPECTED DIFFERENCE" : "FAIL",
              label, g.n, r.n, mism, worst, lvl );
-    if ( !pass ) ( *failures )++;
+    if ( !pass ) {
+        if ( measured && differences ) ( *differences )++;
+        else ( *failures )++;
+    }
     free ( r.v );
     free ( g.v );
     free ( gl.v );

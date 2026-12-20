@@ -18,6 +18,8 @@
  * - tc-normal2.wav: 18 zaznamu (rychlosti 5:6 az 8:3)
  * - tc-normal3.wav: 11 zaznamu (rychlosti 8:4 az 9:8)
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -52,9 +54,9 @@ typedef struct {
 
 /** @brief Testovaci nahravky TurboCopy NORMAL. */
 static const st_TC_TEST_CASE g_test_cases[] = {
-    { "../tstdata/tc-normal1.wav", 19, "tc-normal1 (1:1 to 5:4)" },
-    { "../tstdata/tc-normal2.wav", 18, "tc-normal2 (5:6 to 8:3)" },
-    { "../tstdata/tc-normal3.wav", 11, "tc-normal3 (8:4 to 9:8)" },
+    { TSTDATA_DIR "/tc-normal1.wav", 19, "tc-normal1 (1:1 to 5:4)" },
+    { TSTDATA_DIR "/tc-normal2.wav", 18, "tc-normal2 (5:6 to 8:3)" },
+    { TSTDATA_DIR "/tc-normal3.wav", 11, "tc-normal3 (8:4 to 9:8)" },
 };
 
 /** @brief Pocet testovacich nahravek. */

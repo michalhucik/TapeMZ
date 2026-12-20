@@ -9,6 +9,8 @@
  * a tělem, správnou variantou (Pezik / Intercopy) a rychlostí. Totéž s WAV
  * s obrácenou polaritou (export emulátoru je proti PC1 invertovaný).
  * Navíc skutečná nahrávka tstdata/ic-cpmcmt.wav (Intercopy CPM 2400, Y2K).
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -319,7 +321,7 @@ int main ( void ) {
     /* skutečná nahrávka: Intercopy CPM 2400, Y2K (32 747 B) */
     if ( !tstdata_skip ( "test_cpmtape_roundtrip (ic-cpmcmt.wav)" ) ) {
         st_WAV_ANALYZER_RESULT r;
-        en_WAV_ANALYZER_ERROR e = analyze ( "../tstdata/ic-cpmcmt.wav", &r );
+        en_WAV_ANALYZER_ERROR e = analyze ( TSTDATA_DIR "/ic-cpmcmt.wav", &r );
         int ok = e == WAV_ANALYZER_OK && r.file_count == 1 && r.files[0].mzf && r.files[0].format == WAV_TAPE_FORMAT_CPM_TAPE
                  && r.files[0].header_crc == WAV_CRC_OK && r.files[0].body_crc == WAV_CRC_OK
                  && r.files[0].mzf->body_size == 32747 && r.files[0].cpmtape_variant == WAV_CPMTAPE_INTERCOPY

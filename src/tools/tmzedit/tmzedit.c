@@ -1,7 +1,7 @@
 /**
  * @file   tmzedit.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.7.2
+ * @version 1.8.0
  * @brief  Editor a spravce TZX/TMZ tape souboru.
  *
  * Nastroj pro manipulaci s bloky v TZX/TMZ souborech:
@@ -38,30 +38,31 @@
  * - validate                 : zkontrolovat integritu souboru
  *
  * Spolecne volby:
- * - -o <soubor>              : vystupni soubor (vychozi: prepsat vstup)
- * - --charset <mode>         : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
+ * - -o &lt;soubor&gt;              : vystupni soubor (vychozi: prepsat vstup)
+ * - --charset &lt;mode&gt;         : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
  * - --version                : zobrazit verzi programu
  * - --lib-versions           : zobrazit verze knihoven
  *
  * Volby pro add-text:
- * - --text <retezec>         : text popisu
+ * - --text &lt;retezec&gt;         : text popisu
  *
  * Volby pro add-message:
- * - --text <retezec>         : text zpravy
- * - --time <N>               : doba zobrazeni v sekundach (vychozi: 5)
+ * - --text &lt;retezec&gt;         : text zpravy
+ * - --time &lt;N&gt;               : doba zobrazeni v sekundach (vychozi: 5)
  *
  * Volby pro archive-info:
- * - --title <text>           : nazev programu
- * - --publisher <text>       : vydavatel
- * - --author <text>          : autor(i)
- * - --year <text>            : rok vydani
- * - --comment <text>         : komentar
+ * - --title &lt;text&gt;           : nazev programu
+ * - --publisher &lt;text&gt;       : vydavatel
+ * - --author &lt;text&gt;          : autor(i)
+ * - --year &lt;text&gt;            : rok vydani
+ * - --comment &lt;text&gt;         : komentar
  *
  * Volby pro set:
- * - --format <fmt>           : format zaznamu (normal, turbo, fastipl, ...)
- * - --speed <spd>            : rychlost zaznamu (1:1, 2:1, ...)
+ * - --format &lt;fmt&gt;           : format zaznamu (normal, turbo, fastipl, ...)
+ * - --speed &lt;spd&gt;            : rychlost zaznamu (1:1, 2:1, ...)
  *
  * @par Changelog:
+ * - 2026-12-20: výsledek se zveřejní až po úplném zápisu, neúspěšná úprava nechá původní soubor (1.8.0)
  * - 2026-11-09: bajt rychlosti mimo en_CMTSPEED se vypíše jako neznámý, neindexuje tabulku (1.7.2)
  *
  * @par Licence:
@@ -84,6 +85,7 @@
  */
 
 #include <stdio.h>
+#include "../common/cli_driver.h"
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
@@ -102,7 +104,7 @@
 
 
 /** @brief Verze programu tmzedit. */
-#define TMZEDIT_VERSION "1.7.2"
+#define TMZEDIT_VERSION "1.8.0"
 
 
 /** @brief Znakova sada pro zobrazeni nazvu souboru (nastaveno z --charset). */
@@ -144,10 +146,12 @@ static st_TZX_FILE* load_file ( const char *filename, en_TZX_ERROR *err ) {
 
 
 /**
- * @brief Ulozi TZX/TMZ soubor do cesty.
- * @param filename Cesta k vystupnimu souboru.
- * @param file TZX data k ulozeni.
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
+ * @brief Uloží změněný kontejner včetně záměrné úpravy původního souboru.
+ * @param filename Vypůjčená cesta k cíli.
+ * @param file Vypůjčená data kontejneru.
+ * @pre Platné argumenty a stabilní cílový adresář po dobu volání.
+ * @post Cíl nahradí až po uzavření dokončeného souboru. Chybu vypíše na stderr.
+ * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě uložení.
  */
 static int save_file ( const char *filename, const st_TZX_FILE *file ) {
 
@@ -155,15 +159,14 @@ static int save_file ( const char *filename, const st_TZX_FILE *file ) {
     st_DRIVER driver;
     generic_driver_file_init ( &driver );
 
-    st_HANDLER *h = generic_driver_open_file ( &handler, &driver,
-                                                (char*) filename, FILE_DRIVER_OPMODE_W );
+    CliOutput pending;
+    st_HANDLER *h = cli_driver_begin ( &pending, &handler, &driver, NULL, filename );
     if ( !h ) {
         fprintf ( stderr, "Error: cannot create output file '%s'\n", filename );
         return EXIT_FAILURE;
     }
 
-    en_TZX_ERROR err = tzx_save ( h, file );
-    generic_driver_close ( h );
+    en_TZX_ERROR err = cli_tzx_finish ( &pending, tzx_save ( h, file ) );
 
     if ( err != TZX_OK ) {
         fprintf ( stderr, "Error: %s\n", tzx_error_string ( err ) );
@@ -714,7 +717,7 @@ static int cmd_merge ( int argc, char *argv[] ) {
  *
  * Rozdeluje podle Group Start (0x21) / Group End (0x22) bloku.
  * Pokud skupiny neexistuji, kazdy datovy blok je samostatny soubor.
- * Vystupni soubory: <prefix>_000.tzx, <prefix>_001.tzx, ...
+ * Vystupni soubory: &lt;prefix&gt;_000.tzx, &lt;prefix&gt;_001.tzx, ...
  *
  * @param argc Pocet argumentu (za subcommand).
  * @param argv Argumenty.
@@ -1413,18 +1416,21 @@ static const char* format_name ( en_TMZ_FORMAT format ) {
 
 
 /**
- * @brief Zmeni format a/nebo rychlost na bloku 0x40 (MZ Standard Data).
- *
- * Pokud cilovy format je NORMAL a rychlost 1:1, blok zustane jako 0x40.
- * Jinak se prekonvertuje na blok 0x41 (MZ Turbo Data).
- *
- * @param file TZX soubor.
- * @param index Index bloku v souboru.
- * @param format Novy format (nebo -1 pro ponechani).
- * @param speed Nova rychlost jako en_CMTSPEED (nebo -1 pro ponechani).
- * @param fsk_speed FSK rychlostni uroven 0-6 (nebo -1 pokud nerelevantni).
- * @param slow_speed SLOW rychlostni uroven 0-4 (nebo -1 pokud nerelevantni).
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
+ * @brief Upraví standardní datový blok nebo jej pro nové časování převede na 0x41.
+ * @param file Vypůjčený kontejner vlastnící upravovaný blok.
+ * @param index Platný index bloku 0x40.
+ * @param format Cílový formát, záporná hodnota ponechá původní.
+ * @param speed Nová rychlost en_CMTSPEED nebo -1 pro ponechání.
+ * @param fsk_speed Úroveň FSK 0 až 6, jinak -1.
+ * @param slow_speed Úroveň SLOW 0 až 4, jinak -1.
+ * @param has_pulse Nenulové pro vlastní délky pulzů. Při nule se zbývající parametry ignorují.
+ * @param p_lh Vysoká část dlouhého pulzu v desetinách mikrosekundy.
+ * @param p_ll Nízká část dlouhého pulzu v desetinách mikrosekundy.
+ * @param p_sh Vysoká část krátkého pulzu v desetinách mikrosekundy.
+ * @param p_sl Nízká část krátkého pulzu v desetinách mikrosekundy.
+ * @pre Platný kontejner a ověřené argumenty bez souběžného přístupu.
+ * @post Změny proběhnou v paměti. Zápis kontejneru provede volající.
+ * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při selhání převodu nebo alokace.
  */
 static int set_block_0x40 ( st_TZX_FILE *file, uint32_t index,
                              int format, int speed,

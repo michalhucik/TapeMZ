@@ -1,0 +1,4513 @@
+# Překlady TapeMZ! se společnými výrazy z mzdisku.
+msgid ""
+msgstr ""
+"Project-Id-Version: TapeMZ 0.1.0-dev\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TapeMZ\n"
+"PO-Revision-Date: 2026-12-16 07:00+0100\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "All files"
+msgstr "すべてのファイル"
+
+msgid "Append"
+msgstr "追加"
+
+msgid "Author"
+msgstr "著者"
+
+msgid "Batch conversion"
+msgstr "一括変換"
+
+msgid "Batch conversion..."
+msgstr "一括変換..."
+
+msgid "Block"
+msgstr "ブロック"
+
+msgid "Blocks"
+msgstr "ブロック一覧"
+
+msgid "Body"
+msgstr "本体"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Comment"
+msgstr "コメント"
+
+msgid "Compare"
+msgstr "比較"
+
+msgid "Custom"
+msgstr "カスタム"
+
+msgid "DATA"
+msgstr "データ"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Discard"
+msgstr "破棄"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Emulator"
+msgstr "エミュレータ"
+
+msgid "Encoding"
+msgstr "エンコーディング"
+
+msgid "Entire file"
+msgstr "ファイル全体"
+
+msgid "Exec"
+msgstr "Exec"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Filter"
+msgstr "フィルター"
+
+msgid "Format"
+msgstr "形式"
+
+msgid "Gap"
+msgstr "ギャップ"
+
+msgid "Get MZF"
+msgstr "MZF エクスポート"
+
+msgid "Header"
+msgstr "ヘッダ"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "Hexdump"
+msgstr "Hexdump"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Info"
+msgstr "情報"
+
+msgid "Inspector"
+msgstr "インスペクタ"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Name encoding"
+msgstr "名前のエンコーディング"
+
+msgid "New Tape"
+msgstr "新規テープ"
+
+msgid "New Tape..."
+msgstr "新規テープ..."
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "OFFSET"
+msgstr "OFFSET"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Offset"
+msgstr "オフセット"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Open Folder"
+msgstr "フォルダーを開く"
+
+msgid "Open Recent"
+msgstr "最近使ったファイル"
+
+msgid "Origin"
+msgstr "原点"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Play"
+msgstr "再生"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Raw"
+msgstr "生データ"
+
+msgid "Record audio"
+msgstr "録音"
+
+msgid "Record audio..."
+msgstr "録音..."
+
+msgid "Records"
+msgstr "レコード"
+
+msgid "Recovery"
+msgstr "復元"
+
+msgid "Redo"
+msgstr "やり直す"
+
+msgid "Remember recent paths after exit"
+msgstr "終了時に最近のパスを保存"
+
+msgid "Rename"
+msgstr "名前変更"
+
+msgid "Report"
+msgstr "レポート"
+
+msgid "Reset Settings..."
+msgstr "設定をリセット..."
+
+msgid "Restore defaults"
+msgstr "初期設定に戻す"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save As"
+msgstr "名前を付けて保存"
+
+msgid "Save As..."
+msgstr "名前を付けて保存..."
+
+msgid "Save failed"
+msgstr "保存失敗"
+
+msgid "Selection"
+msgstr "選択範囲"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings folder"
+msgstr "設定フォルダー"
+
+msgid "Settings..."
+msgstr "設定..."
+
+msgid "Signal"
+msgstr "信号"
+
+msgid "Size mismatch"
+msgstr "サイズ不一致"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "TAPE"
+msgstr "テープ"
+
+msgid "TOOLS"
+msgstr "ツール"
+
+msgid "Tape"
+msgstr "テープ"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "UI scale"
+msgstr "UI スケール"
+
+msgid "Undo"
+msgstr "元に戻す"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "Value"
+msgstr "値"
+
+msgid "View"
+msgstr "表示"
+
+msgid "View bytes"
+msgstr "バイトを表示"
+
+msgid "Word LE"
+msgstr "Word LE"
+
+msgid "Zoom to selection"
+msgstr "選択範囲を拡大"
+
+msgid "User Manual"
+msgstr "ユーザーマニュアル"
+
+msgid "New Window"
+msgstr "新しいウィンドウ"
+
+msgid "Recent"
+msgstr "最近使ったファイル"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Duplicate Process"
+msgstr "プロセス複製"
+
+msgid "Shift+click to open in a new window"
+msgstr "Shift+クリックで新ウィンドウ"
+
+msgid "About TapeMZ!..."
+msgstr "TapeMZ! について"
+
+msgid "Arrange windows on this display"
+msgstr "この画面にウィンドウを並べる"
+
+msgid "Cannot open folder."
+msgstr "フォルダーを開けません。"
+
+msgid "Clear recent files"
+msgstr "最近使ったファイルの一覧を消去"
+
+msgid "Control flow"
+msgstr "制御フロー"
+
+msgid "Export..."
+msgstr "エクスポート..."
+
+msgid "Filter by file name or path"
+msgstr "ファイル名またはパスで絞り込み"
+
+msgid "MZF from binary..."
+msgstr "バイナリから MZF を作成..."
+
+msgid "Move to New Window"
+msgstr "新しいウィンドウに移動"
+
+msgid "No matching tapes."
+msgstr "一致するテープがありません。"
+
+msgid "No recent files"
+msgstr "最近使ったファイルはありません"
+
+msgid "Open tapes in new windows"
+msgstr "テープを新しいウィンドウで開く"
+
+msgid "Records / Blocks"
+msgstr "レコード / ブロック"
+
+msgid "Reload"
+msgstr "再読み込み"
+
+msgid "Reload from disk"
+msgstr "ディスクから再読み込み"
+
+msgid "Reload from disk?"
+msgstr "ディスクから再読み込みしますか？"
+
+msgid "Reloading discards edits and undo history. The file on disk will not be changed."
+msgstr "再読み込みすると編集内容と操作履歴が失われます。ディスク上のファイルは変更されません。"
+
+msgid "Reset Settings"
+msgstr "設定をリセット"
+
+msgid "Reset window size and scale"
+msgstr "ウィンドウのサイズと表示倍率をリセット"
+
+msgid "Restore defaults? Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
+msgstr "既定の設定に戻しますか？ 最近使ったファイル、記憶したフォルダー、ブックマークは保持されます。保存すると次回起動時にウィンドウの配置がリセットされます。"
+
+msgid "Return to Main Window"
+msgstr "メインウィンドウに戻す"
+
+msgid "Save Copy As..."
+msgstr "名前を付けてコピーを保存..."
+
+msgid "Save to restore the default window layout on the next start."
+msgstr "保存すると次回起動時にウィンドウの配置が既定に戻ります。"
+
+msgid "Select folder"
+msgstr "フォルダーを選択"
+
+msgid "Settings are read-only."
+msgstr "設定は読み取り専用です。"
+
+msgid "Switch tape"
+msgstr "テープを切り替える"
+
+msgid "Unsaved tapes only"
+msgstr "未保存のテープのみ"
+
+msgid "Up / Down to select    Enter to switch    Esc to cancel"
+msgstr "上下キーで選択    Enter で切り替え    Esc でキャンセル"
+
+msgid "Wait for pending operations to finish."
+msgstr "処理が完了するまでお待ちください。"
+
+msgid "Are you sure you want to overwrite it?"
+msgstr "上書きしてもよろしいですか？"
+
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Create Directory"
+msgstr "フォルダーを作成"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Devices"
+msgstr "デバイス"
+
+msgid "Directory Path:"
+msgstr "フォルダーのパス:"
+
+msgid "Edit path\nYou can also right click on path buttons"
+msgstr "パスを編集\nパスのボタンを右クリックしても編集できます"
+
+msgid "File Name:"
+msgstr "ファイル名:"
+
+msgid "File name"
+msgstr "ファイル名"
+
+msgid "Places"
+msgstr "場所"
+
+msgid "Reset search"
+msgstr "検索をリセット"
+
+msgid "Reset to current directory"
+msgstr "現在のフォルダーに戻る"
+
+msgid "The selected file already exists!"
+msgstr "選択したファイルは既に存在します。"
+
+msgid "B"
+msgstr "B"
+
+msgid "KiB"
+msgstr "KiB"
+
+msgid "MiB"
+msgstr "MiB"
+
+msgid "GiB"
+msgstr "GiB"
+
+msgid "Name bytes"
+msgstr "名前のバイト列"
+
+msgid "Clear recent folders"
+msgstr "最近のフォルダーの履歴を消去"
+
+msgid "Page"
+msgstr "ページ"
+
+msgid "Add marker"
+msgstr "マーカーを追加"
+
+msgid "Add region"
+msgstr "範囲を追加"
+
+msgid "Clear selection"
+msgstr "選択を解除"
+
+msgid "Click to seek. Drag to select. Ctrl + wheel to zoom."
+msgstr "クリックで移動、ドラッグで選択、Ctrl + ホイールで拡大縮小します。"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "End (exclusive)"
+msgstr "終了位置（含まない）"
+
+msgid "Exact range..."
+msgstr "範囲を指定..."
+
+msgid "First sample"
+msgstr "先頭サンプル"
+
+msgid "Fit"
+msgstr "全体表示"
+
+msgid "Invalid range."
+msgstr "範囲が無効です。"
+
+msgid "Loop"
+msgstr "ループ"
+
+msgid "Marker name"
+msgstr "マーカー名"
+
+msgid "Monitor volume only"
+msgstr "モニター音量のみ"
+
+msgid "Next block"
+msgstr "次のブロック"
+
+msgid "Previous block"
+msgstr "前のブロック"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Repeat"
+msgstr "繰り返し"
+
+msgid "Resume"
+msgstr "再開"
+
+#, c-format
+msgid "Selected: %s - %s (%u samples)"
+msgstr "選択範囲: %s - %s (%u サンプル)"
+
+msgid "Set in"
+msgstr "始点を設定"
+
+msgid "Set out"
+msgstr "終点を設定"
+
+msgid "Stop"
+msgstr "停止"
+
+#, c-format
+msgid "Total samples: %u"
+msgstr "総サンプル数: %u"
+
+msgid "Cannot create a new recording at this path."
+msgstr "この場所に録音ファイルを作成できません。"
+
+msgid "Cannot finalize the WAV. Keep the file for recovery."
+msgstr "WAV ファイルを確定できません。復旧のためファイルを保管してください。"
+
+msgid "Cannot update the recording on disk."
+msgstr "ディスク上の録音を更新できません。"
+
+msgid "Cannot write the WAV header."
+msgstr "WAV ヘッダーを書き込めません。"
+
+msgid "Choose a new file for the recording."
+msgstr "新しい録音ファイルを選択してください。"
+
+msgid "Choose file and record..."
+msgstr "ファイルを選択して録音..."
+
+msgid "Default recording device"
+msgstr "既定の録音デバイス"
+
+#, c-format
+msgid "Device: %u Hz, %u channel(s)"
+msgstr "デバイス: %u Hz、%u チャンネル"
+
+#, c-format
+msgid "Disk space available: %.1f MiB"
+msgstr "空き容量: %.1f MiB"
+
+msgid "Finalizing recording..."
+msgstr "録音を終了しています..."
+
+msgid "Incomplete audio frame."
+msgstr "音声フレームが不完全です。"
+
+msgid "Invalid output path or PCM format."
+msgstr "出力パスまたは PCM 形式が無効です。"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Mono"
+msgstr "モノラル"
+
+msgid "No samples were recorded."
+msgstr "サンプルが録音されませんでした。"
+
+#, c-format
+msgid "PCM16, up to %.1f min per file (2000 MiB)"
+msgstr "PCM16、ファイルごとに最大 %.1f 分 (2000 MiB)"
+
+#, c-format
+msgid "PCM16: %u Hz, %u channel(s), %.2f s"
+msgstr "PCM16: %u Hz、%u チャンネル、%.2f 秒"
+
+msgid "Recording input disconnected."
+msgstr "録音入力が切断されました。"
+
+msgid "Recording input stopped supplying samples."
+msgstr "録音入力からのサンプル供給が止まりました。"
+
+msgid "Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."
+msgstr "新しい WAV ファイルを選択すると録音を開始します。モニターはオフです。サイズの上限に達すると録音を停止します。"
+
+msgid "Recording write failed. Check free disk space."
+msgstr "録音の書き込みに失敗しました。空き容量を確認してください。"
+
+msgid "Refresh devices"
+msgstr "デバイスを更新"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Sample rate"
+msgstr "サンプルレート"
+
+#, c-format
+msgid "Samples at limits: %u"
+msgstr "限界値のサンプル数: %u"
+
+msgid "Stereo"
+msgstr "ステレオ"
+
+msgid "Stop and open WAV"
+msgstr "停止して WAV を開く"
+
+#, c-format
+msgid "Time to size limit: %.1f min"
+msgstr "上限までの時間: %.1f 分"
+
+msgid "8-bit samples are stored as 16-bit integers."
+msgstr "8 ビットのサンプルは 16 ビット整数として保存されます。"
+
+msgid "Accept conversion and listed losses"
+msgstr "変換と表示されたデータの損失を承認する"
+
+msgid "All program headers and bodies match. This does not test a real recorder or ROM."
+msgstr "全プログラムのヘッダーと本体が一致しました。実際のレコーダーや ROM は検証していません。"
+
+msgid "Audio / mono"
+msgstr "音声 / モノラル"
+
+msgid "Audio format"
+msgstr "音声形式"
+
+#, c-format
+msgid "Audio verification incomplete: %s"
+msgstr "音声の検証が未完了です: %s"
+
+msgid "Building diagnostics"
+msgstr "診断情報を作成中"
+
+msgid "Channel"
+msgstr "チャンネル"
+
+msgid "Choose a branch"
+msgstr "分岐を選択"
+
+msgid "Converted to 46h"
+msgstr "46h に変換済み"
+
+#, c-format
+msgid "Decoded programs matching byte for byte: %u"
+msgstr "バイト単位で一致した復号済みプログラム数: %u"
+
+msgid "Decoding records"
+msgstr "レコードを復号中"
+
+msgid "Detecting pulses"
+msgstr "パルスを検出中"
+
+#, c-format
+msgid "Duration: %.3f s"
+msgstr "長さ: %.3f 秒"
+
+msgid "Extracts programs in file order. Original pulses, pauses and routing are not stored."
+msgstr "ファイル順にプログラムを抽出します。元のパルス、休止、再生経路は保存されません。"
+
+msgid "Filtering samples"
+msgstr "サンプルを処理中"
+
+#, c-format
+msgid "Frames [%u, %u), %zu bytes"
+msgstr "フレーム [%u, %u)、%zu バイト"
+
+#, c-format
+msgid "Index %u"
+msgstr "インデックス %u"
+
+#, c-format
+msgid "Index %u    %02Xh    %s"
+msgstr "インデックス %u    %02Xh    %s"
+
+#, c-format
+msgid "Index %u at %08Xh"
+msgstr "インデックス %u の位置 %08Xh"
+
+#, c-format
+msgid "Invalid Select at index %u"
+msgstr "インデックス %u の Select ブロックが無効です"
+
+msgid "Invert polarity"
+msgstr "極性を反転"
+
+msgid "Isolated block. The preceding signal level and machine context are not applied."
+msgstr "単独のブロックです。直前の信号レベルや機種設定は適用されません。"
+
+msgid "Keeps all channels and the sample rate. Selections and conversions omit auxiliary chunks."
+msgstr "全チャンネルとサンプリング周波数を保持します。範囲の選択や変換では補助チャンクが省略されます。"
+
+msgid "Kept"
+msgstr "保持"
+
+msgid "MZ extensions cannot be saved as standard TZX."
+msgstr "MZ 拡張は標準 TZX として保存できません。"
+
+#, c-format
+msgid "Omitted entries: %zu"
+msgstr "省略した項目数: %zu"
+
+msgid "Only standard ZX blocks are copied. Pauses and control flow are lost."
+msgstr "標準 ZX ブロックだけをコピーします。休止と制御フローは失われます。"
+
+msgid "Open as new TMZ"
+msgstr "新しい TMZ として開く"
+
+#, c-format
+msgid "Output: %zu bytes"
+msgstr "出力: %zu バイト"
+
+msgid "Pause (ms)"
+msgstr "休止 (ms)"
+
+msgid "Prepare full recording"
+msgstr "録音全体を準備"
+
+msgid "Prepare selection"
+msgstr "選択範囲を準備"
+
+msgid "Prepare signal"
+msgstr "信号を準備"
+
+msgid "Preview export"
+msgstr "エクスポートのプレビュー"
+
+#, c-format
+msgid "Processing source index %u"
+msgstr "元のインデックス %u を処理中"
+
+msgid "Release audio"
+msgstr "音声を解放"
+
+#, c-format
+msgid "Rendered: %.2f s"
+msgstr "生成済み: %.2f 秒"
+
+msgid "Renders a single linear waveform. Timing is quantized to the selected rate."
+msgstr "連続した単一の波形を生成します。時間は選択したサンプリング周波数に合わせて丸められます。"
+
+msgid "Save as new file..."
+msgstr "新しいファイルに保存..."
+
+msgid "Save as..."
+msgstr "名前を付けて保存..."
+
+msgid "Select at index"
+msgstr "Select のインデックス"
+
+msgid "Selected entry only"
+msgstr "選択項目のみ"
+
+msgid "Target"
+msgstr "変換先"
+
+msgid "Upgrade details"
+msgstr "更新の詳細"
+
+msgid "Upgrade legacy blocks to 46h"
+msgstr "旧形式のブロックを 46h に変換"
+
+#, c-format
+msgid "Upgraded: %zu   Kept legacy: %zu"
+msgstr "変換済み: %zu   旧形式を保持: %zu"
+
+msgid "Uses the MZ-800 SANE defaults and 1:1 fallback speed. Other blocks stay in place."
+msgstr "MZ-800 SANE の既定値を使用し、速度が不明な場合は 1:1 を使用します。他のブロックの位置は変わりません。"
+
+msgid "Verify by decoding the exported audio"
+msgstr "出力した音声を復号して検証"
+
+msgid "Waiting"
+msgstr "待機中"
+
+msgid "Drag to resize the inspector. Double-click to restore automatic width."
+msgstr "ドラッグしてインスペクターの幅を変更します。ダブルクリックで自動幅に戻します。"
+
+msgid "Reset inspector widths on this display"
+msgstr "この画面のインスペクターの幅をリセット"
+
+msgid "Tape images and recordings for Sharp MZ computers"
+msgstr "Sharp MZ 用のテープイメージと録音"
+
+msgid "Open Tape..."
+msgstr "テープを開く..."
+
+msgid "DROP FILES HERE"
+msgstr "ここにファイルをドロップ"
+
+msgid "Recent files"
+msgstr "最近使ったファイル"
+
+msgid "Remove from history"
+msgstr "履歴から削除"
+
+msgid "BASIC data from file..."
+msgstr "ファイルから BASIC データを作成..."
+
+msgid "BASIC data from file"
+msgstr "ファイルから BASIC データを作成"
+
+msgid "Binary data"
+msgstr "バイナリデータ"
+
+msgid "Name (ASCII)"
+msgstr "名前 (ASCII)"
+
+msgid "Create TMZ"
+msgstr "TMZ を作成"
+
+msgid "File type"
+msgstr "ファイル形式"
+
+msgid "Machine tag"
+msgstr "機種タグ"
+
+msgid "Generic"
+msgstr "汎用"
+
+msgid "Reading..."
+msgstr "読み込み中..."
+
+msgid "Padding is kept when extracting the data."
+msgstr "データの抽出時に埋め込みバイトも保持されます。"
+
+#, c-format
+msgid "BASIC-1Z016: %zu bytes, %zu chunks, %zu padding bytes."
+msgstr "BASIC-1Z016: %zu バイト、%zu チャンク、埋め込み %zu バイト。"
+
+msgid "Metadata only. This tag has no effect on timing."
+msgstr "メタデータのみです。このタグはタイミングに影響しません。"
+
+msgid "Cannot open the data file."
+msgstr "データファイルを開けません。"
+
+msgid "BASIC data cannot exceed 65024 bytes."
+msgstr "BASIC データの上限は 65024 バイトです。"
+
+msgid "Enter 1 to 16 printable ASCII characters."
+msgstr "印字可能な ASCII 文字を 1 文字から 16 文字まで入力してください。"
+
+msgid "Reset layout"
+msgstr "レイアウトをリセット"
+
+msgid "Index collection"
+msgstr "コレクションを索引化"
+
+msgid "Indexing collection"
+msgstr "索引を作成中"
+
+#, c-format
+msgid "Collection: %zu files, %zu of %zu entries"
+msgstr "コレクション：ファイル %zu 件、表示 %zu 件、合計 %zu 件"
+
+msgid "All entries"
+msgstr "すべての項目"
+
+msgid "Same MZF"
+msgstr "同一の MZF"
+
+msgid "Same body"
+msgstr "同一のデータ"
+
+msgid "Errors"
+msgstr "エラー"
+
+msgid "File, name, format or SHA-256"
+msgstr "ファイル、名前、形式または SHA-256"
+
+msgid "Collection saved."
+msgstr "コレクションを保存しました。"
+
+msgid "Counts include all matching SHA-256 entries, even hidden rows. Click a file to open it."
+msgstr "非表示の行を含め、SHA-256 が一致するすべての項目を数えます。ファイルをクリックすると開きます。"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Save filtered CSV..."
+msgstr "表示中の項目を CSV に保存..."
+
+msgid "Read error"
+msgstr "読み取りエラー"
+
+msgid "The tape differs from the collection. Rebuild the index before selecting an entry."
+msgstr "テープと索引が一致しません。項目を選択する前に索引を再作成してください。"
+
+msgid "Add files..."
+msgstr "ファイルを追加..."
+
+msgid "Load plan..."
+msgstr "プランを読み込む..."
+
+msgid "Output folder..."
+msgstr "出力フォルダー..."
+
+msgid "Prepare preview"
+msgstr "プレビューを作成"
+
+msgid "Save plan..."
+msgstr "プランを保存..."
+
+msgid "Select an existing folder."
+msgstr "既存のフォルダーを選択してください。"
+
+#, c-format
+msgid "Source files: %zu"
+msgstr "入力ファイル数：%zu"
+
+msgid "Cassette labels"
+msgstr "カセットラベル"
+
+msgid "Cassette labels..."
+msgstr "カセットラベル..."
+
+msgid "Cassette title"
+msgstr "カセットのタイトル"
+
+msgid "Single side"
+msgstr "片面のみ"
+
+msgid "Mark this side as B"
+msgstr "この面を B 面にする"
+
+msgid "Include the list of physical entries"
+msgstr "物理順の項目一覧を含める"
+
+msgid "Width (mm)"
+msgstr "幅 (mm)"
+
+msgid "Height (mm)"
+msgstr "高さ (mm)"
+
+msgid "Save printable HTML..."
+msgstr "印刷用 HTML を保存..."
+
+msgid "Width 40-100 mm, height 8-30 mm. Use 100% print scale. Long titles may be shortened on the labels."
+msgstr "幅 40-100 mm、高さ 8-30 mm。印刷倍率は 100% にしてください。長いタイトルは省略されます。"
+
+msgid "Enter a cassette title and check the label size."
+msgstr "タイトルを入力し、ラベルのサイズを確認してください。"
+
+msgid "Print up to 10000 entries or choose labels only."
+msgstr "10000 件以内にするか、ラベルのみ印刷してください。"
+
+msgid "Select a non-empty tape image for each side."
+msgstr "各面に空でないテープイメージを選択してください。"
+
+msgid "BASIC listing (1Z-016)"
+msgstr "BASIC リスト (1Z-016)"
+
+msgid "Z80 disassembly"
+msgstr "Z80 逆アセンブル"
+
+msgid "Select a complete type 05h program with valid line lengths and a final zero word."
+msgstr "行の長さが正しく、末尾にゼロワードがある種類 05h の完全なプログラムを選択してください。"
+
+msgid "Assumes 1Z-016. Click a line to inspect its bytes. Unknown bytes appear as {XX}."
+msgstr "1Z-016 として表示します。行をクリックするとバイトを確認できます。不明なバイトは {XX} と表示されます。"
+
+#, c-format
+msgid "Escaped bytes: %u"
+msgstr "数値で表示したバイト数: %u"
+
+msgid "Save listing..."
+msgstr "リストを保存..."
+
+msgid "Select a complete MZF program, a ZX data block with a valid XOR or a binary file up to 64 KiB."
+msgstr "完全な MZF プログラム、XOR が正しい ZX データブロック、または 64 KiB 以下のバイナリファイルを選択してください。"
+
+msgid "Base (hex)"
+msgstr "基準 (16進)"
+
+msgid "Offset (hex)"
+msgstr "オフセット (16進)"
+
+msgid "The offset must be inside the body and the last address must fit in 16 bits."
+msgstr "オフセットはデータ内、最終アドレスは 16 ビットの範囲内にしてください。"
+
+msgid "Linear view. Data may look like code. Click a line to inspect its bytes."
+msgstr "先頭から順に表示します。データが命令に見える場合があります。行をクリックするとバイトを確認できます。"
+
+msgid "Incomplete instruction at the end of the body."
+msgstr "データ末尾の命令が不完全です。"
+
+msgid "Undocumented instruction or ignored prefix."
+msgstr "非公開命令または無視されたプレフィックスです。"
+
+#, c-format
+msgid "Files selected: %zu"
+msgstr "選択したファイル数: %zu"
+
+msgid "Pulse histogram and leaders"
+msgstr "パルスのヒストグラムとリーダー音"
+
+#, c-format
+msgid "%.2f to %.2f us: %.0f pulses"
+msgstr "%.2f ～ %.2f µs: %.0f パルス"
+
+#, c-format
+msgid "%.2f to %.2f us, bin %.1f us, outside %u"
+msgstr "%.2f ～ %.2f µs、区間幅 %.1f µs、範囲外 %u"
+
+#, c-format
+msgid "Peak %.2f us"
+msgstr "ピーク %.2f µs"
+
+#, c-format
+msgid "Estimated threshold %.2f us"
+msgstr "推定しきい値 %.2f µs"
+
+msgid "These decisions describe the main scan. Additional passes may recover more programs."
+msgstr "これは主走査の判定結果です。追加の走査でさらにプログラムを復元できる場合があります。"
+
+msgid "Start (s)"
+msgstr "開始 (秒)"
+
+msgid "Pulses"
+msgstr "パルス数"
+
+msgid "Mean (us)"
+msgstr "平均 (µs)"
+
+msgid "Std. dev. (us)"
+msgstr "標準偏差 (µs)"
+
+msgid "Main scan"
+msgstr "主走査"
+
+msgid "Record found"
+msgstr "記録を検出"
+
+msgid "Already processed"
+msgstr "処理済み"
+
+msgid "Inside CPM-TAPE"
+msgstr "CPM-TAPE 内"
+
+msgid "Rejected"
+msgstr "棄却"
+
+#, c-format
+msgid "Records added: %u"
+msgstr "追加した記録数: %u"
+
+msgid "Read"
+msgstr "読み取り済み"
+
+msgid "Copy 2"
+msgstr "コピー 2"
+
+msgid "Zero fill"
+msgstr "ゼロ埋め"
+
+msgid "Bad checksum"
+msgstr "チェックサムエラー"
+
+#, c-format
+msgid "Outside export: %u frames (%.4f s). Gaps can include silence."
+msgstr "出力対象外: %u フレーム (%.4f 秒)。空白には無音が含まれる場合があります。"
+
+msgid "Gaps and overlaps"
+msgstr "空白と重複"
+
+msgid "Overlap"
+msgstr "重複"
+
+msgid "Header recovered from copy 2."
+msgstr "コピー 2 からヘッダーを復元しました。"
+
+msgid "Header size estimated from the body."
+msgstr "データからヘッダーのサイズ欄を推定しました。"
+
+#, c-format
+msgid "Copies differ at %u bytes despite valid checksums."
+msgstr "チェックサムは正常ですが、コピー間で %u バイトが異なります。"
+
+#, c-format
+msgid "Body: %u B, copy 2: %u B, zero fill: %u B"
+msgstr "本体: %u B、コピー 2: %u B、ゼロ埋め: %u B"
+
+msgid "Body byte sources"
+msgstr "本体バイトの出所"
+
+msgid "Export byte map..."
+msgstr "バイトマップを出力..."
+
+#, c-format
+msgid "Monitor peak %.3f    DC %+.4f    At limits %u"
+msgstr "モニターピーク %.3f    DC %+.4f    限界値 %u"
+
+msgid "Detection and recovery settings"
+msgstr "検出と復元の設定"
+
+msgid "Remove DC"
+msgstr "直流成分を除去"
+
+msgid "High pass"
+msgstr "ハイパス"
+
+msgid "Normalize"
+msgstr "正規化"
+
+msgid "Schmitt trigger"
+msgstr "シュミットトリガー"
+
+msgid "Threshold"
+msgstr "しきい値"
+
+msgid "Pulse tolerance"
+msgstr "パルス許容差"
+
+msgid "Measured timing"
+msgstr "実測タイミング"
+
+msgid "Keep unknown intervals"
+msgstr "不明な区間を保持"
+
+msgid "Recover header"
+msgstr "ヘッダーを復元"
+
+msgid "Recover body"
+msgstr "本体を復元"
+
+msgid "Recover BSD"
+msgstr "BSD を復元"
+
+msgid "Recovery can produce incomplete or incorrect data. Verify checksums before use."
+msgstr "復元したデータは不完全または不正確な場合があります。使用前にチェックサムを確認してください。"
+
+#, c-format
+msgid "Saved scan passes: %zu"
+msgstr "保存した走査数: %zu"
+
+msgid "Repeat saved analysis"
+msgstr "保存した解析を再実行"
+
+msgid "Analyze all"
+msgstr "全体を解析"
+
+msgid "Analyze selection"
+msgstr "選択範囲を解析"
+
+msgid "Drag across the signal to limit analysis to part of the recording."
+msgstr "波形をドラッグすると、録音の一部だけを解析できます。"
+
+msgid "Retry with Schmitt trigger (0.25)"
+msgstr "シュミット方式 (0.25) で再試行"
+
+msgid "Uses the previous frame range and the current channel, polarity and filter settings."
+msgstr "前回のフレーム範囲に現在のチャンネル、極性、フィルター設定を適用します。"
+
+msgid "Reanalyze and keep surrounding records"
+msgstr "前後の記録を保持して再解析"
+
+msgid "This replaces whole records inside the selection. Analyze selection starts a separate result list."
+msgstr "選択範囲に含まれる記録を丸ごと置き換えます。選択範囲の解析では別の結果一覧を作成します。"
+
+#, c-format
+msgid "Combined coverage [%u, %u), retries: %u"
+msgstr "全範囲 [%u, %u)、再試行: %u"
+
+msgid "Pulse diagnostics describe the last selection. Save the combined TMZ separately from the session."
+msgstr "パルス診断は最後の選択範囲が対象です。結合した TMZ はセッションとは別に保存してください。"
+
+#, c-format
+msgid "Last scan: channel %u, frames [%u, %u), %u pulses, %u leaders"
+msgstr "前回の解析: チャンネル %u、フレーム [%u, %u)、パルス %u、リーダー音 %u"
+
+#, c-format
+msgid "Schmitt threshold: %.2f"
+msgstr "シュミットしきい値: %.2f"
+
+msgid "No records detected. Check the channel, polarity and detection settings."
+msgstr "記録が見つかりません。チャンネル、極性、検出設定を確認してください。"
+
+msgid "Unavailable"
+msgstr "利用不可"
+
+msgid "Check data"
+msgstr "データ要確認"
+
+msgid "Decoded"
+msgstr "デコード済み"
+
+#, c-format
+msgid "Scan pass %u, source channel %u"
+msgstr "走査 %u、元チャンネル %u"
+
+#, c-format
+msgid "Frames [%u, %u)    Short / long: %.2f / %.2f us"
+msgstr "フレーム [%u, %u)    短 / 長: %.2f / %.2f µs"
+
+#, c-format
+msgid "Read %u of %u bytes"
+msgstr "読み取り済み %u / %u バイト"
+
+msgid "Export labels..."
+msgstr "ラベルを出力..."
+
+msgid "TMZ contains the listed records. Gaps, waveform and timing may change. Check damaged records and second copies."
+msgstr "TMZ には一覧の記録が含まれます。空白、波形、タイミングが変わる場合があります。破損した記録と 2 番目のコピーを確認してください。"
+
+msgid "I have reviewed the results"
+msgstr "結果を確認しました"
+
+msgid "Open as TMZ"
+msgstr "TMZ として開く"
+
+msgid "Save TMZ as..."
+msgstr "名前を付けて TMZ を保存..."
+
+msgid "Open selected record"
+msgstr "選択した記録を開く"
+
+#, c-format
+msgid "%u Hz, %u channels, %u frames"
+msgstr "%u Hz、%u チャンネル、%u フレーム"
+
+msgid "Audio"
+msgstr "音声"
+
+msgid "Cannot read the session."
+msgstr "セッションを読み込めません。"
+
+msgid "Checking the recording..."
+msgstr "録音を確認しています..."
+
+msgid "Choose recording..."
+msgstr "録音を選択..."
+
+msgid "Choose the original audio. The session will open only if its checksum matches."
+msgstr "元の音声を選択してください。チェックサムが一致した場合のみセッションが開きます。"
+
+msgid "Invalid session size."
+msgstr "セッションのサイズが不正です。"
+
+msgid "Locate session recording"
+msgstr "セッションの録音を検索"
+
+msgid "Select the saved WAV excerpt used by this session."
+msgstr "このセッションで使用した保存済みの WAV 抜粋を選択してください。"
+
+msgid "This recording does not match the session. Choose another file."
+msgstr "録音がセッションと一致しません。別のファイルを選択してください。"
+
+msgid "Add to batch"
+msgstr "一括処理に追加"
+
+msgid "Down"
+msgstr "下へ"
+
+msgid "Join complete MZF, M12 or MZT files without changing program bytes or speeds."
+msgstr "プログラムのバイト列や速度を変更せずに、完全な MZF、M12、MZT ファイルを連結します。"
+
+msgid "Open as new tape"
+msgstr "新規テープとして開く"
+
+msgid "Open multiple files"
+msgstr "複数のファイルを開く"
+
+msgid "Open separately"
+msgstr "個別に開く"
+
+msgid "Preparing a combined image..."
+msgstr "結合イメージを準備しています..."
+
+msgid "Preview combined tape"
+msgstr "結合テープのプレビュー"
+
+#, c-format
+msgid "Tape order (%zu)"
+msgstr "テープ上の順序 (%zu)"
+
+msgid "Up"
+msgstr "上へ"
+
+msgid "Use ROM-800-NOMINAL for single MZF, UNICMT for MZT and a 1000 ms pause for ZX TAP. Keep existing TMZ and TZX blocks."
+msgstr "単一の MZF には ROM-800-NOMINAL、MZT には UNICMT、ZX TAP には 1000 ms の休止を使用します。既存の TMZ と TZX ブロックは保持します。"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Baud"
+msgstr "ボー"
+
+msgid "Default"
+msgstr "既定"
+
+msgid "Default (1:1)"
+msgstr "既定 (1:1)"
+
+#, c-format
+msgid "Evidence: %s"
+msgstr "根拠: %s"
+
+msgid "Include preloader"
+msgstr "プリローダーを含める"
+
+msgid "Leader pulses"
+msgstr "リーダーパルス"
+
+msgid "Long H/L (us)"
+msgstr "長パルス H/L (us)"
+
+msgid "MZF profile"
+msgstr "MZF プロファイル"
+
+msgid "Omit"
+msgstr "省略"
+
+msgid "Profile default"
+msgstr "プロファイルの既定値"
+
+msgid "ROM (22000 / 11000)"
+msgstr "ROM (22000 / 11000)"
+
+msgid "ROM-800-NOMINAL for single programs, UNICMT for multi-record tapes."
+msgstr "単一プログラムには ROM-800-NOMINAL、複数の記録があるテープには UNICMT を使用します。"
+
+msgid "Short (11000 / 5500)"
+msgstr "短縮 (11000 / 5500)"
+
+msgid "Short H/L (us)"
+msgstr "短パルス H/L (us)"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "TurboCopy ratio"
+msgstr "TurboCopy 比率"
+
+msgid "Action"
+msgstr "動作"
+
+msgid "Apply target"
+msgstr "移動先を適用"
+
+msgid "Call"
+msgstr "呼び出し"
+
+#, c-format
+msgid "Change target from index %u. Current target: %d. This changes the recording."
+msgstr "インデックス %u の移動先を変更します。現在の移動先: %d。記録が変更されます。"
+
+msgid "From"
+msgstr "始点"
+
+msgid "Incoming / outgoing only"
+msgstr "入力 / 出力のみ"
+
+msgid "Index"
+msgstr "インデックス"
+
+msgid "Issue"
+msgstr "問題"
+
+msgid "Jump"
+msgstr "ジャンプ"
+
+msgid "Length (s)"
+msgstr "長さ (秒)"
+
+#, c-format
+msgid "Links: %zu   Warnings: %u   Selected: %u"
+msgstr "リンク: %zu   警告: %u   選択: %u"
+
+msgid "New index"
+msgstr "新しいインデックス"
+
+msgid "No matching control links."
+msgstr "該当する制御リンクがありません。"
+
+msgid "Return"
+msgstr "復帰"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Select an occurrence to seek to its exact position. Stops are single points."
+msgstr "出現箇所を選ぶと正確な位置に移動します。停止位置は点で示します。"
+
+msgid "Set..."
+msgstr "設定..."
+
+msgid "Show prepared signal occurrences"
+msgstr "準備した信号内の出現箇所を表示"
+
+msgid "Static links by physical index. Normal steps to the next block are hidden. Signal shows actual playback."
+msgstr "物理インデックスによる静的リンクです。次のブロックへの通常の遷移は非表示です。実際の再生順は信号で確認できます。"
+
+msgid "To"
+msgstr "終点"
+
+msgid "Warnings only"
+msgstr "警告のみ"
+
+msgid "About TapeMZ!"
+msgstr "TapeMZ! について"
+
+msgid "Additional audio codecs enabled through libsndfile."
+msgstr "libsndfile により追加の音声コーデックが有効です。"
+
+msgid "Additional audio codecs unavailable in this build."
+msgstr "このビルドでは追加の音声コーデックは利用できません。"
+
+msgid "Close help"
+msgstr "ヘルプを閉じる"
+
+msgid "Copy diagnostics"
+msgstr "診断情報をコピー"
+
+msgid "Diagnostics copied."
+msgstr "診断情報をコピーしました。"
+
+msgid "Libraries"
+msgstr "ライブラリ"
+
+msgid "Project website"
+msgstr "プロジェクトのウェブサイト"
+
+msgid "Space"
+msgstr "スペース"
+
+msgid "TapeMZ! help"
+msgstr "TapeMZ! ヘルプ"
+
+msgid "Third-party licenses"
+msgstr "サードパーティーのライセンス"
+
+#, c-format
+msgid "%u B at %08Xh   %s"
+msgstr "%u バイト、位置 %08Xh   %s"
+
+#, c-format
+msgid "%u entries"
+msgstr "%u 項目"
+
+#, c-format
+msgid "%u issues"
+msgstr "%u 件の問題"
+
+#, c-format
+msgid "%zu / %u entries"
+msgstr "%zu / %u 項目"
+
+#, c-format
+msgid "%zu selected"
+msgstr "%zu 件選択"
+
+msgid "Actual"
+msgstr "実際"
+
+msgid "Analyze and recover..."
+msgstr "解析と復元..."
+
+msgid "Append from system clipboard"
+msgstr "システムクリップボードから末尾に追加"
+
+msgid "Audacity labels"
+msgstr "Audacity ラベル"
+
+msgid "Audio recording"
+msgstr "録音"
+
+msgid "Available bytes"
+msgstr "利用可能なバイト数"
+
+msgid "BASIC"
+msgstr "BASIC"
+
+msgid "BASIC DATA"
+msgstr "BASIC データ"
+
+#, c-format
+msgid "BLOCK %u"
+msgstr "ブロック %u"
+
+msgid "BYTES"
+msgstr "バイト"
+
+msgid "Binary"
+msgstr "バイナリ"
+
+msgid "Bit depth"
+msgstr "ビット深度"
+
+msgid "Byte"
+msgstr "バイト"
+
+msgid "CURSOR"
+msgstr "カーソル"
+
+msgid "Cancel import"
+msgstr "取り込みを中止"
+
+msgid "Cancel opening"
+msgstr "開く操作を中止"
+
+msgid "Cancel save"
+msgstr "保存を中止"
+
+msgid "Cannot index the decoded audio."
+msgstr "復号した音声の索引を作成できません。"
+
+msgid "Cannot read the chunks."
+msgstr "チャンクを読み込めません。"
+
+msgid "Cannot save desktop settings."
+msgstr "設定を保存できません。"
+
+msgid "Channels"
+msgstr "チャンネル"
+
+msgid "Character array"
+msgstr "文字配列"
+
+#, c-format
+msgid "Chunk ID: %04Xh"
+msgstr "チャンク ID: %04Xh"
+
+#, c-format
+msgid "Chunks: %u"
+msgstr "チャンク数: %u"
+
+msgid "Code"
+msgstr "コード"
+
+msgid "Comparison"
+msgstr "比較"
+
+msgid "Copied to the tape clipboard."
+msgstr "テープ用クリップボードにコピーしました。"
+
+msgid "Copy hex"
+msgstr "16 進数でコピー"
+
+msgid "Copy selection"
+msgstr "選択範囲をコピー"
+
+msgid "Copy to system clipboard"
+msgstr "システムクリップボードにコピー"
+
+msgid "Could not read the entire file."
+msgstr "ファイル全体を読み込めませんでした。"
+
+msgid "Current"
+msgstr "現在"
+
+#, c-format
+msgid "Data: %zu bytes"
+msgstr "データ: %zu バイト"
+
+msgid "Declared"
+msgstr "宣言値"
+
+#, c-format
+msgid "Decoded frames: %u"
+msgstr "復号フレーム数: %u"
+
+#, c-format
+msgid "ENTRY %u"
+msgstr "項目 %u"
+
+msgid "EXEC"
+msgstr "EXEC"
+
+msgid "End (s)"
+msgstr "終了 (秒)"
+
+msgid "End frame"
+msgstr "終了フレーム"
+
+msgid "Enter a valid pattern."
+msgstr "有効なパターンを入力してください。"
+
+msgid "Entries"
+msgstr "項目"
+
+#, c-format
+msgid "Entry %u / %u"
+msgstr "項目 %u / %u"
+
+msgid "Entry ID"
+msgstr "項目 ID"
+
+msgid "Excerpt"
+msgstr "抜粋"
+
+msgid "Expected bytes"
+msgstr "想定バイト数"
+
+#, c-format
+msgid "Expected: %u bytes"
+msgstr "想定: %u バイト"
+
+msgid "Export markers..."
+msgstr "マーカーを書き出す..."
+
+msgid "Extract DAT"
+msgstr "DAT を抽出"
+
+msgid "Extract chunk"
+msgstr "チャンクを抽出"
+
+msgid "Extract payload"
+msgstr "実データを抽出"
+
+msgid "FILE POSITION"
+msgstr "ファイル位置"
+
+msgid "Find duplicates in this tape"
+msgstr "このテープの重複を検索"
+
+msgid "Find text"
+msgstr "テキストを検索"
+
+msgid "First frame"
+msgstr "先頭フレーム"
+
+msgid "First minute"
+msgstr "最初の 1 分"
+
+#, c-format
+msgid "Flag: %02Xh"
+msgstr "フラグ: %02Xh"
+
+msgid "Frames"
+msgstr "フレーム"
+
+msgid "Go to offset"
+msgstr "オフセットへ移動"
+
+msgid "Hex bytes"
+msgstr "16 進バイト列"
+
+msgid "Identical document bytes"
+msgstr "文書のバイト列が一致"
+
+msgid "Import markers..."
+msgstr "マーカーを取り込む..."
+
+msgid "Insert from system clipboard"
+msgstr "システムクリップボードから挿入"
+
+msgid "Inspect issue"
+msgstr "問題を調べる"
+
+msgid "Issues"
+msgstr "問題"
+
+msgid "Last minute"
+msgstr "最後の 1 分"
+
+msgid "Length"
+msgstr "長さ"
+
+msgid "Locate on both signals"
+msgstr "両方の信号で位置を表示"
+
+msgid "Long"
+msgstr "長い"
+
+msgid "MZF HEADER"
+msgstr "MZF ヘッダー"
+
+msgid "MZF program"
+msgstr "MZF プログラム"
+
+msgid "Maximum"
+msgstr "最大"
+
+msgid "NAME"
+msgstr "名前"
+
+msgid "Next entry"
+msgstr "次の項目"
+
+msgid "No blocks"
+msgstr "ブロックなし"
+
+msgid "No issues"
+msgstr "問題なし"
+
+msgid "No issues found."
+msgstr "問題は見つかりませんでした。"
+
+msgid "No match in this range."
+msgstr "この範囲に一致はありません。"
+
+msgid "No matching entries."
+msgstr "一致する項目がありません。"
+
+msgid "Number array"
+msgstr "数値配列"
+
+msgid "Offset outside this range."
+msgstr "オフセットが範囲外です。"
+
+msgid "Open as new WAV"
+msgstr "新規 WAV として開く"
+
+msgid "Open full WAV"
+msgstr "WAV 全体を開く"
+
+msgid "Open recording range"
+msgstr "録音の範囲を開く"
+
+msgid "Open selection as WAV"
+msgstr "選択範囲を WAV として開く"
+
+msgid "Open session..."
+msgstr "セッションを開く..."
+
+msgid "Original container"
+msgstr "元のコンテナ"
+
+#, c-format
+msgid "Parameters: %04Xh %04Xh"
+msgstr "パラメーター: %04Xh %04Xh"
+
+#, c-format
+msgid "Parts    %u"
+msgstr "パート数    %u"
+
+msgid "Paste after this row"
+msgstr "この行の後に貼り付け"
+
+msgid "Paste at end"
+msgstr "末尾に貼り付け"
+
+#, c-format
+msgid "Payload: %u bytes"
+msgstr "実データ: %u バイト"
+
+msgid "Previous entry"
+msgstr "前の項目"
+
+msgid "Raw bytes"
+msgstr "生バイト列"
+
+msgid "Reading and indexing"
+msgstr "読み込みと索引作成"
+
+msgid "Recording settings"
+msgstr "録音設定"
+
+msgid "Result"
+msgstr "結果"
+
+msgid "Retry import"
+msgstr "再取り込み"
+
+msgid "Review XOR"
+msgstr "XOR を確認"
+
+msgid "Review size..."
+msgstr "サイズを確認..."
+
+msgid "SOURCE"
+msgstr "ソース"
+
+msgid "START"
+msgstr "開始"
+
+msgid "STATUS"
+msgstr "状態"
+
+msgid "Save WAV first..."
+msgstr "先に WAV を保存..."
+
+#, c-format
+msgid "Save changes to %s?"
+msgstr "%s の変更を保存しますか？"
+
+msgid "Save export report (JSON)..."
+msgstr "書き出しレポートを保存 (JSON)..."
+
+#, c-format
+msgid "Save markers for %s in a session?"
+msgstr "%s のマーカーをセッションに保存しますか？"
+
+msgid "Save recovered WAV..."
+msgstr "復元した WAV を保存..."
+
+msgid "Save report..."
+msgstr "レポートを保存..."
+
+msgid "Save selection..."
+msgstr "選択範囲を保存..."
+
+msgid "Save session..."
+msgstr "セッションを保存..."
+
+msgid "Select all visible"
+msgstr "表示項目をすべて選択"
+
+msgid "Session and markers"
+msgstr "セッションとマーカー"
+
+msgid "Short"
+msgstr "短い"
+
+msgid "Show report"
+msgstr "レポートを表示"
+
+#, c-format
+msgid "Snapshot: %s, %u bytes"
+msgstr "スナップショット: %s、%u バイト"
+
+msgid "Source file"
+msgstr "元のファイル"
+
+msgid "Source frames"
+msgstr "元のフレーム"
+
+msgid "Source size"
+msgstr "元のサイズ"
+
+msgid "TAPE STRUCTURE"
+msgstr "テープ構造"
+
+msgid "TYPE"
+msgstr "種類"
+
+msgid "Tape exceeds 128 MiB."
+msgstr "テープが 128 MiB を超えています。"
+
+msgid "Tape images"
+msgstr "テープイメージ"
+
+msgid "Toggle inspector"
+msgstr "インスペクターを切り替え"
+
+msgid "UNICMT / µs"
+msgstr "UNICMT / µs"
+
+msgid "Unsaved changes"
+msgstr "未保存の変更"
+
+msgid "Untitled"
+msgstr "無題"
+
+msgid "Usage: tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [file ...]"
+msgstr "使い方: tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [ファイル ...]"
+
+msgid "Use prepared sound"
+msgstr "準備した音声を使用"
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid "WAV recording"
+msgstr "WAV 録音"
+
+msgid "Working WAV"
+msgstr "作業用 WAV"
+
+msgid "Writing and verifying"
+msgstr "書き込みと検証"
+
+#, c-format
+msgid "XOR: %02Xh / %02Xh"
+msgstr "XOR: %02Xh / %02Xh"
+
+msgid "ZX TAP"
+msgstr "ZX TAP"
+
+msgid "ZX data"
+msgstr "ZX データ"
+
+msgid "ZX header"
+msgstr "ZX ヘッダー"
+
+msgid "ZX interpretation"
+msgstr "ZX としての解釈"
+
+#, c-format
+msgid "%u Hz, %u channels, %u bits. Total: %u frames (%.3f s)."
+msgstr "%u Hz、%u チャンネル、%u ビット。合計 %u フレーム (%.3f 秒)。"
+
+#, c-format
+msgid "%u frames, %.3f s. Times in this copy start at zero."
+msgstr "%u フレーム、%.3f 秒。このコピーの時刻はゼロから始まります。"
+
+msgid "A session is already waiting for this recording."
+msgstr "この録音を待っているセッションが既にあります。"
+
+msgid "Cannot build the tape index. Check available memory and the 262144 entry limit."
+msgstr "テープの索引を作成できません。空きメモリと項目数の上限 (262144) を確認してください。"
+
+msgid "Cannot read desktop settings. This session will not overwrite them."
+msgstr "デスクトップ設定を読み取れません。このセッションでは上書きしません。"
+
+msgid "Cannot save this session. Check the recording and marker names."
+msgstr "セッションを保存できません。録音とマーカー名を確認してください。"
+
+msgid "Check chunk IDs. Gaps are not filled and all chunks are kept in tape order."
+msgstr "チャンク ID を確認してください。欠番は補わず、テープ上の順序を維持します。"
+
+#, c-format
+msgid "Choose up to %u frames (%.3f s). The end frame is excluded."
+msgstr "最大 %u フレーム (%.3f 秒) を選択してください。終了フレームは含みません。"
+
+msgid "Copied to the system clipboard. Keep this instance open until you paste."
+msgstr "システムのクリップボードにコピーしました。貼り付けるまでこのインスタンスを開いたままにしてください。"
+
+msgid "DAT excludes IDs and keeps all 256 bytes per chunk, including padding."
+msgstr "DAT では ID を除き、パディングを含むチャンクごとの全 256 バイトを保持します。"
+
+#, c-format
+msgid "Different monitor rates: %u and %u Hz"
+msgstr "モニター周波数が異なります: %u と %u Hz"
+
+msgid "Drop at the line to move on this tape."
+msgstr "線上にドロップするとこのテープ内で移動します。"
+
+msgid "Drop here to append to the end of the tape"
+msgstr "ここにドロップしてテープの末尾に追加"
+
+msgid "Drop on another tape to copy after a row or on the bottom bar to append."
+msgstr "別のテープの行にドロップするとその直後にコピーし、下部バーにドロップすると末尾に追加します。"
+
+msgid "Each duplicate points to an earlier occurrence. Open another tape to compare documents."
+msgstr "重複項目は以前の出現位置を示します。比較するには別のテープを開いてください。"
+
+msgid "Finish the current file selection first."
+msgstr "先にファイルの選択を完了してください。"
+
+#, c-format
+msgid "First different byte or end: %08Xh    %zu / %zu bytes"
+msgstr "最初の相違バイトまたは末尾: %08Xh    %zu / %zu バイト"
+
+msgid "Hide identical entries at the same position"
+msgstr "同じ位置にある同一項目を隠す"
+
+#, c-format
+msgid "Identical U8 monitor signals: %u samples at %u Hz"
+msgstr "U8 モニター信号は同一です: %u サンプル、%u Hz"
+
+msgid "No matching data block directly after this header."
+msgstr "このヘッダーの直後に対応するデータブロックがありません。"
+
+msgid "Not enough memory to copy the export report."
+msgstr "エクスポートレポートをコピーするメモリが足りません。"
+
+msgid "Only sample data and format are copied. Source metadata and cues stay in the original."
+msgstr "サンプルデータと形式だけをコピーします。メタデータとキューは元のファイルに残ります。"
+
+msgid "Open a .tmzsession file and choose its recording, or pass the recording first. Use F1 for the manual or Shift+F1 for shortcuts."
+msgstr ".tmzsession ファイルを開いて録音を選ぶか、先に録音を指定してください。F1 でマニュアル、Shift+F1 でショートカットを表示します。"
+
+#, c-format
+msgid "Possible interrupted recording: %u complete frames. Use only for PCM16 recordings without trailing metadata. Extra chunks would be treated as sound."
+msgstr "録音が中断された可能性があります。完全なフレーム数: %u。末尾にメタデータのない PCM16 録音だけに使用してください。追加チャンクは音声として扱われます。"
+
+msgid "Prepare both signals to compare the monitor samples."
+msgstr "モニターサンプルの比較には両方の信号を準備してください。"
+
+#, c-format
+msgid "Rows: %zu   (zero-based physical indices)"
+msgstr "行数: %zu   (物理インデックスは 0 から)"
+
+msgid "Save the current markers before opening another session."
+msgstr "別のセッションを開く前に現在のマーカーを保存してください。"
+
+msgid "Select a non-empty range within the size limit."
+msgstr "上限内で空でない範囲を選択してください。"
+
+msgid "Select a smaller range to open in the editor (128 MiB)."
+msgstr "エディターで開くには範囲を小さくしてください (128 MiB)。"
+
+msgid "Structural checks do not verify playback. Save changes to a new file."
+msgstr "構造チェックでは再生を確認しません。変更は新しいファイルに保存してください。"
+
+msgid "The WAV is a decoded working copy. Hexdump also shows the original container."
+msgstr "WAV はデコード済みの作業用コピーです。16 進表示では元のコンテナも確認できます。"
+
+msgid "The export preview changed or closed. Prepare the export again."
+msgstr "プレビューが変更または終了されました。もう一度エクスポートを準備してください。"
+
+msgid "The file contains incomplete or invalid entries. Your current tape was kept."
+msgstr "ファイルに不完全または無効な項目があります。現在のテープを保持しました。"
+
+msgid "The file is no longer a tape of the same format. Open it separately to inspect it."
+msgstr "ファイルのテープ形式が変わりました。別に開いて確認してください。"
+
+msgid "The file size changed while reading."
+msgstr "読み取り中にファイルサイズが変わりました。"
+
+msgid "The open recording differs from the selected file. Reopen it before loading the session."
+msgstr "開いている録音が選択したファイルと異なります。セッションを読み込む前に開き直してください。"
+
+#, c-format
+msgid "The size field matches the last address (%04Xh). Check before converting."
+msgstr "サイズ欄が最終アドレス (%04Xh) と一致します。変換前に確認してください。"
+
+msgid "The source file remains unchanged."
+msgstr "元のファイルは変更されません。"
+
+msgid "The source tape changed. Drag the entry again."
+msgstr "元のテープが変更されました。項目をもう一度ドラッグしてください。"
+
+msgid "The tape changed during reload. Your current tape was kept."
+msgstr "再読み込み中にテープが変更されました。現在のテープを保持しました。"
+
+#, c-format
+msgid "U8 monitor: first difference at sample %u (%.6f s)"
+msgstr "U8 モニター: 最初の差はサンプル %u (%.6f 秒)"
+
+msgid "UniCMT ignores the leading speed header."
+msgstr "UniCMT は先頭の速度ヘッダーを無視します。"
+
+msgid "Uses the current mono signal before monitor gain. Tape stops become continuous audio. Prepare again to apply changed settings."
+msgstr "モニターゲイン適用前のモノラル信号を使用します。テープ停止位置でも音声は続きます。設定変更後は再度準備してください。"
+
+msgid "Wait for the current operation before editing."
+msgstr "処理が終わってから編集してください。"
+
+msgid "Wait for the current operation before opening a session."
+msgstr "処理が終わってからセッションを開いてください。"
+
+msgid "XOR covers the flag, payload and checksum. It cannot locate a bad byte."
+msgstr "XOR はフラグ、データ、チェックサムを対象とします。誤ったバイトの位置は特定できません。"
+
+msgid "Clipboard format does not match this tape. Use Export to convert it first."
+msgstr "クリップボードの形式がこのテープと異なります。先にエクスポートで変換してください。"
+
+#, c-format
+msgid "Clipboard: %s"
+msgstr "クリップボード: %s"
+
+#, c-format
+msgid "Comment preview: %s"
+msgstr "コメントのプレビュー: %s"
+
+msgid "Copy all"
+msgstr "すべてコピー"
+
+msgid "Copy as MZF"
+msgstr "MZF としてコピー"
+
+msgid "Copy binary"
+msgstr "バイナリをコピー"
+
+msgid "Copy entries here or in another open document to combine tapes."
+msgstr "テープを結合するにはここか別の開いた文書で項目をコピーしてください。"
+
+msgid "Copy entry"
+msgstr "項目をコピー"
+
+msgid "Could not copy tape entries to the system clipboard."
+msgstr "テープ項目をシステムのクリップボードにコピーできませんでした。"
+
+#, c-format
+msgid "Declared: %u B    Available: %u B"
+msgstr "宣言: %u B    利用可能: %u B"
+
+msgid "Dismiss"
+msgstr "閉じる"
+
+msgid "Drag a complete entry to a different editable tape."
+msgstr "完全な項目を別の編集可能なテープにドラッグしてください。"
+
+msgid "Duplicate"
+msgstr "複製"
+
+msgid "Edit body byte"
+msgstr "本体のバイトを編集"
+
+msgid "Insert after"
+msgstr "後に挿入"
+
+msgid "Japanese character set"
+msgstr "日本語文字セット"
+
+msgid "Keep control blocks and intervening entries together."
+msgstr "制御ブロックとその間の項目はまとめてください。"
+
+msgid "MZF import uses ROM-800-NOMINAL for one program or UNICMT for a tape."
+msgstr "MZF の読み込みには単一プログラムで ROM-800-NOMINAL、テープで UNICMT を使用します。"
+
+msgid "Name (16 bytes)"
+msgstr "名前 (16 バイト)"
+
+msgid "New name bytes"
+msgstr "新しい名前のバイト"
+
+msgid "No valid TapeMZ! entries on the system clipboard."
+msgstr "システムのクリップボードに有効な TapeMZ! 項目がありません。"
+
+msgid "Open as new MZF"
+msgstr "新しい MZF として開く"
+
+msgid "Open both sides"
+msgstr "両面を開く"
+
+msgid "Open corrected MZF"
+msgstr "修正した MZF を開く"
+
+msgid "Original name bytes"
+msgstr "元の名前のバイト"
+
+#, c-format
+msgid "%zu / 16 B + 0D terminator"
+msgstr "%zu / 16 B + 終端 0D"
+
+msgid "A single MZF program can hold at most 65535 bytes."
+msgstr "MZF の単一プログラムは最大 65535 バイトです。"
+
+#, c-format
+msgid "A: %u entries    B: %u entries"
+msgstr "A: %u 項目    B: %u 項目"
+
+msgid "Add comment"
+msgstr "コメントを追加"
+
+msgid "An extra Machine Info block will restore the clock at the start of B."
+msgstr "Machine Info ブロックを追加して B の先頭でクロックを復元します。"
+
+msgid "Apply byte"
+msgstr "バイトを適用"
+
+msgid "Apply header and body"
+msgstr "ヘッダーと本体を適用"
+
+msgid "Block 10h may contain non-ZX data. The first and last bytes are excluded."
+msgstr "ブロック 10h に ZX 以外のデータが含まれる場合があります。先頭と末尾のバイトは除外されます。"
+
+#, c-format
+msgid "Body: %zu bytes"
+msgstr "本体: %zu バイト"
+
+#, c-format
+msgid "Byte at %08Xh: %02Xh -> %02Xh"
+msgstr "位置 %08Xh のバイト: %02Xh -> %02Xh"
+
+msgid "Cancel split"
+msgstr "分割をキャンセル"
+
+msgid "Cannot insert a legacy snapshot or reserved TZX block into TMZ."
+msgstr "旧形式のスナップショットや予約済み TZX ブロックは TMZ に挿入できません。"
+
+msgid "Changing the checksum cannot repair lost data. Only use this for a ZX block after checking its contents."
+msgstr "チェックサムを変更しても失われたデータは戻りません。内容を確認した ZX ブロックでのみ使用してください。"
+
+msgid "Check split"
+msgstr "分割を確認"
+
+msgid "Check the field ranges and address space."
+msgstr "フィールドの範囲とアドレス空間を確認してください。"
+
+msgid "Clear clipboard"
+msgstr "クリップボードを空にする"
+
+msgid "Overwrite nonstandard name data"
+msgstr "非標準の名前データを上書き"
+
+msgid "Recalculate ZX XOR"
+msgstr "ZX XOR を再計算"
+
+msgid "Replace ZX checksum only"
+msgstr "ZX チェックサムだけを置換"
+
+msgid "Replace all 104 comment bytes"
+msgstr "コメントの全 104 バイトを置換"
+
+msgid "Replace body from clipboard and recalculate size"
+msgstr "クリップボードから本体を置換してサイズを再計算"
+
+msgid "Replace name"
+msgstr "名前を置換"
+
+msgid "Select complete tape entries first."
+msgstr "先に完全なテープ項目を選択してください。"
+
+msgid "Side B starts with the selected entry. Both sides open as new documents. Check playback and loaders separately."
+msgstr "選択した項目から B 面が始まります。両面を新しい文書として開きます。再生とローダーは個別に確認してください。"
+
+#, c-format
+msgid "Size field %04Xh matches the inclusive end address: %04Xh + %u - 1."
+msgstr "サイズ欄 %04Xh が最終アドレスと一致します: %04Xh + %u - 1。"
+
+msgid "Split into sides A and B"
+msgstr "A 面と B 面に分割"
+
+msgid "The body does not fit the MZF size or address space."
+msgstr "本体が MZF のサイズまたはアドレス空間を超えています。"
+
+msgid "The selection changed. Repeat the edit."
+msgstr "選択が変更されました。編集をやり直してください。"
+
+msgid "The system clipboard transfer limit is 64 MiB."
+msgstr "システムのクリップボードの転送上限は 64 MiB です。"
+
+msgid "The tape clipboard is empty."
+msgstr "テープのクリップボードは空です。"
+
+msgid "This area may contain loader code or binary data. The unused bytes will be cleared."
+msgstr "この領域にローダーコードやバイナリデータが含まれる場合があります。未使用バイトは消去されます。"
+
+msgid "This may be an incomplete recording. The new MZF will use the available body length. No missing bytes will be added. Timing and other entries are omitted."
+msgstr "録音が不完全な可能性があります。新しい MZF では利用可能な本体の長さを使い、不足バイトは追加しません。タイミングと他の項目は省略されます。"
+
+msgid "Unchanged"
+msgstr "変更なし"
+
+#, c-format
+msgid "Up and Down move blocks %u to %u together."
+msgstr "上下キーでブロック %u から %u までをまとめて移動します。"
+
+msgid "Use the measured length in a separate copy"
+msgstr "別のコピーで実測長を使用"
+
+#, c-format
+msgid "ZX XOR: %02Xh   Calculated: %02Xh"
+msgstr "ZX XOR: %02Xh   計算値: %02Xh"
+
+#, c-format
+msgid "ZX XOR: %02Xh -> %02Xh"
+msgstr "ZX XOR: %02Xh -> %02Xh"
+
+msgid "ZX block"
+msgstr "ZX ブロック"
+
+msgid "entries"
+msgstr "項目"
+
+msgid "Add 1 to 255 valid archive fields."
+msgstr "有効なアーカイブ項目を 1 から 255 個追加してください。"
+
+msgid "Add field"
+msgstr "フィールドを追加"
+
+msgid "Add or update the field before saving the block."
+msgstr "ブロック保存前にフィールドを追加または更新してください。"
+
+msgid "After selection"
+msgstr "選択範囲の後"
+
+msgid "All four lengths are required. The speed byte will be set to zero."
+msgstr "4 つの長さすべてが必要です。速度バイトはゼロになります。"
+
+msgid "Apply block timing"
+msgstr "ブロックのタイミングを適用"
+
+msgid "Apply part changes"
+msgstr "部分の変更を適用"
+
+msgid "Apply recording format"
+msgstr "録音形式を適用"
+
+msgid "Apply to this clock region"
+msgstr "このクロック範囲に適用"
+
+msgid "Archive info"
+msgstr "アーカイブ情報"
+
+#, c-format
+msgid "Before: %u Hz   After: %u Hz"
+msgstr "変更前: %u Hz   変更後: %u Hz"
+
+msgid "Block index"
+msgstr "ブロック番号"
+
+msgid "Block timing"
+msgstr "ブロックのタイミング"
+
+msgid "Block type"
+msgstr "ブロック種別"
+
+msgid "Changing the recording does not install a loader. Apply any pending timing edits first."
+msgstr "録音を変更してもローダーは追加されません。先にタイミングの変更を適用してください。"
+
+msgid "Check the duration, count and ASCII text."
+msgstr "時間、個数、ASCII テキストを確認してください。"
+
+#, c-format
+msgid "Current reader: %s. Short, long and period margins: %.2f / %.2f / %.2f us"
+msgstr "現在のリーダー: %s。短、長、周期の余裕: %.2f / %.2f / %.2f us"
+
+msgid "Custom pulses"
+msgstr "カスタムパルス"
+
+#, c-format
+msgid "Default clock for indices %u to %u in physical order. Explicit part timebases take priority. Branches may change the playback order."
+msgstr "物理順で番号 %u から %u までの既定クロックです。各部で指定した時間基準が優先されます。分岐で再生順が変わる場合があります。"
+
+msgid "Deselect"
+msgstr "選択解除"
+
+msgid "Edit timing"
+msgstr "タイミングを編集"
+
+msgid "End of tape"
+msgstr "テープ末尾"
+
+msgid "Field"
+msgstr "フィールド"
+
+msgid "Fixed by TIMEBASE"
+msgstr "TIMEBASE で固定"
+
+msgid "Inherited from Machine Info"
+msgstr "Machine Info から継承"
+
+msgid "Insert at"
+msgstr "挿入位置"
+
+msgid "Insert block"
+msgstr "ブロックを挿入"
+
+msgid "Long high (0.1 us)"
+msgstr "長パルス高 (0.1 us)"
+
+msgid "Long low (0.1 us)"
+msgstr "長パルス低 (0.1 us)"
+
+msgid "Low margin"
+msgstr "余裕が少ない"
+
+msgid "MZ file parts"
+msgstr "MZ ファイルの各部"
+
+msgid "Manual timing clears the block profile and its arguments. Other tags are preserved. Check playback after the edit."
+msgstr "手動設定でブロックのプロファイルと引数が消去されます。他のタグは保持されます。編集後に再生を確認してください。"
+
+msgid "Message"
+msgstr "メッセージ"
+
+msgid "Milliseconds"
+msgstr "ミリ秒"
+
+msgid "Nominal"
+msgstr "公称"
+
+msgid "Only existing fields can be changed. Switching part or reader rate resets pending edits."
+msgstr "既存のフィールドのみ変更できます。部分や読み取り周波数を変えると未適用の変更は失われます。"
+
+msgid "Part"
+msgstr "部分"
+
+msgid "Preserved binary field"
+msgstr "保持されたバイナリフィールド"
+
+msgid "Preview MZ file clocks"
+msgstr "MZ ファイルのクロックを確認"
+
+msgid "Price"
+msgstr "価格"
+
+#, c-format
+msgid "Profile: %s"
+msgstr "プロファイル: %s"
+
+msgid "Protection"
+msgstr "保護"
+
+msgid "Publisher"
+msgstr "発行元"
+
+msgid "Pulse count"
+msgstr "パルス数"
+
+msgid "Pulse length (T-states)"
+msgstr "パルス長 (T ステート)"
+
+msgid "Pure tone"
+msgstr "純音"
+
+msgid "Reader Hz"
+msgstr "読み取り Hz"
+
+msgid "Reader margins in us: short, long, period"
+msgstr "余裕 (us): 短、長、周期"
+
+msgid "Recalculate the pilot, sync and data pulses at 3.5 MHz. Review the values before applying."
+msgstr "パイロット、同期、データのパルスを 3.5 MHz で再計算します。適用前に値を確認してください。"
+
+msgid "Recording format"
+msgstr "録音形式"
+
+msgid "Recording format and speed"
+msgstr "録音形式と速度"
+
+msgid "Remove field"
+msgstr "フィールドを削除"
+
+msgid "Replace block"
+msgstr "ブロックを置換"
+
+msgid "Replace custom pulses"
+msgstr "カスタムパルスを置換"
+
+msgid "Reset fields"
+msgstr "フィールドをリセット"
+
+msgid "Reset timing"
+msgstr "タイミングをリセット"
+
+msgid "Seconds"
+msgstr "秒"
+
+msgid "Set pulse lengths..."
+msgstr "パルス長を設定..."
+
+msgid "Short high (0.1 us)"
+msgstr "短パルス高 (0.1 us)"
+
+msgid "Short low (0.1 us)"
+msgstr "短パルス低 (0.1 us)"
+
+msgid "Sinclair speed"
+msgstr "Sinclair 速度"
+
+msgid "Start of tape"
+msgstr "テープ先頭"
+
+msgid "TLV entries (* required)"
+msgstr "TLV 項目 (* 必須)"
+
+msgid "Text (ASCII)"
+msgstr "テキスト (ASCII)"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "Unreadable"
+msgstr "読み取り不可"
+
+msgid "Update field"
+msgstr "フィールドを更新"
+
+msgid "Use custom timing"
+msgstr "独自のタイミングを使用"
+
+msgid "Year"
+msgstr "年"
+
+msgid "Zero gap and pulse values use the format defaults."
+msgstr "間隔やパルスがゼロの場合は形式の既定値を使用します。"
+
+msgid "Replaces the current list and settings. Review all paths before preparing."
+msgstr "現在の一覧と設定を置き換えます。準備する前にすべてのパスを確認してください。"
+
+msgid "Require successful MZF / MZT decoding"
+msgstr "MZF / MZT のデコード成功を必須にする"
+
+msgid "Resume by skipping byte-identical outputs"
+msgstr "バイト単位で同じ出力をスキップして再開"
+
+msgid "Saved"
+msgstr "保存済み"
+
+msgid "Select branches from the last preview (shared by identical tapes)"
+msgstr "前回のプレビューから分岐を選択 (同一テープ間で共有)"
+
+msgid "Selecting paths..."
+msgstr "パスを選択中..."
+
+msgid "Source"
+msgstr "入力元"
+
+msgid "Synthesis rate"
+msgstr "合成周波数"
+
+msgid "TapeMZ! batch plan"
+msgstr "TapeMZ! バッチ計画"
+
+msgid "Treat matching MZF sizes as end addresses"
+msgstr "該当する MZF サイズを終了アドレスとして扱う"
+
+msgid "Write pending files"
+msgstr "待機中のファイルを書き込む"
+
+msgid "Writing verified files"
+msgstr "検証済みファイルを書き込み中"
+
+#, c-format
+msgid "%u of %u"
+msgstr "%u / %u"
+
+msgid "Audio to TMZ"
+msgstr "音声から TMZ へ"
+
+msgid "Back to inputs"
+msgstr "入力に戻る"
+
+msgid "Cancelled."
+msgstr "キャンセルしました。"
+
+msgid "Extract each MZF"
+msgstr "MZF を個別に抽出"
+
+msgid "Failed inputs only"
+msgstr "失敗した入力のみ"
+
+msgid "File conversions can change timing, omit metadata or discard unsupported entries. Existing files are never replaced."
+msgstr "変換でタイミングが変わり、メタデータや非対応項目が失われる場合があります。既存のファイルは置換しません。"
+
+msgid "I accept these outputs and listed losses"
+msgstr "出力と記載された損失を了承します"
+
+msgid "Includes file paths. Use a new name."
+msgstr "ファイルパスが含まれます。新しい名前を使用してください。"
+
+msgid "Name: {stem}, {index}, {side}"
+msgstr "名前: {stem}, {index}, {side}"
+
+msgid "Only for type 01h when the size equals start + available bytes - 1. Check all warnings before writing."
+msgstr "種類 01h でサイズが開始位置 + 使用可能バイト数 - 1 に等しい場合のみ。書き込み前に警告を確認してください。"
+
+msgid "Output"
+msgstr "出力"
+
+#, c-format
+msgid "Pending: %u (%.2f MiB)    Saved: %u    Errors: %u"
+msgstr "待機: %u (%.2f MiB)    保存済み: %u    エラー: %u"
+
+msgid "Preparing outputs"
+msgstr "出力を準備中"
+
+msgid "Ready"
+msgstr "準備完了"
+
+msgid "Above 128 MiB, open a RIFF WAV recording with PCM or float samples."
+msgstr "128 MiB を超える場合は PCM または浮動小数点の RIFF WAV を開いてください。"
+
+msgid "Expected a non-empty file."
+msgstr "空でないファイルが必要です。"
+
+msgid "Expected mono or stereo WAV with PCM or IEEE float samples."
+msgstr "PCM または IEEE 浮動小数点のモノラルかステレオの WAV が必要です。"
+
+msgid "Incomplete WAV frames."
+msgstr "WAV フレームが不完全です。"
+
+msgid "Invalid RIFF length."
+msgstr "RIFF の長さが無効です。"
+
+msgid "Invalid WAV chunk header."
+msgstr "WAV チャンクのヘッダーが無効です。"
+
+msgid "Invalid WAV format chunk."
+msgstr "WAV の形式チャンクが無効です。"
+
+msgid "Invalid or oversized recording range."
+msgstr "録音範囲が無効または大きすぎます。"
+
+msgid "Multiple WAV data chunks are not supported."
+msgstr "複数の WAV データチャンクには対応していません。"
+
+msgid "Recording changed while reading."
+msgstr "読み取り中に録音が変更されました。"
+
+msgid "Recording changed. Reopen it before choosing the range."
+msgstr "録音が変更されました。範囲を選択する前に開き直してください。"
+
+msgid "Truncated WAV chunk."
+msgstr "WAV チャンクが途中で切れています。"
+
+#, c-format
+msgid "%s: %u blocks. Import only, loading was not tested."
+msgstr "%s: %u ブロック。インポートのみで、ロードは未検証です。"
+
+msgid "Cannot create a separate session."
+msgstr "別のセッションを作成できません。"
+
+msgid "Cannot request the emulator tape list."
+msgstr "エミュレーターにテープ一覧を要求できません。"
+
+msgid "Cannot save a working copy."
+msgstr "作業用コピーを保存できません。"
+
+msgid "Check import"
+msgstr "インポートを確認"
+
+msgid "Check the emulator folder and tape format."
+msgstr "エミュレーターのフォルダーとテープ形式を確認してください。"
+
+msgid "Emulator could not open this tape."
+msgstr "エミュレーターでこのテープを開けませんでした。"
+
+msgid "Emulator did not finish in 30 seconds."
+msgstr "エミュレーターが 30 秒以内に完了しませんでした。"
+
+msgid "Emulator folder"
+msgstr "エミュレーターのフォルダー"
+
+msgid "Emulator inspection requires RapidJSON."
+msgstr "エミュレーターでの検査には RapidJSON が必要です。"
+
+msgid "Emulator reported a different tape path."
+msgstr "エミュレーターが別のテープパスを報告しました。"
+
+msgid "Emulator response too large."
+msgstr "エミュレーターの応答が大きすぎます。"
+
+msgid "Emulator started."
+msgstr "エミュレーターを起動しました。"
+
+msgid "Machine"
+msgstr "機種"
+
+msgid "No valid cassette response from this emulator version."
+msgstr "このバージョンのエミュレーターから有効なカセット情報が得られません。"
+
+msgid "Open in emulator"
+msgstr "エミュレーターで開く"
+
+msgid "Partial list returned by emulator."
+msgstr "エミュレーターが一覧の一部だけを返しました。"
+
+msgid "Reserved TZX blocks may be misread as MZ data by the emulator."
+msgstr "予約済み TZX ブロックが MZ データと誤認される場合があります。"
+
+msgid "Result belongs to another revision."
+msgstr "別の版の結果です。"
+
+msgid "The emulator did not report an inserted tape."
+msgstr "エミュレーターはテープの挿入を報告しませんでした。"
+
+msgid "Use a trusted emulator. A separate tape copy is inserted in STOP, without booting or pressing Play. Session files remain on disk."
+msgstr "信頼できるエミュレーターを使用してください。テープのコピーを STOP 状態で挿入し、ブートや再生は行いません。セッションファイルはディスクに残ります。"
+
+msgid "Waiting for the emulator..."
+msgstr "エミュレーターを待っています..."
+
+msgid " Existing output matches byte for byte."
+msgstr " 既存の出力がバイト単位で一致します。"
+
+msgid "Audio verification failed: "
+msgstr "音声検証に失敗: "
+
+msgid "Cannot create a temporary batch file."
+msgstr "バッチ用の一時ファイルを作成できません。"
+
+msgid "Cannot identify Select source."
+msgstr "Select の入力元を特定できません。"
+
+msgid "Cannot read staged data."
+msgstr "一時データを読み取れません。"
+
+msgid "Cannot recognize this tape."
+msgstr "このテープを認識できません。"
+
+msgid "Cannot verify the corrected MZF."
+msgstr "修正した MZF を検証できません。"
+
+msgid "Check data at frame "
+msgstr "次のフレームのデータを確認: "
+
+msgid "Choose a tape format and source files."
+msgstr "テープ形式と入力ファイルを選択してください。"
+
+msgid "Choose an output folder."
+msgstr "出力フォルダーを選択してください。"
+
+msgid "Clock, signal level and playback state can carry across tape boundaries. Check the combined signal."
+msgstr "クロック、信号レベル、再生状態が次のテープに引き継がれる場合があります。結合した信号を確認してください。"
+
+msgid "Combined image exceeds 128 MiB or 262144 entries."
+msgstr "結合イメージが 128 MiB または 262144 項目を超えます。"
+
+msgid "Combined record boundaries changed."
+msgstr "結合した記録の境界が変わりました。"
+
+msgid "Combining would change UniCMT timing. Use TMZ instead."
+msgstr "結合すると UniCMT のタイミングが変わります。TMZ を使用してください。"
+
+msgid "Expected a readable file up to 128 MiB."
+msgstr "読み取り可能な 128 MiB 以下のファイルが必要です。"
+
+msgid "Go back to inputs and choose the Select branches."
+msgstr "入力に戻って Select の分岐を選んでください。"
+
+msgid "Header and body only. Timing is omitted."
+msgstr "ヘッダーと本体のみ。タイミングは省略します。"
+
+msgid "Incomplete input file."
+msgstr "入力ファイルが不完全です。"
+
+msgid "Incomplete program or trailing speed header."
+msgstr "プログラムが不完全か、末尾に速度ヘッダーがあります。"
+
+msgid "Invalid Select menu."
+msgstr "Select メニューが無効です。"
+
+msgid "Invalid combined record."
+msgstr "結合した記録が無効です。"
+
+msgid "Invalid output name. Use {stem}, {side} or {index}, without a path."
+msgstr "無効な出力名です。パスを含めずに {stem}, {side} または {index} を使用してください。"
+
+msgid "MZT assembly requires MZF, M12 or MZT files."
+msgstr "MZT の作成には MZF、M12 または MZT が必要です。"
+
+msgid "No complete MZF programs."
+msgstr "完全な MZF プログラムがありません。"
+
+msgid "No output data."
+msgstr "出力データがありません。"
+
+msgid "Only detected records are saved."
+msgstr "検出した記録のみ保存します。"
+
+msgid "Only the rendered signal is included."
+msgstr "生成した信号のみを含みます。"
+
+msgid "Original timing and routing are not stored."
+msgstr "元のタイミングと経路は保存されません。"
+
+msgid "Pauses and control flow are omitted."
+msgstr "休止と制御フローは省略されます。"
+
+msgid "Possible end address replaced with the measured MZF length. "
+msgstr "終了アドレスの可能性がある値を MZF の実測長で置き換えました。 "
+
+msgid "Preview stopped. Only completed items are shown."
+msgstr "プレビューを停止しました。完了した項目だけを表示します。"
+
+msgid "Select index "
+msgstr "Select 番号 "
+
+msgid "Skipped entries: "
+msgstr "省略した項目: "
+
+msgid "Stopped. Completed files remain on disk."
+msgstr "停止しました。完了したファイルはディスクに残ります。"
+
+msgid "Temporary storage is full or unavailable."
+msgstr "一時領域が満杯か利用できません。"
+
+msgid "Too many batch outputs."
+msgstr "バッチ出力が多すぎます。"
+
+msgid "Too many name collisions."
+msgstr "名前の重複が多すぎます。"
+
+msgid "Unknown filename placeholder."
+msgstr "ファイル名の置換記号が不明です。"
+
+msgid "Unsupported batch target."
+msgstr "非対応のバッチ出力形式です。"
+
+msgid "Use non-empty tape images. Decode recordings in Recovery first."
+msgstr "空でないテープイメージを使用してください。録音は先に復元画面でデコードしてください。"
+
+msgid "Verified programs: "
+msgstr "検証したプログラム: "
+
+msgid "Cannot save plan. Use a new name and check the size limit (16 MiB)."
+msgstr "計画を保存できません。新しい名前を使い、サイズ上限 (16 MiB) を確認してください。"
+
+msgid "Choose files, a folder and a naming pattern first."
+msgstr "先にファイル、フォルダー、命名パターンを選択してください。"
+
+msgid "Invalid or unsupported batch plan."
+msgstr "無効または非対応のバッチ計画です。"
+
+msgid "Invalid path or plan too large."
+msgstr "パスが無効か計画が大きすぎます。"
+
+msgid "This plan requires audio codecs."
+msgstr "この計画には音声コーデックが必要です。"
+
+msgid "Too many Select branches."
+msgstr "Select の分岐が多すぎます。"
+
+msgid "Body slice"
+msgstr "本体の一部"
+
+msgid "CPU clock (Hz)"
+msgstr "CPU クロック (Hz)"
+
+msgid "Cannot create the recording block."
+msgstr "録音ブロックを作成できません。"
+
+msgid "Cannot preserve all parts of this block."
+msgstr "ブロックのすべての部分を保持できません。"
+
+msgid "Confirm replacement of the custom pulses."
+msgstr "カスタムパルスの置換を確認してください。"
+
+msgid "Copies"
+msgstr "コピー数"
+
+msgid "Copy separation"
+msgstr "コピー間隔"
+
+msgid "Custom pulses require Normal, Turbo or Fast IPL and four lengths from 1 to 65535."
+msgstr "カスタムパルスには Normal、Turbo または Fast IPL と 1 から 65535 の長さ 4 個が必要です。"
+
+msgid "End bits"
+msgstr "終了ビット"
+
+msgid "End pattern"
+msgstr "終了パターン"
+
+msgid "Final long mark"
+msgstr "最後の長いマーク"
+
+msgid "Final long pulses"
+msgstr "末尾の長パルス"
+
+msgid "First half of one"
+msgstr "1 の前半"
+
+msgid "First half of zero"
+msgstr "0 の前半"
+
+msgid "Flag byte"
+msgstr "フラグバイト"
+
+msgid "Initial level"
+msgstr "初期レベル"
+
+msgid "Inline data"
+msgstr "埋め込みデータ"
+
+msgid "Invalid MZ file block."
+msgstr "無効な MZ ファイルブロックです。"
+
+msgid "Invalid block metadata."
+msgstr "ブロックのメタデータが無効です。"
+
+msgid "Invalid machine or pulse set."
+msgstr "機種またはパルスセットが無効です。"
+
+msgid "Invalid parameter width or value."
+msgstr "パラメーターの幅または値が無効です。"
+
+msgid "Invalid part index."
+msgstr "部分の番号が無効です。"
+
+msgid "LSB first"
+msgstr "LSB から"
+
+msgid "Leader count"
+msgstr "リーダーパルス数"
+
+msgid "Long first (ticks)"
+msgstr "長パルス前半 (ティック)"
+
+msgid "Long gap (pulses)"
+msgstr "長い間隔 (パルス数)"
+
+msgid "Long marks"
+msgstr "長いマーク"
+
+msgid "Long second (ticks)"
+msgstr "長パルス後半 (ティック)"
+
+msgid "No changes."
+msgstr "変更なし。"
+
+msgid "One pulse (T-states)"
+msgstr "1 のパルス (T ステート)"
+
+msgid "Outside the selected clock region."
+msgstr "選択したクロック範囲の外です。"
+
+msgid "Pause (ticks)"
+msgstr "休止 (ティック)"
+
+msgid "Pause level"
+msgstr "休止レベル"
+
+msgid "Pilot bits"
+msgstr "パイロットビット"
+
+msgid "Pilot count"
+msgstr "パイロット数"
+
+msgid "Pilot pattern"
+msgstr "パイロットパターン"
+
+msgid "Pilot pulse (T-states)"
+msgstr "パイロットパルス (T ステート)"
+
+msgid "Pulse (T-states)"
+msgstr "パルス (T ステート)"
+
+msgid "Pulse set"
+msgstr "パルスセット"
+
+msgid "ROM version"
+msgstr "ROM バージョン"
+
+msgid "Reader N"
+msgstr "リーダー N"
+
+msgid "Reader routine"
+msgstr "読み取りルーチン"
+
+msgid "Second half of one"
+msgstr "1 の後半"
+
+msgid "Second half of zero"
+msgstr "0 の後半"
+
+msgid "Select a TMZ file block."
+msgstr "TMZ ファイルブロックを選択してください。"
+
+msgid "Select a complete 40h or 41h program."
+msgstr "完全な 40h または 41h プログラムを選択してください。"
+
+msgid "Select a supported timing block."
+msgstr "対応するタイミングブロックを選択してください。"
+
+msgid "Select a valid clock and a following MZ file block."
+msgstr "有効なクロックと後続の MZ ファイルブロックを選択してください。"
+
+msgid "Short first (ticks)"
+msgstr "短パルス前半 (ティック)"
+
+msgid "Short gap (pulses)"
+msgstr "短い間隔 (パルス数)"
+
+msgid "Short marks"
+msgstr "短いマーク"
+
+msgid "Short second (ticks)"
+msgstr "短パルス後半 (ティック)"
+
+msgid "Signal level"
+msgstr "信号レベル"
+
+msgid "Start bits"
+msgstr "開始ビット"
+
+msgid "Stop flag"
+msgstr "停止フラグ"
+
+msgid "Sync 1 (T-states)"
+msgstr "同期 1 (T ステート)"
+
+msgid "Sync 2 (T-states)"
+msgstr "同期 2 (T ステート)"
+
+msgid "Sync bits"
+msgstr "同期ビット"
+
+msgid "Sync pattern"
+msgstr "同期パターン"
+
+msgid "T-states per sample"
+msgstr "サンプルあたりの T ステート"
+
+msgid "The part has changed."
+msgstr "部分が変更されました。"
+
+msgid "Timebase (Hz)"
+msgstr "時間基準 (Hz)"
+
+msgid "Trailing short pulses"
+msgstr "末尾の短パルス"
+
+msgid "Unknown source"
+msgstr "不明な入力元"
+
+msgid "Unsupported recording format or speed."
+msgstr "未対応の録音形式または速度です。"
+
+msgid "Used bits in last byte"
+msgstr "最終バイトの使用ビット数"
+
+msgid "Zero pulse (T-states)"
+msgstr "0 のパルス (T ステート)"
+
+msgid "A jump, call or selection would lose its target."
+msgstr "ジャンプ、呼び出し、選択のいずれかで移動先が失われます。"
+
+msgid "Append control blocks as a complete tape."
+msgstr "制御ブロックは完全なテープとして追加してください。"
+
+msgid "Both sides need at least one entry."
+msgstr "両面に少なくとも 1 項目が必要です。"
+
+msgid "CMTSPEED requires timing controls."
+msgstr "CMTSPEED にはタイミング制御が必要です。"
+
+msgid "Cannot edit a control boundary alone."
+msgstr "制御境界だけを編集することはできません。"
+
+msgid "Cannot move a group or loop across this control block."
+msgstr "グループやループをこの制御ブロックの先に移動できません。"
+
+msgid "Cannot move past the end of the tape."
+msgstr "テープ末尾を越えて移動できません。"
+
+msgid "Cannot rebuild the tape index."
+msgstr "テープの索引を再構築できません。"
+
+msgid "Cannot represent character at position "
+msgstr "表現できない文字の位置: "
+
+msgid "Change exceeds the undo memory limit."
+msgstr "変更が元に戻すためのメモリ上限を超えます。"
+
+msgid "Check the ZX checksum option."
+msgstr "ZX チェックサムの設定を確認してください。"
+
+msgid "Do not branch across a loop boundary."
+msgstr "ループ境界を越えて分岐しないでください。"
+
+msgid "Do not separate a CMTSPEED header from its program."
+msgstr "CMTSPEED ヘッダーをプログラムから離さないでください。"
+
+msgid "Expected a TMZ or TZX tape."
+msgstr "TMZ または TZX テープが必要です。"
+
+msgid "Expected complete entries."
+msgstr "完全な項目が必要です。"
+
+msgid "Invalid Machine Info or changed extension data."
+msgstr "Machine Info が無効か拡張データが変更されています。"
+
+msgid "Invalid byte offset or value."
+msgstr "バイト位置または値が無効です。"
+
+msgid "Invalid control block."
+msgstr "制御ブロックが無効です。"
+
+msgid "Invalid relative target or distance."
+msgstr "相対移動先または距離が無効です。"
+
+msgid "Invalid selection or destination."
+msgstr "選択または移動先が無効です。"
+
+msgid "Invalid source ranges for the inserted records."
+msgstr "挿入する記録の元の範囲が無効です。"
+
+msgid "Keep calls and returns on the same side."
+msgstr "呼び出しと復帰は同じ面に配置してください。"
+
+msgid "Keep the ZX header and data together."
+msgstr "ZX のヘッダーとデータはまとめてください。"
+
+msgid "Loop end without loop start."
+msgstr "ループ開始のないループ終了です。"
+
+msgid "Maximum field length in bytes: "
+msgstr "フィールドの最大バイト数: "
+
+msgid "Mismatched group or loop."
+msgstr "グループまたはループが対応していません。"
+
+msgid "Missing container header."
+msgstr "コンテナヘッダーがありません。"
+
+msgid "No ZX checksum to update."
+msgstr "更新する ZX チェックサムがありません。"
+
+msgid "No history in that direction."
+msgstr "この方向の履歴はありません。"
+
+msgid "No more entry identifiers available."
+msgstr "使用可能な項目 ID がありません。"
+
+msgid "Read-only format."
+msgstr "読み取り専用形式です。"
+
+msgid "Replacement requires exactly one record."
+msgstr "置換には記録が 1 つ必要です。"
+
+msgid "Resolve invalid entries first."
+msgstr "先に無効な項目を修正してください。"
+
+msgid "Select a complete group or loop to move its control blocks."
+msgstr "制御ブロックを移動するにはグループまたはループ全体を選択してください。"
+
+msgid "Select a complete program or ZX block."
+msgstr "完全なプログラムまたは ZX ブロックを選択してください。"
+
+msgid "Select a different target on this tape."
+msgstr "このテープの別の移動先を選択してください。"
+
+msgid "Select a valid jump, call or menu entry."
+msgstr "有効なジャンプ、呼び出し、メニュー項目を選択してください。"
+
+msgid "Select an entry first."
+msgstr "先に項目を選択してください。"
+
+msgid "Side B would lose its UniCMT speed. Convert to TMZ before splitting."
+msgstr "B 面の UniCMT 速度が失われます。分割前に TMZ に変換してください。"
+
+msgid "Tape must contain 1 byte to 128 MiB."
+msgstr "テープは 1 バイトから 128 MiB までです。"
+
+msgid "Target beyond the signed 16-bit range."
+msgstr "移動先が符号付き 16 ビットの範囲外です。"
+
+msgid "The tape contains an incomplete or invalid entry."
+msgstr "テープに不完全または無効な項目があります。"
+
+msgid "This change would alter UniCMT timing for another program."
+msgstr "別のプログラムの UniCMT タイミングが変わります。"
+
+msgid "This move would cross a group, loop or clock boundary."
+msgstr "この移動はグループ、ループ、クロックの境界を越えます。"
+
+msgid "Unclosed group or loop."
+msgstr "グループまたはループが閉じていません。"
+
+msgid "Unclosed loop."
+msgstr "ループが閉じていません。"
+
+msgid "Unexpected record boundaries."
+msgstr "記録の境界が想定と異なります。"
+
+msgid "Cannot compute the collection fingerprint."
+msgstr "コレクションのハッシュを計算できません。"
+
+msgid "Different"
+msgstr "相違"
+
+msgid "Filter the collection to fit the 64 MiB CSV limit."
+msgstr "CSV が 64 MiB 以内になるようコレクションを絞り込んでください。"
+
+msgid "First occurrence"
+msgstr "初出"
+
+msgid "Invalid block"
+msgstr "無効なブロック"
+
+msgid "Possible end address"
+msgstr "終了アドレスの可能性"
+
+msgid "Same entry"
+msgstr "同じ項目"
+
+msgid "The collection exceeds 262144 rows. Select fewer files."
+msgstr "コレクションが 262144 行を超えます。ファイルを減らしてください。"
+
+msgid "Trailing bytes"
+msgstr "末尾の余分なバイト"
+
+msgid "Truncated"
+msgstr "途中で切断"
+
+msgid "Unpaired"
+msgstr "対応なし"
+
+msgid "Unparsed"
+msgstr "未解析"
+
+msgid "XOR mismatch"
+msgstr "XOR 不一致"
+
+msgid "Expected a label file up to 2 MiB and a valid recording."
+msgstr "2 MiB 以下のラベルファイルと有効な録音が必要です。"
+
+msgid "Invalid label or recording range at line"
+msgstr "ラベルまたは録音範囲が無効な行:"
+
+msgid "Invalid or unsupported TapeMZ! session."
+msgstr "無効または未対応の TapeMZ! セッションです。"
+
+msgid "No labels found."
+msgstr "ラベルが見つかりません。"
+
+msgid "This session belongs to a different recording. Open the matching source first."
+msgstr "このセッションは別の録音のものです。先に対応する入力元を開いてください。"
+
+msgid "A decoded record cannot be stored as TMZ."
+msgstr "デコードした記録を TMZ として保存できません。"
+
+msgid "Analysis requires mono or stereo at 8 to 384 kHz."
+msgstr "解析には 8 から 384 kHz のモノラルまたはステレオが必要です。"
+
+msgid "Analyze this recording first."
+msgstr "先にこの録音を解析してください。"
+
+msgid "Cannot extend this scan history."
+msgstr "解析履歴を追加できません。"
+
+msgid "Cannot read the audio channel."
+msgstr "音声チャンネルを読み取れません。"
+
+msgid "Cannot represent an unknown interval as direct recording."
+msgstr "不明な区間を直接録音として表現できません。"
+
+msgid "Checksum mismatch"
+msgstr "チェックサム不一致"
+
+msgid "Direct recording"
+msgstr "直接録音"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Fewer programs recovered. Previous results kept."
+msgstr "復元したプログラムが減ったため前の結果を保持しました。"
+
+msgid "Invalid WAV, truncated data or unavailable channel."
+msgstr "WAV が無効、データが不完全、またはチャンネルが利用できません。"
+
+msgid "Invalid sample range."
+msgstr "サンプル範囲が無効です。"
+
+msgid "Missing WAV format chunk."
+msgstr "WAV の形式チャンクがありません。"
+
+msgid "N/A"
+msgstr "該当なし"
+
+msgid "No usable replacement. Previous results kept."
+msgstr "有効な置換がないため前の結果を保持しました。"
+
+msgid "Select a range inside the previous scan."
+msgstr "前回の解析内の範囲を選択してください。"
+
+msgid "Select at most 64 million frames per analysis."
+msgstr "1 回の解析では最大 6400 万フレームを選択してください。"
+
+msgid "Selection cuts through a record. Include the whole record."
+msgstr "選択範囲が記録を分断します。記録全体を含めてください。"
+
+msgid "copies differ"
+msgstr "コピーが異なります"
+
+msgid "Audio output exceeds the size limit or cannot be written."
+msgstr "音声出力がサイズ上限を超えるか書き込めません。"
+
+msgid "Cannot finalize audio output."
+msgstr "音声出力を完了できません。"
+
+msgid "Cannot initialize audio encoder."
+msgstr "音声エンコーダーを初期化できません。"
+
+msgid "Cannot read audio format, channels or sample rate."
+msgstr "音声形式、チャンネル、サンプルレートを読み取れません。"
+
+msgid "FLAC export requires integer PCM of at most 24 bits."
+msgstr "FLAC 出力には 24 ビット以下の整数 PCM が必要です。"
+
+msgid "Incomplete audio data."
+msgstr "音声データが不完全です。"
+
+msgid "Invalid audio file size."
+msgstr "音声ファイルのサイズが無効です。"
+
+msgid "Lossy source. Compression may have shifted pulse edges."
+msgstr "非可逆圧縮のためパルスのエッジがずれた可能性があります。"
+
+msgid "This build does not include libsndfile."
+msgstr "このビルドには libsndfile が含まれていません。"
+
+msgid "Unsupported audio conversion."
+msgstr "未対応の音声変換です。"
+
+msgid "Unsupported sample encoding."
+msgstr "未対応のサンプル符号化です。"
+
+msgid "Branch leaves a loop"
+msgstr "分岐がループを抜けます"
+
+msgid "Empty loop"
+msgstr "空のループ"
+
+msgid "Invalid Select menu"
+msgstr "無効な Select メニュー"
+
+msgid "Invalid call sequence"
+msgstr "無効な呼び出し順序"
+
+msgid "Invalid jump"
+msgstr "無効なジャンプ"
+
+msgid "Invalid loop count"
+msgstr "無効なループ回数"
+
+msgid "Loop end without loop start"
+msgstr "開始のないループ終了"
+
+msgid "Loop nesting limit exceeded"
+msgstr "ループの入れ子が上限を超えています"
+
+msgid "No Call block on this tape"
+msgstr "このテープに Call ブロックがありません"
+
+msgid "No Return block on this tape"
+msgstr "このテープに Return ブロックがありません"
+
+msgid "Self reference"
+msgstr "自己参照"
+
+msgid "Target inside a different loop"
+msgstr "移動先が別のループ内です"
+
+msgid "Target outside the tape"
+msgstr "移動先がテープの範囲外です"
+
+msgid "Too many links. The list is incomplete."
+msgstr "リンクが多すぎるため一覧は不完全です。"
+
+msgid "Unclosed loop"
+msgstr "閉じていないループ"
+
+msgid "I/O error"
+msgstr "入出力エラー"
+
+msgid "checksum mismatch"
+msgstr "チェックサム不一致"
+
+msgid "data decoding failed"
+msgstr "データのデコード失敗"
+
+msgid "incomplete data block"
+msgstr "不完全なデータブロック"
+
+msgid "invalid parameter"
+msgstr "無効なパラメーター"
+
+msgid "memory allocation failed"
+msgstr "メモリ確保失敗"
+
+msgid "no detectable signal in WAV"
+msgstr "WAV に検出可能な信号がありません"
+
+msgid "no leader tone found"
+msgstr "リーダートーンが見つかりません"
+
+msgid "output buffer overflow"
+msgstr "出力バッファーのオーバーフロー"
+
+msgid "success"
+msgstr "成功"
+
+msgid "tapemark detection failed"
+msgstr "テープマーク検出失敗"
+
+msgid "unknown tape format"
+msgstr "不明なテープ形式"
+
+msgid "unsupported WAV format"
+msgstr "非対応の WAV 形式"
+
+msgid "An unused speed header will not produce audio."
+msgstr "未使用の速度ヘッダーは音声を生成しません。"
+
+msgid "Audio exceeds 256 MiB. Select a shorter range."
+msgstr "音声が 256 MiB を超えます。範囲を短くしてください。"
+
+msgid "BSD / BRD data cannot be stored as an ordinary MZF. Use Extract DAT."
+msgstr "BSD / BRD データは通常の MZF として保存できません。DAT 抽出を使用してください。"
+
+msgid "Block data exceeds the memory limit."
+msgstr "ブロックデータがメモリ上限を超えます。"
+
+msgid "Body length differs from the MZF header."
+msgstr "本体の長さが MZF ヘッダーと異なります。"
+
+msgid "Body lengths differ."
+msgstr "本体の長さが異なります。"
+
+msgid "Cannot allocate BASIC chunks."
+msgstr "BASIC チャンクのメモリを確保できません。"
+
+msgid "Cannot index decoded data."
+msgstr "デコードしたデータの索引を作成できません。"
+
+msgid "Cannot open the encoded waveform."
+msgstr "符号化した波形を開けません。"
+
+msgid "Cannot upgrade this MZ block."
+msgstr "この MZ ブロックを更新できません。"
+
+msgid "Choose a branch in Signal or Export before rendering."
+msgstr "生成前に信号またはエクスポートで分岐を選んでください。"
+
+msgid "Choose a valid MZF source."
+msgstr "有効な MZF 入力元を選択してください。"
+
+msgid "Converted MZ blocks use version 1.1 timing. Verify playback before replacing the original."
+msgstr "変換後の MZ ブロックはバージョン 1.1 のタイミングを使います。元のファイルを置換する前に再生を確認してください。"
+
+msgid "Converter busy. Retry paste when conversion finishes."
+msgstr "変換中です。完了後に貼り付けを再試行してください。"
+
+msgid "Converter busy. Try again when conversion finishes."
+msgstr "変換中です。完了後に再試行してください。"
+
+msgid "Could not encode WAV."
+msgstr "WAV にエンコードできません。"
+
+msgid "Extra decoded program."
+msgstr "余分なプログラムがデコードされました。"
+
+msgid "First differing body byte: "
+msgstr "本体で最初に異なるバイト: "
+
+msgid "First differing header byte: "
+msgstr "ヘッダーで最初に異なるバイト: "
+
+msgid "Incomplete decoded program."
+msgstr "デコードしたプログラムが不完全です。"
+
+msgid "Incomplete or invalid record. Select a complete record instead."
+msgstr "記録が不完全または無効です。完全な記録を選択してください。"
+
+msgid "Incomplete signal."
+msgstr "信号が不完全です。"
+
+msgid "Invalid Select block."
+msgstr "Select ブロックが無効です。"
+
+msgid "Invalid audio selection."
+msgstr "音声の選択が無効です。"
+
+msgid "Invalid jump or call target."
+msgstr "ジャンプ先または呼び出し先が無効です。"
+
+msgid "Invalid loop count or depth."
+msgstr "ループ回数または深さが無効です。"
+
+msgid "Invalid original program."
+msgstr "元のプログラムが無効です。"
+
+msgid "Invalid range or recording parameters."
+msgstr "範囲または録音パラメーターが無効です。"
+
+msgid "Invalid timing parameters."
+msgstr "タイミング設定が無効です。"
+
+msgid "Missing decoded program."
+msgstr "デコードしたプログラムが不足しています。"
+
+msgid "No compatible MZF records."
+msgstr "互換性のある MZF 記録がありません。"
+
+msgid "No data blocks in this range."
+msgstr "この範囲にデータブロックがありません。"
+
+msgid "No playable audio in this range."
+msgstr "この範囲に再生可能な音声がありません。"
+
+msgid "No programs to verify."
+msgstr "検証するプログラムがありません。"
+
+msgid "No standard speed ZX blocks."
+msgstr "標準速度の ZX ブロックがありません。"
+
+msgid "Original ZX checksum mismatch preserved."
+msgstr "元の ZX チェックサムの不一致を保持しました。"
+
+msgid "Playback occurrence limit reached."
+msgstr "再生回数の上限に達しました。"
+
+msgid "Playback step limit reached."
+msgstr "再生ステップ数の上限に達しました。"
+
+msgid "Program bytes match but the decoder reported recovery or unclassified data."
+msgstr "プログラムのバイトは一致しますが、デコーダーが復元または未分類データを報告しました。"
+
+msgid "Reserved TZX blocks and snapshots cannot be interpreted as MZ data. Export as TZX."
+msgstr "予約済み TZX ブロックとスナップショットは MZ データとして解釈できません。TZX で出力してください。"
+
+msgid "Routing and group blocks require the surrounding tape."
+msgstr "経路とグループのブロックには前後のテープが必要です。"
+
+msgid "Select a WAV recording first."
+msgstr "先に WAV 録音を選択してください。"
+
+msgid "Select requires a branch choice."
+msgstr "Select の分岐を選択してください。"
+
+msgid "Select requires the surrounding tape."
+msgstr "Select には前後のテープが必要です。"
+
+msgid "Signal exceeds the memory limit."
+msgstr "信号がメモリ上限を超えます。"
+
+msgid "Some legacy blocks cannot be upgraded and have been preserved."
+msgstr "更新できない旧形式ブロックをそのまま保持しました。"
+
+msgid "Source index"
+msgstr "元の番号"
+
+msgid "Source index "
+msgstr "元の番号 "
+
+msgid "Stop commands will be continued immediately in WAV."
+msgstr "WAV では停止命令の直後に再生が続きます。"
+
+msgid "TZX cannot represent MZ extensions."
+msgstr "TZX は MZ 拡張を表現できません。"
+
+msgid "The encoder changed the audio length or rate."
+msgstr "エンコーダーが音声の長さか周波数を変更しました。"
+
+msgid "Unbalanced playback stack."
+msgstr "再生スタックが不整合です。"
+
+msgid "Unexpected signal format."
+msgstr "想定外の信号形式です。"
+
+msgid "Unknown target machine."
+msgstr "不明な対象機種です。"
+
+msgid "Unrecognized input format."
+msgstr "入力形式を認識できません。"
+
+msgid "Unsupported playback block."
+msgstr "未対応の再生ブロックです。"
+
+msgid "Unsupported sample rate."
+msgstr "非対応のサンプルレートです。"
+
+msgid "Use the UNICMT profile for tapes with speed headers."
+msgstr "速度ヘッダー付きテープには UNICMT プロファイルを使用してください。"
+
+msgid "Compare, batch conversion or recording"
+msgstr "比較、バッチ変換、録音"
+
+msgid "Control flow and targets in TZX or TMZ"
+msgstr "TZX または TMZ の制御フローと移動先"
+
+msgid "Digitize and recover"
+msgstr "デジタル化と復元"
+
+msgid "Documents up to 128 MiB and 262144 entries. Synthesized mono audio up to 256 MiB. For larger RIFF WAV files, Open offers a range in seconds or frames. Save the excerpt before creating a session."
+msgstr "文書は最大 128 MiB、262144 項目、合成モノラル音声は最大 256 MiB です。大きな RIFF WAV を開く際は秒またはフレームで範囲を指定できます。セッション作成前に抜粋を保存してください。"
+
+msgid "Double-click a row in Report to inspect the affected bytes. A checksum mismatch identifies only the checked range. The damaged byte remains unknown."
+msgstr "レポートの行をダブルクリックして関連バイトを調べます。チェックサムの不一致からわかるのは検査範囲だけで、破損したバイトは特定できません。"
+
+msgid "Drag the divider beside the inspector to resize it. Double-click to restore automatic width. Records, Hexdump and Report remember separate widths on each display."
+msgstr "インスペクター横の境界線をドラッグして幅を調節します。ダブルクリックで自動幅に戻ります。レコード、Hexdump、レポートは画面ごとに幅を個別に記憶します。"
+
+msgid "Edit and compare"
+msgstr "編集と比較"
+
+msgid "Entry ID follows a record when it moves. Copies get new IDs. IDs apply only to the open document. Hover over the source file to see its original path, SHA-256 and byte range. The JSON catalog omits local paths."
+msgstr "項目 ID は移動しても変わりません。コピーには新しい ID が付きます。ID は開いている文書内でのみ有効です。元ファイルにポインターを置くと元のパス、SHA-256、バイト範囲が表示されます。JSON 目録にはローカルパスを含めません。"
+
+msgid "Extract the selected MZF"
+msgstr "選択した MZF を抽出"
+
+msgid "Filter records or find bytes in Hexdump"
+msgstr "レコードの絞り込みまたは Hexdump でのバイト検索"
+
+msgid "Formats and limits"
+msgstr "形式と制限"
+
+msgid "From program to cassette"
+msgstr "プログラムからカセットへ"
+
+msgid "Go to hexadecimal offset in Hexdump"
+msgstr "Hexdump で 16 進位置に移動"
+
+msgid "1. Open an MZF or MZT. Choose Signal, a recording profile and a sample rate. Prepare the signal, then press Play."
+msgstr "1. MZF または MZT を開きます。信号で録音プロファイルとサンプルレートを選び、信号を準備してから再生を押します。"
+
+msgid "2. Drag on the waveform to select a range. Use Ctrl + wheel to zoom and Shift + wheel to scroll. A tape stop waits for Resume."
+msgstr "2. 波形をドラッグして範囲を選択します。Ctrl + ホイールで拡大縮小、Shift + ホイールでスクロールします。テープ停止時は再開を押します。"
+
+msgid "3. Choose Export and preview the conversion. Review the warnings and save to a new file. To test the recording, open the prepared sound as WAV and run Recovery."
+msgstr "3. エクスポートで変換をプレビューし、警告を確認して新しいファイルに保存します。録音を試すには準備した音声を WAV として開き、復元を実行します。"
+
+msgid "After preparing an export, save its JSON report to record the exact input and output hashes, settings, playback route and warnings. The report describes the preview even if you cancel saving the file."
+msgstr "エクスポートを準備したら JSON レポートを保存します。入出力のハッシュ、設定、再生経路、警告を記録できます。ファイルの保存を取り消してもレポートにはプレビューの内容が残ります。"
+
+msgid "Batch conversion and emulation"
+msgstr "バッチ変換とエミュレーション"
+
+msgid "Between separate instances, Ctrl+Shift+C replaces the system clipboard. Keep the source open. In Records, right-click the destination row to insert or use Ctrl+Shift+Insert to append. The limit is 64 MiB."
+msgstr "別のインスタンスへは Ctrl+Shift+C でシステムのクリップボードを置き換えます。コピー元は開いたままにします。レコードで挿入先の行を右クリックするか Ctrl+Shift+Insert で末尾に追加します。上限は 64 MiB です。"
+
+msgid "Choose File > Cassette labels to save printable HTML. Select another open tape for side B. The list follows physical order and includes unsaved edits. Print at 100% without browser headers or footers."
+msgstr "ファイル > カセットラベルで印刷用 HTML を保存します。B 面には別の開いたテープを選択します。物理順に並び、未保存の編集も反映されます。ブラウザーのヘッダーとフッターを無効にして 100% で印刷してください。"
+
+msgid "Compare looks for duplicate entries, matching programs and differences in timing or bytes. The signal comparison uses prepared mono audio."
+msgstr "比較では重複項目、一致するプログラム、タイミングやバイトの違いを探します。信号の比較には準備済みのモノラル音声を使います。"
+
+msgid "In Hexdump, select Entire file to include the container header. Ctrl+G expects a hexadecimal file offset. Click a byte or its ASCII character to inspect the value."
+msgstr "Hexdump でファイル全体を選ぶとコンテナヘッダーも表示されます。Ctrl+G にはファイルの位置を 16 進で入力します。バイトか ASCII 文字をクリックして値を調べます。"
+
+msgid "In Recovery, analyze the selection. Check both checksums, gaps and byte sources. Recovery can fill missing data with zeros. Open the recovered tape as a separate TMZ."
+msgstr "復元で選択範囲を解析します。両方のチェックサム、欠落、バイトの出所を確認します。欠落データがゼロで補われることがあります。復元したテープは別の TMZ として開きます。"
+
+msgid "In the file browser, Ctrl+F focuses the filter and Ctrl+L focuses the file or folder name. Typing a new name replaces the selection. Enter accepts an existing folder or a file name."
+msgstr "ファイルブラウザーでは Ctrl+F でフィルター、Ctrl+L でファイル名またはフォルダー名に移動します。新しい名前を入力すると選択を置き換えます。Enter で既存のフォルダーかファイル名を確定します。"
+
+msgid "In the file browser, double-click a folder, edit the path or search by name. Use + under Bookmarks to remember a folder. Ctrl and Shift select multiple files."
+msgstr "ファイルブラウザーでフォルダーをダブルクリックするか、パスを編集するか、名前で検索します。ブックマークの + でフォルダーを記憶します。Ctrl と Shift で複数選択できます。"
+
+msgid "On macOS, use Cmd wherever the menus and this guide show Ctrl, including Cmd+S and Cmd+click."
+msgstr "macOS では、メニューやこのガイドで Ctrl と表記されている場合は Cmd を使います。Cmd+S や Cmd+クリックも同様です。"
+
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+msgid "MZF, M12, MZT, TMZ, TZX, ZX TAP and WAV. A .tap extension alone does not identify a tape format. Some TZX blocks are available for inspection only."
+msgstr "MZF、M12、MZT、TMZ、TZX、ZX TAP、WAV。拡張子 .tap だけでは形式を特定できません。一部の TZX ブロックは確認のみ可能です。"
+
+msgid "Next / previous match in Hexdump"
+msgstr "Hexdump の次または前の一致"
+
+msgid "On the same tape, drop above or below a row to move the selection in tape order. The line marks the insertion point. Select whole groups and loops. Ctrl+Z reverses the entire move."
+msgstr "同じテープ内で行の上か下にドロップするとテープ順で選択項目を移動します。線が挿入位置です。グループやループは全体を選択します。Ctrl+Z で移動全体を取り消します。"
+
+msgid "Open Batch conversion, add files and review the output paths before starting. The batch reads saved files. Save any pending changes first."
+msgstr "一括変換でファイルを追加し、開始前に出力パスを確認します。保存済みファイルを読み込むので、先に変更を保存してください。"
+
+msgid "Open Edit to reorder, split or combine tapes. Copy all, switch documents and append to join them. Apply a change before selecting another entry."
+msgstr "編集でテープの並べ替え、分割、結合ができます。すべてコピーを選び、文書を切り替えて追加します。別の項目を選ぶ前に変更を適用してください。"
+
+msgid "Open File > Settings. Language controls the interface. Encoding changes how Sharp names are displayed. Neither option changes the tape."
+msgstr "ファイル > 設定を開きます。言語は画面表示、エンコーディングは Sharp の名前の表示に作用します。テープは変更されません。"
+
+msgid "Open a tape or drop files into the window. Switch documents with the selector in the top bar. An asterisk marks unsaved edits."
+msgstr "テープを開くかファイルをウィンドウにドロップします。上部バーの選択欄で文書を切り替えます。星印は未保存の変更を示します。"
+
+msgid "Open or close a document"
+msgstr "文書を開く、閉じる"
+
+msgid "Play or pause"
+msgstr "再生または一時停止"
+
+msgid "Press Ctrl+P to search all open tapes by file name or path. Use Up and Down to select a result, Enter to switch or Escape to cancel."
+msgstr "Ctrl+P で開いているすべてのテープをファイル名またはパスで検索します。上下キーで選び、Enter で切り替え、Escape で取り消します。"
+
+msgid "Preview UI scale from 75% to 150% in steps of 5%. Drag the slider, type a value or use the arrow keys, Home and End. Double-click the track to return to 100%."
+msgstr "表示倍率は 75% から 150% まで 5% 刻みで確認できます。スライダーのドラッグ、数値入力、矢印キー、Home、End が使えます。バーをダブルクリックすると 100% に戻ります。"
+
+msgid "Quit and review unsaved documents"
+msgstr "未保存の文書を確認して終了"
+
+msgid "Record to a new WAV or open an audio file. Keep the original recording. In Signal, select the channel and a range that includes the leader."
+msgstr "新しい WAV に録音するか音声ファイルを開きます。元の録音は保存しておきます。信号でチャンネルとリーダートーンを含む範囲を選択します。"
+
+msgid "Records and blocks"
+msgstr "レコードとブロック"
+
+msgid "Save a session to keep the selection, markers and current detection settings. Open the .tmzsession file and choose the matching recording if requested."
+msgstr "セッションを保存すると選択範囲、マーカー、検出設定が残ります。.tmzsession ファイルを開き、求められたら対応する録音を選択します。"
+
+msgid "Save applies the settings to other instances using the same folder. Cancel discards the draft. The location of the settings file is shown in the dialog."
+msgstr "保存すると同じフォルダーを使う他のインスタンスにも設定が適用されます。キャンセルで変更を破棄します。設定ファイルの場所はダイアログに表示されます。"
+
+msgid "Save asks before replacing an edited tape and checks the original content. Save As switches to a new file. Save Copy As keeps the current path and unsaved changes. For audio, save the excerpt first, then save markers in a separate session."
+msgstr "保存では元の内容を調べ、置換前に確認します。名前を付けて保存で新しいファイルに切り替わります。名前を付けてコピーを保存では現在のパスと未保存の変更を保持します。音声は先に抜粋を保存し、次にマーカーを別のセッションに保存します。"
+
+msgid "Save tape or audio session"
+msgstr "テープまたは音声セッションを保存"
+
+msgid "Select or drop multiple files to reorder them before opening, combining or adding them to a batch."
+msgstr "複数のファイルを選択またはドロップすると、開く、結合、一括処理への追加の前に並べ替えられます。"
+
+msgid "Set selection start or end"
+msgstr "選択範囲の開始または終了を設定"
+
+msgid "Settings and privacy"
+msgstr "設定とプライバシー"
+
+msgid "The bottom map shows byte positions. Use Signal for time positions. Stops, loops and branches can change the playback time."
+msgstr "下部のマップはバイト位置を示します。時間位置は信号で確認します。停止、ループ、分岐で再生時間が変わる場合があります。"
+
+msgid "Undo or redo a tape edit"
+msgstr "テープ編集を元に戻す、やり直す"
+
+msgid "Use Ctrl+click to toggle entries and Shift+click to select a range. Ctrl+A selects all visible rows. Drag the selection or use Ctrl+C and Ctrl+V to copy entries in tape order. Changing the filter clears the group."
+msgstr "Ctrl+クリックで項目の選択を切り替え、Shift+クリックで範囲を、Ctrl+A で表示中の全行を選択します。ドラッグまたは Ctrl+C と Ctrl+V でテープ順にコピーします。フィルターの変更で複数選択が解除されます。"
+
+msgid "Use Emulator to test a separate copy. The emulator must be installed separately. An emulator test cannot confirm playback on physical hardware."
+msgstr "エミュレータで別のコピーを試します。エミュレータは別途インストールが必要です。実機での再生はこの試験では確認できません。"
+
+msgid "Use F5 to reload a tape image from disk in its current window. Reloading clears undo history. If the file cannot be read or its format changes, the current tape stays open."
+msgstr "F5 で現在のウィンドウにディスクからテープを再読み込みし、編集履歴を消去します。読み取り失敗や形式変更の場合は現在のテープを開いたままにします。"
+
+msgid "Use Get MZF to extract a complete program. If its body is shorter than declared, check Report before attempting recovery."
+msgstr "MZF エクスポートで完全なプログラムを抽出します。本体が宣言より短い場合は復元前にレポートを確認してください。"
+
+msgid "Use Index collection to search saved tapes without an output folder. Same MZF compares header and body hashes. Same body ignores headers. Save filtered CSV includes file names without directories."
+msgstr "コレクションを索引化すると出力フォルダーなしで保存済みテープを検索できます。同一の MZF はヘッダーと本体のハッシュを比較し、同一のデータはヘッダーを無視します。表示中の項目を CSV に保存するとファイル名だけが記録されます。"
+
+msgid "Use New Tape > BASIC data from file to wrap up to 65024 bytes in a new TMZ. Choose BSD or BRD and check the name and padding before creating the tape. Extracted data includes the padding."
+msgstr "新規テープ > ファイルから BASIC データを作成で最大 65024 バイトを新しい TMZ に格納します。BSD または BRD を選び、作成前に名前とパディングを確認します。抽出データにもパディングが含まれます。"
+
+msgid "Use Reanalyze and keep surrounding records to retry a full record. Save the session after scanning. In Recovery, Repeat saved analysis runs the stored passes again."
+msgstr "前後の記録を保持して再解析で記録全体を再試行します。解析後にセッションを保存してください。復元の保存した解析を再実行で保存した各処理を繰り返します。"
+
+msgid "Use View > Arrange windows on this display to bring the windows of this instance together. They tile if space permits and overlap otherwise."
+msgstr "表示 > この画面にウィンドウを並べるでこのインスタンスのウィンドウを集めます。空きがあれば並べ、足りなければ重ねます。"
+
+msgid "Use View to move a tape to a new window or return it to the main window. Hold Shift when opening a recent file to request a separate window. Closing the main window quits TapeMZ!."
+msgstr "表示メニューでテープを新しいウィンドウに移動したり、メインに戻したりできます。最近のファイルを Shift を押しながら開くと別ウィンドウになります。メインを閉じると TapeMZ! が終了します。"
+
+msgid "Use the left Alt key with Ctrl+S to save a copy. Right Alt is reserved for typing characters with AltGr."
+msgstr "Ctrl+S と左 Alt でコピーを保存します。右 Alt は AltGr の文字入力に使用します。"
+
+msgid "View > BASIC listing reads a type 05h program as 1Z-016. Click a line for its bytes. Save listing writes a readable text copy. Keep the original program for loading."
+msgstr "表示 > BASIC リストは種類 05h を 1Z-016 として読みます。行をクリックするとバイトを確認できます。リストを保存でテキストを作成します。ロード用に元のプログラムを残してください。"
+
+msgid "View > Reset layout centers all windows on this display and restores inspector visibility and widths. It keeps your scale and open tapes."
+msgstr "表示 > レイアウトをリセットでこの画面の中央に全ウィンドウを配置し、インスペクターの表示と幅を復元します。倍率と開いたテープは維持します。"
+
+msgid "View > Z80 disassembly reads a program linearly. Start uses the load address, Exec selects the entry point when available. Change the base or byte offset in hex. Click an instruction to select its bytes in Hexdump."
+msgstr "表示 > Z80 逆アセンブルでプログラムを順に読みます。開始はロードアドレス、Exec は利用可能な実行開始位置を選択します。基準や位置は 16 進で変更します。命令をクリックすると Hexdump で対応バイトを選択します。"
+
+msgid "Scan waveform"
+msgstr "波形を読み込む"
+
+msgid "For a long WAV, scan the waveform to see both channels. Drag to select a range or enter exact frame numbers."
+msgstr "長い WAV では波形を読み込むと両チャンネルが表示されます。ドラッグで範囲を選択するか、正確なフレーム番号を入力してください。"
+
+msgid "Include the recording filename in the session"
+msgstr "録音ファイル名をセッションに含める"
+
+msgid "To move a session and its audio together, include the recording filename when saving. Keep both files in one folder. Check the suggested file before opening it."
+msgstr "セッションと音声を一緒に移動するには、保存時に録音ファイル名を含めてください。両方のファイルを同じフォルダーに置き、開く前に候補のファイルを確認してください。"
+
+msgid "Remove selected entries?"
+msgstr "選択した項目を削除しますか？"
+
+msgid "Review and remove the selected entries. Undo restores the whole selection in one step."
+msgstr "選択した項目を確認して削除します。元に戻す操作で削除した項目を一度に復元できます。"
+
+msgid "Archive Info"
+msgstr "アーカイブ情報"
+
+msgid "CSW Recording"
+msgstr "CSW 録音"
+
+msgid "Call Sequence"
+msgstr "シーケンス呼び出し"
+
+msgid "Custom Info"
+msgstr "カスタム情報"
+
+msgid "Direct Recording"
+msgstr "直接録音"
+
+msgid "Generalized Data"
+msgstr "汎用データ"
+
+msgid "Glue Block"
+msgstr "連結ブロック"
+
+msgid "Group End"
+msgstr "グループ終了"
+
+msgid "Group Start"
+msgstr "グループ開始"
+
+msgid "Hardware Type"
+msgstr "ハードウェアの種類"
+
+msgid "Jump to Block"
+msgstr "ブロックへジャンプ"
+
+msgid "Loop End"
+msgstr "ループ終了"
+
+msgid "Loop Start"
+msgstr "ループ開始"
+
+msgid "MZ BASIC Data"
+msgstr "MZ BASIC データ"
+
+msgid "MZ Extra Body"
+msgstr "MZ 追加本体データ"
+
+msgid "MZ File"
+msgstr "MZ ファイル"
+
+msgid "MZ Loader"
+msgstr "MZ ローダー"
+
+msgid "MZ Machine Info"
+msgstr "MZ 機種情報"
+
+msgid "MZ Standard Data"
+msgstr "MZ 標準データ"
+
+msgid "MZ Turbo Data"
+msgstr "MZ ターボデータ"
+
+msgid "Message Block"
+msgstr "メッセージブロック"
+
+msgid "Pause / Stop the Tape"
+msgstr "一時停止 / テープ停止"
+
+msgid "Pulse Sequence"
+msgstr "パルス列"
+
+msgid "Pure Data"
+msgstr "純粋なデータ"
+
+msgid "Pure Tone"
+msgstr "純音"
+
+msgid "Return from Sequence"
+msgstr "シーケンスから復帰"
+
+msgid "Select Block"
+msgstr "ブロック選択"
+
+msgid "Set Signal Level"
+msgstr "信号レベル設定"
+
+msgid "Snapshot (legacy)"
+msgstr "スナップショット（旧形式）"
+
+msgid "Standard Speed Data"
+msgstr "標準速度データ"
+
+msgid "Stop the Tape if 48K"
+msgstr "48K モードでテープ停止"
+
+msgid "Text Description"
+msgstr "テキスト説明"
+
+msgid "Turbo Speed Data"
+msgstr "ターボ速度データ"
+
+msgid "Add a marker at the current position in a recording"
+msgstr "録音の現在位置にマーカーを追加"
+
+msgid "Drag either end of the selection. Hold Alt to ignore markers, block boundaries and nearby pulse edges."
+msgstr "選択範囲の端をドラッグします。Alt を押し続けると、マーカー、ブロック境界、近くのパルスエッジへの吸着を無効にできます。"
+
+msgid "Marker"
+msgstr "マーカー"
+
+msgid "The recording already has 4096 markers."
+msgstr "録音にはすでに 4096 個のマーカーがあります。"
+
+msgid "Put MZF"
+msgstr "MZF を追加"
+
+msgid "The target tape changed. Select the programs again."
+msgstr "追加先のテープが変更されました。プログラムを選択し直してください。"
+
+msgid "Use ROM-800-NOMINAL for a single program and UNICMT for MZT."
+msgstr "単一のプログラムには ROM-800-NOMINAL、MZT には UNICMT を使用します。"
+
+msgid "Measure both sides"
+msgstr "両面の長さを測定"
+
+msgid "Minutes per side"
+msgstr "片面の分数"
+
+#, c-format
+msgid "Over capacity by %.3f s"
+msgstr "容量を %.3f 秒超過"
+
+msgid "Recording time exceeds the frame limit."
+msgstr "録音時間がフレーム数の上限を超えています。"
+
+#, c-format
+msgid "Remaining: %.3f s"
+msgstr "残り %.3f 秒"
+
+msgid "Rendered"
+msgstr "生成信号"
+
+msgid "Samples"
+msgstr "サンプル"
+
+msgid "Mute"
+msgstr "ミュート"
+
+msgid "Unmute"
+msgstr "ミュート解除"
+
+msgid "After preparing the signal, the inspector shows the first playback time and number of visits. Click a column heading to sort, reverse and return to tape order."
+msgstr "信号を準備すると、インスペクターに最初の再生時刻と再生回数が表示されます。列見出しをクリックするたびに、昇順、降順、テープ順に切り替わります。"
+
+msgid "Double-click the waveform to select the interval between markers or block boundaries. Alt disables snapping. Back restores the previous view. The speaker button mutes playback without changing the export."
+msgstr "波形をダブルクリックすると、マーカーやブロック境界で区切られた範囲を選択できます。Alt で吸着を無効にします。戻るで前の表示に戻ります。スピーカーボタンで再生音を消しても書き出しには影響しません。"
+
+msgid "Drop MZF, M12 or MZT files onto a row in tape order with no filter. The line shows where the previewed programs will go after confirmation."
+msgstr "フィルターを解除してテープ順に表示し、行の上に MZF、M12、MZT ファイルをドロップします。プレビューを確認して確定すると、線の位置にプログラムが挿入されます。"
+
+msgid "Use the arrow keys to move through rows. Hold Shift to extend the selection. Enter opens the bytes of the current row."
+msgstr "矢印キーで行を移動します。Shift を押しながら移動すると選択範囲が広がります。Enter で現在の行のバイトを表示します。"
+
+msgid "A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."
+msgstr "個別の出力は最初はミュートされます。短い区間を選択し、音量を設定してミュートを解除し、再生を確認してください。書き出す音声は変わりません。"
+
+msgid "Playback device disconnected. Choose an output before continuing."
+msgstr "再生デバイスが切断されました。続行する前に出力を選択してください。"
+
+msgid "Playback output"
+msgstr "再生出力"
+
+msgid "System default"
+msgstr "システムの既定値"
+
+msgid "Drag across bytes or use Shift with the arrow keys to select a range. Ctrl+C copies the selection as hex text."
+msgstr "バイト上をドラッグするか、Shift と矢印キーで範囲を選択します。Ctrl+C で選択範囲を 16 進数のテキストとしてコピーします。"
+
+msgid "In Hex mode, A? ?? ?F matches AB 11 AF. Each question mark stands for one hex digit. The character set on the right does not affect the search."
+msgstr "Hex モードでは A? ?? ?F は AB 11 AF に一致します。各 ? は任意の 16 進数 1 桁を表します。右側の文字セットは検索に影響しません。"
+
+msgid "Back (Alt+Left)"
+msgstr "戻る (Alt+左)"
+
+msgid "Forward (Alt+Right)"
+msgstr "進む (Alt+右)"
+
+msgid "Parent folder (Alt+Up)"
+msgstr "親フォルダー (Alt+上)"
+
+msgid "Refresh folder (F5)"
+msgstr "フォルダーを更新 (F5)"
+
+msgid "Show names starting with a dot (Ctrl+H)"
+msgstr "ドットで始まる名前を表示 (Ctrl+H)"
+
+msgid "Keep the unused low bits of the last byte unchanged."
+msgstr "最終バイトの未使用の下位ビットは変更しないでください。"
+
+msgid "Raw bit data. The first and last bytes are editable. No checksum is recalculated."
+msgstr "生のビットデータです。先頭と末尾のバイトも編集できます。チェックサムは再計算されません。"
+
+msgid "Group name (ASCII)"
+msgstr "グループ名 (ASCII)"
+
+msgid "Loop repetitions"
+msgstr "ループ回数"
+
+msgid "Alt+Left and Alt+Right follow folder history. Alt+Up opens the parent folder. F5 refreshes the list. Ctrl+H shows or hides names starting with a dot."
+msgstr "Alt+左と Alt+右でフォルダー履歴を移動します。Alt+上で親フォルダーを開き、F5 で一覧を更新します。Ctrl+H でドットで始まる名前の表示を切り替えます。"
+
+msgid "Ctrl+Z and Ctrl+Y undo and redo the last 16 marker edits. Importing a list counts as one edit. Loading a session clears this history."
+msgstr "Ctrl+Z と Ctrl+Y で直近 16 回のマーカー編集を元に戻したり、やり直したりできます。一覧の読み込みは 1 回の編集です。セッションを開くとこの履歴は消えます。"
+
+msgid "In Export, Ctrl+Shift+Enter focuses the confirmation box if a conversion needs approval. Read the warnings, press Space to accept, then use the shortcut again."
+msgstr "エクスポートで変換に同意が必要な場合、Ctrl+Shift+Enter で確認欄に移動します。警告を読み、スペースキーで同意してから、もう一度ショートカットを使います。"
+
+msgid "In blocks 11h, 14h and 15h, edit only the used bits in the last byte. No checksum is recalculated."
+msgstr "ブロック 11h、14h、15h では最終バイトの使用中のビットだけを編集します。チェックサムは再計算されません。"
+
+msgid "Select the start of a group to rename it in ASCII. Select the start of a loop to change its repetition count in Block timing."
+msgstr "グループの先頭を選択すると ASCII で名前を変更できます。ループの先頭を選択するとブロックのタイミングで繰り返し回数を変更できます。"
+
+msgid "Locate file..."
+msgstr "ファイルを探す..."
+
+msgid "Suggest a balanced split"
+msgstr "両面の時間が近くなる分割を提案"
+
+msgid "No automatic split found. Select the start of side B manually."
+msgstr "自動分割位置が見つかりません。B 面の開始位置を手動で選択してください。"
+
+msgid "Choose Suggest a balanced split to place the start of side B by playing time. Check both lengths and any loader dependencies before opening the two sides."
+msgstr "「両面の時間が近くなる分割を提案」で再生時間に応じて B 面の先頭を決めます。両面を開く前に、それぞれの長さとローダーの依存関係を確認してください。"
+
+msgid "Group or loop"
+msgstr "グループまたはループ"
+
+msgid "First block index"
+msgstr "先頭ブロックのインデックス"
+
+msgid "Last block index (inclusive)"
+msgstr "最後のブロックのインデックス（含む）"
+
+msgid "Create group"
+msgstr "グループを作成"
+
+msgid "Create loop"
+msgstr "ループを作成"
+
+msgid "Remove markers and keep contents"
+msgstr "マーカーを削除して内容を保持"
+
+msgid "Insert Machine Info before selection"
+msgstr "選択位置の前にマシン情報を挿入"
+
+msgid "Invalid or unsupported ZIP archive."
+msgstr "無効または未対応の ZIP アーカイブです。"
+
+msgid "No supported tape files in the ZIP archive."
+msgstr "ZIP アーカイブに対応するテープファイルがありません。"
+
+msgid "Open from ZIP"
+msgstr "ZIP から開く"
+
+msgid "Opened a working copy. The ZIP archive will not be modified."
+msgstr "作業用コピーを開きました。ZIP アーカイブは変更されません。"
+
+msgid "Open as new ZX TAP"
+msgstr "新しい ZX TAP として開く"
+
+msgid "ZX block (10h)"
+msgstr "ZX ブロック (10h)"
+
+msgid "ZX header (CODE)"
+msgstr "ZX ヘッダー (CODE)"
+
+msgid "Use 1 to 65533 bytes. CODE needs a name of 1 to 10 ASCII characters and must fit in 64 KiB."
+msgstr "1～65533 バイトを指定してください。CODE の名前は ASCII 1～10 文字で、データは 64 KiB の範囲に収めてください。"
+
+msgid "Include unfinalized frames"
+msgstr "未確定のフレームを含める"
+
+msgid "Open a ZIP file, filter the list and choose a tape. Save the working copy as a separate file. The archive stays unchanged."
+msgstr "ZIP ファイルを開き、一覧を絞り込んでテープを選択します。作業用のコピーは別のファイルに保存してください。アーカイブは変更されません。"
+
+msgid "Open a BIN file to create a ZX TAP. To insert a ZX block, enter hex bytes or copy binary data. CODE adds a header and a load address. The machine code is not translated."
+msgstr "BIN ファイルを開くと ZX TAP を作成できます。ZX ブロックを挿入するには、16 進数でバイトを入力するかバイナリデータをコピーします。CODE はロードアドレスを含むヘッダーを追加します。マシンコードは変換されません。"
+
+msgid "Record up to 2000 MiB per WAV. Above 128 MiB, open a range. Include unfinalized frames only for interrupted PCM16 recordings without trailing metadata."
+msgstr "WAV ごとに最大 2000 MiB まで録音できます。128 MiB を超える場合は範囲を指定して開きます。未確定のフレームを含めるのは、末尾にメタデータのない中断された PCM16 録音だけにしてください。"
+
+msgid "Proposed"
+msgstr "変更案"
+
+msgid "Jump or selection menu"
+msgstr "ジャンプまたは選択メニュー"
+
+msgid "Remove this branch block"
+msgstr "この分岐ブロックを削除"
+
+msgid "Insert before #%u. Enter current block indices. Existing links keep their targets."
+msgstr "#%u の前に挿入します。現在のブロック番号を入力してください。既存のリンク先は維持されます。"
+
+msgid "Diagram"
+msgstr "図"
+
+msgid "System language selects the first supported language from your system at startup. The manual uses the same language. If none matches, TapeMZ! uses English."
+msgstr "システムの既定値を選ぶと、起動時にシステムの言語リストから最初の対応言語を選択します。マニュアルも同じ言語で表示されます。該当する言語がなければ英語を使います。"
+
+msgid "System language"
+msgstr "システム言語"
+
+msgid "Choose side A or B for {side}."
+msgstr "{side} に A 面または B 面を選択してください。"
+
+msgid "Use the arrows to reorder inputs. In output names, {stem} is the source name without its extension, {index} starts at 1 and {side} requires A or B on each row."
+msgstr "矢印で入力順を変更できます。出力名の {stem} は拡張子を除く元の名前、{index} は 1 から始まる番号です。{side} を使うには各行で A または B を選択してください。"
+
+msgid "Add folder..."
+msgstr "フォルダーを追加..."
+
+msgid "Include subfolders"
+msgstr "サブフォルダーを含める"
+
+msgid "Too many input paths or folder names."
+msgstr "入力パスまたはフォルダー名が多すぎます。"
+
+msgid "Name collision"
+msgstr "名前の競合"
+
+msgid "The requested name was taken. A number was added."
+msgstr "指定した名前は使用中のため、番号を付けました。"
+
+msgid "Opening a file discards all pending outputs."
+msgstr "ファイルを開くと、未保存の出力はすべて破棄されます。"
+
+msgid "Open source report"
+msgstr "入力ファイルのレポートを開く"
+
+msgid "Open saved file"
+msgstr "保存したファイルを開く"
+
+msgid "Save results CSV..."
+msgstr "結果を CSV に保存..."
+
+msgid "Report saved."
+msgstr "レポートを保存しました。"
+
+msgid "The batch report exceeds 64 MiB."
+msgstr "一括処理レポートが 64 MiB を超えています。"
+
+msgid "Use Add folder to include tapes and recordings. Enable Include subfolders before choosing the folder to scan its subfolders too."
+msgstr "フォルダーの追加でテープと録音を取り込みます。サブフォルダーも検索するには、フォルダーを選ぶ前にサブフォルダーを含める設定を有効にします。"
+
+msgid "Details shows paths and warnings. Save results CSV records the current state of each output without writing pending files. Check diagnostic messages before sharing the report."
+msgstr "詳細でパスと警告を確認できます。結果を CSV に保存すると、保留中のファイルを書き込まずに各出力の状態を記録できます。共有する前に診断メッセージを確認してください。"
+
+msgid "Edit current menu"
+msgstr "現在のメニューを編集"
+
+msgid "Apply menu changes"
+msgstr "メニューの変更を適用"
+
+msgid "Editing requires valid targets and non-empty ASCII labels."
+msgstr "編集には有効な移動先と空でない ASCII ラベルが必要です。"
+
+msgid "Runs"
+msgstr "動作する"
+
+msgid "Uses hardware"
+msgstr "ハードウェアを使用する"
+
+msgid "Runs without using hardware"
+msgstr "ハードウェアを使わずに動作する"
+
+msgid "Incompatible"
+msgstr "非互換"
+
+msgid "Add 1 to 255 entries. Type and ID must be hexadecimal bytes (00-FF)."
+msgstr "1～255 件を追加してください。種類と ID は 16 進数の 1 バイト (00-FF) で入力してください。"
+
+msgid "Only the data after the identifier and length can be edited. Application checksums are not updated."
+msgstr "識別子と長さに続くデータのみ編集できます。アプリケーションのチェックサムは更新されません。"
+
+msgid "In Recovery or Audio to TMZ, try 0.25 next to Schmitt trigger if noise hides a program. Check the decoded data. Batch plans remember the detection settings."
+msgstr "雑音でプログラムが見つからない場合は、復元または音声から TMZ への変換でシュミットトリガーの横の 0.25 を試し、復号したデータを確認してください。検出設定は一括処理のプランに保存されます。"
+
+msgid "Opening files from the desktop reuses the running instance for this profile. Use --new-process to start separately."
+msgstr "デスクトップから開いたファイルは、このプロファイルの起動中のインスタンスで開きます。別に起動するには --new-process を使います。"
+
+msgid "When the main window already has a tape, Open and Open Recent use a new window. To do this just once, hold Shift when choosing a recent tape."
+msgstr "メインウィンドウにテープがある場合は、開く操作と最近使ったテープの選択で新しいウィンドウを使います。今回だけ別に開くには、Shift を押しながら最近使ったテープを選択します。"
+
+msgid "These tapes have unsaved changes:"
+msgstr "次のテープに未保存の変更があります:"
+
+msgid "Discard All"
+msgstr "すべて破棄"
+
+msgid "Save All"
+msgstr "すべて保存"
+
+msgid "Unapplied values"
+msgstr "未適用の値"
+
+msgid "Apply"
+msgstr "適用"
+
+msgid "The values entered for this entry were not applied. Apply them before opening another entry?"
+msgstr "この項目に入力した値はまだ適用されていません。別の項目を開く前に適用しますか？"
+
+msgid "This command would discard the values entered in Edit that were not applied yet."
+msgstr "このコマンドを実行すると、編集で入力した未適用の値が破棄されます。"
+
+msgid "Values entered in Edit were not applied yet. Saving applies them first."
+msgstr "編集で入力した値はまだ適用されていません。保存時に先に適用されます。"
+
+msgid "Several forms have unapplied values. Apply or discard them first."
+msgstr "複数のフォームに未適用の値があります。先に適用または破棄してください。"
+
+msgid "The values cannot be applied. Check the fields and confirmations."
+msgstr "値を適用できません。フィールドと確認項目を確認してください。"
+
+msgid "An unfinished copy is in the way. Another save is running, or an earlier one was interrupted. Check this file and remove it, then save again:"
+msgstr "未完成のコピーがあるため保存できません。別の保存が実行中か、以前の保存が中断されています。このファイルを確認して削除し、もう一度保存してください："
+
+msgid "A file with this name already exists. Choose another name."
+msgstr "この名前のファイルは既に存在します。別の名前を選んでください。"
+
+msgid "The original file is no longer there. Use Save As to keep your changes."
+msgstr "元のファイルが見つかりません。変更を残すには名前を付けて保存してください。"
+
+msgid "Another program changed the original file. Use Save As to keep your changes."
+msgstr "別のプログラムが元のファイルを変更しました。変更を残すには名前を付けて保存してください。"
+
+msgid "The original is a link or has more names, so it cannot be replaced. Use Save As to keep your changes."
+msgstr "元のファイルはリンクか複数の名前を持つため置き換えられません。変更を残すには名前を付けて保存してください。"
+
+msgid "The original was lost while it was being replaced. Your changes are complete in this file:"
+msgstr "置き換え中に元のファイルが失われました。変更はすべて次のファイルにあります："
+
+msgid "Cannot save the output. Check the folder, its permissions and free space."
+msgstr "出力を保存できません。フォルダー、権限、空き容量を確認してください。"
+
+msgid "Clear the filter text."
+msgstr "フィルターのテキストを消去します。"
+
+msgid "Deselect all shown rows."
+msgstr "表示中のすべての行の選択を解除します。"
+
+msgid "Select all shown rows."
+msgstr "表示中のすべての行を選択します。"
+
+msgid "OK##ui_modal_ok"
+msgstr "OK##ui_modal_ok"
+
+msgid "Cancel##ui_modal_cancel"
+msgstr "キャンセル##ui_modal_cancel"
+
+msgid "Follow##ui_follow"
+msgstr "追従##ui_follow"
+
+msgid "Keep the table at the newest row. Scrolling up switches it off."
+msgstr "表の表示を最新の行に保ちます。上にスクロールするとオフになります。"
+
+msgid "Browse..."
+msgstr "参照..."
+
+msgid "Apply to all remaining files"
+msgstr "残りのすべてのファイルに適用"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Current name"
+msgstr "現在の名前"
+
+msgid "Don't Save"
+msgstr "保存しない"
+
+msgid "File already exists"
+msgstr "ファイルは既に存在します"
+
+msgid "File changed on disk"
+msgstr "ディスク上のファイルが変更されました"
+
+msgid "Move anyway"
+msgstr "それでも移動"
+
+msgid "Move files"
+msgstr "ファイルの移動"
+
+msgid "OK##dlg_error_ok"
+msgstr "OK##dlg_error_ok"
+
+msgid "OK##dlg_form_ok"
+msgstr "OK##dlg_form_ok"
+
+msgid "OK##dlg_rename_ok"
+msgstr "OK##dlg_rename_ok"
+
+msgid "Overwrite"
+msgstr "上書き"
+
+msgid "Overwriting it discards those changes."
+msgstr "上書きすると、その変更は失われます。"
+
+msgid "Reason"
+msgstr "理由"
+
+msgid "Rename keeps both files: the new one gets a ~N suffix."
+msgstr "名前変更では両方のファイルが残ります: 新しいファイルには ~N が付きます。"
+
+msgid "Rename keeps both files: the new one is saved as %s."
+msgstr "名前変更では両方のファイルが残ります: 新しいファイルは %s として保存されます。"
+
+msgid "Skip"
+msgstr "スキップ"
+
+msgid "The file is also open in another window."
+msgstr "ファイルは別のウィンドウでも開かれています。"
+
+msgid "The file on disk has changed since it was loaded."
+msgstr "ディスク上のファイルは読み込み後に変更されています。"
+
+msgid "Cannot open a new window"
+msgstr "新しいウィンドウを開けません"
+
+msgid "Drag and drop failed"
+msgstr "ドラッグ&ドロップ失敗"
+
+msgid "FAILED"
+msgstr "失敗"
+
+msgid "Open failed"
+msgstr "オープン失敗"
+
+msgid "Put failed"
+msgstr "インポート失敗"
+
+msgid "Reload failed"
+msgstr "再読み込み失敗"
+
+msgid "Save Copy As"
+msgstr "コピーに名前を付けて保存"
+
+msgid "Cannot create the tape"
+msgstr "テープを作成できません"
+
+msgid "Cannot load the labels"
+msgstr "ラベルを読み込めません"
+
+msgid "Cannot load the session"
+msgstr "セッションを読み込めません"
+
+msgid "Drag and drop"
+msgstr "ドラッグ&ドロップ"
+
+msgid "Edit failed"
+msgstr "編集失敗"
+
+msgid "Export failed"
+msgstr "エクスポート失敗"
+
+msgid "Load labels"
+msgstr "ラベルの読み込み"
+
+msgid "Load session"
+msgstr "セッションの読み込み"
+
+msgid "No tape loaded"
+msgstr "テープ未読み込み"
+
+msgid "Paste"
+msgstr "貼り付け"
+
+msgid "Paste failed"
+msgstr "貼り付け失敗"
+
+msgid "Recording failed"
+msgstr "録音失敗"
+
+msgid "Remove failed"
+msgstr "削除失敗"
+
+msgid "Settings error"
+msgstr "設定エラー"
+
+msgid "Info, entries, signal or report"
+msgstr "情報、レコード、信号、レポート"
+
+msgid "Hexdump or edit"
+msgstr "Hexdump または編集"
+
+msgid "Recovery, export or emulator"
+msgstr "復元、エクスポート、エミュレーター"
+
+msgid "Previous or next entry in Hexdump"
+msgstr "Hexdump で前または次の項目"
+
+msgid "This file is a link or has more names, so it cannot be replaced. Choose another name."
+msgstr "このファイルはリンクであるか、複数の名前を持つため置き換えできません。別の名前を選択してください。"
+
+msgid "This file is open in a window of this program. Close it there first, or choose another name."
+msgstr "このファイルはこのプログラムのウィンドウで開かれています。先にそこで閉じるか、別の名前を選択してください。"
+
+msgid "This file needs the extension %s. With another one it would open as a different format."
+msgstr "このファイルには拡張子 %s が必要です。別の拡張子では異なる形式として開かれます。"
+
+msgid "Ctrl+S writes straight to the open file. If another program has changed it, you choose Cancel, Save As or Overwrite. A file open in another window is never replaced."
+msgstr "Ctrl+S は開いているファイルに直接書き込みます。別のプログラムが変更していた場合は、キャンセル、名前を付けて保存、上書きから選択します。別のウィンドウで開いているファイルは置き換えられません。"
+
+msgid "Copy: %s"
+msgstr "コピー: %s"
+
+msgid "Move: %s"
+msgstr "移動: %s"
+
+msgid "Hold Ctrl to move to the other tape instead of copying."
+msgstr "Ctrl を押しながらドロップすると、コピーではなく別のテープへ移動します。"
+
+msgid "Edit on the source tape has values that were not applied. Apply or discard them first."
+msgstr "元のテープの編集に未適用の値があります。先に適用するか破棄してください。"
+
+msgid "Invalid MZF name."
+msgstr "MZF の名前が無効です。"
+
+msgid "Rename failed"
+msgstr "名前変更失敗"
+
+msgid "Select a complete program."
+msgstr "完全なプログラムを選択してください。"
+
+msgid "Some characters of the current name cannot be shown here. Renaming replaces them."
+msgstr "現在の名前にはここで表示できない文字があります。名前を変更すると置き換えられます。"
+
+msgid "The unused bytes of the name hold other data. Renaming overwrites them."
+msgstr "名前の未使用バイトに別のデータがあります。名前を変更すると上書きされます。"
+
+msgid "This block also holds a loader with its own copy of the name. Rename the MZF program and convert it again."
+msgstr "このブロックには名前のコピーを持つローダーも含まれています。MZF プログラムの名前を変更してから変換し直してください。"
+
+msgid "This block stores the recorded checksum of its header. A new name would not match it."
+msgstr "このブロックには録音されたヘッダーのチェックサムが保存されています。新しい名前とは一致しなくなります。"
+
+msgid "Drag an entry to a row in another tape to insert a copy after that row. Hold Ctrl to move it instead. Drop on the bottom bar to append. Each tape has its own Ctrl+Z."
+msgstr "項目を別のテープの行へドラッグすると直後にコピーが挿入されます。Ctrl を押すと移動します。下部バーにドロップすると末尾に追加します。Ctrl+Z はテープごとに働きます。"
+
+msgid "Open Records or Blocks with Ctrl+2. Filter the list with Ctrl+F. Select an entry to inspect its size and status. Press Enter to see its bytes."
+msgstr "Ctrl+2 でレコードまたはブロック一覧を開き、Ctrl+F で絞り込みます。選択するとサイズと状態、Enter を押すとバイトが表示されます。"
+
+msgid "Double-click a program in an MZF or MZT to save it to a file. Double-click a TMZ or TZX block to see its bytes. F2 renames a program, Enter confirms the new name. Name bytes in Hexdump selects all 17 bytes of the name."
+msgstr "MZF または MZT のプログラムをダブルクリックするとファイルに保存します。TMZ または TZX のブロックではバイトを表示します。F2 で名前を変更し、Enter で確定します。Hexdump の名前のバイト列は名前の全 17 バイトを選択します。"
+
+msgid "The source file would stay empty. Copy the entries without Ctrl and close the source tape instead."
+msgstr "元のファイルが空になります。Ctrl を押さずに項目をコピーし、元のテープを閉じてください。"
+
+msgid "Damaged settings file renamed to desktop.conf.bad, a new one will be used."
+msgstr "破損した設定ファイルの名前を desktop.conf.bad に変更しました。新しいファイルを使用します。"
+
+msgid "Recent files and folders are remembered after exit. Turn off the history option to keep them only until TapeMZ! closes. Clear the list in File > Open Recent."
+msgstr "最近のファイルとフォルダーは終了後も保持します。履歴を無効にすると TapeMZ! を閉じるまでだけ保持します。ファイル > 最近使ったファイルで一覧を消去できます。"
+
+msgid "Find"
+msgstr "検索"
+
+msgid "Find bytes or text (Ctrl+F)"
+msgstr "バイトまたはテキストを検索 (Ctrl+F)"
+
+msgid "Modified"
+msgstr "変更あり"
+
+msgid "Next match (F3)"
+msgstr "次の一致 (F3)"
+
+msgid "Previous match (Shift+F3)"
+msgstr "前の一致 (Shift+F3)"
+
+msgid "Revert"
+msgstr "元に戻す"
+
+msgid "Write"
+msgstr "書き込み"
+
+msgid "Apply or discard the values entered in Edit first."
+msgstr "先に編集で入力した値を適用または破棄してください。"
+
+msgid "Bytes changed in Hexdump were not written yet. Saving writes them first."
+msgstr "Hexdump で変更したバイトはまだ書き込まれていません。保存時に先に書き込みます。"
+
+msgid "Change bytes directly in the listing."
+msgstr "一覧でバイトを直接変更します。"
+
+msgid "Character"
+msgstr "文字"
+
+msgid "Character %s is not in the %s set."
+msgstr "文字 %s は %s セットにありません。"
+
+msgid "DISPLAY"
+msgstr "表示"
+
+msgid "Discard the changed bytes."
+msgstr "変更したバイトを破棄します。"
+
+msgid "Headers and block parameters are changed in Edit."
+msgstr "ヘッダーとブロックのパラメーターは編集で変更します。"
+
+msgid "The bytes of this entry cannot be edited."
+msgstr "この項目のバイトは編集できません。"
+
+msgid "The changed bytes are not on the tape yet. Write them first?"
+msgstr "変更したバイトはまだテープにありません。先に書き込みますか？"
+
+msgid "The checksum is recalculated when the changes are written."
+msgstr "チェックサムは変更の書き込み時に再計算されます。"
+
+msgid "This byte belongs to the file structure and cannot be edited."
+msgstr "このバイトはファイル構造の一部で、編集できません。"
+
+msgid "This checksum does not match the data. Correct it in Edit."
+msgstr "このチェックサムはデータと一致しません。編集で修正してください。"
+
+msgid "This command would discard the bytes changed in Hexdump that were not written yet."
+msgstr "このコマンドは Hexdump で変更した未書き込みのバイトを破棄します。"
+
+msgid "This file has no entries whose bytes can be edited."
+msgstr "このファイルにはバイトを編集できる項目がありません。"
+
+msgid "Type hex digits, or characters after Tab. Ctrl+Enter writes the changes, Esc ends editing."
+msgstr "16 進数字を入力、Tab の後は文字を入力。Ctrl+Enter で書き込み、Esc で終了。"
+
+msgid "Unwritten bytes"
+msgstr "未書き込みのバイト"
+
+msgid "Write the changed bytes to the tape (Ctrl+Enter)."
+msgstr "変更したバイトをテープに書き込みます (Ctrl+Enter)。"
+
+msgid "Edit in Hexdump changes program data directly in the listing. Headers and checksums stay locked. Write puts all changed bytes on the tape as one undo step, saving the file does it too."
+msgstr "Hexdump の編集では、プログラムのデータを一覧で直接変更できます。ヘッダーとチェックサムは変更できません。書き込みは変更したすべてのバイトを 1 回の履歴としてテープに反映します。ファイルの保存でも反映されます。"
+
+msgid "Write the bytes changed in Hexdump"
+msgstr "Hexdump で変更したバイトを書き込む"
+
+msgid "Switch between digits and characters while editing in Hexdump"
+msgstr "Hexdump の編集中に数字と文字を切り替える"
+
+msgid "Exit"
+msgstr "終了"
+
+msgid "File and Windows"
+msgstr "ファイルとウィンドウ"
+
+msgid "Keyboard Shortcuts..."
+msgstr "キーボードショートカット..."
+
+msgid "Panels"
+msgstr "パネル"
+
+msgid "Project Website"
+msgstr "プロジェクト Web サイト"
+
+msgid "Report a Bug"
+msgstr "バグを報告"
+
+msgid "Close Tape"
+msgstr "テープを閉じる"
+
+msgid "No unsaved changes."
+msgstr "未保存の変更はありません。"
+
+msgid "Not available for this tape format."
+msgstr "このテープ形式では使用できません。"
+
+msgid "Nothing to redo."
+msgstr "やり直す操作はありません。"
+
+msgid "Nothing to undo."
+msgstr "元に戻す操作はありません。"
+
+msgid "Playback and signal"
+msgstr "再生と信号"
+
+msgid "Select a program first."
+msgstr "先にプログラムを選択してください。"
+
+msgid "Select entries first."
+msgstr "先に項目を選択してください。"
+
+msgid "Select one program first."
+msgstr "先にプログラムを 1 つ選択してください。"
+
+msgid "DISCLAIMER"
+msgstr "免責事項"
+
+msgid "Always work on a copy of your tape file, never on the original."
+msgstr "必ずテープファイルのコピーで作業し、元のファイルは使用しないでください。"
+
+msgid "The author provides no warranty and accepts no liability for data loss or damage. Distributed under the GPLv3 license."
+msgstr "作者は一切の保証を行わず、データの消失や破損について責任を負いません。GPLv3 ライセンスで配布されています。"
+
+#, c-format
+msgid "Checked at %s"
+msgstr "確認時刻 %s"

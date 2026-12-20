@@ -1,0 +1,4514 @@
+# Překlady TapeMZ! se společnými výrazy z mzdisku.
+msgid ""
+msgstr ""
+"Project-Id-Version: TapeMZ 0.1.0-dev\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TapeMZ\n"
+"PO-Revision-Date: 2026-12-16 07:00+0100\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11) ? 0 : (n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14)) ? 1 : 2;\n"
+
+msgid "All files"
+msgstr "Усі файли"
+
+msgid "Append"
+msgstr "Додавання"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Batch conversion"
+msgstr "Пакетне перетворення"
+
+msgid "Batch conversion..."
+msgstr "Пакетне перетворення..."
+
+msgid "Block"
+msgstr "Блок"
+
+msgid "Blocks"
+msgstr "Блоки"
+
+msgid "Body"
+msgstr "Тіло"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Clear"
+msgstr "Очистити"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Comment"
+msgstr "Коментар"
+
+msgid "Compare"
+msgstr "Порівняти"
+
+msgid "Custom"
+msgstr "Власна"
+
+msgid "DATA"
+msgstr "ДАНІ"
+
+msgid "Details"
+msgstr "Подробиці"
+
+msgid "Discard"
+msgstr "Відкинути"
+
+msgid "Edit"
+msgstr "Редагування"
+
+msgid "Emulator"
+msgstr "Емулятор"
+
+msgid "Encoding"
+msgstr "Кодування"
+
+msgid "Entire file"
+msgstr "Увесь файл"
+
+msgid "Exec"
+msgstr "Exec"
+
+msgid "Export"
+msgstr "Експорт"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Filter"
+msgstr "Фільтр"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Gap"
+msgstr "Проміжок"
+
+msgid "Get MZF"
+msgstr "Експорт MZF"
+
+msgid "Header"
+msgstr "Заголовок"
+
+msgid "Help"
+msgstr "Довідка"
+
+msgid "Hexdump"
+msgstr "Hexdump"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Info"
+msgstr "Інфо"
+
+msgid "Inspector"
+msgstr "Інспектор"
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Name encoding"
+msgstr "Кодування назв"
+
+msgid "New Tape"
+msgstr "Нова стрічка"
+
+msgid "New Tape..."
+msgstr "Нова стрічка..."
+
+msgid "Next"
+msgstr "Наступний"
+
+msgid "OFFSET"
+msgstr "ЗСУВ"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Offset"
+msgstr "Зсув"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "Open Folder"
+msgstr "Відкрити каталог"
+
+msgid "Open Recent"
+msgstr "Відкрити нещодавні"
+
+msgid "Origin"
+msgstr "Початок"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Play"
+msgstr "Відтворити"
+
+msgid "Previous"
+msgstr "Попередній"
+
+msgid "Raw"
+msgstr "Сирий"
+
+msgid "Record audio"
+msgstr "Записати звук"
+
+msgid "Record audio..."
+msgstr "Записати звук..."
+
+msgid "Records"
+msgstr "Записи"
+
+msgid "Recovery"
+msgstr "Відновлення"
+
+msgid "Redo"
+msgstr "Повторити"
+
+msgid "Remember recent paths after exit"
+msgstr "Запам'ятовувати шляхи після виходу"
+
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgid "Report"
+msgstr "Звіт"
+
+msgid "Reset Settings..."
+msgstr "Скинути..."
+
+msgid "Restore defaults"
+msgstr "Відновити типові"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Save As"
+msgstr "Зберегти як"
+
+msgid "Save As..."
+msgstr "Зберегти як..."
+
+msgid "Save failed"
+msgstr "Збереження не вдалося"
+
+msgid "Selection"
+msgstr "Вибір"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "Settings folder"
+msgstr "Папка налаштувань"
+
+msgid "Settings..."
+msgstr "Налаштування..."
+
+msgid "Signal"
+msgstr "Сигнал"
+
+msgid "Size mismatch"
+msgstr "Розмір не збігається"
+
+msgid "Start"
+msgstr "Початок"
+
+msgid "Status"
+msgstr "Стан"
+
+msgid "TAPE"
+msgstr "СТРІЧКА"
+
+msgid "TOOLS"
+msgstr "ІНСТРУМЕНТИ"
+
+msgid "Tape"
+msgstr "Стрічка"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "UI scale"
+msgstr "Масштаб інтерфейсу"
+
+msgid "Undo"
+msgstr "Скасувати"
+
+msgid "Unknown"
+msgstr "Невідомо"
+
+msgid "Value"
+msgstr "Значення"
+
+msgid "View"
+msgstr "Перегляд"
+
+msgid "View bytes"
+msgstr "Показати байти"
+
+msgid "Word LE"
+msgstr "Слово LE"
+
+msgid "Zoom to selection"
+msgstr "Збільшити вибране"
+
+msgid "User Manual"
+msgstr "Посібник користувача"
+
+msgid "New Window"
+msgstr "Нове вікно"
+
+msgid "Recent"
+msgstr "Нещодавні"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Duplicate Process"
+msgstr "Дублювати процес"
+
+msgid "Shift+click to open in a new window"
+msgstr "Shift+клік відкриває в новому вікні"
+
+msgid "About TapeMZ!..."
+msgstr "Про TapeMZ!..."
+
+msgid "Arrange windows on this display"
+msgstr "Розташувати вікна на цьому екрані"
+
+msgid "Cannot open folder."
+msgstr "Не вдалося відкрити теку."
+
+msgid "Clear recent files"
+msgstr "Очистити список недавніх файлів"
+
+msgid "Control flow"
+msgstr "Потік керування"
+
+msgid "Export..."
+msgstr "Експортувати..."
+
+msgid "Filter by file name or path"
+msgstr "Фільтр за назвою файлу або шляхом"
+
+msgid "MZF from binary..."
+msgstr "MZF із двійкового файлу..."
+
+msgid "Move to New Window"
+msgstr "Перемістити до нового вікна"
+
+msgid "No matching tapes."
+msgstr "Відповідних стрічок немає."
+
+msgid "No recent files"
+msgstr "Немає недавніх файлів"
+
+msgid "Open tapes in new windows"
+msgstr "Відкривати стрічки в нових вікнах"
+
+msgid "Records / Blocks"
+msgstr "Записи / Блоки"
+
+msgid "Reload"
+msgstr "Перезавантажити"
+
+msgid "Reload from disk"
+msgstr "Знову завантажити з диска"
+
+msgid "Reload from disk?"
+msgstr "Знову завантажити з диска?"
+
+msgid "Reloading discards edits and undo history. The file on disk will not be changed."
+msgstr "Повторне завантаження скине зміни та історію редагування. Файл на диску не зміниться."
+
+msgid "Reset Settings"
+msgstr "Скинути налаштування"
+
+msgid "Reset window size and scale"
+msgstr "Відновити розмір і масштаб вікна"
+
+msgid "Restore defaults? Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
+msgstr "Відновити типові налаштування? Недавні файли, збережені теки й закладки залишаться. Збережіть зміни, щоб відновити розташування вікон під час наступного запуску."
+
+msgid "Return to Main Window"
+msgstr "Повернути до головного вікна"
+
+msgid "Save Copy As..."
+msgstr "Зберегти копію як..."
+
+msgid "Save to restore the default window layout on the next start."
+msgstr "Збережіть зміни, щоб відновити типове розташування вікон під час наступного запуску."
+
+msgid "Select folder"
+msgstr "Вибрати теку"
+
+msgid "Settings are read-only."
+msgstr "Налаштування доступні лише для читання."
+
+msgid "Switch tape"
+msgstr "Перемкнути стрічку"
+
+msgid "Unsaved tapes only"
+msgstr "Лише незбережені стрічки"
+
+msgid "Up / Down to select    Enter to switch    Esc to cancel"
+msgstr "Вгору / вниз для вибору    Enter для переходу    Esc для скасування"
+
+msgid "Wait for pending operations to finish."
+msgstr "Зачекайте завершення поточних операцій."
+
+msgid "Are you sure you want to overwrite it?"
+msgstr "Справді перезаписати файл?"
+
+msgid "Bookmarks"
+msgstr "Закладки"
+
+msgid "Confirm"
+msgstr "Підтвердити"
+
+msgid "Create Directory"
+msgstr "Створити теку"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Devices"
+msgstr "Пристрої"
+
+msgid "Directory Path:"
+msgstr "Шлях до теки:"
+
+msgid "Edit path\nYou can also right click on path buttons"
+msgstr "Редагувати шлях\nТакож можна клацнути правою кнопкою миші на кнопках шляху"
+
+msgid "File Name:"
+msgstr "Назва файлу:"
+
+msgid "File name"
+msgstr "Назва файлу"
+
+msgid "Places"
+msgstr "Місця"
+
+msgid "Reset search"
+msgstr "Очистити пошук"
+
+msgid "Reset to current directory"
+msgstr "Повернутися до поточної теки"
+
+msgid "The selected file already exists!"
+msgstr "Вибраний файл уже існує!"
+
+msgid "B"
+msgstr "B"
+
+msgid "KiB"
+msgstr "KiB"
+
+msgid "MiB"
+msgstr "MiB"
+
+msgid "GiB"
+msgstr "GiB"
+
+msgid "Name bytes"
+msgstr "Байти назви"
+
+msgid "Clear recent folders"
+msgstr "Очистити список недавніх тек"
+
+msgid "Page"
+msgstr "Сторінка"
+
+msgid "Add marker"
+msgstr "Додати мітку"
+
+msgid "Add region"
+msgstr "Додати область"
+
+msgid "Clear selection"
+msgstr "Зняти виділення"
+
+msgid "Click to seek. Drag to select. Ctrl + wheel to zoom."
+msgstr "Клацніть для переходу. Перетягніть для виділення. Ctrl + коліщатко змінює масштаб."
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "End (exclusive)"
+msgstr "Кінець (не включно)"
+
+msgid "Exact range..."
+msgstr "Точний діапазон..."
+
+msgid "First sample"
+msgstr "Перший відлік"
+
+msgid "Fit"
+msgstr "Вмістити"
+
+msgid "Invalid range."
+msgstr "Хибний діапазон."
+
+msgid "Loop"
+msgstr "Цикл"
+
+msgid "Marker name"
+msgstr "Назва мітки"
+
+msgid "Monitor volume only"
+msgstr "Лише гучність прослуховування"
+
+msgid "Next block"
+msgstr "Наступний блок"
+
+msgid "Previous block"
+msgstr "Попередній блок"
+
+msgid "Remove"
+msgstr "Вилучити"
+
+msgid "Repeat"
+msgstr "Повторити"
+
+msgid "Resume"
+msgstr "Продовжити"
+
+#, c-format
+msgid "Selected: %s - %s (%u samples)"
+msgstr "Виділено: %s - %s (відліків: %u)"
+
+msgid "Set in"
+msgstr "Задати початок"
+
+msgid "Set out"
+msgstr "Задати кінець"
+
+msgid "Stop"
+msgstr "Зупинити"
+
+#, c-format
+msgid "Total samples: %u"
+msgstr "Усього відліків: %u"
+
+msgid "Cannot create a new recording at this path."
+msgstr "Неможливо створити запис за цим шляхом."
+
+msgid "Cannot finalize the WAV. Keep the file for recovery."
+msgstr "Не вдалося завершити запис WAV. Збережіть файл для відновлення."
+
+msgid "Cannot update the recording on disk."
+msgstr "Не вдалося оновити запис на диску."
+
+msgid "Cannot write the WAV header."
+msgstr "Не вдалося записати заголовок WAV."
+
+msgid "Choose a new file for the recording."
+msgstr "Виберіть новий файл для запису."
+
+msgid "Choose file and record..."
+msgstr "Вибрати файл і записати..."
+
+msgid "Default recording device"
+msgstr "Типовий пристрій запису"
+
+#, c-format
+msgid "Device: %u Hz, %u channel(s)"
+msgstr "Пристрій: %u Гц, каналів: %u"
+
+#, c-format
+msgid "Disk space available: %.1f MiB"
+msgstr "Вільне місце на диску: %.1f МіБ"
+
+msgid "Finalizing recording..."
+msgstr "Завершення запису..."
+
+msgid "Incomplete audio frame."
+msgstr "Неповний звуковий кадр."
+
+msgid "Invalid output path or PCM format."
+msgstr "Хибний шлях виведення або формат PCM."
+
+msgid "Left"
+msgstr "Лівий"
+
+msgid "Mono"
+msgstr "Моно"
+
+msgid "No samples were recorded."
+msgstr "Не записано жодного відліку."
+
+#, c-format
+msgid "PCM16, up to %.1f min per file (2000 MiB)"
+msgstr "PCM16, до %.1f хв на файл (2000 МіБ)"
+
+#, c-format
+msgid "PCM16: %u Hz, %u channel(s), %.2f s"
+msgstr "PCM16: %u Гц, каналів: %u, %.2f с"
+
+msgid "Recording input disconnected."
+msgstr "Вхід запису від'єднано."
+
+msgid "Recording input stopped supplying samples."
+msgstr "Вхід запису припинив передавати відліки."
+
+msgid "Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."
+msgstr "Запис почнеться після вибору нового файлу WAV. Прослуховування вимкнено. Запис зупиниться після досягнення граничного розміру."
+
+msgid "Recording write failed. Check free disk space."
+msgstr "Помилка запису. Перевірте вільне місце на диску."
+
+msgid "Refresh devices"
+msgstr "Оновити пристрої"
+
+msgid "Right"
+msgstr "Правий"
+
+msgid "Sample rate"
+msgstr "Частота дискретизації"
+
+#, c-format
+msgid "Samples at limits: %u"
+msgstr "Відліки на межах діапазону: %u"
+
+msgid "Stereo"
+msgstr "Стерео"
+
+msgid "Stop and open WAV"
+msgstr "Зупинити й відкрити WAV"
+
+#, c-format
+msgid "Time to size limit: %.1f min"
+msgstr "Час до граничного розміру: %.1f хв"
+
+msgid "8-bit samples are stored as 16-bit integers."
+msgstr "8-бітні відліки зберігаються як 16-бітні цілі числа."
+
+msgid "Accept conversion and listed losses"
+msgstr "Погоджуюся на перетворення та вказані втрати"
+
+msgid "All program headers and bodies match. This does not test a real recorder or ROM."
+msgstr "Усі заголовки й дані програм збігаються. Цей тест не перевіряє справжній магнітофон або ПЗП."
+
+msgid "Audio / mono"
+msgstr "Звук / моно"
+
+msgid "Audio format"
+msgstr "Формат звуку"
+
+#, c-format
+msgid "Audio verification incomplete: %s"
+msgstr "Перевірку звуку не завершено: %s"
+
+msgid "Building diagnostics"
+msgstr "Підготовка діагностики"
+
+msgid "Channel"
+msgstr "Канал"
+
+msgid "Choose a branch"
+msgstr "Вибрати гілку"
+
+msgid "Converted to 46h"
+msgstr "Перетворено на 46h"
+
+#, c-format
+msgid "Decoded programs matching byte for byte: %u"
+msgstr "Декодовані програми з побайтовим збігом: %u"
+
+msgid "Decoding records"
+msgstr "Декодування записів"
+
+msgid "Detecting pulses"
+msgstr "Пошук імпульсів"
+
+#, c-format
+msgid "Duration: %.3f s"
+msgstr "Тривалість: %.3f с"
+
+msgid "Extracts programs in file order. Original pulses, pauses and routing are not stored."
+msgstr "Видобуває програми в порядку файлу. Початкові імпульси, паузи та маршрут відтворення втрачаються."
+
+msgid "Filtering samples"
+msgstr "Фільтрування відліків"
+
+#, c-format
+msgid "Frames [%u, %u), %zu bytes"
+msgstr "Кадри [%u, %u), %zu байтів"
+
+#, c-format
+msgid "Index %u"
+msgstr "Індекс %u"
+
+#, c-format
+msgid "Index %u    %02Xh    %s"
+msgstr "Індекс %u    %02Xh    %s"
+
+#, c-format
+msgid "Index %u at %08Xh"
+msgstr "Індекс %u на позиції %08Xh"
+
+#, c-format
+msgid "Invalid Select at index %u"
+msgstr "Хибний блок Select за індексом %u"
+
+msgid "Invert polarity"
+msgstr "Інвертувати полярність"
+
+msgid "Isolated block. The preceding signal level and machine context are not applied."
+msgstr "Окремий блок. Попередній рівень сигналу та налаштування комп'ютера ігноруються."
+
+msgid "Keeps all channels and the sample rate. Selections and conversions omit auxiliary chunks."
+msgstr "Зберігає всі канали й частоту дискретизації. Вибір діапазону й перетворення пропускають допоміжні блоки."
+
+msgid "Kept"
+msgstr "Збережено"
+
+msgid "MZ extensions cannot be saved as standard TZX."
+msgstr "Розширення MZ неможливо зберегти як стандартний TZX."
+
+#, c-format
+msgid "Omitted entries: %zu"
+msgstr "Пропущені записи: %zu"
+
+msgid "Only standard ZX blocks are copied. Pauses and control flow are lost."
+msgstr "Копіюються лише стандартні блоки ZX. Паузи й керування відтворенням буде втрачено."
+
+msgid "Open as new TMZ"
+msgstr "Відкрити як новий TMZ"
+
+#, c-format
+msgid "Output: %zu bytes"
+msgstr "Результат: %zu байтів"
+
+msgid "Pause (ms)"
+msgstr "Пауза (мс)"
+
+msgid "Prepare full recording"
+msgstr "Підготувати весь запис"
+
+msgid "Prepare selection"
+msgstr "Підготувати вибране"
+
+msgid "Prepare signal"
+msgstr "Підготувати сигнал"
+
+msgid "Preview export"
+msgstr "Попередній перегляд експорту"
+
+#, c-format
+msgid "Processing source index %u"
+msgstr "Обробка початкового індексу %u"
+
+msgid "Release audio"
+msgstr "Звільнити звук"
+
+#, c-format
+msgid "Rendered: %.2f s"
+msgstr "Створено: %.2f с"
+
+msgid "Renders a single linear waveform. Timing is quantized to the selected rate."
+msgstr "Створює єдину лінійну хвилю. Час округлюється відповідно до вибраної частоти дискретизації."
+
+msgid "Save as new file..."
+msgstr "Зберегти як новий файл..."
+
+msgid "Save as..."
+msgstr "Зберегти як..."
+
+msgid "Select at index"
+msgstr "Select за індексом"
+
+msgid "Selected entry only"
+msgstr "Лише вибраний запис"
+
+msgid "Target"
+msgstr "Ціль"
+
+msgid "Upgrade details"
+msgstr "Подробиці оновлення"
+
+msgid "Upgrade legacy blocks to 46h"
+msgstr "Перетворити старі блоки на 46h"
+
+#, c-format
+msgid "Upgraded: %zu   Kept legacy: %zu"
+msgstr "Оновлено: %zu   Залишено старих: %zu"
+
+msgid "Uses the MZ-800 SANE defaults and 1:1 fallback speed. Other blocks stay in place."
+msgstr "Використовує типові параметри MZ-800 SANE та запасну швидкість 1:1. Інші блоки залишаються на місці."
+
+msgid "Verify by decoding the exported audio"
+msgstr "Перевірити декодуванням експортованого звуку"
+
+msgid "Waiting"
+msgstr "Очікування"
+
+msgid "Drag to resize the inspector. Double-click to restore automatic width."
+msgstr "Перетягніть, щоб змінити ширину інспектора. Подвійне клацання відновлює автоматичну ширину."
+
+msgid "Reset inspector widths on this display"
+msgstr "Скинути ширини інспектора на цьому екрані"
+
+msgid "Tape images and recordings for Sharp MZ computers"
+msgstr "Образи стрічок і записи для комп'ютерів Sharp MZ"
+
+msgid "Open Tape..."
+msgstr "Відкрити стрічку..."
+
+msgid "DROP FILES HERE"
+msgstr "ПЕРЕТЯГНІТЬ ФАЙЛИ СЮДИ"
+
+msgid "Recent files"
+msgstr "Недавні файли"
+
+msgid "Remove from history"
+msgstr "Вилучити з історії"
+
+msgid "BASIC data from file..."
+msgstr "Дані BASIC з файлу..."
+
+msgid "BASIC data from file"
+msgstr "Дані BASIC з файлу"
+
+msgid "Binary data"
+msgstr "Двійкові дані"
+
+msgid "Name (ASCII)"
+msgstr "Назва (ASCII)"
+
+msgid "Create TMZ"
+msgstr "Створити TMZ"
+
+msgid "File type"
+msgstr "Тип файлу"
+
+msgid "Machine tag"
+msgstr "Модель"
+
+msgid "Generic"
+msgstr "Загальна"
+
+msgid "Reading..."
+msgstr "Читання..."
+
+msgid "Padding is kept when extracting the data."
+msgstr "Під час видобування даних байти заповнення зберігаються."
+
+#, c-format
+msgid "BASIC-1Z016: %zu bytes, %zu chunks, %zu padding bytes."
+msgstr "BASIC-1Z016: %zu байтів, %zu частин, %zu байтів заповнення."
+
+msgid "Metadata only. This tag has no effect on timing."
+msgstr "Лише метадані. Ця позначка не впливає на тривалість імпульсів."
+
+msgid "Cannot open the data file."
+msgstr "Не вдалося відкрити файл даних."
+
+msgid "BASIC data cannot exceed 65024 bytes."
+msgstr "Дані BASIC не можуть перевищувати 65024 байти."
+
+msgid "Enter 1 to 16 printable ASCII characters."
+msgstr "Введіть від 1 до 16 друкованих символів ASCII."
+
+msgid "Reset layout"
+msgstr "Відновити розташування"
+
+msgid "Index collection"
+msgstr "Індексувати збірку"
+
+msgid "Indexing collection"
+msgstr "Індексування збірки"
+
+#, c-format
+msgid "Collection: %zu files, %zu of %zu entries"
+msgstr "Збірка: файлів %zu, записів %zu з %zu"
+
+msgid "All entries"
+msgstr "Усі записи"
+
+msgid "Same MZF"
+msgstr "Однаковий MZF"
+
+msgid "Same body"
+msgstr "Однакові дані"
+
+msgid "Errors"
+msgstr "Помилки"
+
+msgid "File, name, format or SHA-256"
+msgstr "Файл, назва, формат або SHA-256"
+
+msgid "Collection saved."
+msgstr "Збірку збережено."
+
+msgid "Counts include all matching SHA-256 entries, even hidden rows. Click a file to open it."
+msgstr "Кількість охоплює всі записи з однаковим SHA-256, навіть приховані. Натисніть файл, щоб відкрити його."
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Save filtered CSV..."
+msgstr "Зберегти вибір у CSV..."
+
+msgid "Read error"
+msgstr "Помилка читання"
+
+msgid "The tape differs from the collection. Rebuild the index before selecting an entry."
+msgstr "Стрічка відрізняється від каталогу. Оновіть індекс перед вибором запису."
+
+msgid "Add files..."
+msgstr "Додати файли..."
+
+msgid "Load plan..."
+msgstr "Завантажити план..."
+
+msgid "Output folder..."
+msgstr "Тека виводу..."
+
+msgid "Prepare preview"
+msgstr "Підготувати перегляд"
+
+msgid "Save plan..."
+msgstr "Зберегти план..."
+
+msgid "Select an existing folder."
+msgstr "Виберіть наявну теку."
+
+#, c-format
+msgid "Source files: %zu"
+msgstr "Вхідні файли: %zu"
+
+msgid "Cassette labels"
+msgstr "Етикетки касети"
+
+msgid "Cassette labels..."
+msgstr "Етикетки касети..."
+
+msgid "Cassette title"
+msgstr "Назва касети"
+
+msgid "Single side"
+msgstr "Одна сторона"
+
+msgid "Mark this side as B"
+msgstr "Позначити цю сторону як B"
+
+msgid "Include the list of physical entries"
+msgstr "Додати список фізичних записів"
+
+msgid "Width (mm)"
+msgstr "Ширина (мм)"
+
+msgid "Height (mm)"
+msgstr "Висота (мм)"
+
+msgid "Save printable HTML..."
+msgstr "Зберегти HTML для друку..."
+
+msgid "Width 40-100 mm, height 8-30 mm. Use 100% print scale. Long titles may be shortened on the labels."
+msgstr "Ширина 40-100 мм, висота 8-30 мм. Масштаб друку 100%. Довгі назви може бути скорочено."
+
+msgid "Enter a cassette title and check the label size."
+msgstr "Введіть назву касети й перевірте розмір етикетки."
+
+msgid "Print up to 10000 entries or choose labels only."
+msgstr "Друкуйте до 10000 записів або лише етикетки."
+
+msgid "Select a non-empty tape image for each side."
+msgstr "Виберіть непорожній образ стрічки для кожної сторони."
+
+msgid "BASIC listing (1Z-016)"
+msgstr "Лістинг BASIC (1Z-016)"
+
+msgid "Z80 disassembly"
+msgstr "Дизасемблювання Z80"
+
+msgid "Select a complete type 05h program with valid line lengths and a final zero word."
+msgstr "Виберіть повну програму типу 05h з коректними довжинами рядків і нульовим словом у кінці."
+
+msgid "Assumes 1Z-016. Click a line to inspect its bytes. Unknown bytes appear as {XX}."
+msgstr "Використано 1Z-016. Натисніть рядок, щоб переглянути його байти. Невідомі байти показано як {XX}."
+
+#, c-format
+msgid "Escaped bytes: %u"
+msgstr "Байтів у числовому записі: %u"
+
+msgid "Save listing..."
+msgstr "Зберегти лістинг..."
+
+msgid "Select a complete MZF program, a ZX data block with a valid XOR or a binary file up to 64 KiB."
+msgstr "Виберіть повну програму MZF, блок даних ZX із правильним XOR або двійковий файл до 64 КіБ."
+
+msgid "Base (hex)"
+msgstr "База (hex)"
+
+msgid "Offset (hex)"
+msgstr "Зсув (hex)"
+
+msgid "The offset must be inside the body and the last address must fit in 16 bits."
+msgstr "Зсув має бути в межах даних, а остання адреса має вміщатися у 16 бітів."
+
+msgid "Linear view. Data may look like code. Click a line to inspect its bytes."
+msgstr "Лінійний перегляд. Дані можуть виглядати як код. Натисніть рядок, щоб переглянути його байти."
+
+msgid "Incomplete instruction at the end of the body."
+msgstr "Неповна інструкція в кінці даних."
+
+msgid "Undocumented instruction or ignored prefix."
+msgstr "Недокументована інструкція або пропущений префікс."
+
+#, c-format
+msgid "Files selected: %zu"
+msgstr "Вибрано файлів: %zu"
+
+msgid "Pulse histogram and leaders"
+msgstr "Гістограма імпульсів і пілотні тони"
+
+#, c-format
+msgid "%.2f to %.2f us: %.0f pulses"
+msgstr "Від %.2f до %.2f мкс: %.0f імпульсів"
+
+#, c-format
+msgid "%.2f to %.2f us, bin %.1f us, outside %u"
+msgstr "Від %.2f до %.2f мкс, інтервал %.1f мкс, поза межами %u"
+
+#, c-format
+msgid "Peak %.2f us"
+msgstr "Пік %.2f мкс"
+
+#, c-format
+msgid "Estimated threshold %.2f us"
+msgstr "Оцінений поріг %.2f мкс"
+
+msgid "These decisions describe the main scan. Additional passes may recover more programs."
+msgstr "Ці результати стосуються основного проходу. Додаткові проходи можуть відновити більше програм."
+
+msgid "Start (s)"
+msgstr "Початок (с)"
+
+msgid "Pulses"
+msgstr "Імпульси"
+
+msgid "Mean (us)"
+msgstr "Середнє (мкс)"
+
+msgid "Std. dev. (us)"
+msgstr "Ст. відх. (мкс)"
+
+msgid "Main scan"
+msgstr "Основний прохід"
+
+msgid "Record found"
+msgstr "Запис знайдено"
+
+msgid "Already processed"
+msgstr "Уже оброблено"
+
+msgid "Inside CPM-TAPE"
+msgstr "У межах CPM-TAPE"
+
+msgid "Rejected"
+msgstr "Відхилено"
+
+#, c-format
+msgid "Records added: %u"
+msgstr "Додано записів: %u"
+
+msgid "Read"
+msgstr "Прочитано"
+
+msgid "Copy 2"
+msgstr "Копія 2"
+
+msgid "Zero fill"
+msgstr "Заповнення нулями"
+
+msgid "Bad checksum"
+msgstr "Хибна контрольна сума"
+
+#, c-format
+msgid "Outside export: %u frames (%.4f s). Gaps can include silence."
+msgstr "Поза експортом: %u кадрів (%.4f с). Проміжки можуть містити тишу."
+
+msgid "Gaps and overlaps"
+msgstr "Проміжки та перекриття"
+
+msgid "Overlap"
+msgstr "Перекриття"
+
+msgid "Header recovered from copy 2."
+msgstr "Заголовок відновлено з копії 2."
+
+msgid "Header size estimated from the body."
+msgstr "Розмір у заголовку оцінено за даними."
+
+#, c-format
+msgid "Copies differ at %u bytes despite valid checksums."
+msgstr "Попри правильні контрольні суми, копії різняться на %u байтів."
+
+#, c-format
+msgid "Body: %u B, copy 2: %u B, zero fill: %u B"
+msgstr "Дані: %u Б, копія 2: %u Б, заповнено нулями: %u Б"
+
+msgid "Body byte sources"
+msgstr "Походження байтів даних"
+
+msgid "Export byte map..."
+msgstr "Експортувати карту байтів..."
+
+#, c-format
+msgid "Monitor peak %.3f    DC %+.4f    At limits %u"
+msgstr "Пік монітора %.3f    DC %+.4f    На межі %u"
+
+msgid "Detection and recovery settings"
+msgstr "Виявлення та відновлення"
+
+msgid "Remove DC"
+msgstr "Прибрати сталу складову"
+
+msgid "High pass"
+msgstr "Фільтр високих частот"
+
+msgid "Normalize"
+msgstr "Нормалізувати"
+
+msgid "Schmitt trigger"
+msgstr "Тригер Шмітта"
+
+msgid "Threshold"
+msgstr "Поріг"
+
+msgid "Pulse tolerance"
+msgstr "Допуск імпульсів"
+
+msgid "Measured timing"
+msgstr "Виміряні тривалості"
+
+msgid "Keep unknown intervals"
+msgstr "Зберегти невідомі ділянки"
+
+msgid "Recover header"
+msgstr "Відновити заголовок"
+
+msgid "Recover body"
+msgstr "Відновити дані"
+
+msgid "Recover BSD"
+msgstr "Відновити BSD"
+
+msgid "Recovery can produce incomplete or incorrect data. Verify checksums before use."
+msgstr "Відновлені дані можуть бути неповними або хибними. Перевірте контрольні суми перед використанням."
+
+#, c-format
+msgid "Saved scan passes: %zu"
+msgstr "Збережено проходів: %zu"
+
+msgid "Repeat saved analysis"
+msgstr "Повторити збережений аналіз"
+
+msgid "Analyze all"
+msgstr "Аналізувати все"
+
+msgid "Analyze selection"
+msgstr "Аналізувати виділене"
+
+msgid "Drag across the signal to limit analysis to part of the recording."
+msgstr "Перетягніть по сигналу, щоб обмежити аналіз частиною запису."
+
+msgid "Retry with Schmitt trigger (0.25)"
+msgstr "Повторити з тригером Шмітта (0,25)"
+
+msgid "Uses the previous frame range and the current channel, polarity and filter settings."
+msgstr "Буде використано попередній діапазон кадрів і поточні налаштування каналу, полярності та фільтрів."
+
+msgid "Reanalyze and keep surrounding records"
+msgstr "Повторити аналіз зі збереженням сусідніх записів"
+
+msgid "This replaces whole records inside the selection. Analyze selection starts a separate result list."
+msgstr "Замінює цілі записи у виділеній області. Аналіз виділеного створює окремий список результатів."
+
+#, c-format
+msgid "Combined coverage [%u, %u), retries: %u"
+msgstr "Загальне покриття [%u, %u), повторів: %u"
+
+msgid "Pulse diagnostics describe the last selection. Save the combined TMZ separately from the session."
+msgstr "Діагностика імпульсів стосується останнього виділення. Збережіть об'єднаний TMZ окремо від сеансу."
+
+#, c-format
+msgid "Last scan: channel %u, frames [%u, %u), %u pulses, %u leaders"
+msgstr "Останній прохід: канал %u, кадри [%u, %u), імпульсів: %u, пілотних тонів: %u"
+
+#, c-format
+msgid "Schmitt threshold: %.2f"
+msgstr "Поріг Шмітта: %.2f"
+
+msgid "No records detected. Check the channel, polarity and detection settings."
+msgstr "Записів не виявлено. Перевірте канал, полярність і параметри виявлення."
+
+msgid "Unavailable"
+msgstr "Недоступно"
+
+msgid "Check data"
+msgstr "Перевірити дані"
+
+msgid "Decoded"
+msgstr "Декодовано"
+
+#, c-format
+msgid "Scan pass %u, source channel %u"
+msgstr "Прохід %u, канал джерела %u"
+
+#, c-format
+msgid "Frames [%u, %u)    Short / long: %.2f / %.2f us"
+msgstr "Кадри [%u, %u)    Короткий / довгий: %.2f / %.2f мкс"
+
+#, c-format
+msgid "Read %u of %u bytes"
+msgstr "Прочитано %u з %u байтів"
+
+msgid "Export labels..."
+msgstr "Експортувати мітки..."
+
+msgid "TMZ contains the listed records. Gaps, waveform and timing may change. Check damaged records and second copies."
+msgstr "TMZ містить перелічені записи. Проміжки, форма сигналу й тривалості можуть змінитися. Перевірте пошкоджені записи та другі копії."
+
+msgid "I have reviewed the results"
+msgstr "Результати перевірено"
+
+msgid "Open as TMZ"
+msgstr "Відкрити як TMZ"
+
+msgid "Save TMZ as..."
+msgstr "Зберегти TMZ як..."
+
+msgid "Open selected record"
+msgstr "Відкрити вибраний запис"
+
+#, c-format
+msgid "%u Hz, %u channels, %u frames"
+msgstr "%u Гц, каналів: %u, кадрів: %u"
+
+msgid "Audio"
+msgstr "Звук"
+
+msgid "Cannot read the session."
+msgstr "Не вдалося прочитати сеанс."
+
+msgid "Checking the recording..."
+msgstr "Перевірка запису..."
+
+msgid "Choose recording..."
+msgstr "Вибрати запис..."
+
+msgid "Choose the original audio. The session will open only if its checksum matches."
+msgstr "Виберіть оригінальний запис. Сеанс відкриється лише за збігу контрольної суми."
+
+msgid "Invalid session size."
+msgstr "Неприпустимий розмір сеансу."
+
+msgid "Locate session recording"
+msgstr "Знайти запис сеансу"
+
+msgid "Select the saved WAV excerpt used by this session."
+msgstr "Виберіть збережений фрагмент WAV, використаний у цьому сеансі."
+
+msgid "This recording does not match the session. Choose another file."
+msgstr "Запис не відповідає сеансу. Виберіть інший файл."
+
+msgid "Add to batch"
+msgstr "Додати до пакета"
+
+msgid "Down"
+msgstr "Вниз"
+
+msgid "Join complete MZF, M12 or MZT files without changing program bytes or speeds."
+msgstr "Об'єднати цілі файли MZF, M12 або MZT без зміни байтів чи швидкості програм."
+
+msgid "Open as new tape"
+msgstr "Відкрити як нову стрічку"
+
+msgid "Open multiple files"
+msgstr "Відкрити кілька файлів"
+
+msgid "Open separately"
+msgstr "Відкрити окремо"
+
+msgid "Preparing a combined image..."
+msgstr "Підготовка об'єднаного образу..."
+
+msgid "Preview combined tape"
+msgstr "Переглянути об'єднану стрічку"
+
+#, c-format
+msgid "Tape order (%zu)"
+msgstr "Порядок на стрічці (%zu)"
+
+msgid "Up"
+msgstr "Вгору"
+
+msgid "Use ROM-800-NOMINAL for single MZF, UNICMT for MZT and a 1000 ms pause for ZX TAP. Keep existing TMZ and TZX blocks."
+msgstr "Використовувати ROM-800-NOMINAL для окремих MZF, UNICMT для MZT і паузу 1000 мс для ZX TAP. Зберігати наявні блоки TMZ і TZX."
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "Baud"
+msgstr "Бод"
+
+msgid "Default"
+msgstr "Типово"
+
+msgid "Default (1:1)"
+msgstr "Типово (1:1)"
+
+#, c-format
+msgid "Evidence: %s"
+msgstr "Підстава: %s"
+
+msgid "Include preloader"
+msgstr "Додати попередній завантажувач"
+
+msgid "Leader pulses"
+msgstr "Пілотні імпульси"
+
+msgid "Long H/L (us)"
+msgstr "Довгий H/L (us)"
+
+msgid "MZF profile"
+msgstr "Профіль MZF"
+
+msgid "Omit"
+msgstr "Пропустити"
+
+msgid "Profile default"
+msgstr "Типове для профілю"
+
+msgid "ROM (22000 / 11000)"
+msgstr "ROM (22000 / 11000)"
+
+msgid "ROM-800-NOMINAL for single programs, UNICMT for multi-record tapes."
+msgstr "ROM-800-NOMINAL для окремих програм, UNICMT для стрічок із кількома записами."
+
+msgid "Short (11000 / 5500)"
+msgstr "Короткий (11000 / 5500)"
+
+msgid "Short H/L (us)"
+msgstr "Короткий H/L (us)"
+
+msgid "Speed"
+msgstr "Швидкість"
+
+msgid "TurboCopy ratio"
+msgstr "Співвідношення TurboCopy"
+
+msgid "Action"
+msgstr "Дія"
+
+msgid "Apply target"
+msgstr "Застосувати ціль"
+
+msgid "Call"
+msgstr "Виклик"
+
+#, c-format
+msgid "Change target from index %u. Current target: %d. This changes the recording."
+msgstr "Змінити ціль з індексу %u. Поточна ціль: %d. Це змінить запис."
+
+msgid "From"
+msgstr "Від"
+
+msgid "Incoming / outgoing only"
+msgstr "Лише вхідні / вихідні"
+
+msgid "Index"
+msgstr "Індекс"
+
+msgid "Issue"
+msgstr "Проблема"
+
+msgid "Jump"
+msgstr "Перехід"
+
+msgid "Length (s)"
+msgstr "Тривалість (с)"
+
+#, c-format
+msgid "Links: %zu   Warnings: %u   Selected: %u"
+msgstr "Зв'язків: %zu   Попереджень: %u   Вибрано: %u"
+
+msgid "New index"
+msgstr "Новий індекс"
+
+msgid "No matching control links."
+msgstr "Немає відповідних зв'язків керування."
+
+msgid "Return"
+msgstr "Повернення"
+
+msgid "Select"
+msgstr "Вибір"
+
+msgid "Select an occurrence to seek to its exact position. Stops are single points."
+msgstr "Виберіть входження для переходу на точну позицію. Зупинки позначено окремими точками."
+
+msgid "Set..."
+msgstr "Задати..."
+
+msgid "Show prepared signal occurrences"
+msgstr "Показати входження в підготовленому сигналі"
+
+msgid "Static links by physical index. Normal steps to the next block are hidden. Signal shows actual playback."
+msgstr "Статичні зв'язки за фізичним індексом. Звичайні переходи до наступного блока приховано. Сигнал показує фактичне відтворення."
+
+msgid "To"
+msgstr "До"
+
+msgid "Warnings only"
+msgstr "Лише попередження"
+
+msgid "About TapeMZ!"
+msgstr "Про TapeMZ!"
+
+msgid "Additional audio codecs enabled through libsndfile."
+msgstr "Додаткові аудіокодеки ввімкнено через libsndfile."
+
+msgid "Additional audio codecs unavailable in this build."
+msgstr "У цій збірці додаткові аудіокодеки недоступні."
+
+msgid "Close help"
+msgstr "Закрити довідку"
+
+msgid "Copy diagnostics"
+msgstr "Копіювати діагностику"
+
+msgid "Diagnostics copied."
+msgstr "Діагностику скопійовано."
+
+msgid "Libraries"
+msgstr "Бібліотеки"
+
+msgid "Project website"
+msgstr "Сайт проєкту"
+
+msgid "Space"
+msgstr "Пробіл"
+
+msgid "TapeMZ! help"
+msgstr "Довідка TapeMZ!"
+
+msgid "Third-party licenses"
+msgstr "Ліцензії третіх сторін"
+
+#, c-format
+msgid "%u B at %08Xh   %s"
+msgstr "%u Б на %08Xh   %s"
+
+#, c-format
+msgid "%u entries"
+msgstr "Записів: %u"
+
+#, c-format
+msgid "%u issues"
+msgstr "Проблем: %u"
+
+#, c-format
+msgid "%zu / %u entries"
+msgstr "Записів: %zu / %u"
+
+#, c-format
+msgid "%zu selected"
+msgstr "Вибрано: %zu"
+
+msgid "Actual"
+msgstr "Фактично"
+
+msgid "Analyze and recover..."
+msgstr "Аналіз і відновлення..."
+
+msgid "Append from system clipboard"
+msgstr "Додати із системного буфера обміну"
+
+msgid "Audacity labels"
+msgstr "Мітки Audacity"
+
+msgid "Audio recording"
+msgstr "Аудіозапис"
+
+msgid "Available bytes"
+msgstr "Доступні байти"
+
+msgid "BASIC"
+msgstr "BASIC"
+
+msgid "BASIC DATA"
+msgstr "ДАНІ BASIC"
+
+#, c-format
+msgid "BLOCK %u"
+msgstr "БЛОК %u"
+
+msgid "BYTES"
+msgstr "БАЙТИ"
+
+msgid "Binary"
+msgstr "Двійковий"
+
+msgid "Bit depth"
+msgstr "Бітова глибина"
+
+msgid "Byte"
+msgstr "Байт"
+
+msgid "CURSOR"
+msgstr "КУРСОР"
+
+msgid "Cancel import"
+msgstr "Скасувати імпорт"
+
+msgid "Cancel opening"
+msgstr "Скасувати відкриття"
+
+msgid "Cancel save"
+msgstr "Скасувати збереження"
+
+msgid "Cannot index the decoded audio."
+msgstr "Не вдалося проіндексувати декодований звук."
+
+msgid "Cannot read the chunks."
+msgstr "Не вдалося прочитати фрагменти."
+
+msgid "Cannot save desktop settings."
+msgstr "Не вдалося зберегти налаштування."
+
+msgid "Channels"
+msgstr "Канали"
+
+msgid "Character array"
+msgstr "Масив символів"
+
+#, c-format
+msgid "Chunk ID: %04Xh"
+msgstr "ID фрагмента: %04Xh"
+
+#, c-format
+msgid "Chunks: %u"
+msgstr "Фрагментів: %u"
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Comparison"
+msgstr "Порівняння"
+
+msgid "Copied to the tape clipboard."
+msgstr "Скопійовано до буфера стрічки."
+
+msgid "Copy hex"
+msgstr "Копіювати у hex"
+
+msgid "Copy selection"
+msgstr "Копіювати вибране"
+
+msgid "Copy to system clipboard"
+msgstr "Копіювати до системного буфера"
+
+msgid "Could not read the entire file."
+msgstr "Не вдалося прочитати весь файл."
+
+msgid "Current"
+msgstr "Поточне"
+
+#, c-format
+msgid "Data: %zu bytes"
+msgstr "Дані: %zu байтів"
+
+msgid "Declared"
+msgstr "Заявлено"
+
+#, c-format
+msgid "Decoded frames: %u"
+msgstr "Декодовано кадрів: %u"
+
+#, c-format
+msgid "ENTRY %u"
+msgstr "ЗАПИС %u"
+
+msgid "EXEC"
+msgstr "EXEC"
+
+msgid "End (s)"
+msgstr "Кінець (с)"
+
+msgid "End frame"
+msgstr "Кінцевий кадр"
+
+msgid "Enter a valid pattern."
+msgstr "Введіть допустимий шаблон."
+
+msgid "Entries"
+msgstr "Записи"
+
+#, c-format
+msgid "Entry %u / %u"
+msgstr "Запис %u / %u"
+
+msgid "Entry ID"
+msgstr "ID запису"
+
+msgid "Excerpt"
+msgstr "Фрагмент"
+
+msgid "Expected bytes"
+msgstr "Очікувані байти"
+
+#, c-format
+msgid "Expected: %u bytes"
+msgstr "Очікується: %u байтів"
+
+msgid "Export markers..."
+msgstr "Експортувати мітки..."
+
+msgid "Extract DAT"
+msgstr "Видобути DAT"
+
+msgid "Extract chunk"
+msgstr "Видобути фрагмент"
+
+msgid "Extract payload"
+msgstr "Видобути дані"
+
+msgid "FILE POSITION"
+msgstr "ПОЗИЦІЯ У ФАЙЛІ"
+
+msgid "Find duplicates in this tape"
+msgstr "Знайти дублікати на стрічці"
+
+msgid "Find text"
+msgstr "Знайти текст"
+
+msgid "First frame"
+msgstr "Перший кадр"
+
+msgid "First minute"
+msgstr "Перша хвилина"
+
+#, c-format
+msgid "Flag: %02Xh"
+msgstr "Прапорець: %02Xh"
+
+msgid "Frames"
+msgstr "Кадри"
+
+msgid "Go to offset"
+msgstr "Перейти до зміщення"
+
+msgid "Hex bytes"
+msgstr "Шістнадцяткові байти"
+
+msgid "Identical document bytes"
+msgstr "Байти документів однакові"
+
+msgid "Import markers..."
+msgstr "Імпортувати мітки..."
+
+msgid "Insert from system clipboard"
+msgstr "Вставити із системного буфера"
+
+msgid "Inspect issue"
+msgstr "Перевірити проблему"
+
+msgid "Issues"
+msgstr "Проблеми"
+
+msgid "Last minute"
+msgstr "Остання хвилина"
+
+msgid "Length"
+msgstr "Довжина"
+
+msgid "Locate on both signals"
+msgstr "Знайти в обох сигналах"
+
+msgid "Long"
+msgstr "Довгий"
+
+msgid "MZF HEADER"
+msgstr "ЗАГОЛОВОК MZF"
+
+msgid "MZF program"
+msgstr "Програма MZF"
+
+msgid "Maximum"
+msgstr "Максимум"
+
+msgid "NAME"
+msgstr "НАЗВА"
+
+msgid "Next entry"
+msgstr "Наступний запис"
+
+msgid "No blocks"
+msgstr "Немає блоків"
+
+msgid "No issues"
+msgstr "Без проблем"
+
+msgid "No issues found."
+msgstr "Проблем не знайдено."
+
+msgid "No match in this range."
+msgstr "У цьому діапазоні збігів немає."
+
+msgid "No matching entries."
+msgstr "Немає відповідних записів."
+
+msgid "Number array"
+msgstr "Масив чисел"
+
+msgid "Offset outside this range."
+msgstr "Зміщення поза діапазоном."
+
+msgid "Open as new WAV"
+msgstr "Відкрити як новий WAV"
+
+msgid "Open full WAV"
+msgstr "Відкрити весь WAV"
+
+msgid "Open recording range"
+msgstr "Відкрити діапазон запису"
+
+msgid "Open selection as WAV"
+msgstr "Відкрити вибране як WAV"
+
+msgid "Open session..."
+msgstr "Відкрити сеанс..."
+
+msgid "Original container"
+msgstr "Початковий контейнер"
+
+#, c-format
+msgid "Parameters: %04Xh %04Xh"
+msgstr "Параметри: %04Xh %04Xh"
+
+#, c-format
+msgid "Parts    %u"
+msgstr "Частини    %u"
+
+msgid "Paste after this row"
+msgstr "Вставити після цього рядка"
+
+msgid "Paste at end"
+msgstr "Вставити в кінець"
+
+#, c-format
+msgid "Payload: %u bytes"
+msgstr "Дані: %u байтів"
+
+msgid "Previous entry"
+msgstr "Попередній запис"
+
+msgid "Raw bytes"
+msgstr "Необроблені байти"
+
+msgid "Reading and indexing"
+msgstr "Читання та індексування"
+
+msgid "Recording settings"
+msgstr "Параметри запису"
+
+msgid "Result"
+msgstr "Результат"
+
+msgid "Retry import"
+msgstr "Повторити імпорт"
+
+msgid "Review XOR"
+msgstr "Перевірити XOR"
+
+msgid "Review size..."
+msgstr "Перевірити розмір..."
+
+msgid "SOURCE"
+msgstr "ДЖЕРЕЛО"
+
+msgid "START"
+msgstr "ПОЧАТОК"
+
+msgid "STATUS"
+msgstr "СТАН"
+
+msgid "Save WAV first..."
+msgstr "Спочатку зберегти WAV..."
+
+#, c-format
+msgid "Save changes to %s?"
+msgstr "Зберегти зміни у %s?"
+
+msgid "Save export report (JSON)..."
+msgstr "Зберегти звіт експорту (JSON)..."
+
+#, c-format
+msgid "Save markers for %s in a session?"
+msgstr "Зберегти мітки для %s у сеансі?"
+
+msgid "Save recovered WAV..."
+msgstr "Зберегти відновлений WAV..."
+
+msgid "Save report..."
+msgstr "Зберегти звіт..."
+
+msgid "Save selection..."
+msgstr "Зберегти вибране..."
+
+msgid "Save session..."
+msgstr "Зберегти сеанс..."
+
+msgid "Select all visible"
+msgstr "Вибрати всі видимі"
+
+msgid "Session and markers"
+msgstr "Сеанс і мітки"
+
+msgid "Short"
+msgstr "Короткий"
+
+msgid "Show report"
+msgstr "Показати звіт"
+
+#, c-format
+msgid "Snapshot: %s, %u bytes"
+msgstr "Знімок: %s, %u байтів"
+
+msgid "Source file"
+msgstr "Вихідний файл"
+
+msgid "Source frames"
+msgstr "Вихідні кадри"
+
+msgid "Source size"
+msgstr "Початковий розмір"
+
+msgid "TAPE STRUCTURE"
+msgstr "СТРУКТУРА СТРІЧКИ"
+
+msgid "TYPE"
+msgstr "ТИП"
+
+msgid "Tape exceeds 128 MiB."
+msgstr "Стрічка перевищує 128 МіБ."
+
+msgid "Tape images"
+msgstr "Образи стрічок"
+
+msgid "Toggle inspector"
+msgstr "Перемкнути інспектор"
+
+msgid "UNICMT / µs"
+msgstr "UNICMT / µs"
+
+msgid "Unsaved changes"
+msgstr "Незбережені зміни"
+
+msgid "Untitled"
+msgstr "Без назви"
+
+msgid "Usage: tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [file ...]"
+msgstr "Використання: tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [файл ...]"
+
+msgid "Use prepared sound"
+msgstr "Використати підготовлений звук"
+
+msgid "Version"
+msgstr "Версія"
+
+msgid "WAV recording"
+msgstr "Запис WAV"
+
+msgid "Working WAV"
+msgstr "Робочий WAV"
+
+msgid "Writing and verifying"
+msgstr "Запис і перевірка"
+
+#, c-format
+msgid "XOR: %02Xh / %02Xh"
+msgstr "XOR: %02Xh / %02Xh"
+
+msgid "ZX TAP"
+msgstr "ZX TAP"
+
+msgid "ZX data"
+msgstr "Дані ZX"
+
+msgid "ZX header"
+msgstr "Заголовок ZX"
+
+msgid "ZX interpretation"
+msgstr "Інтерпретація ZX"
+
+#, c-format
+msgid "%u Hz, %u channels, %u bits. Total: %u frames (%.3f s)."
+msgstr "%u Гц, каналів: %u, бітів: %u. Усього: %u кадрів (%.3f с)."
+
+#, c-format
+msgid "%u frames, %.3f s. Times in this copy start at zero."
+msgstr "%u кадрів, %.3f с. У цій копії час починається з нуля."
+
+msgid "A session is already waiting for this recording."
+msgstr "Сеанс уже очікує на цей запис."
+
+msgid "Cannot build the tape index. Check available memory and the 262144 entry limit."
+msgstr "Не вдалося створити індекс стрічки. Перевірте доступну пам'ять і обмеження у 262144 записи."
+
+msgid "Cannot read desktop settings. This session will not overwrite them."
+msgstr "Не вдалося прочитати параметри стільниці. Цей сеанс їх не перезапише."
+
+msgid "Cannot save this session. Check the recording and marker names."
+msgstr "Не вдалося зберегти сеанс. Перевірте запис та назви маркерів."
+
+msgid "Check chunk IDs. Gaps are not filled and all chunks are kept in tape order."
+msgstr "Перевірте ідентифікатори фрагментів. Пропуски не заповнюються, порядок фрагментів на стрічці зберігається."
+
+#, c-format
+msgid "Choose up to %u frames (%.3f s). The end frame is excluded."
+msgstr "Виберіть до %u кадрів (%.3f с). Кінцевий кадр не включено."
+
+msgid "Copied to the system clipboard. Keep this instance open until you paste."
+msgstr "Скопійовано до системного буфера обміну. Залиште цей примірник відкритим до вставлення."
+
+msgid "DAT excludes IDs and keeps all 256 bytes per chunk, including padding."
+msgstr "DAT пропускає ідентифікатори й зберігає всі 256 байтів кожного фрагмента разом із заповненням."
+
+#, c-format
+msgid "Different monitor rates: %u and %u Hz"
+msgstr "Різні частоти прослуховування: %u і %u Гц"
+
+msgid "Drop at the line to move on this tape."
+msgstr "Відпустіть на лінії, щоб перемістити на цій стрічці."
+
+msgid "Drop here to append to the end of the tape"
+msgstr "Відпустіть тут, щоб додати в кінець стрічки"
+
+msgid "Drop on another tape to copy after a row or on the bottom bar to append."
+msgstr "Відпустіть на іншій стрічці, щоб скопіювати після рядка, або на нижній панелі, щоб додати в кінець."
+
+msgid "Each duplicate points to an earlier occurrence. Open another tape to compare documents."
+msgstr "Кожен дублікат вказує на попередню появу. Відкрийте іншу стрічку для порівняння документів."
+
+msgid "Finish the current file selection first."
+msgstr "Спершу завершіть вибір файлів."
+
+#, c-format
+msgid "First different byte or end: %08Xh    %zu / %zu bytes"
+msgstr "Перший відмінний байт або кінець: %08Xh    %zu / %zu байтів"
+
+msgid "Hide identical entries at the same position"
+msgstr "Приховати однакові записи на тій самій позиції"
+
+#, c-format
+msgid "Identical U8 monitor signals: %u samples at %u Hz"
+msgstr "Однакові сигнали прослуховування U8: %u відліків при %u Гц"
+
+msgid "No matching data block directly after this header."
+msgstr "Відразу після цього заголовка немає відповідного блоку даних."
+
+msgid "Not enough memory to copy the export report."
+msgstr "Недостатньо пам'яті для копіювання звіту про експорт."
+
+msgid "Only sample data and format are copied. Source metadata and cues stay in the original."
+msgstr "Копіюються лише відліки та формат. Метадані й мітки залишаються в оригіналі."
+
+msgid "Open a .tmzsession file and choose its recording, or pass the recording first. Use F1 for the manual or Shift+F1 for shortcuts."
+msgstr "Відкрийте файл .tmzsession і виберіть запис або спочатку вкажіть запис. F1: посібник, Shift+F1: скорочення."
+
+#, c-format
+msgid "Possible interrupted recording: %u complete frames. Use only for PCM16 recordings without trailing metadata. Extra chunks would be treated as sound."
+msgstr "Можливо, запис перервано. Повних кадрів: %u. Лише для PCM16 без метаданих у кінці. Додаткові фрагменти сприйматимуться як звук."
+
+msgid "Prepare both signals to compare the monitor samples."
+msgstr "Підготуйте обидва сигнали для порівняння відліків прослуховування."
+
+#, c-format
+msgid "Rows: %zu   (zero-based physical indices)"
+msgstr "Рядків: %zu   (фізичні індекси від нуля)"
+
+msgid "Save the current markers before opening another session."
+msgstr "Збережіть поточні маркери перед відкриттям іншого сеансу."
+
+msgid "Select a non-empty range within the size limit."
+msgstr "Виберіть непорожній діапазон у межах обмеження."
+
+msgid "Select a smaller range to open in the editor (128 MiB)."
+msgstr "Виберіть менший діапазон для редактора (128 МіБ)."
+
+msgid "Structural checks do not verify playback. Save changes to a new file."
+msgstr "Перевірка структури не перевіряє відтворення. Збережіть зміни в новому файлі."
+
+msgid "The WAV is a decoded working copy. Hexdump also shows the original container."
+msgstr "WAV є декодованою робочою копією. Шістнадцятковий дамп показує також оригінальний контейнер."
+
+msgid "The export preview changed or closed. Prepare the export again."
+msgstr "Попередній перегляд змінено або закрито. Підготуйте експорт знову."
+
+msgid "The file contains incomplete or invalid entries. Your current tape was kept."
+msgstr "Файл містить неповні або хибні записи. Поточну стрічку збережено без змін."
+
+msgid "The file is no longer a tape of the same format. Open it separately to inspect it."
+msgstr "Формат стрічки у файлі змінився. Відкрийте його окремо для перевірки."
+
+msgid "The file size changed while reading."
+msgstr "Розмір файлу змінився під час читання."
+
+msgid "The open recording differs from the selected file. Reopen it before loading the session."
+msgstr "Відкритий запис відрізняється від вибраного файлу. Відкрийте його знову перед завантаженням сеансу."
+
+#, c-format
+msgid "The size field matches the last address (%04Xh). Check before converting."
+msgstr "Поле розміру відповідає останній адресі (%04Xh). Перевірте перед перетворенням."
+
+msgid "The source file remains unchanged."
+msgstr "Вихідний файл залишається без змін."
+
+msgid "The source tape changed. Drag the entry again."
+msgstr "Вихідна стрічка змінилася. Перетягніть запис знову."
+
+msgid "The tape changed during reload. Your current tape was kept."
+msgstr "Стрічка змінилася під час перезавантаження. Поточну стрічку залишено без змін."
+
+#, c-format
+msgid "U8 monitor: first difference at sample %u (%.6f s)"
+msgstr "Прослуховування U8: перша різниця на відліку %u (%.6f с)"
+
+msgid "UniCMT ignores the leading speed header."
+msgstr "UniCMT ігнорує початковий заголовок швидкості."
+
+msgid "Uses the current mono signal before monitor gain. Tape stops become continuous audio. Prepare again to apply changed settings."
+msgstr "Використовує поточний моносигнал до підсилення прослуховування. На зупинках звук триває. Повторіть підготовку після зміни параметрів."
+
+msgid "Wait for the current operation before editing."
+msgstr "Перед редагуванням дочекайтеся завершення операції."
+
+msgid "Wait for the current operation before opening a session."
+msgstr "Перед відкриттям сеансу дочекайтеся завершення операції."
+
+msgid "XOR covers the flag, payload and checksum. It cannot locate a bad byte."
+msgstr "XOR охоплює прапорець, дані й контрольну суму. Позицію хибного байта визначити неможливо."
+
+msgid "Clipboard format does not match this tape. Use Export to convert it first."
+msgstr "Формат буфера обміну не відповідає стрічці. Спершу перетворіть його через експорт."
+
+#, c-format
+msgid "Clipboard: %s"
+msgstr "Буфер обміну: %s"
+
+#, c-format
+msgid "Comment preview: %s"
+msgstr "Перегляд коментаря: %s"
+
+msgid "Copy all"
+msgstr "Копіювати все"
+
+msgid "Copy as MZF"
+msgstr "Копіювати як MZF"
+
+msgid "Copy binary"
+msgstr "Копіювати двійкові дані"
+
+msgid "Copy entries here or in another open document to combine tapes."
+msgstr "Для об'єднання стрічок скопіюйте записи тут чи в іншому відкритому документі."
+
+msgid "Copy entry"
+msgstr "Копіювати запис"
+
+msgid "Could not copy tape entries to the system clipboard."
+msgstr "Не вдалося скопіювати записи до системного буфера обміну."
+
+#, c-format
+msgid "Declared: %u B    Available: %u B"
+msgstr "Заявлено: %u Б    Доступно: %u Б"
+
+msgid "Dismiss"
+msgstr "Закрити"
+
+msgid "Drag a complete entry to a different editable tape."
+msgstr "Перетягніть цілий запис на іншу доступну для редагування стрічку."
+
+msgid "Duplicate"
+msgstr "Дублювати"
+
+msgid "Edit body byte"
+msgstr "Змінити байт тіла"
+
+msgid "Insert after"
+msgstr "Вставити після"
+
+msgid "Japanese character set"
+msgstr "Японський набір символів"
+
+msgid "Keep control blocks and intervening entries together."
+msgstr "Тримайте керівні блоки й записи між ними разом."
+
+msgid "MZF import uses ROM-800-NOMINAL for one program or UNICMT for a tape."
+msgstr "Імпорт MZF використовує ROM-800-NOMINAL для програми або UNICMT для стрічки."
+
+msgid "Name (16 bytes)"
+msgstr "Назва (16 байтів)"
+
+msgid "New name bytes"
+msgstr "Нові байти назви"
+
+msgid "No valid TapeMZ! entries on the system clipboard."
+msgstr "У системному буфері обміну немає дійсних записів TapeMZ!."
+
+msgid "Open as new MZF"
+msgstr "Відкрити як новий MZF"
+
+msgid "Open both sides"
+msgstr "Відкрити обидві сторони"
+
+msgid "Open corrected MZF"
+msgstr "Відкрити виправлений MZF"
+
+msgid "Original name bytes"
+msgstr "Початкові байти назви"
+
+#, c-format
+msgid "%zu / 16 B + 0D terminator"
+msgstr "%zu / 16 Б + завершення 0D"
+
+msgid "A single MZF program can hold at most 65535 bytes."
+msgstr "Одна програма MZF може мати до 65535 байтів."
+
+#, c-format
+msgid "A: %u entries    B: %u entries"
+msgstr "A: %u записів    B: %u записів"
+
+msgid "Add comment"
+msgstr "Додати коментар"
+
+msgid "An extra Machine Info block will restore the clock at the start of B."
+msgstr "Додатковий блок Machine Info відновить тактову частоту на початку B."
+
+msgid "Apply byte"
+msgstr "Застосувати байт"
+
+msgid "Apply header and body"
+msgstr "Застосувати заголовок і тіло"
+
+msgid "Block 10h may contain non-ZX data. The first and last bytes are excluded."
+msgstr "Блок 10h може містити дані інших систем, крім ZX. Перший і останній байти виключено."
+
+#, c-format
+msgid "Body: %zu bytes"
+msgstr "Тіло: %zu байтів"
+
+#, c-format
+msgid "Byte at %08Xh: %02Xh -> %02Xh"
+msgstr "Байт за адресою %08Xh: %02Xh -> %02Xh"
+
+msgid "Cancel split"
+msgstr "Скасувати поділ"
+
+msgid "Cannot insert a legacy snapshot or reserved TZX block into TMZ."
+msgstr "У TMZ неможливо вставити старий знімок або зарезервований блок TZX."
+
+msgid "Changing the checksum cannot repair lost data. Only use this for a ZX block after checking its contents."
+msgstr "Зміна контрольної суми не відновить утрачені дані. Застосовуйте лише для блоку ZX після перевірки вмісту."
+
+msgid "Check split"
+msgstr "Перевірити поділ"
+
+msgid "Check the field ranges and address space."
+msgstr "Перевірте межі полів і адресний простір."
+
+msgid "Clear clipboard"
+msgstr "Очистити буфер обміну"
+
+msgid "Overwrite nonstandard name data"
+msgstr "Перезаписати нестандартні дані назви"
+
+msgid "Recalculate ZX XOR"
+msgstr "Перерахувати XOR ZX"
+
+msgid "Replace ZX checksum only"
+msgstr "Замінити лише контрольну суму ZX"
+
+msgid "Replace all 104 comment bytes"
+msgstr "Замінити всі 104 байти коментаря"
+
+msgid "Replace body from clipboard and recalculate size"
+msgstr "Замінити тіло з буфера обміну й перерахувати розмір"
+
+msgid "Replace name"
+msgstr "Замінити назву"
+
+msgid "Select complete tape entries first."
+msgstr "Спершу виберіть цілі записи стрічки."
+
+msgid "Side B starts with the selected entry. Both sides open as new documents. Check playback and loaders separately."
+msgstr "Сторона B починається з вибраного запису. Обидві сторони відкриються як нові документи. Окремо перевірте відтворення й завантажувачі."
+
+#, c-format
+msgid "Size field %04Xh matches the inclusive end address: %04Xh + %u - 1."
+msgstr "Розмір %04Xh відповідає останній адресі: %04Xh + %u - 1."
+
+msgid "Split into sides A and B"
+msgstr "Поділити на сторони A і B"
+
+msgid "The body does not fit the MZF size or address space."
+msgstr "Тіло перевищує розмір MZF або адресний простір."
+
+msgid "The selection changed. Repeat the edit."
+msgstr "Вибір змінився. Повторіть редагування."
+
+msgid "The system clipboard transfer limit is 64 MiB."
+msgstr "Обмеження передавання через системний буфер обміну становить 64 МіБ."
+
+msgid "The tape clipboard is empty."
+msgstr "Буфер обміну стрічки порожній."
+
+msgid "This area may contain loader code or binary data. The unused bytes will be cleared."
+msgstr "Ця ділянка може містити код завантажувача або двійкові дані. Невикористані байти буде очищено."
+
+msgid "This may be an incomplete recording. The new MZF will use the available body length. No missing bytes will be added. Timing and other entries are omitted."
+msgstr "Запис може бути неповним. Новий MZF використає наявну довжину тіла без додавання відсутніх байтів. Часові параметри й інші записи буде пропущено."
+
+msgid "Unchanged"
+msgstr "Без змін"
+
+#, c-format
+msgid "Up and Down move blocks %u to %u together."
+msgstr "Вгору та Вниз переміщують разом блоки від %u до %u."
+
+msgid "Use the measured length in a separate copy"
+msgstr "Використати виміряну довжину в окремій копії"
+
+#, c-format
+msgid "ZX XOR: %02Xh   Calculated: %02Xh"
+msgstr "XOR ZX: %02Xh   Обчислено: %02Xh"
+
+#, c-format
+msgid "ZX XOR: %02Xh -> %02Xh"
+msgstr "XOR ZX: %02Xh -> %02Xh"
+
+msgid "ZX block"
+msgstr "Блок ZX"
+
+msgid "entries"
+msgstr "записів"
+
+msgid "Add 1 to 255 valid archive fields."
+msgstr "Додайте від 1 до 255 дійсних полів архіву."
+
+msgid "Add field"
+msgstr "Додати поле"
+
+msgid "Add or update the field before saving the block."
+msgstr "Перед збереженням блоку додайте або оновіть поле."
+
+msgid "After selection"
+msgstr "Після виділення"
+
+msgid "All four lengths are required. The speed byte will be set to zero."
+msgstr "Потрібні всі чотири тривалості. Байт швидкості буде обнулено."
+
+msgid "Apply block timing"
+msgstr "Застосувати час блоку"
+
+msgid "Apply part changes"
+msgstr "Застосувати зміни частини"
+
+msgid "Apply recording format"
+msgstr "Застосувати формат запису"
+
+msgid "Apply to this clock region"
+msgstr "Застосувати до цієї області частоти"
+
+msgid "Archive info"
+msgstr "Інформація архіву"
+
+#, c-format
+msgid "Before: %u Hz   After: %u Hz"
+msgstr "До: %u Гц   Після: %u Гц"
+
+msgid "Block index"
+msgstr "Індекс блоку"
+
+msgid "Block timing"
+msgstr "Часові параметри блоку"
+
+msgid "Block type"
+msgstr "Тип блоку"
+
+msgid "Changing the recording does not install a loader. Apply any pending timing edits first."
+msgstr "Зміна запису не встановлює завантажувач. Спершу застосуйте зміни часових параметрів."
+
+msgid "Check the duration, count and ASCII text."
+msgstr "Перевірте тривалість, кількість і текст ASCII."
+
+#, c-format
+msgid "Current reader: %s. Short, long and period margins: %.2f / %.2f / %.2f us"
+msgstr "Поточний зчитувач: %s. Запаси короткого, довгого імпульсу та періоду: %.2f / %.2f / %.2f мкс"
+
+msgid "Custom pulses"
+msgstr "Власні імпульси"
+
+#, c-format
+msgid "Default clock for indices %u to %u in physical order. Explicit part timebases take priority. Branches may change the playback order."
+msgstr "Типова частота для індексів від %u до %u у фізичному порядку. Явні часові бази частин мають пріоритет. Розгалуження можуть змінити порядок відтворення."
+
+msgid "Deselect"
+msgstr "Зняти виділення"
+
+msgid "Edit timing"
+msgstr "Змінити часові параметри"
+
+msgid "End of tape"
+msgstr "Кінець стрічки"
+
+msgid "Field"
+msgstr "Поле"
+
+msgid "Fixed by TIMEBASE"
+msgstr "Задано TIMEBASE"
+
+msgid "Inherited from Machine Info"
+msgstr "Успадковано з Machine Info"
+
+msgid "Insert at"
+msgstr "Вставити в"
+
+msgid "Insert block"
+msgstr "Вставити блок"
+
+msgid "Long high (0.1 us)"
+msgstr "Довгий високий (0,1 мкс)"
+
+msgid "Long low (0.1 us)"
+msgstr "Довгий низький (0,1 мкс)"
+
+msgid "Low margin"
+msgstr "Малий запас"
+
+msgid "MZ file parts"
+msgstr "Частини файлу MZ"
+
+msgid "Manual timing clears the block profile and its arguments. Other tags are preserved. Check playback after the edit."
+msgstr "Ручне налаштування часу видаляє профіль блоку та його аргументи. Інші теги зберігаються. Перевірте відтворення."
+
+msgid "Message"
+msgstr "Повідомлення"
+
+msgid "Milliseconds"
+msgstr "Мілісекунди"
+
+msgid "Nominal"
+msgstr "Номінально"
+
+msgid "Only existing fields can be changed. Switching part or reader rate resets pending edits."
+msgstr "Можна змінювати лише наявні поля. Зміна частини або частоти зчитувача скине незастосовані зміни."
+
+msgid "Part"
+msgstr "Частина"
+
+msgid "Preserved binary field"
+msgstr "Збережене двійкове поле"
+
+msgid "Preview MZ file clocks"
+msgstr "Перегляд частот файлу MZ"
+
+msgid "Price"
+msgstr "Ціна"
+
+#, c-format
+msgid "Profile: %s"
+msgstr "Профіль: %s"
+
+msgid "Protection"
+msgstr "Захист"
+
+msgid "Publisher"
+msgstr "Видавець"
+
+msgid "Pulse count"
+msgstr "Кількість імпульсів"
+
+msgid "Pulse length (T-states)"
+msgstr "Довжина імпульсу (такти T)"
+
+msgid "Pure tone"
+msgstr "Чистий тон"
+
+msgid "Reader Hz"
+msgstr "Зчитувач Гц"
+
+msgid "Reader margins in us: short, long, period"
+msgstr "Запаси в мкс: короткий, довгий, період"
+
+msgid "Recalculate the pilot, sync and data pulses at 3.5 MHz. Review the values before applying."
+msgstr "Перерахувати пілотні, синхронізаційні й інформаційні імпульси для 3,5 МГц. Перевірте значення перед застосуванням."
+
+msgid "Recording format"
+msgstr "Формат запису"
+
+msgid "Recording format and speed"
+msgstr "Формат і швидкість запису"
+
+msgid "Remove field"
+msgstr "Видалити поле"
+
+msgid "Replace block"
+msgstr "Замінити блок"
+
+msgid "Replace custom pulses"
+msgstr "Замінити власні імпульси"
+
+msgid "Reset fields"
+msgstr "Скинути поля"
+
+msgid "Reset timing"
+msgstr "Скинути часові параметри"
+
+msgid "Seconds"
+msgstr "Секунди"
+
+msgid "Set pulse lengths..."
+msgstr "Задати тривалості імпульсів..."
+
+msgid "Short high (0.1 us)"
+msgstr "Короткий високий (0,1 мкс)"
+
+msgid "Short low (0.1 us)"
+msgstr "Короткий низький (0,1 мкс)"
+
+msgid "Sinclair speed"
+msgstr "Швидкість Sinclair"
+
+msgid "Start of tape"
+msgstr "Початок стрічки"
+
+msgid "TLV entries (* required)"
+msgstr "Записи TLV (* обов'язкові)"
+
+msgid "Text (ASCII)"
+msgstr "Текст (ASCII)"
+
+msgid "Title"
+msgstr "Назва"
+
+msgid "Unreadable"
+msgstr "Нечитабельно"
+
+msgid "Update field"
+msgstr "Оновити поле"
+
+msgid "Use custom timing"
+msgstr "Власні часові параметри"
+
+msgid "Year"
+msgstr "Рік"
+
+msgid "Zero gap and pulse values use the format defaults."
+msgstr "Нульові значення пауз та імпульсів означають типові значення формату."
+
+msgid "Replaces the current list and settings. Review all paths before preparing."
+msgstr "Замінює поточний список і параметри. Перед підготовкою перевірте всі шляхи."
+
+msgid "Require successful MZF / MZT decoding"
+msgstr "Вимагати успішного декодування MZF / MZT"
+
+msgid "Resume by skipping byte-identical outputs"
+msgstr "Продовжити, пропускаючи побайтово однакові результати"
+
+msgid "Saved"
+msgstr "Збережено"
+
+msgid "Select branches from the last preview (shared by identical tapes)"
+msgstr "Виберіть гілки з останнього перегляду (спільні для однакових стрічок)"
+
+msgid "Selecting paths..."
+msgstr "Вибір шляхів..."
+
+msgid "Source"
+msgstr "Джерело"
+
+msgid "Synthesis rate"
+msgstr "Частота синтезу"
+
+msgid "TapeMZ! batch plan"
+msgstr "План пакета TapeMZ!"
+
+msgid "Treat matching MZF sizes as end addresses"
+msgstr "Вважати відповідні розміри MZF кінцевими адресами"
+
+msgid "Write pending files"
+msgstr "Записати файли в черзі"
+
+msgid "Writing verified files"
+msgstr "Запис перевірених файлів"
+
+#, c-format
+msgid "%u of %u"
+msgstr "%u з %u"
+
+msgid "Audio to TMZ"
+msgstr "Звук у TMZ"
+
+msgid "Back to inputs"
+msgstr "До вхідних даних"
+
+msgid "Cancelled."
+msgstr "Скасовано."
+
+msgid "Extract each MZF"
+msgstr "Видобути кожен MZF"
+
+msgid "Failed inputs only"
+msgstr "Лише невдалі входи"
+
+msgid "File conversions can change timing, omit metadata or discard unsupported entries. Existing files are never replaced."
+msgstr "Перетворення може змінити час, пропустити метадані або відкинути непідтримувані записи. Наявні файли ніколи не замінюються."
+
+msgid "I accept these outputs and listed losses"
+msgstr "Приймаю ці результати й зазначені втрати"
+
+msgid "Includes file paths. Use a new name."
+msgstr "Містить шляхи до файлів. Задайте нову назву."
+
+msgid "Name: {stem}, {index}, {side}"
+msgstr "Назва: {stem}, {index}, {side}"
+
+msgid "Only for type 01h when the size equals start + available bytes - 1. Check all warnings before writing."
+msgstr "Лише тип 01h, якщо розмір = початок + доступні байти - 1. Перед записом перевірте всі попередження."
+
+msgid "Output"
+msgstr "Вихід"
+
+#, c-format
+msgid "Pending: %u (%.2f MiB)    Saved: %u    Errors: %u"
+msgstr "Очікують: %u (%.2f МіБ)    Збережено: %u    Помилки: %u"
+
+msgid "Preparing outputs"
+msgstr "Підготовка результатів"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Above 128 MiB, open a RIFF WAV recording with PCM or float samples."
+msgstr "Понад 128 МіБ відкрийте запис RIFF WAV з відліками PCM або з рухомою комою."
+
+msgid "Expected a non-empty file."
+msgstr "Очікувався непорожній файл."
+
+msgid "Expected mono or stereo WAV with PCM or IEEE float samples."
+msgstr "Очікувався моно- або стереофайл WAV з відліками PCM або IEEE з рухомою комою."
+
+msgid "Incomplete WAV frames."
+msgstr "Неповні кадри WAV."
+
+msgid "Invalid RIFF length."
+msgstr "Хибна довжина RIFF."
+
+msgid "Invalid WAV chunk header."
+msgstr "Хибний заголовок фрагмента WAV."
+
+msgid "Invalid WAV format chunk."
+msgstr "Хибний фрагмент формату WAV."
+
+msgid "Invalid or oversized recording range."
+msgstr "Хибний або завеликий діапазон запису."
+
+msgid "Multiple WAV data chunks are not supported."
+msgstr "Кілька фрагментів даних WAV не підтримуються."
+
+msgid "Recording changed while reading."
+msgstr "Під час читання запис змінився."
+
+msgid "Recording changed. Reopen it before choosing the range."
+msgstr "Запис змінився. Відкрийте його знову перед вибором діапазону."
+
+msgid "Truncated WAV chunk."
+msgstr "Обрізаний фрагмент WAV."
+
+#, c-format
+msgid "%s: %u blocks. Import only, loading was not tested."
+msgstr "%s: блоків %u. Лише імпорт, завантаження не перевірялося."
+
+msgid "Cannot create a separate session."
+msgstr "Не вдалося створити окремий сеанс."
+
+msgid "Cannot request the emulator tape list."
+msgstr "Не вдалося запитати список стрічок в емулятора."
+
+msgid "Cannot save a working copy."
+msgstr "Не вдалося зберегти робочу копію."
+
+msgid "Check import"
+msgstr "Перевірити імпорт"
+
+msgid "Check the emulator folder and tape format."
+msgstr "Перевірте теку емулятора та формат стрічки."
+
+msgid "Emulator could not open this tape."
+msgstr "Емулятор не зміг відкрити цю стрічку."
+
+msgid "Emulator did not finish in 30 seconds."
+msgstr "Емулятор не завершив роботу за 30 секунд."
+
+msgid "Emulator folder"
+msgstr "Тека емулятора"
+
+msgid "Emulator inspection requires RapidJSON."
+msgstr "Для перевірки в емуляторі потрібен RapidJSON."
+
+msgid "Emulator reported a different tape path."
+msgstr "Емулятор повідомив інший шлях до стрічки."
+
+msgid "Emulator response too large."
+msgstr "Завелика відповідь емулятора."
+
+msgid "Emulator started."
+msgstr "Емулятор запущено."
+
+msgid "Machine"
+msgstr "Комп'ютер"
+
+msgid "No valid cassette response from this emulator version."
+msgstr "Ця версія емулятора не надала дійсної відповіді про касету."
+
+msgid "Open in emulator"
+msgstr "Відкрити в емуляторі"
+
+msgid "Partial list returned by emulator."
+msgstr "Емулятор повернув неповний список."
+
+msgid "Reserved TZX blocks may be misread as MZ data by the emulator."
+msgstr "Емулятор може помилково прочитати зарезервовані блоки TZX як дані MZ."
+
+msgid "Result belongs to another revision."
+msgstr "Результат належить іншій версії."
+
+msgid "The emulator did not report an inserted tape."
+msgstr "Емулятор не повідомив про вставлену стрічку."
+
+msgid "Use a trusted emulator. A separate tape copy is inserted in STOP, without booting or pressing Play. Session files remain on disk."
+msgstr "Використовуйте довірений емулятор. Окрему копію стрічки буде вставлено в стані STOP без завантаження й натискання Play. Файли сеансу залишаться на диску."
+
+msgid "Waiting for the emulator..."
+msgstr "Очікування емулятора..."
+
+msgid " Existing output matches byte for byte."
+msgstr " Наявний результат збігається побайтово."
+
+msgid "Audio verification failed: "
+msgstr "Помилка перевірки звуку: "
+
+msgid "Cannot create a temporary batch file."
+msgstr "Не вдалося створити тимчасовий файл пакета."
+
+msgid "Cannot identify Select source."
+msgstr "Не вдалося визначити джерело Select."
+
+msgid "Cannot read staged data."
+msgstr "Не вдалося прочитати тимчасові дані."
+
+msgid "Cannot recognize this tape."
+msgstr "Не вдалося розпізнати стрічку."
+
+msgid "Cannot verify the corrected MZF."
+msgstr "Не вдалося перевірити виправлений MZF."
+
+msgid "Check data at frame "
+msgstr "Перевірте дані в кадрі "
+
+msgid "Choose a tape format and source files."
+msgstr "Виберіть формат стрічки й вихідні файли."
+
+msgid "Choose an output folder."
+msgstr "Виберіть теку результатів."
+
+msgid "Clock, signal level and playback state can carry across tape boundaries. Check the combined signal."
+msgstr "Частота, рівень сигналу та стан відтворення можуть переходити між стрічками. Перевірте об'єднаний сигнал."
+
+msgid "Combined image exceeds 128 MiB or 262144 entries."
+msgstr "Об'єднаний образ перевищує 128 МіБ або 262144 записи."
+
+msgid "Combined record boundaries changed."
+msgstr "Межі об'єднаних записів змінилися."
+
+msgid "Combining would change UniCMT timing. Use TMZ instead."
+msgstr "Об'єднання змінить часові параметри UniCMT. Використайте TMZ."
+
+msgid "Expected a readable file up to 128 MiB."
+msgstr "Очікувався доступний для читання файл до 128 МіБ."
+
+msgid "Go back to inputs and choose the Select branches."
+msgstr "Поверніться до вхідних даних і виберіть гілки Select."
+
+msgid "Header and body only. Timing is omitted."
+msgstr "Лише заголовок і тіло. Часові параметри пропущено."
+
+msgid "Incomplete input file."
+msgstr "Неповний вхідний файл."
+
+msgid "Incomplete program or trailing speed header."
+msgstr "Неповна програма або кінцевий заголовок швидкості."
+
+msgid "Invalid Select menu."
+msgstr "Хибне меню Select."
+
+msgid "Invalid combined record."
+msgstr "Хибний об'єднаний запис."
+
+msgid "Invalid output name. Use {stem}, {side} or {index}, without a path."
+msgstr "Хибна назва результату. Використайте {stem}, {side} або {index} без шляху."
+
+msgid "MZT assembly requires MZF, M12 or MZT files."
+msgstr "Для створення MZT потрібні файли MZF, M12 або MZT."
+
+msgid "No complete MZF programs."
+msgstr "Немає повних програм MZF."
+
+msgid "No output data."
+msgstr "Немає вихідних даних."
+
+msgid "Only detected records are saved."
+msgstr "Зберігаються лише виявлені записи."
+
+msgid "Only the rendered signal is included."
+msgstr "Включено лише сформований сигнал."
+
+msgid "Original timing and routing are not stored."
+msgstr "Початкові часові параметри та маршрути не зберігаються."
+
+msgid "Pauses and control flow are omitted."
+msgstr "Паузи й керування потоком пропускаються."
+
+msgid "Possible end address replaced with the measured MZF length. "
+msgstr "Можливу кінцеву адресу замінено виміряною довжиною MZF. "
+
+msgid "Preview stopped. Only completed items are shown."
+msgstr "Перегляд зупинено. Показано лише готові записи."
+
+msgid "Select index "
+msgstr "Індекс Select "
+
+msgid "Skipped entries: "
+msgstr "Пропущено записів: "
+
+msgid "Stopped. Completed files remain on disk."
+msgstr "Зупинено. Готові файли залишаються на диску."
+
+msgid "Temporary storage is full or unavailable."
+msgstr "Тимчасове сховище заповнене або недоступне."
+
+msgid "Too many batch outputs."
+msgstr "Забагато результатів пакета."
+
+msgid "Too many name collisions."
+msgstr "Забагато конфліктів назв."
+
+msgid "Unknown filename placeholder."
+msgstr "Невідомий замінник у назві файлу."
+
+msgid "Unsupported batch target."
+msgstr "Непідтримуваний формат результату пакета."
+
+msgid "Use non-empty tape images. Decode recordings in Recovery first."
+msgstr "Використовуйте непорожні образи стрічок. Спершу декодуйте записи на панелі відновлення."
+
+msgid "Verified programs: "
+msgstr "Перевірено програм: "
+
+msgid "Cannot save plan. Use a new name and check the size limit (16 MiB)."
+msgstr "Не вдалося зберегти план. Змініть назву й перевірте обмеження розміру (16 МіБ)."
+
+msgid "Choose files, a folder and a naming pattern first."
+msgstr "Спершу виберіть файли, теку та шаблон назви."
+
+msgid "Invalid or unsupported batch plan."
+msgstr "Хибний або непідтримуваний план пакета."
+
+msgid "Invalid path or plan too large."
+msgstr "Хибний шлях або завеликий план."
+
+msgid "This plan requires audio codecs."
+msgstr "Цей план потребує аудіокодеків."
+
+msgid "Too many Select branches."
+msgstr "Забагато гілок Select."
+
+msgid "Body slice"
+msgstr "Фрагмент тіла"
+
+msgid "CPU clock (Hz)"
+msgstr "Частота ЦП (Гц)"
+
+msgid "Cannot create the recording block."
+msgstr "Не вдалося створити блок запису."
+
+msgid "Cannot preserve all parts of this block."
+msgstr "Не вдалося зберегти всі частини блоку."
+
+msgid "Confirm replacement of the custom pulses."
+msgstr "Підтвердьте заміну власних імпульсів."
+
+msgid "Copies"
+msgstr "Копії"
+
+msgid "Copy separation"
+msgstr "Інтервал між копіями"
+
+msgid "Custom pulses require Normal, Turbo or Fast IPL and four lengths from 1 to 65535."
+msgstr "Власні імпульси потребують Normal, Turbo або Fast IPL і чотирьох тривалостей від 1 до 65535."
+
+msgid "End bits"
+msgstr "Кінцеві біти"
+
+msgid "End pattern"
+msgstr "Кінцевий шаблон"
+
+msgid "Final long mark"
+msgstr "Остання довга мітка"
+
+msgid "Final long pulses"
+msgstr "Кінцеві довгі імпульси"
+
+msgid "First half of one"
+msgstr "Перша половина одиниці"
+
+msgid "First half of zero"
+msgstr "Перша половина нуля"
+
+msgid "Flag byte"
+msgstr "Байт прапорця"
+
+msgid "Initial level"
+msgstr "Початковий рівень"
+
+msgid "Inline data"
+msgstr "Вбудовані дані"
+
+msgid "Invalid MZ file block."
+msgstr "Хибний блок файлу MZ."
+
+msgid "Invalid block metadata."
+msgstr "Хибні метадані блоку."
+
+msgid "Invalid machine or pulse set."
+msgstr "Хибний комп'ютер або набір імпульсів."
+
+msgid "Invalid parameter width or value."
+msgstr "Хибна ширина або значення параметра."
+
+msgid "Invalid part index."
+msgstr "Хибний індекс частини."
+
+msgid "LSB first"
+msgstr "Спершу LSB"
+
+msgid "Leader count"
+msgstr "Кількість вступних імпульсів"
+
+msgid "Long first (ticks)"
+msgstr "Довгий 1 (такти)"
+
+msgid "Long gap (pulses)"
+msgstr "Довгий проміжок (імпульси)"
+
+msgid "Long marks"
+msgstr "Довгі мітки"
+
+msgid "Long second (ticks)"
+msgstr "Довгий 2 (такти)"
+
+msgid "No changes."
+msgstr "Без змін."
+
+msgid "One pulse (T-states)"
+msgstr "Імпульс одиниці (такти T)"
+
+msgid "Outside the selected clock region."
+msgstr "Поза вибраною областю частоти."
+
+msgid "Pause (ticks)"
+msgstr "Пауза (такти)"
+
+msgid "Pause level"
+msgstr "Рівень паузи"
+
+msgid "Pilot bits"
+msgstr "Пілотні біти"
+
+msgid "Pilot count"
+msgstr "Кількість пілотних імпульсів"
+
+msgid "Pilot pattern"
+msgstr "Пілотний шаблон"
+
+msgid "Pilot pulse (T-states)"
+msgstr "Пілотний імпульс (такти T)"
+
+msgid "Pulse (T-states)"
+msgstr "Імпульс (такти T)"
+
+msgid "Pulse set"
+msgstr "Набір імпульсів"
+
+msgid "ROM version"
+msgstr "Версія ROM"
+
+msgid "Reader N"
+msgstr "Зчитувач N"
+
+msgid "Reader routine"
+msgstr "Процедура читання"
+
+msgid "Second half of one"
+msgstr "Друга половина одиниці"
+
+msgid "Second half of zero"
+msgstr "Друга половина нуля"
+
+msgid "Select a TMZ file block."
+msgstr "Виберіть блок файлу TMZ."
+
+msgid "Select a complete 40h or 41h program."
+msgstr "Виберіть повну програму 40h або 41h."
+
+msgid "Select a supported timing block."
+msgstr "Виберіть підтримуваний блок часу."
+
+msgid "Select a valid clock and a following MZ file block."
+msgstr "Виберіть дійсну частоту й наступний блок файлу MZ."
+
+msgid "Short first (ticks)"
+msgstr "Короткий 1 (такти)"
+
+msgid "Short gap (pulses)"
+msgstr "Короткий проміжок (імпульси)"
+
+msgid "Short marks"
+msgstr "Короткі мітки"
+
+msgid "Short second (ticks)"
+msgstr "Короткий 2 (такти)"
+
+msgid "Signal level"
+msgstr "Рівень сигналу"
+
+msgid "Start bits"
+msgstr "Початкові біти"
+
+msgid "Stop flag"
+msgstr "Прапорець зупинки"
+
+msgid "Sync 1 (T-states)"
+msgstr "Синхр. 1 (такти T)"
+
+msgid "Sync 2 (T-states)"
+msgstr "Синхр. 2 (такти T)"
+
+msgid "Sync bits"
+msgstr "Біти синхронізації"
+
+msgid "Sync pattern"
+msgstr "Шаблон синхронізації"
+
+msgid "T-states per sample"
+msgstr "Тактів T на відлік"
+
+msgid "The part has changed."
+msgstr "Частину змінено."
+
+msgid "Timebase (Hz)"
+msgstr "Часова база (Гц)"
+
+msgid "Trailing short pulses"
+msgstr "Кінцеві короткі імпульси"
+
+msgid "Unknown source"
+msgstr "Невідоме джерело"
+
+msgid "Unsupported recording format or speed."
+msgstr "Непідтримуваний формат або швидкість запису."
+
+msgid "Used bits in last byte"
+msgstr "Використані біти останнього байта"
+
+msgid "Zero pulse (T-states)"
+msgstr "Імпульс нуля (такти T)"
+
+msgid "A jump, call or selection would lose its target."
+msgstr "Перехід, виклик або вибір втратить ціль."
+
+msgid "Append control blocks as a complete tape."
+msgstr "Додайте керівні блоки як цілу стрічку."
+
+msgid "Both sides need at least one entry."
+msgstr "Обидві сторони потребують хоча б одного запису."
+
+msgid "CMTSPEED requires timing controls."
+msgstr "CMTSPEED потребує керування часом."
+
+msgid "Cannot edit a control boundary alone."
+msgstr "Не можна редагувати окрему межу керування."
+
+msgid "Cannot move a group or loop across this control block."
+msgstr "Не можна перемістити групу чи цикл через цей керівний блок."
+
+msgid "Cannot move past the end of the tape."
+msgstr "Не можна перемістити за кінець стрічки."
+
+msgid "Cannot rebuild the tape index."
+msgstr "Не вдалося перебудувати індекс стрічки."
+
+msgid "Cannot represent character at position "
+msgstr "Неможливо подати символ на позиції "
+
+msgid "Change exceeds the undo memory limit."
+msgstr "Зміна перевищує ліміт пам'яті для скасування."
+
+msgid "Check the ZX checksum option."
+msgstr "Перевірте параметр контрольної суми ZX."
+
+msgid "Do not branch across a loop boundary."
+msgstr "Не переходьте через межу циклу."
+
+msgid "Do not separate a CMTSPEED header from its program."
+msgstr "Не відокремлюйте заголовок CMTSPEED від програми."
+
+msgid "Expected a TMZ or TZX tape."
+msgstr "Очікувалася стрічка TMZ або TZX."
+
+msgid "Expected complete entries."
+msgstr "Очікувалися повні записи."
+
+msgid "Invalid Machine Info or changed extension data."
+msgstr "Хибний блок Machine Info або змінені дані розширення."
+
+msgid "Invalid byte offset or value."
+msgstr "Хибна позиція або значення байта."
+
+msgid "Invalid control block."
+msgstr "Хибний керівний блок."
+
+msgid "Invalid relative target or distance."
+msgstr "Хибна відносна ціль або відстань."
+
+msgid "Invalid selection or destination."
+msgstr "Хибний вибір або місце призначення."
+
+msgid "Invalid source ranges for the inserted records."
+msgstr "Хибні вихідні діапазони вставлених записів."
+
+msgid "Keep calls and returns on the same side."
+msgstr "Залиште виклики й повернення на одній стороні."
+
+msgid "Keep the ZX header and data together."
+msgstr "Залиште заголовок і дані ZX разом."
+
+msgid "Loop end without loop start."
+msgstr "Кінець циклу без початку."
+
+msgid "Maximum field length in bytes: "
+msgstr "Максимальна довжина поля в байтах: "
+
+msgid "Mismatched group or loop."
+msgstr "Невідповідність групи або циклу."
+
+msgid "Missing container header."
+msgstr "Відсутній заголовок контейнера."
+
+msgid "No ZX checksum to update."
+msgstr "Немає контрольної суми ZX для оновлення."
+
+msgid "No history in that direction."
+msgstr "Немає історії в цьому напрямку."
+
+msgid "No more entry identifiers available."
+msgstr "Вільних ідентифікаторів записів немає."
+
+msgid "Read-only format."
+msgstr "Формат лише для читання."
+
+msgid "Replacement requires exactly one record."
+msgstr "Заміна потребує рівно одного запису."
+
+msgid "Resolve invalid entries first."
+msgstr "Спершу виправте хибні записи."
+
+msgid "Select a complete group or loop to move its control blocks."
+msgstr "Для переміщення керівних блоків виберіть усю групу або цикл."
+
+msgid "Select a complete program or ZX block."
+msgstr "Виберіть повну програму або блок ZX."
+
+msgid "Select a different target on this tape."
+msgstr "Виберіть іншу ціль на цій стрічці."
+
+msgid "Select a valid jump, call or menu entry."
+msgstr "Виберіть дійсний перехід, виклик або пункт меню."
+
+msgid "Select an entry first."
+msgstr "Спершу виберіть запис."
+
+msgid "Side B would lose its UniCMT speed. Convert to TMZ before splitting."
+msgstr "Сторона B втратить швидкість UniCMT. Перед поділом перетворіть у TMZ."
+
+msgid "Tape must contain 1 byte to 128 MiB."
+msgstr "Стрічка має містити від 1 байта до 128 МіБ."
+
+msgid "Target beyond the signed 16-bit range."
+msgstr "Ціль поза діапазоном 16 бітів зі знаком."
+
+msgid "The tape contains an incomplete or invalid entry."
+msgstr "Стрічка містить неповний або хибний запис."
+
+msgid "This change would alter UniCMT timing for another program."
+msgstr "Це змінить часові параметри UniCMT іншої програми."
+
+msgid "This move would cross a group, loop or clock boundary."
+msgstr "Переміщення перетне межу групи, циклу чи частоти."
+
+msgid "Unclosed group or loop."
+msgstr "Незакрита група або цикл."
+
+msgid "Unclosed loop."
+msgstr "Незакритий цикл."
+
+msgid "Unexpected record boundaries."
+msgstr "Неочікувані межі записів."
+
+msgid "Cannot compute the collection fingerprint."
+msgstr "Не вдалося обчислити відбиток збірки."
+
+msgid "Different"
+msgstr "Відмінний"
+
+msgid "Filter the collection to fit the 64 MiB CSV limit."
+msgstr "Відфільтруйте збірку, щоб CSV не перевищував 64 МіБ."
+
+msgid "First occurrence"
+msgstr "Перша поява"
+
+msgid "Invalid block"
+msgstr "Хибний блок"
+
+msgid "Possible end address"
+msgstr "Можлива кінцева адреса"
+
+msgid "Same entry"
+msgstr "Той самий запис"
+
+msgid "The collection exceeds 262144 rows. Select fewer files."
+msgstr "Збірка перевищує 262144 рядки. Виберіть менше файлів."
+
+msgid "Trailing bytes"
+msgstr "Залишкові байти"
+
+msgid "Truncated"
+msgstr "Обрізано"
+
+msgid "Unpaired"
+msgstr "Без пари"
+
+msgid "Unparsed"
+msgstr "Не розібрано"
+
+msgid "XOR mismatch"
+msgstr "Розбіжність XOR"
+
+msgid "Expected a label file up to 2 MiB and a valid recording."
+msgstr "Очікувався файл міток до 2 МіБ і дійсний запис."
+
+msgid "Invalid label or recording range at line"
+msgstr "Хибна мітка або діапазон запису в рядку"
+
+msgid "Invalid or unsupported TapeMZ! session."
+msgstr "Хибний або непідтримуваний сеанс TapeMZ!."
+
+msgid "No labels found."
+msgstr "Міток не знайдено."
+
+msgid "This session belongs to a different recording. Open the matching source first."
+msgstr "Цей сеанс належить іншому запису. Спершу відкрийте відповідне джерело."
+
+msgid "A decoded record cannot be stored as TMZ."
+msgstr "Не вдалося зберегти декодований запис як TMZ."
+
+msgid "Analysis requires mono or stereo at 8 to 384 kHz."
+msgstr "Аналіз потребує моно або стерео від 8 до 384 кГц."
+
+msgid "Analyze this recording first."
+msgstr "Спершу проаналізуйте цей запис."
+
+msgid "Cannot extend this scan history."
+msgstr "Не вдалося доповнити історію аналізу."
+
+msgid "Cannot read the audio channel."
+msgstr "Не вдалося прочитати звуковий канал."
+
+msgid "Cannot represent an unknown interval as direct recording."
+msgstr "Невідомий інтервал не можна подати як прямий запис."
+
+msgid "Checksum mismatch"
+msgstr "Розбіжність контрольної суми"
+
+msgid "Direct recording"
+msgstr "Прямий запис"
+
+msgid "Failed"
+msgstr "Помилка"
+
+msgid "Fewer programs recovered. Previous results kept."
+msgstr "Відновлено менше програм. Попередні результати збережено."
+
+msgid "Invalid WAV, truncated data or unavailable channel."
+msgstr "Хибний WAV, обрізані дані або недоступний канал."
+
+msgid "Invalid sample range."
+msgstr "Хибний діапазон відліків."
+
+msgid "Missing WAV format chunk."
+msgstr "Відсутній фрагмент формату WAV."
+
+msgid "N/A"
+msgstr "Немає"
+
+msgid "No usable replacement. Previous results kept."
+msgstr "Придатної заміни немає. Попередні результати збережено."
+
+msgid "Select a range inside the previous scan."
+msgstr "Виберіть діапазон у межах попереднього аналізу."
+
+msgid "Select at most 64 million frames per analysis."
+msgstr "Виберіть до 64 мільйонів кадрів на один аналіз."
+
+msgid "Selection cuts through a record. Include the whole record."
+msgstr "Виділення перетинає запис. Включіть запис повністю."
+
+msgid "copies differ"
+msgstr "копії відрізняються"
+
+msgid "Audio output exceeds the size limit or cannot be written."
+msgstr "Звуковий результат завеликий або його неможливо записати."
+
+msgid "Cannot finalize audio output."
+msgstr "Не вдалося завершити запис звуку."
+
+msgid "Cannot initialize audio encoder."
+msgstr "Не вдалося ініціалізувати кодер звуку."
+
+msgid "Cannot read audio format, channels or sample rate."
+msgstr "Не вдалося прочитати формат, канали або частоту дискретизації."
+
+msgid "FLAC export requires integer PCM of at most 24 bits."
+msgstr "Експорт FLAC потребує цілочисельного PCM до 24 бітів."
+
+msgid "Incomplete audio data."
+msgstr "Неповні звукові дані."
+
+msgid "Invalid audio file size."
+msgstr "Хибний розмір звукового файлу."
+
+msgid "Lossy source. Compression may have shifted pulse edges."
+msgstr "Джерело з втратами. Стиснення могло змістити фронти імпульсів."
+
+msgid "This build does not include libsndfile."
+msgstr "Ця збірка не містить libsndfile."
+
+msgid "Unsupported audio conversion."
+msgstr "Непідтримуване перетворення звуку."
+
+msgid "Unsupported sample encoding."
+msgstr "Непідтримуване кодування відліків."
+
+msgid "Branch leaves a loop"
+msgstr "Гілка виходить із циклу"
+
+msgid "Empty loop"
+msgstr "Порожній цикл"
+
+msgid "Invalid Select menu"
+msgstr "Хибне меню Select"
+
+msgid "Invalid call sequence"
+msgstr "Хибна послідовність викликів"
+
+msgid "Invalid jump"
+msgstr "Хибний перехід"
+
+msgid "Invalid loop count"
+msgstr "Хибна кількість повторів"
+
+msgid "Loop end without loop start"
+msgstr "Кінець циклу без початку"
+
+msgid "Loop nesting limit exceeded"
+msgstr "Перевищено межу вкладеності циклів"
+
+msgid "No Call block on this tape"
+msgstr "На стрічці немає блоку Call"
+
+msgid "No Return block on this tape"
+msgstr "На стрічці немає блоку Return"
+
+msgid "Self reference"
+msgstr "Посилання на себе"
+
+msgid "Target inside a different loop"
+msgstr "Ціль усередині іншого циклу"
+
+msgid "Target outside the tape"
+msgstr "Ціль поза стрічкою"
+
+msgid "Too many links. The list is incomplete."
+msgstr "Забагато посилань. Список неповний."
+
+msgid "Unclosed loop"
+msgstr "Незакритий цикл"
+
+msgid "I/O error"
+msgstr "Помилка введення-виведення"
+
+msgid "checksum mismatch"
+msgstr "розбіжність контрольної суми"
+
+msgid "data decoding failed"
+msgstr "помилка декодування даних"
+
+msgid "incomplete data block"
+msgstr "неповний блок даних"
+
+msgid "invalid parameter"
+msgstr "хибний параметр"
+
+msgid "memory allocation failed"
+msgstr "помилка виділення пам'яті"
+
+msgid "no detectable signal in WAV"
+msgstr "у WAV немає розпізнаваного сигналу"
+
+msgid "no leader tone found"
+msgstr "не знайдено вступного тону"
+
+msgid "output buffer overflow"
+msgstr "переповнення вихідного буфера"
+
+msgid "success"
+msgstr "успіх"
+
+msgid "tapemark detection failed"
+msgstr "не виявлено мітку стрічки"
+
+msgid "unknown tape format"
+msgstr "невідомий формат стрічки"
+
+msgid "unsupported WAV format"
+msgstr "непідтримуваний формат WAV"
+
+msgid "An unused speed header will not produce audio."
+msgstr "Невикористаний заголовок швидкості не створить звук."
+
+msgid "Audio exceeds 256 MiB. Select a shorter range."
+msgstr "Звук перевищує 256 МіБ. Виберіть коротший діапазон."
+
+msgid "BSD / BRD data cannot be stored as an ordinary MZF. Use Extract DAT."
+msgstr "Дані BSD / BRD не можна зберегти як звичайний MZF. Видобудьте DAT."
+
+msgid "Block data exceeds the memory limit."
+msgstr "Дані блоку перевищують ліміт пам'яті."
+
+msgid "Body length differs from the MZF header."
+msgstr "Довжина тіла відрізняється від заголовка MZF."
+
+msgid "Body lengths differ."
+msgstr "Довжини тіл відрізняються."
+
+msgid "Cannot allocate BASIC chunks."
+msgstr "Не вдалося виділити пам'ять для фрагментів BASIC."
+
+msgid "Cannot index decoded data."
+msgstr "Не вдалося індексувати декодовані дані."
+
+msgid "Cannot open the encoded waveform."
+msgstr "Не вдалося відкрити закодовану хвилю."
+
+msgid "Cannot upgrade this MZ block."
+msgstr "Не вдалося оновити блок MZ."
+
+msgid "Choose a branch in Signal or Export before rendering."
+msgstr "Перед створенням виберіть гілку на панелі сигналу або експорту."
+
+msgid "Choose a valid MZF source."
+msgstr "Виберіть дійсне джерело MZF."
+
+msgid "Converted MZ blocks use version 1.1 timing. Verify playback before replacing the original."
+msgstr "Перетворені блоки MZ використовують час версії 1.1. Перед заміною оригіналу перевірте відтворення."
+
+msgid "Converter busy. Retry paste when conversion finishes."
+msgstr "Перетворювач зайнятий. Повторіть вставлення після завершення."
+
+msgid "Converter busy. Try again when conversion finishes."
+msgstr "Перетворювач зайнятий. Спробуйте після завершення."
+
+msgid "Could not encode WAV."
+msgstr "Не вдалося закодувати WAV."
+
+msgid "Extra decoded program."
+msgstr "Зайва декодована програма."
+
+msgid "First differing body byte: "
+msgstr "Перший відмінний байт тіла: "
+
+msgid "First differing header byte: "
+msgstr "Перший відмінний байт заголовка: "
+
+msgid "Incomplete decoded program."
+msgstr "Неповна декодована програма."
+
+msgid "Incomplete or invalid record. Select a complete record instead."
+msgstr "Неповний або хибний запис. Виберіть повний запис."
+
+msgid "Incomplete signal."
+msgstr "Неповний сигнал."
+
+msgid "Invalid Select block."
+msgstr "Хибний блок Select."
+
+msgid "Invalid audio selection."
+msgstr "Хибний вибір звуку."
+
+msgid "Invalid jump or call target."
+msgstr "Хибна ціль переходу або виклику."
+
+msgid "Invalid loop count or depth."
+msgstr "Хибна кількість або глибина циклів."
+
+msgid "Invalid original program."
+msgstr "Хибна початкова програма."
+
+msgid "Invalid range or recording parameters."
+msgstr "Хибний діапазон або параметри запису."
+
+msgid "Invalid timing parameters."
+msgstr "Хибні часові параметри."
+
+msgid "Missing decoded program."
+msgstr "Бракує декодованої програми."
+
+msgid "No compatible MZF records."
+msgstr "Немає сумісних записів MZF."
+
+msgid "No data blocks in this range."
+msgstr "У цьому діапазоні немає блоків даних."
+
+msgid "No playable audio in this range."
+msgstr "У цьому діапазоні немає звуку для відтворення."
+
+msgid "No programs to verify."
+msgstr "Немає програм для перевірки."
+
+msgid "No standard speed ZX blocks."
+msgstr "Немає блоків ZX зі стандартною швидкістю."
+
+msgid "Original ZX checksum mismatch preserved."
+msgstr "Початкову розбіжність суми ZX збережено."
+
+msgid "Playback occurrence limit reached."
+msgstr "Досягнуто межі повторів відтворення."
+
+msgid "Playback step limit reached."
+msgstr "Досягнуто межі кроків відтворення."
+
+msgid "Program bytes match but the decoder reported recovery or unclassified data."
+msgstr "Байти програми збігаються, але декодер повідомив про відновлення або некласифіковані дані."
+
+msgid "Reserved TZX blocks and snapshots cannot be interpreted as MZ data. Export as TZX."
+msgstr "Зарезервовані блоки TZX і знімки не можна читати як дані MZ. Експортуйте як TZX."
+
+msgid "Routing and group blocks require the surrounding tape."
+msgstr "Блоки маршрутів і груп потребують решти стрічки."
+
+msgid "Select a WAV recording first."
+msgstr "Спочатку виберіть запис WAV."
+
+msgid "Select requires a branch choice."
+msgstr "Select потребує вибору гілки."
+
+msgid "Select requires the surrounding tape."
+msgstr "Select потребує решти стрічки."
+
+msgid "Signal exceeds the memory limit."
+msgstr "Сигнал перевищує ліміт пам'яті."
+
+msgid "Some legacy blocks cannot be upgraded and have been preserved."
+msgstr "Збережено старі блоки, які неможливо оновити."
+
+msgid "Source index"
+msgstr "Індекс джерела"
+
+msgid "Source index "
+msgstr "Індекс джерела "
+
+msgid "Stop commands will be continued immediately in WAV."
+msgstr "У WAV відтворення триває відразу після зупинки."
+
+msgid "TZX cannot represent MZ extensions."
+msgstr "TZX не може подати розширення MZ."
+
+msgid "The encoder changed the audio length or rate."
+msgstr "Кодер змінив довжину або частоту звуку."
+
+msgid "Unbalanced playback stack."
+msgstr "Незбалансований стек відтворення."
+
+msgid "Unexpected signal format."
+msgstr "Неочікуваний формат сигналу."
+
+msgid "Unknown target machine."
+msgstr "Невідомий цільовий комп'ютер."
+
+msgid "Unrecognized input format."
+msgstr "Нерозпізнаний формат входу."
+
+msgid "Unsupported playback block."
+msgstr "Непідтримуваний блок відтворення."
+
+msgid "Unsupported sample rate."
+msgstr "Непідтримувана частота дискретизації."
+
+msgid "Use the UNICMT profile for tapes with speed headers."
+msgstr "Для стрічок із заголовками швидкості використовуйте профіль UNICMT."
+
+msgid "Compare, batch conversion or recording"
+msgstr "Порівняння, пакетне перетворення або запис"
+
+msgid "Control flow and targets in TZX or TMZ"
+msgstr "Керування та цілі в TZX або TMZ"
+
+msgid "Digitize and recover"
+msgstr "Оцифрування й відновлення"
+
+msgid "Documents up to 128 MiB and 262144 entries. Synthesized mono audio up to 256 MiB. For larger RIFF WAV files, Open offers a range in seconds or frames. Save the excerpt before creating a session."
+msgstr "Документи до 128 МіБ і 262144 записів. Синтезований монозвук до 256 МіБ. Для більших RIFF WAV під час відкриття виберіть діапазон у секундах або кадрах. Збережіть уривок перед створенням сеансу."
+
+msgid "Double-click a row in Report to inspect the affected bytes. A checksum mismatch identifies only the checked range. The damaged byte remains unknown."
+msgstr "Двічі клацніть рядок на панелі Звіт, щоб перевірити відповідні байти. Розбіжність суми визначає лише перевірений діапазон. Пошкоджений байт невідомий."
+
+msgid "Drag the divider beside the inspector to resize it. Double-click to restore automatic width. Records, Hexdump and Report remember separate widths on each display."
+msgstr "Перетягніть роздільник біля інспектора для зміни ширини. Подвійне клацання відновлює автоматичну ширину. Записи, Hexdump і Звіт зберігають окремі ширини для кожного дисплея."
+
+msgid "Edit and compare"
+msgstr "Редагування й порівняння"
+
+msgid "Entry ID follows a record when it moves. Copies get new IDs. IDs apply only to the open document. Hover over the source file to see its original path, SHA-256 and byte range. The JSON catalog omits local paths."
+msgstr "ID зберігається при переміщенні запису. Копії отримують нові ID. Вони діють лише у відкритому документі. Наведіть на джерело, щоб побачити початковий шлях, SHA-256 і діапазон байтів. Каталог JSON не містить місцевих шляхів."
+
+msgid "Extract the selected MZF"
+msgstr "Видобути вибраний MZF"
+
+msgid "Filter records or find bytes in Hexdump"
+msgstr "Фільтрувати записи або шукати байти в Hexdump"
+
+msgid "Formats and limits"
+msgstr "Формати й обмеження"
+
+msgid "From program to cassette"
+msgstr "Від програми до касети"
+
+msgid "Go to hexadecimal offset in Hexdump"
+msgstr "Перейти до шістнадцяткової позиції у Hexdump"
+
+msgid "1. Open an MZF or MZT. Choose Signal, a recording profile and a sample rate. Prepare the signal, then press Play."
+msgstr "1. Відкрийте MZF або MZT. На панелі Сигнал виберіть профіль запису та частоту дискретизації. Натисніть Підготувати сигнал, потім Відтворити."
+
+msgid "2. Drag on the waveform to select a range. Use Ctrl + wheel to zoom and Shift + wheel to scroll. A tape stop waits for Resume."
+msgstr "2. Виділіть діапазон перетягуванням на хвилі. Ctrl + коліщатко змінює масштаб, Shift + коліщатко прокручує. Після зупинки стрічки натисніть Продовжити."
+
+msgid "3. Choose Export and preview the conversion. Review the warnings and save to a new file. To test the recording, open the prepared sound as WAV and run Recovery."
+msgstr "3. На панелі Експорт перегляньте перетворення. Перевірте попередження й збережіть у новому файлі. Для перевірки відкрийте підготовлений звук як WAV і запустіть Відновлення."
+
+msgid "After preparing an export, save its JSON report to record the exact input and output hashes, settings, playback route and warnings. The report describes the preview even if you cancel saving the file."
+msgstr "Після підготовки експорту збережіть звіт JSON із хешами входу й виходу, параметрами, маршрутом відтворення та попередженнями. Звіт описує перегляд навіть після скасування запису файлу."
+
+msgid "Batch conversion and emulation"
+msgstr "Пакетне перетворення та емуляція"
+
+msgid "Between separate instances, Ctrl+Shift+C replaces the system clipboard. Keep the source open. In Records, right-click the destination row to insert or use Ctrl+Shift+Insert to append. The limit is 64 MiB."
+msgstr "Між примірниками Ctrl+Shift+C замінює вміст системного буфера обміну. Залиште джерело відкритим. На панелі Записи клацніть правою кнопкою цільовий рядок для вставлення або натисніть Ctrl+Shift+Insert для додавання в кінець. Межа 64 МіБ."
+
+msgid "Choose File > Cassette labels to save printable HTML. Select another open tape for side B. The list follows physical order and includes unsaved edits. Print at 100% without browser headers or footers."
+msgstr "Файл > Етикетки касети зберігає HTML для друку. Для сторони B виберіть іншу відкриту стрічку. Список зберігає фізичний порядок і незбережені зміни. Друкуйте у масштабі 100% без колонтитулів браузера."
+
+msgid "Compare looks for duplicate entries, matching programs and differences in timing or bytes. The signal comparison uses prepared mono audio."
+msgstr "Порівняти шукає дублікати, однакові програми й відмінності часу або байтів. Сигнали порівнюються за підготовленим монозвуком."
+
+msgid "In Hexdump, select Entire file to include the container header. Ctrl+G expects a hexadecimal file offset. Click a byte or its ASCII character to inspect the value."
+msgstr "У Hexdump виберіть Увесь файл, щоб включити заголовок контейнера. Ctrl+G очікує шістнадцяткову позицію у файлі. Клацніть байт або символ ASCII для перевірки значення."
+
+msgid "In Recovery, analyze the selection. Check both checksums, gaps and byte sources. Recovery can fill missing data with zeros. Open the recovered tape as a separate TMZ."
+msgstr "На панелі Відновлення проаналізуйте виділення. Перевірте обидві суми, пропуски й джерела байтів. Пропуски можуть заповнюватися нулями. Відкрийте відновлену стрічку як окремий TMZ."
+
+msgid "In the file browser, Ctrl+F focuses the filter and Ctrl+L focuses the file or folder name. Typing a new name replaces the selection. Enter accepts an existing folder or a file name."
+msgstr "У переглядачі Ctrl+F активує фільтр, а Ctrl+L назву файлу або теки. Введення нової назви замінює вибір. Enter підтверджує наявну теку або назву файлу."
+
+msgid "In the file browser, double-click a folder, edit the path or search by name. Use + under Bookmarks to remember a folder. Ctrl and Shift select multiple files."
+msgstr "У переглядачі двічі клацніть теку, змініть шлях або шукайте за назвою. Кнопка + у розділі Закладки запам'ятовує теку. Ctrl і Shift виділяють кілька файлів."
+
+msgid "On macOS, use Cmd wherever the menus and this guide show Ctrl, including Cmd+S and Cmd+click."
+msgstr "У macOS використовуйте Cmd там, де в меню й цьому посібнику вказано Ctrl, зокрема Cmd+S і Cmd+клацання."
+
+msgid "Keyboard shortcuts"
+msgstr "Клавіатурні скорочення"
+
+msgid "MZF, M12, MZT, TMZ, TZX, ZX TAP and WAV. A .tap extension alone does not identify a tape format. Some TZX blocks are available for inspection only."
+msgstr "MZF, M12, MZT, TMZ, TZX, ZX TAP і WAV. Саме розширення .tap не визначає формат. Деякі блоки TZX доступні лише для перегляду."
+
+msgid "Next / previous match in Hexdump"
+msgstr "Наступний / попередній збіг у Hexdump"
+
+msgid "On the same tape, drop above or below a row to move the selection in tape order. The line marks the insertion point. Select whole groups and loops. Ctrl+Z reverses the entire move."
+msgstr "На тій самій стрічці відпустіть над або під рядком, щоб перемістити виділення у порядку стрічки. Лінія позначає місце вставлення. Вибирайте цілі групи й цикли. Ctrl+Z скасовує все переміщення."
+
+msgid "Open Batch conversion, add files and review the output paths before starting. The batch reads saved files. Save any pending changes first."
+msgstr "Відкрийте Пакетне перетворення, додайте файли й перевірте вихідні шляхи перед запуском. Пакет читає збережені файли. Спершу збережіть зміни."
+
+msgid "Open Edit to reorder, split or combine tapes. Copy all, switch documents and append to join them. Apply a change before selecting another entry."
+msgstr "Відкрийте Редагування для зміни порядку, поділу або об'єднання стрічок. Виберіть Копіювати все, перейдіть до іншого документа й виберіть Додавання. Застосуйте зміни перед вибором іншого запису."
+
+msgid "Open File > Settings. Language controls the interface. Encoding changes how Sharp names are displayed. Neither option changes the tape."
+msgstr "Відкрийте Файл > Налаштування. Мова керує інтерфейсом, Кодування змінює показ назв Sharp. Стрічка не змінюється."
+
+msgid "Open a tape or drop files into the window. Switch documents with the selector in the top bar. An asterisk marks unsaved edits."
+msgstr "Відкрийте стрічку або перетягніть файли у вікно. Перемикайте документи на верхній панелі. Зірочка означає незбережені зміни."
+
+msgid "Open or close a document"
+msgstr "Відкрити або закрити документ"
+
+msgid "Play or pause"
+msgstr "Відтворити або призупинити"
+
+msgid "Press Ctrl+P to search all open tapes by file name or path. Use Up and Down to select a result, Enter to switch or Escape to cancel."
+msgstr "Ctrl+P шукає серед відкритих стрічок за назвою чи шляхом. Виберіть стрілками вгору й вниз, натисніть Enter для переходу або Escape для скасування."
+
+msgid "Preview UI scale from 75% to 150% in steps of 5%. Drag the slider, type a value or use the arrow keys, Home and End. Double-click the track to return to 100%."
+msgstr "Перегляд масштабу від 75% до 150% із кроком 5%. Перетягніть повзунок, введіть значення або скористайтеся стрілками, Home та End. Двічі клацніть доріжку для повернення до 100%."
+
+msgid "Quit and review unsaved documents"
+msgstr "Вийти й перевірити незбережені документи"
+
+msgid "Record to a new WAV or open an audio file. Keep the original recording. In Signal, select the channel and a range that includes the leader."
+msgstr "Запишіть новий WAV або відкрийте звуковий файл. Збережіть оригінал. На панелі Сигнал виберіть канал і діапазон зі вступним тоном."
+
+msgid "Records and blocks"
+msgstr "Записи та блоки"
+
+msgid "Save a session to keep the selection, markers and current detection settings. Open the .tmzsession file and choose the matching recording if requested."
+msgstr "Збережіть сеанс для збереження виділення, маркерів і параметрів виявлення. Відкрийте файл .tmzsession і за запитом виберіть відповідний запис."
+
+msgid "Save applies the settings to other instances using the same folder. Cancel discards the draft. The location of the settings file is shown in the dialog."
+msgstr "Зберегти застосовує параметри в інших примірниках із тією самою текою. Скасувати відкидає зміни. У вікні вказано шлях до файлу налаштувань."
+
+msgid "Save asks before replacing an edited tape and checks the original content. Save As switches to a new file. Save Copy As keeps the current path and unsaved changes. For audio, save the excerpt first, then save markers in a separate session."
+msgstr "Зберегти перевіряє оригінал і запитує перед заміною. Зберегти як переходить до нового файлу. Зберегти копію як залишає шлях і незбережені зміни. Для звуку спершу збережіть уривок, потім маркери в окремому сеансі."
+
+msgid "Save tape or audio session"
+msgstr "Зберегти стрічку або звуковий сеанс"
+
+msgid "Select or drop multiple files to reorder them before opening, combining or adding them to a batch."
+msgstr "Виберіть чи перетягніть кілька файлів, щоб упорядкувати їх перед відкриттям, об'єднанням або додаванням до пакета."
+
+msgid "Set selection start or end"
+msgstr "Задати початок або кінець вибору"
+
+msgid "Settings and privacy"
+msgstr "Налаштування й приватність"
+
+msgid "The bottom map shows byte positions. Use Signal for time positions. Stops, loops and branches can change the playback time."
+msgstr "Нижня карта показує позиції байтів. Для часу використовуйте Сигнал. Зупинки, цикли й гілки можуть змінити час відтворення."
+
+msgid "Undo or redo a tape edit"
+msgstr "Скасувати або повторити зміну"
+
+msgid "Use Ctrl+click to toggle entries and Shift+click to select a range. Ctrl+A selects all visible rows. Drag the selection or use Ctrl+C and Ctrl+V to copy entries in tape order. Changing the filter clears the group."
+msgstr "Ctrl+клацання перемикає записи, Shift+клацання вибирає діапазон, Ctrl+A виділяє всі видимі рядки. Перетягніть вибір або натисніть Ctrl+C і Ctrl+V для копіювання в порядку стрічки. Зміна фільтра скидає групове виділення."
+
+msgid "Use Emulator to test a separate copy. The emulator must be installed separately. An emulator test cannot confirm playback on physical hardware."
+msgstr "Перевірте окрему копію на панелі Емулятор. Емулятор треба встановити окремо. Перевірка не підтверджує відтворення на реальному обладнанні."
+
+msgid "Use F5 to reload a tape image from disk in its current window. Reloading clears undo history. If the file cannot be read or its format changes, the current tape stays open."
+msgstr "F5 перечитує стрічку з диска в поточному вікні та очищає історію змін. У разі помилки читання або зміни формату поточна стрічка лишається відкритою."
+
+msgid "Use Get MZF to extract a complete program. If its body is shorter than declared, check Report before attempting recovery."
+msgstr "Експорт MZF видобуває повну програму. Якщо тіло коротше за заявлене, перед відновленням перегляньте Звіт."
+
+msgid "Use Index collection to search saved tapes without an output folder. Same MZF compares header and body hashes. Same body ignores headers. Save filtered CSV includes file names without directories."
+msgstr "Індексувати збірку шукає серед збережених стрічок без теки результатів. Однаковий MZF порівнює хеші заголовка й тіла. Однакові дані ігнорує заголовки. Зберегти вибір у CSV записує назви файлів без тек."
+
+msgid "Use New Tape > BASIC data from file to wrap up to 65024 bytes in a new TMZ. Choose BSD or BRD and check the name and padding before creating the tape. Extracted data includes the padding."
+msgstr "Нова стрічка > Дані BASIC з файлу розміщує до 65024 байтів у новому TMZ. Виберіть BSD або BRD і перевірте назву й заповнення перед створенням. Видобуті дані містять заповнення."
+
+msgid "Use Reanalyze and keep surrounding records to retry a full record. Save the session after scanning. In Recovery, Repeat saved analysis runs the stored passes again."
+msgstr "Для цілого запису виберіть Повторити аналіз зі збереженням сусідніх записів. Збережіть сеанс після аналізу. На панелі Відновлення команда Повторити збережений аналіз знову виконує збережені проходи."
+
+msgid "Use View > Arrange windows on this display to bring the windows of this instance together. They tile if space permits and overlap otherwise."
+msgstr "Перегляд > Розташувати вікна на цьому екрані збирає вікна поточного примірника. За наявності місця вікна розташовуються поруч, інакше перекриваються."
+
+msgid "Use View to move a tape to a new window or return it to the main window. Hold Shift when opening a recent file to request a separate window. Closing the main window quits TapeMZ!."
+msgstr "У меню Перегляд перемістіть стрічку до нового вікна або назад до головного. Під час відкриття нещодавнього файлу утримуйте Shift для окремого вікна. Закриття головного вікна завершує TapeMZ!."
+
+msgid "Use the left Alt key with Ctrl+S to save a copy. Right Alt is reserved for typing characters with AltGr."
+msgstr "Лівий Alt із Ctrl+S зберігає копію. Правий Alt призначений для символів AltGr."
+
+msgid "View > BASIC listing reads a type 05h program as 1Z-016. Click a line for its bytes. Save listing writes a readable text copy. Keep the original program for loading."
+msgstr "Перегляд > Лістинг BASIC читає програму 05h як 1Z-016. Клацніть рядок для перегляду байтів. Зберегти лістинг створює текстову копію. Залиште оригінал для завантаження."
+
+msgid "View > Reset layout centers all windows on this display and restores inspector visibility and widths. It keeps your scale and open tapes."
+msgstr "Перегляд > Відновити розташування центрує всі вікна на цьому екрані й відновлює видимість та ширини інспектора. Масштаб і відкриті стрічки зберігаються."
+
+msgid "View > Z80 disassembly reads a program linearly. Start uses the load address, Exec selects the entry point when available. Change the base or byte offset in hex. Click an instruction to select its bytes in Hexdump."
+msgstr "Перегляд > Дизасемблювання Z80 читає програму послідовно. Початок використовує адресу завантаження, Exec доступну точку входу. Змініть базу чи позицію шістнадцятково. Клацніть інструкцію, щоб виділити її байти в Hexdump."
+
+msgid "Scan waveform"
+msgstr "Зчитати форму сигналу"
+
+msgid "For a long WAV, scan the waveform to see both channels. Drag to select a range or enter exact frame numbers."
+msgstr "Для довгого WAV зчитайте форму сигналу, щоб побачити обидва канали. Виділіть діапазон перетягуванням або введіть точні номери кадрів."
+
+msgid "Include the recording filename in the session"
+msgstr "Додати назву файлу запису до сеансу"
+
+msgid "To move a session and its audio together, include the recording filename when saving. Keep both files in one folder. Check the suggested file before opening it."
+msgstr "Щоб перенести сеанс разом зі звуком, додайте назву файлу запису під час збереження. Тримайте обидва файли в одній теці. Перевірте запропонований файл перед відкриттям."
+
+msgid "Remove selected entries?"
+msgstr "Вилучити вибрані записи?"
+
+msgid "Review and remove the selected entries. Undo restores the whole selection in one step."
+msgstr "Перевірте й вилучіть вибрані записи. Скасування відновлює всі вилучені записи за один крок."
+
+msgid "Archive Info"
+msgstr "Відомості про архів"
+
+msgid "CSW Recording"
+msgstr "Запис CSW"
+
+msgid "Call Sequence"
+msgstr "Виклик послідовності"
+
+msgid "Custom Info"
+msgstr "Власні відомості"
+
+msgid "Direct Recording"
+msgstr "Прямий запис"
+
+msgid "Generalized Data"
+msgstr "Узагальнені дані"
+
+msgid "Glue Block"
+msgstr "З'єднувальний блок"
+
+msgid "Group End"
+msgstr "Кінець групи"
+
+msgid "Group Start"
+msgstr "Початок групи"
+
+msgid "Hardware Type"
+msgstr "Тип обладнання"
+
+msgid "Jump to Block"
+msgstr "Перехід до блоку"
+
+msgid "Loop End"
+msgstr "Кінець циклу"
+
+msgid "Loop Start"
+msgstr "Початок циклу"
+
+msgid "MZ BASIC Data"
+msgstr "Дані MZ BASIC"
+
+msgid "MZ Extra Body"
+msgstr "Додаткова частина даних MZ"
+
+msgid "MZ File"
+msgstr "Файл MZ"
+
+msgid "MZ Loader"
+msgstr "Завантажувач MZ"
+
+msgid "MZ Machine Info"
+msgstr "Відомості про комп'ютер MZ"
+
+msgid "MZ Standard Data"
+msgstr "Стандартні дані MZ"
+
+msgid "MZ Turbo Data"
+msgstr "Турбодані MZ"
+
+msgid "Message Block"
+msgstr "Блок повідомлення"
+
+msgid "Pause / Stop the Tape"
+msgstr "Пауза / зупинка стрічки"
+
+msgid "Pulse Sequence"
+msgstr "Послідовність імпульсів"
+
+msgid "Pure Data"
+msgstr "Чисті дані"
+
+msgid "Pure Tone"
+msgstr "Чистий тон"
+
+msgid "Return from Sequence"
+msgstr "Повернення з послідовності"
+
+msgid "Select Block"
+msgstr "Вибір блоку"
+
+msgid "Set Signal Level"
+msgstr "Установлення рівня сигналу"
+
+msgid "Snapshot (legacy)"
+msgstr "Знімок стану (старий формат)"
+
+msgid "Standard Speed Data"
+msgstr "Дані на стандартній швидкості"
+
+msgid "Stop the Tape if 48K"
+msgstr "Зупинка стрічки в режимі 48K"
+
+msgid "Text Description"
+msgstr "Текстовий опис"
+
+msgid "Turbo Speed Data"
+msgstr "Дані на турбошвидкості"
+
+msgid "Add a marker at the current position in a recording"
+msgstr "Додати мітку в поточній позиції запису"
+
+msgid "Drag either end of the selection. Hold Alt to ignore markers, block boundaries and nearby pulse edges."
+msgstr "Перетягніть будь-який край виділення. Утримуйте Alt, щоб ігнорувати мітки, межі блоків і найближчі фронти імпульсів."
+
+msgid "Marker"
+msgstr "Мітка"
+
+msgid "The recording already has 4096 markers."
+msgstr "Запис уже містить 4096 міток."
+
+msgid "Put MZF"
+msgstr "Вставити MZF"
+
+msgid "The target tape changed. Select the programs again."
+msgstr "Цільова стрічка змінилася. Виберіть програми ще раз."
+
+msgid "Use ROM-800-NOMINAL for a single program and UNICMT for MZT."
+msgstr "Для окремої програми використовується ROM-800-NOMINAL, а для MZT UNICMT."
+
+msgid "Measure both sides"
+msgstr "Виміряти обидві сторони"
+
+msgid "Minutes per side"
+msgstr "Хвилин на сторону"
+
+#, c-format
+msgid "Over capacity by %.3f s"
+msgstr "Перевищення місткості на %.3f с"
+
+msgid "Recording time exceeds the frame limit."
+msgstr "Тривалість запису перевищує граничну кількість кадрів."
+
+#, c-format
+msgid "Remaining: %.3f s"
+msgstr "Залишилось %.3f с"
+
+msgid "Rendered"
+msgstr "Згенерований сигнал"
+
+msgid "Samples"
+msgstr "Відліки"
+
+msgid "Mute"
+msgstr "Вимкнути звук"
+
+msgid "Unmute"
+msgstr "Увімкнути звук"
+
+msgid "After preparing the signal, the inspector shows the first playback time and number of visits. Click a column heading to sort, reverse and return to tape order."
+msgstr "Після підготовки сигналу інспектор показує час першого відтворення та кількість проходів. Натискайте заголовок стовпця, щоб відсортувати, змінити порядок на зворотний і повернутися до порядку на стрічці."
+
+msgid "Double-click the waveform to select the interval between markers or block boundaries. Alt disables snapping. Back restores the previous view. The speaker button mutes playback without changing the export."
+msgstr "Двічі натисніть на форму сигналу, щоб вибрати інтервал між мітками або межами блоків. Alt вимикає прив'язку. Назад відновлює попередній вигляд. Кнопка динаміка вимикає звук відтворення без зміни експорту."
+
+msgid "Drop MZF, M12 or MZT files onto a row in tape order with no filter. The line shows where the previewed programs will go after confirmation."
+msgstr "Перетягніть файли MZF, M12 або MZT на рядок у порядку стрічки без фільтра. Лінія показує, куди після підтвердження буде вставлено програми з попереднього перегляду."
+
+msgid "Use the arrow keys to move through rows. Hold Shift to extend the selection. Enter opens the bytes of the current row."
+msgstr "Переходьте між рядками за допомогою стрілок. Утримуйте Shift, щоб розширити вибір. Enter показує байти поточного рядка."
+
+msgid "A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."
+msgstr "Окремий вихід спочатку вимкнено. Виберіть короткий відрізок, налаштуйте рівень і ввімкніть звук для перевірки. Експортований звук не зміниться."
+
+msgid "Playback device disconnected. Choose an output before continuing."
+msgstr "Пристрій відтворення від'єднано. Виберіть вихід перед продовженням."
+
+msgid "Playback output"
+msgstr "Вихід відтворення"
+
+msgid "System default"
+msgstr "Системний за замовчуванням"
+
+msgid "Drag across bytes or use Shift with the arrow keys to select a range. Ctrl+C copies the selection as hex text."
+msgstr "Протягніть вказівник по байтах або скористайтеся клавішею Shift зі стрілками, щоб виділити діапазон. Ctrl+C копіює виділення як шістнадцятковий текст."
+
+msgid "In Hex mode, A? ?? ?F matches AB 11 AF. Each question mark stands for one hex digit. The character set on the right does not affect the search."
+msgstr "У режимі Hex шаблону A? ?? ?F відповідає AB 11 AF. Кожен знак питання замінює одну шістнадцяткову цифру. Набір символів праворуч не впливає на пошук."
+
+msgid "Back (Alt+Left)"
+msgstr "Назад (Alt+Ліворуч)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Уперед (Alt+Праворуч)"
+
+msgid "Parent folder (Alt+Up)"
+msgstr "Батьківська тека (Alt+Вгору)"
+
+msgid "Refresh folder (F5)"
+msgstr "Оновити теку (F5)"
+
+msgid "Show names starting with a dot (Ctrl+H)"
+msgstr "Показувати назви, що починаються з крапки (Ctrl+H)"
+
+msgid "Keep the unused low bits of the last byte unchanged."
+msgstr "Залиште невикористані молодші біти останнього байта без змін."
+
+msgid "Raw bit data. The first and last bytes are editable. No checksum is recalculated."
+msgstr "Необроблені бітові дані. Можна змінювати перший і останній байти. Контрольна сума не перераховується."
+
+msgid "Group name (ASCII)"
+msgstr "Назва групи (ASCII)"
+
+msgid "Loop repetitions"
+msgstr "Кількість проходів циклу"
+
+msgid "Alt+Left and Alt+Right follow folder history. Alt+Up opens the parent folder. F5 refreshes the list. Ctrl+H shows or hides names starting with a dot."
+msgstr "Alt+Ліворуч і Alt+Праворуч переміщують в історії тек. Alt+Вгору відкриває батьківську теку. F5 оновлює список. Ctrl+H показує або приховує назви, що починаються з крапки."
+
+msgid "Ctrl+Z and Ctrl+Y undo and redo the last 16 marker edits. Importing a list counts as one edit. Loading a session clears this history."
+msgstr "Ctrl+Z та Ctrl+Y скасовують і повторюють останні 16 змін маркерів. Імпорт списку рахується як одна зміна. Завантаження сеансу очищає історію."
+
+msgid "In Export, Ctrl+Shift+Enter focuses the confirmation box if a conversion needs approval. Read the warnings, press Space to accept, then use the shortcut again."
+msgstr "На панелі експорту Ctrl+Shift+Enter переводить фокус на поле підтвердження, якщо перетворення потребує згоди. Прочитайте попередження, натисніть пробіл для згоди та повторіть сполучення клавіш."
+
+msgid "In blocks 11h, 14h and 15h, edit only the used bits in the last byte. No checksum is recalculated."
+msgstr "У блоках 11h, 14h і 15h редагуйте лише використані біти останнього байта. Контрольна сума не перераховується."
+
+msgid "Select the start of a group to rename it in ASCII. Select the start of a loop to change its repetition count in Block timing."
+msgstr "Виберіть початок групи, щоб перейменувати її в ASCII. Виберіть початок циклу, щоб змінити кількість повторів у налаштуваннях часу блоку."
+
+msgid "Locate file..."
+msgstr "Знайти файл..."
+
+msgid "Suggest a balanced split"
+msgstr "Запропонувати рівномірний поділ"
+
+msgid "No automatic split found. Select the start of side B manually."
+msgstr "Автоматичний поділ не знайдено. Виберіть початок сторони B вручну."
+
+msgid "Choose Suggest a balanced split to place the start of side B by playing time. Check both lengths and any loader dependencies before opening the two sides."
+msgstr "Виберіть Запропонувати рівномірний поділ, щоб визначити початок сторони B за часом відтворення. Перед відкриттям обох сторін перевірте їхню тривалість і залежності завантажувачів."
+
+msgid "Group or loop"
+msgstr "Група або цикл"
+
+msgid "First block index"
+msgstr "Індекс першого блока"
+
+msgid "Last block index (inclusive)"
+msgstr "Індекс останнього блока (включно)"
+
+msgid "Create group"
+msgstr "Створити групу"
+
+msgid "Create loop"
+msgstr "Створити цикл"
+
+msgid "Remove markers and keep contents"
+msgstr "Видалити позначки та зберегти вміст"
+
+msgid "Insert Machine Info before selection"
+msgstr "Вставити дані машини перед виділенням"
+
+msgid "Invalid or unsupported ZIP archive."
+msgstr "Некоректний або непідтримуваний архів ZIP."
+
+msgid "No supported tape files in the ZIP archive."
+msgstr "В архіві ZIP немає підтримуваних файлів стрічок."
+
+msgid "Open from ZIP"
+msgstr "Відкрити із ZIP"
+
+msgid "Opened a working copy. The ZIP archive will not be modified."
+msgstr "Відкрито робочу копію. Архів ZIP не зміниться."
+
+msgid "Open as new ZX TAP"
+msgstr "Відкрити як новий ZX TAP"
+
+msgid "ZX block (10h)"
+msgstr "Блок ZX (10h)"
+
+msgid "ZX header (CODE)"
+msgstr "Заголовок ZX (CODE)"
+
+msgid "Use 1 to 65533 bytes. CODE needs a name of 1 to 10 ASCII characters and must fit in 64 KiB."
+msgstr "Введіть від 1 до 65533 байтів. CODE потребує назви з 1 до 10 символів ASCII і має вміститися у 64 КіБ."
+
+msgid "Include unfinalized frames"
+msgstr "Включити незавершені кадри"
+
+msgid "Open a ZIP file, filter the list and choose a tape. Save the working copy as a separate file. The archive stays unchanged."
+msgstr "Відкрийте ZIP, відфільтруйте список і виберіть стрічку. Збережіть робочу копію в окремому файлі. Архів залишиться без змін."
+
+msgid "Open a BIN file to create a ZX TAP. To insert a ZX block, enter hex bytes or copy binary data. CODE adds a header and a load address. The machine code is not translated."
+msgstr "Відкрийте BIN, щоб створити ZX TAP. Для вставлення блоку ZX введіть шістнадцяткові байти або скопіюйте двійкові дані. CODE додає заголовок з адресою завантаження. Машинний код не змінюється."
+
+msgid "Record up to 2000 MiB per WAV. Above 128 MiB, open a range. Include unfinalized frames only for interrupted PCM16 recordings without trailing metadata."
+msgstr "Записуйте до 2000 МіБ на WAV. Понад 128 МіБ відкривайте фрагмент. Додавайте незавершені кадри лише для перерваних записів PCM16 без метаданих у кінці."
+
+msgid "Proposed"
+msgstr "Пропозиція"
+
+msgid "Jump or selection menu"
+msgstr "Перехід або меню вибору"
+
+msgid "Remove this branch block"
+msgstr "Вилучити цей блок розгалуження"
+
+msgid "Insert before #%u. Enter current block indices. Existing links keep their targets."
+msgstr "Вставка перед #%u. Введіть поточні номери блоків. Наявні посилання збережуть свої цілі."
+
+msgid "Diagram"
+msgstr "Схема"
+
+msgid "System language selects the first supported language from your system at startup. The manual uses the same language. If none matches, TapeMZ! uses English."
+msgstr "За системних налаштувань TapeMZ! під час запуску вибирає першу підтримувану мову зі списку системи. Посібник використовує ту саму мову. Якщо жодна не підходить, TapeMZ! використовує англійську."
+
+msgid "System language"
+msgstr "Мова системи"
+
+msgid "Choose side A or B for {side}."
+msgstr "Виберіть сторону A або B для {side}."
+
+msgid "Use the arrows to reorder inputs. In output names, {stem} is the source name without its extension, {index} starts at 1 and {side} requires A or B on each row."
+msgstr "Змініть порядок вхідних файлів стрілками. У вихідних назвах {stem} означає назву джерела без розширення, {index} починається з 1, а {side} потребує A або B у кожному рядку."
+
+msgid "Add folder..."
+msgstr "Додати папку..."
+
+msgid "Include subfolders"
+msgstr "Включити вкладені папки"
+
+msgid "Too many input paths or folder names."
+msgstr "Забагато вхідних шляхів або назв папок."
+
+msgid "Name collision"
+msgstr "Конфлікт назв"
+
+msgid "The requested name was taken. A number was added."
+msgstr "Вибрану назву вже зайнято. Додано номер."
+
+msgid "Opening a file discards all pending outputs."
+msgstr "Відкриття файлу скасує всі незаписані результати."
+
+msgid "Open source report"
+msgstr "Відкрити звіт джерела"
+
+msgid "Open saved file"
+msgstr "Відкрити збережений файл"
+
+msgid "Save results CSV..."
+msgstr "Зберегти результати у CSV..."
+
+msgid "Report saved."
+msgstr "Звіт збережено."
+
+msgid "The batch report exceeds 64 MiB."
+msgstr "Звіт про пакетну обробку перевищує 64 МіБ."
+
+msgid "Use Add folder to include tapes and recordings. Enable Include subfolders before choosing the folder to scan its subfolders too."
+msgstr "Скористайтеся кнопкою додавання теки, щоб включити стрічки й записи. Щоб перевірити також вкладені теки, увімкніть цю опцію перед вибором теки."
+
+msgid "Details shows paths and warnings. Save results CSV records the current state of each output without writing pending files. Check diagnostic messages before sharing the report."
+msgstr "Подробиці показують шляхи й попередження. Звіт CSV фіксує стан кожного результату без запису файлів, що очікують. Перед поширенням звіту перевірте діагностичні повідомлення."
+
+msgid "Edit current menu"
+msgstr "Редагувати поточне меню"
+
+msgid "Apply menu changes"
+msgstr "Застосувати зміни меню"
+
+msgid "Editing requires valid targets and non-empty ASCII labels."
+msgstr "Для редагування потрібні дійсні цілі та непорожні підписи ASCII."
+
+msgid "Runs"
+msgstr "Працює"
+
+msgid "Uses hardware"
+msgstr "Використовує обладнання"
+
+msgid "Runs without using hardware"
+msgstr "Працює без використання обладнання"
+
+msgid "Incompatible"
+msgstr "Несумісно"
+
+msgid "Add 1 to 255 entries. Type and ID must be hexadecimal bytes (00-FF)."
+msgstr "Додайте від 1 до 255 записів. Тип та ID задайте шістнадцятковими байтами (00-FF)."
+
+msgid "Only the data after the identifier and length can be edited. Application checksums are not updated."
+msgstr "Можна змінювати лише дані після ідентифікатора й довжини. Контрольні суми програми не оновлюються."
+
+msgid "In Recovery or Audio to TMZ, try 0.25 next to Schmitt trigger if noise hides a program. Check the decoded data. Batch plans remember the detection settings."
+msgstr "Якщо шум приховує програму, спробуйте кнопку 0.25 поруч із тригером Шмітта під час відновлення або перетворення аудіо на TMZ. Перевірте декодовані дані. Плани пакетної обробки зберігають параметри виявлення."
+
+msgid "Opening files from the desktop reuses the running instance for this profile. Use --new-process to start separately."
+msgstr "Файли з робочого столу відкриваються в активному екземплярі цього профілю. Для окремого запуску скористайтеся --new-process."
+
+msgid "When the main window already has a tape, Open and Open Recent use a new window. To do this just once, hold Shift when choosing a recent tape."
+msgstr "Якщо в головному вікні вже є стрічка, для відкриття файлів і недавніх стрічок використовується нове вікно. Щоб зробити це один раз, утримуйте Shift під час вибору недавньої стрічки."
+
+msgid "These tapes have unsaved changes:"
+msgstr "Ці стрічки мають незбережені зміни:"
+
+msgid "Discard All"
+msgstr "Відкинути все"
+
+msgid "Save All"
+msgstr "Зберегти все"
+
+msgid "Unapplied values"
+msgstr "Незастосовані значення"
+
+msgid "Apply"
+msgstr "Застосувати"
+
+msgid "The values entered for this entry were not applied. Apply them before opening another entry?"
+msgstr "Значення, введені для цього запису, не застосовано. Застосувати їх перед відкриттям іншого запису?"
+
+msgid "This command would discard the values entered in Edit that were not applied yet."
+msgstr "Ця команда відкине значення, введені в Редагуванні й ще не застосовані."
+
+msgid "Values entered in Edit were not applied yet. Saving applies them first."
+msgstr "Значення, введені в Редагуванні, ще не застосовано. Під час збереження їх буде застосовано спочатку."
+
+msgid "Several forms have unapplied values. Apply or discard them first."
+msgstr "Кілька форм мають незастосовані значення. Спершу застосуйте або відкиньте їх."
+
+msgid "The values cannot be applied. Check the fields and confirmations."
+msgstr "Не вдається застосувати значення. Перевірте поля та підтвердження."
+
+msgid "An unfinished copy is in the way. Another save is running, or an earlier one was interrupted. Check this file and remove it, then save again:"
+msgstr "Заважає незавершена копія. Триває інше збереження або попереднє було перервано. Перевірте й видаліть цей файл, а потім збережіть знову:"
+
+msgid "A file with this name already exists. Choose another name."
+msgstr "Файл із такою назвою вже існує. Виберіть іншу назву."
+
+msgid "The original file is no longer there. Use Save As to keep your changes."
+msgstr "Початкового файлу вже немає. Щоб зберегти зміни, скористайтеся Зберегти як."
+
+msgid "Another program changed the original file. Use Save As to keep your changes."
+msgstr "Інша програма змінила початковий файл. Щоб зберегти зміни, скористайтеся Зберегти як."
+
+msgid "The original is a link or has more names, so it cannot be replaced. Use Save As to keep your changes."
+msgstr "Оригінал є посиланням або має кілька імен, тому його не можна замінити. Щоб зберегти зміни, скористайтеся Зберегти як."
+
+msgid "The original was lost while it was being replaced. Your changes are complete in this file:"
+msgstr "Оригінал утрачено під час заміни. Ваші зміни повністю збережено в цьому файлі:"
+
+msgid "Cannot save the output. Check the folder, its permissions and free space."
+msgstr "Не вдається зберегти результат. Перевірте теку, дозволи та вільне місце."
+
+msgid "Clear the filter text."
+msgstr "Очистити текст фільтра."
+
+msgid "Deselect all shown rows."
+msgstr "Зняти виділення з усіх показаних рядків."
+
+msgid "Select all shown rows."
+msgstr "Вибрати всі показані рядки."
+
+msgid "OK##ui_modal_ok"
+msgstr "OK##ui_modal_ok"
+
+msgid "Cancel##ui_modal_cancel"
+msgstr "Скасувати##ui_modal_cancel"
+
+msgid "Follow##ui_follow"
+msgstr "Стежити##ui_follow"
+
+msgid "Keep the table at the newest row. Scrolling up switches it off."
+msgstr "Утримує таблицю на найновішому рядку. Прокручування вгору вимикає це."
+
+msgid "Browse..."
+msgstr "Огляд..."
+
+msgid "Apply to all remaining files"
+msgstr "Застосувати до всіх інших файлів"
+
+msgid "Copy"
+msgstr "Копіювати"
+
+msgid "Current name"
+msgstr "Поточна назва"
+
+msgid "Don't Save"
+msgstr "Не зберігати"
+
+msgid "File already exists"
+msgstr "Файл вже існує"
+
+msgid "File changed on disk"
+msgstr "Файл на диску змінено"
+
+msgid "Move anyway"
+msgstr "Усе одно перемістити"
+
+msgid "Move files"
+msgstr "Переміщення файлів"
+
+msgid "OK##dlg_error_ok"
+msgstr "OK##dlg_error_ok"
+
+msgid "OK##dlg_form_ok"
+msgstr "OK##dlg_form_ok"
+
+msgid "OK##dlg_rename_ok"
+msgstr "OK##dlg_rename_ok"
+
+msgid "Overwrite"
+msgstr "Перезаписати"
+
+msgid "Overwriting it discards those changes."
+msgstr "Перезапис відкине ці зміни."
+
+msgid "Reason"
+msgstr "Причина"
+
+msgid "Rename keeps both files: the new one gets a ~N suffix."
+msgstr "Перейменування збереже обидва файли: новий отримає суфікс ~N."
+
+msgid "Rename keeps both files: the new one is saved as %s."
+msgstr "Перейменування збереже обидва файли: новий буде збережено як %s."
+
+msgid "Skip"
+msgstr "Пропустити"
+
+msgid "The file is also open in another window."
+msgstr "Файл також відкрито в іншому вікні."
+
+msgid "The file on disk has changed since it was loaded."
+msgstr "Файл на диску змінився після завантаження."
+
+msgid "Cannot open a new window"
+msgstr "Не вдається відкрити нове вікно"
+
+msgid "Drag and drop failed"
+msgstr "Перетягування не вдалося"
+
+msgid "FAILED"
+msgstr "ПОМИЛКА"
+
+msgid "Open failed"
+msgstr "Відкриття не вдалося"
+
+msgid "Put failed"
+msgstr "Імпорт не вдався"
+
+msgid "Reload failed"
+msgstr "Перезавантаження не вдалося"
+
+msgid "Save Copy As"
+msgstr "Зберегти копію як"
+
+msgid "Cannot create the tape"
+msgstr "Не вдається створити стрічку"
+
+msgid "Cannot load the labels"
+msgstr "Не вдається завантажити мітки"
+
+msgid "Cannot load the session"
+msgstr "Не вдається завантажити сеанс"
+
+msgid "Drag and drop"
+msgstr "Перетягування"
+
+msgid "Edit failed"
+msgstr "Редагування не вдалося"
+
+msgid "Export failed"
+msgstr "Експорт не вдався"
+
+msgid "Load labels"
+msgstr "Завантаження міток"
+
+msgid "Load session"
+msgstr "Завантаження сеансу"
+
+msgid "No tape loaded"
+msgstr "Жодної стрічки не завантажено"
+
+msgid "Paste"
+msgstr "Вставлення"
+
+msgid "Paste failed"
+msgstr "Вставлення не вдалося"
+
+msgid "Recording failed"
+msgstr "Запис звуку не вдався"
+
+msgid "Remove failed"
+msgstr "Вилучення не вдалося"
+
+msgid "Settings error"
+msgstr "Помилка налаштувань"
+
+msgid "Info, entries, signal or report"
+msgstr "Інформація, записи, сигнал або звіт"
+
+msgid "Hexdump or edit"
+msgstr "Hexdump або редагування"
+
+msgid "Recovery, export or emulator"
+msgstr "Відновлення, експорт або емулятор"
+
+msgid "Previous or next entry in Hexdump"
+msgstr "Попередній або наступний запис у Hexdump"
+
+msgid "This file is a link or has more names, so it cannot be replaced. Choose another name."
+msgstr "Цей файл є посиланням або має кілька імен, тому його не можна замінити. Виберіть інше ім'я."
+
+msgid "This file is open in a window of this program. Close it there first, or choose another name."
+msgstr "Цей файл відкрито у вікні цієї програми. Спершу закрийте його там або виберіть інше ім'я."
+
+msgid "This file needs the extension %s. With another one it would open as a different format."
+msgstr "Цьому файлу потрібне розширення %s. З іншим він відкрився б як інший формат."
+
+msgid "Ctrl+S writes straight to the open file. If another program has changed it, you choose Cancel, Save As or Overwrite. A file open in another window is never replaced."
+msgstr "Ctrl+S записує одразу у відкритий файл. Якщо його змінила інша програма, ви обираєте Скасувати, Зберегти як або Перезаписати. Файл, відкритий в іншому вікні, ніколи не замінюється."
+
+msgid "Copy: %s"
+msgstr "Копіювати: %s"
+
+msgid "Move: %s"
+msgstr "Перемістити: %s"
+
+msgid "Hold Ctrl to move to the other tape instead of copying."
+msgstr "Утримуйте Ctrl, щоб перемістити на іншу стрічку замість копіювання."
+
+msgid "Edit on the source tape has values that were not applied. Apply or discard them first."
+msgstr "Редагування на вихідній стрічці має незастосовані значення. Спершу застосуйте або відкиньте їх."
+
+msgid "Invalid MZF name."
+msgstr "Неприпустиме ім'я MZF."
+
+msgid "Rename failed"
+msgstr "Перейменування не вдалося"
+
+msgid "Select a complete program."
+msgstr "Виберіть повну програму."
+
+msgid "Some characters of the current name cannot be shown here. Renaming replaces them."
+msgstr "Деякі символи поточного імені не можна тут показати. Перейменування їх замінить."
+
+msgid "The unused bytes of the name hold other data. Renaming overwrites them."
+msgstr "Невикористані байти імені містять інші дані. Перейменування їх перезапише."
+
+msgid "This block also holds a loader with its own copy of the name. Rename the MZF program and convert it again."
+msgstr "Цей блок також містить завантажувач із власною копією імені. Перейменуйте програму MZF і перетворіть її знову."
+
+msgid "This block stores the recorded checksum of its header. A new name would not match it."
+msgstr "Цей блок зберігає записану контрольну суму заголовка. Нове ім'я їй не відповідатиме."
+
+msgid "Drag an entry to a row in another tape to insert a copy after that row. Hold Ctrl to move it instead. Drop on the bottom bar to append. Each tape has its own Ctrl+Z."
+msgstr "Перетягніть запис на рядок іншої стрічки, щоб вставити копію після нього. Утримуйте Ctrl, щоб перемістити його. Відпустіть на нижній панелі для додавання в кінець. Кожна стрічка має власне Ctrl+Z."
+
+msgid "Open Records or Blocks with Ctrl+2. Filter the list with Ctrl+F. Select an entry to inspect its size and status. Press Enter to see its bytes."
+msgstr "Ctrl+2 відкриває Записи або Блоки. Фільтруйте через Ctrl+F. Виберіть запис для перегляду розміру й стану. Натисніть Enter, щоб побачити байти."
+
+msgid "Double-click a program in an MZF or MZT to save it to a file. Double-click a TMZ or TZX block to see its bytes. F2 renames a program, Enter confirms the new name. Name bytes in Hexdump selects all 17 bytes of the name."
+msgstr "Двічі клацніть програму в MZF або MZT, щоб зберегти її у файл. Подвійне клацання блока TMZ або TZX показує його байти. F2 перейменовує програму, Enter підтверджує ім'я. Байти назви в Hexdump виділяють усі 17 байтів."
+
+msgid "The source file would stay empty. Copy the entries without Ctrl and close the source tape instead."
+msgstr "Вихідний файл залишився б порожнім. Скопіюйте записи без Ctrl і закрийте вихідну стрічку."
+
+msgid "Damaged settings file renamed to desktop.conf.bad, a new one will be used."
+msgstr "Пошкоджений файл налаштувань перейменовано на desktop.conf.bad, буде використано новий."
+
+msgid "Recent files and folders are remembered after exit. Turn off the history option to keep them only until TapeMZ! closes. Clear the list in File > Open Recent."
+msgstr "Нещодавні файли й папки зберігаються після виходу. Вимкніть історію, щоб пам'ятати їх лише до закриття TapeMZ!. Очистьте список через Файл > Відкрити нещодавні."
+
+msgid "Find"
+msgstr "Знайти"
+
+msgid "Find bytes or text (Ctrl+F)"
+msgstr "Знайти байти або текст (Ctrl+F)"
+
+msgid "Modified"
+msgstr "Змінено"
+
+msgid "Next match (F3)"
+msgstr "Наступний збіг (F3)"
+
+msgid "Previous match (Shift+F3)"
+msgstr "Попередній збіг (Shift+F3)"
+
+msgid "Revert"
+msgstr "Повернути"
+
+msgid "Write"
+msgstr "Записати"
+
+msgid "Apply or discard the values entered in Edit first."
+msgstr "Спершу застосуйте або відкиньте значення з панелі Редагування."
+
+msgid "Bytes changed in Hexdump were not written yet. Saving writes them first."
+msgstr "Байти, змінені в Hexdump, ще не записано. Збереження спершу запише їх."
+
+msgid "Change bytes directly in the listing."
+msgstr "Змінювати байти просто у списку."
+
+msgid "Character"
+msgstr "Символ"
+
+msgid "Character %s is not in the %s set."
+msgstr "Символу %s немає в наборі %s."
+
+msgid "DISPLAY"
+msgstr "ВИГЛЯД"
+
+msgid "Discard the changed bytes."
+msgstr "Відкинути змінені байти."
+
+msgid "Headers and block parameters are changed in Edit."
+msgstr "Заголовки й параметри блоків змінюють у панелі Редагування."
+
+msgid "The bytes of this entry cannot be edited."
+msgstr "Байти цього запису змінити не можна."
+
+msgid "The changed bytes are not on the tape yet. Write them first?"
+msgstr "Змінених байтів ще немає на стрічці. Спершу записати їх?"
+
+msgid "The checksum is recalculated when the changes are written."
+msgstr "Контрольну суму буде перераховано під час запису змін."
+
+msgid "This byte belongs to the file structure and cannot be edited."
+msgstr "Цей байт належить до структури файлу, змінити його не можна."
+
+msgid "This checksum does not match the data. Correct it in Edit."
+msgstr "Ця контрольна сума не відповідає даним. Виправте її в панелі Редагування."
+
+msgid "This command would discard the bytes changed in Hexdump that were not written yet."
+msgstr "Ця команда відкине байти, змінені в Hexdump і ще не записані."
+
+msgid "This file has no entries whose bytes can be edited."
+msgstr "У цьому файлі немає записів із байтами, які можна змінити."
+
+msgid "Type hex digits, or characters after Tab. Ctrl+Enter writes the changes, Esc ends editing."
+msgstr "Вводьте шістнадцяткові цифри, після Tab символи. Ctrl+Enter записує зміни, Esc завершує."
+
+msgid "Unwritten bytes"
+msgstr "Незаписані байти"
+
+msgid "Write the changed bytes to the tape (Ctrl+Enter)."
+msgstr "Записати змінені байти на стрічку (Ctrl+Enter)."
+
+msgid "Edit in Hexdump changes program data directly in the listing. Headers and checksums stay locked. Write puts all changed bytes on the tape as one undo step, saving the file does it too."
+msgstr "Редагування в Hexdump змінює дані програми просто у списку. Заголовки й контрольні суми залишаються заблокованими. Записати переносить усі змінені байти на стрічку одним кроком історії, збереження файлу робить те саме."
+
+msgid "Write the bytes changed in Hexdump"
+msgstr "Записати байти, змінені в Hexdump"
+
+msgid "Switch between digits and characters while editing in Hexdump"
+msgstr "Перемкнути цифри й символи під час редагування в Hexdump"
+
+msgid "Exit"
+msgstr "Вихід"
+
+msgid "File and Windows"
+msgstr "Файл і вікна"
+
+msgid "Keyboard Shortcuts..."
+msgstr "Комбінації клавіш..."
+
+msgid "Panels"
+msgstr "Панелі"
+
+msgid "Project Website"
+msgstr "Вебсайт проєкту"
+
+msgid "Report a Bug"
+msgstr "Повідомити про помилку"
+
+msgid "Close Tape"
+msgstr "Закрити стрічку"
+
+msgid "No unsaved changes."
+msgstr "Незбережених змін немає."
+
+msgid "Not available for this tape format."
+msgstr "Недоступно для цього формату стрічки."
+
+msgid "Nothing to redo."
+msgstr "Немає чого повторити."
+
+msgid "Nothing to undo."
+msgstr "Немає чого скасувати."
+
+msgid "Playback and signal"
+msgstr "Відтворення й сигнал"
+
+msgid "Select a program first."
+msgstr "Спершу виберіть програму."
+
+msgid "Select entries first."
+msgstr "Спершу виберіть записи."
+
+msgid "Select one program first."
+msgstr "Спершу виберіть одну програму."
+
+msgid "DISCLAIMER"
+msgstr "ЗАСТЕРЕЖЕННЯ"
+
+msgid "Always work on a copy of your tape file, never on the original."
+msgstr "Завжди працюйте з копією файлу стрічки, ніколи з оригіналом."
+
+msgid "The author provides no warranty and accepts no liability for data loss or damage. Distributed under the GPLv3 license."
+msgstr "Автор не надає жодних гарантій і не несе відповідальності за втрату чи пошкодження даних. Поширюється за ліцензією GPLv3."
+
+#, c-format
+msgid "Checked at %s"
+msgstr "Перевірено о %s"

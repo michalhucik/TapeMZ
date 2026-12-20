@@ -123,8 +123,8 @@ static int play_all ( st_TZX_BLOCK *blocks, uint32_t nb, int *lv, uint32_t *ev )
 static uint8_t g_loop_max[] = { 0xFF, 0xFF };
 /** @brief 0x30: text "ab". */
 static uint8_t g_text2[] = { 2, 'a', 'b' };
-/** @brief 0x19 Generalized Data s DWORD délkou 0 (player ho nepodporuje). */
-static uint8_t g_gdb0[] = { 0, 0, 0, 0 };
+/** @brief Neznámý blok 1Fh bez dat pro test rozpočtu při přeskakování. */
+static uint8_t g_unknown[] = { 0, 0, 0, 0 };
 
 
 /**
@@ -137,7 +137,7 @@ static uint8_t g_gdb0[] = { 0, 0, 0, 0 };
  */
 static void test_budget ( void ) {
     st_TZX_BLOCK b[] = { blk ( 0x24, g_loop_max, 2 ), blk ( 0x24, g_loop_max, 2 ), blk ( 0x25, NULL, 0 ),
-                         blk ( 0x19, g_gdb0, 4 ), blk ( 0x25, NULL, 0 ), blk ( 0x12, g_tone1, 4 ) };
+                         blk ( 0x1f, g_unknown, 4 ), blk ( 0x25, NULL, 0 ), blk ( 0x12, g_tone1, 4 ) };
     st_TZX_FILE f;
     memset ( &f, 0, sizeof ( f ) );
     f.blocks = b;

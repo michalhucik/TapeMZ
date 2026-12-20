@@ -1,7 +1,7 @@
 /**
  * @file   mzf2tmz.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.12.0
+ * @version 1.13.0
  * @brief  Konverzni utility MZF -> TMZ.
  *
  * Nacte MZF soubor (nebo MZT soubor s vice MZF) a vytvori z nej
@@ -23,29 +23,29 @@
  * @endcode
  *
  * @par Volby:
- * - --machine <typ>        : generic, mz700, mz800, mz1500, mz80b (vychozi: mz800)
- * - --pulseset <sada>      : 700, 800, 80b, auto (vychozi: auto z machine)
- * - --format <format>      : normal, turbo, fastipl, fsk, slow, direct, cpm-tape
+ * - --machine &lt;typ&gt;        : generic, mz700, mz800, mz1500, mz80b (vychozi: mz800)
+ * - --pulseset &lt;sada&gt;      : 700, 800, 80b, auto (vychozi: auto z machine)
+ * - --format &lt;format&gt;      : normal, turbo, fastipl, fsk, slow, direct, cpm-tape
  *                            (sinclair se odmítne: ZX záznam patří do bloků TZX 0x10/0x11)
  *                            (vychozi: normal)
- * - --speed <rychlost>     : 1:1, 2:1, 2:1cpm, 3:1, 3:2, 7:3, 8:3, 9:7, 25:14;
+ * - --speed &lt;rychlost&gt;     : 1:1, 2:1, 2:1cpm, 3:1, 3:2, 7:3, 8:3, 9:7, 25:14;
  *                            s --profile TC-1.21 i jiný poměr TurboCopy a:b (číslice 1-9, 1/2 až 3/1)
  *                            (vychozi: 1:1; neplatny pro FSK a SLOW formaty)
- * - --fsk-speed <level>    : rychlostni uroven FSK koderu 0-6 (0=nejpomalejsi,
+ * - --fsk-speed &lt;level&gt;    : rychlostni uroven FSK koderu 0-6 (0=nejpomalejsi,
  *                            6=nejrychlejsi; vychozi: 0; pouze pro --format fsk)
- * - --slow-speed <level>   : rychlostni uroven SLOW koderu 0-4 (0=nejpomalejsi,
+ * - --slow-speed &lt;level&gt;   : rychlostni uroven SLOW koderu 0-4 (0=nejpomalejsi,
  *                            4=nejrychlejsi; vychozi: 0; pouze pro --format slow)
- * - --pause <ms>           : pauza po bloku v ms (vychozi: 1000); s --profile pauza za
+ * - --pause &lt;ms&gt;           : pauza po bloku v ms (vychozi: 1000); s --profile pauza za
  *                            posledním dílem bloku 0x46
- * - --profile <ID>         : vytvořit blok 0x46 (TMZ v1.1) podle profilu z registru
+ * - --profile &lt;ID&gt;         : vytvořit blok 0x46 (TMZ v1.1) podle profilu z registru
  *                            (ROM-800-NOMINAL, ROM-800-EXACT, TC-1.21); "list" vypíše registr.
  *                            Nelze kombinovat s --format, --pulseset, --fsk-speed, --slow-speed.
  * - --loader y|n           : TC-1.21: s předzavaděčem (y, výchozí) nebo bez (n)
  * - --gap rom|short        : ROM profily: tóny ROM 22000/11000, nebo poloviční 11000/5500
- * - --bd <rychlost>        : profily IC-10.2-*: 600, 1200 (výchozí), 2400, 2800, 3200;
+ * - --bd &lt;rychlost&gt;        : profily IC-10.2-*: 600, 1200 (výchozí), 2400, 2800, 3200;
  *                            IC-10.2-CPM 1500, 2400 (výchozí), 2800, 3200, 3600;
  *                            PEZIK-2.0A (i --format cpm-tape) 2400 nebo 3200
- * - --charset <mode>       : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
+ * - --charset &lt;mode&gt;       : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
  * - --version              : zobrazit verzi programu
  * - --lib-versions         : zobrazit verze knihoven
  *
@@ -69,6 +69,7 @@
  */
 
 #include <stdio.h>
+#include "../common/cli_driver.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -84,7 +85,7 @@
 #include "libs/mzcmt_turbo/mzcmt_turbo.h"
 
 /** @brief Verze programu mzf2tmz (z @version v hlavicce souboru). */
-#define MZF2TMZ_VERSION  "1.12.0"
+#define MZF2TMZ_VERSION  "1.13.0"
 
 
 /**
@@ -652,9 +653,12 @@ static int load_mzf_files ( const char *input_file, int is_mzt,
  * vytvori TMZ bloky. Pokud vystupni TMZ soubor jiz existuje,
  * nacte ho a prida bloky na konec. Pokud neexistuje, vytvori novy.
  *
- * @param argc Pocet argumentu.
- * @param argv Pole argumentu.
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
+ * @param argc Počet argumentů.
+ * @param argv Pole argumentů vypůjčené od systému.
+ * @pre Platné argumenty procesu a stabilní cílový adresář po dobu převodu.
+ * @post Informace zapisuje na stdout, chyby na stderr. Výstup nesmí být vstupem.
+ * Původní cíl nahradí až po úspěšném zavření pracovního souboru.
+ * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě převodu, zápisu nebo argumentů.
  */
 int main ( int argc, char *argv[] ) {
 
@@ -1187,8 +1191,8 @@ int main ( int argc, char *argv[] ) {
     st_DRIVER out_driver;
     generic_driver_file_init ( &out_driver );
 
-    st_HANDLER *h_out = generic_driver_open_file ( &out_handler, &out_driver,
-                                                    (char*) output_file, FILE_DRIVER_OPMODE_W );
+    CliOutput pending;
+    st_HANDLER *h_out = cli_driver_begin ( &pending, &out_handler, &out_driver, input_file, output_file );
     if ( !h_out ) {
         fprintf ( stderr, "Error: cannot create output file '%s'\n", output_file );
         free_inputs ( mzfs, mzf_count, unicmt_blocks, unicmt_count, unicmt_speed );
@@ -1196,8 +1200,7 @@ int main ( int argc, char *argv[] ) {
         return EXIT_FAILURE;
     }
 
-    en_TZX_ERROR save_err = tzx_save ( h_out, tmz_file );
-    generic_driver_close ( h_out );
+    en_TZX_ERROR save_err = cli_tzx_finish ( &pending, tzx_save ( h_out, tmz_file ) );
 
     if ( save_err != TZX_OK ) {
         fprintf ( stderr, "Error: failed to write TMZ file: %s\n", tzx_error_string ( save_err ) );

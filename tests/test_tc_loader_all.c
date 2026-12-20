@@ -29,6 +29,8 @@
  *
  * Copyright (C) 2026 Michal Hucik <hucik@ordoz.com>
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -42,11 +44,11 @@
 #include "tstdata_skip.h"
 
 
-/** @brief Cesta k testovaci WAV nahravce (relativne z build/). */
-static const char *g_wav_path = "../tstdata/tc-loader-all.wav";
+/** @brief Cesta k testovací nahrávce WAV podle TSTDATA_DIR. */
+static const char *g_wav_path = TSTDATA_DIR "/tc-loader-all.wav";
 
-/** @brief Cesta k referencnimu MZF souboru (relativne z build/). */
-static const char *g_ref_mzf_path = "../tstdata/mzf/Turbo_Copy_V1.21.mzf";
+/** @brief Cesta k referenčnímu souboru MZF podle TSTDATA_DIR. */
+static const char *g_ref_mzf_path = TSTDATA_DIR "/mzf/Turbo_Copy_V1.21.mzf";
 
 /** @brief Ocekavana velikost tela programu Turbo Copy V1.21. */
 #define EXPECTED_BODY_SIZE  7152    /* 0x1BF0 */

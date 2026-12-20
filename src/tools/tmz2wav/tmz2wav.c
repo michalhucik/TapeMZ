@@ -1,7 +1,7 @@
 /**
  * @file   tmz2wav.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.3.2
+ * @version 1.4.0
  * @brief  Konverzni utility TMZ/TZX -> WAV.
  *
  * Nacte TMZ nebo TZX soubor, prehaje vybrane (nebo vsechny) audio bloky
@@ -29,9 +29,9 @@
  * @endcode
  *
  * @par Volby:
- * - --rate <Hz>        : vzorkovaci frekvence (vychozi: 44100)
- * - --pulseset <sada>  : vychozi pulzni sada: 700, 800, 80b (vychozi: 800)
- * - --blocks <spec>    : vyber bloku (napr. "0", "0,2", "0-2,5")
+ * - --rate &lt;Hz&gt;        : vzorkovaci frekvence (vychozi: 44100)
+ * - --pulseset &lt;sada&gt;  : vychozi pulzni sada: 700, 800, 80b (vychozi: 800)
+ * - --blocks &lt;spec&gt;    : vyber bloku (napr. "0", "0,2", "0-2,5")
  * - --append           : pripojit k existujicimu WAV souboru
  * - --version          : zobrazit verzi programu
  * - --lib-versions     : zobrazit verze knihoven
@@ -56,6 +56,8 @@
  */
 
 #include <stdio.h>
+#include "../common/cli_driver.h"
+#include "libs/cmt_stream/cmt_bitstream.h"
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
@@ -70,7 +72,7 @@
 #include "libs/generic_driver/memory_driver.h"
 
 /** @brief Verze programu tmz2wav (z @version v hlavicce souboru). */
-#define TMZ2WAV_VERSION  "1.3.2"
+#define TMZ2WAV_VERSION  "1.4.0"
 
 
 /**
@@ -236,15 +238,18 @@ static void print_usage ( const char *prog_name ) {
  * Podporuje vyber konkretnich bloku (--blocks) a pripojeni
  * k existujicimu WAV souboru (--append).
  *
- * @param argc Pocet argumentu.
- * @param argv Pole argumentu.
+ * @param argc Počet argumentů.
+ * @param argv Pole argumentů vypůjčené od systému.
+ * @pre Platné argumenty procesu a stabilní cesty po dobu převodu.
+ * @post Cíl nesmí být vstup. Při chybě zápisu nebo zavření zůstává původní WAV
+ * zachován i při připojení. Informace zapisuje na stdout, chyby na stderr.
  * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě. Chyba je i vybraný
  *         blok, který se nepřehrál: nečitelný blok (UNREADABLE) WAV neuloží,
  *         jiná chyba bloku WAV uloží bez něj.
  */
 int main ( int argc, char *argv[] ) {
 
-    /* inicializace memory driveru (nutne pro cmt_stream_save_wav) */
+    /* Inicializace paměťových ovladačů. */
     memory_driver_init();
 
     if ( argc < 2 ) {
@@ -529,11 +534,6 @@ int main ( int argc, char *argv[] ) {
         return EXIT_FAILURE;
     }
 
-    /* zabalit master vstream do CMT stream wrapperu pro ulozeni */
-    st_CMT_STREAM master_stream;
-    master_stream.stream_type = CMT_STREAM_TYPE_VSTREAM;
-    master_stream.str.vstream = master;
-
     double total_length = cmt_vstream_get_length ( master );
     uint64_t total_samples = cmt_vstream_get_count_scans ( master );
 
@@ -541,8 +541,18 @@ int main ( int argc, char *argv[] ) {
              total_length, (unsigned long long) total_samples,
              cmt_vstream_get_size ( master ) );
 
-    /* ulozit jako WAV */
-    int result = cmt_stream_save_wav ( &master_stream, sample_rate, (char*) output_file );
+    /* Přímý zápis do pracovního souboru nevyžaduje druhou kopii celého PCM. */
+    CliOutput pending;
+    st_HANDLER destination;
+    st_DRIVER writer;
+    generic_driver_file_init ( &writer );
+    int result = EXIT_FAILURE;
+    if ( cli_driver_begin ( &pending, &destination, &writer, input_file, output_file ) ) {
+        st_CMT_BITSTREAM *bits = cmt_bitstream_new_from_vstream ( master, sample_rate );
+        int written = bits && cmt_bitstream_create_wav ( &destination, bits ) == EXIT_SUCCESS;
+        if ( bits ) cmt_bitstream_destroy ( bits );
+        result = cli_output_finish ( &pending, written );
+    }
 
     if ( result == EXIT_SUCCESS ) {
         printf ( "Saved  : %s\n", output_file );
@@ -557,7 +567,7 @@ int main ( int argc, char *argv[] ) {
         result = EXIT_FAILURE;
     }
 
-    /* uklid - nerusit master pres cmt_stream_destroy, protoze wrapper je na stacku */
+    /* Uvolnění výběru a sloučeného záznamu. */
     free ( block_selection );
     cmt_vstream_destroy ( master );
     tzx_free ( file );

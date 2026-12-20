@@ -1,7 +1,7 @@
 /**
  * @file   bsd2dat.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.2.1
+ * @version 1.3.0
  * @brief  Export dat BSD/BRD z TMZ (bloky 0x45 a 0x46 s částmi BSD_CHUNK) do binárního souboru.
  *
  * Načte TMZ soubor, najde bloky 0x45 (MZ BASIC Data, v1.0) a 0x46 s částmi
@@ -15,14 +15,14 @@
  *   bsd2dat input.tmz [volby]
  * @endcode
  *
- * @par Volby:
- * - --output <cesta>       : výstupní soubor (solid) nebo adresář (chunks) (výchozí: odvozeno ze vstupu, vedle něj)
- * - --index <N>            : extrahovat jen blok na indexu N (0-based)
- * - --list                 : vypsat BSD bloky bez extrakce
- * - --chunks               : kazdy chunk jako samostatny soubor do adresare
- * - --charset <mode>       : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
- * - --version              : zobrazit verzi programu
- * - --lib-versions         : zobrazit verze knihoven
+ * @par Volby
+ * - --output CESTA zvolí výstupní soubor nebo adresář částí.
+ * - --index N vybere jediný blok s indexem N počítaným od nuly.
+ * - --list vypíše bloky BSD bez extrakce.
+ * - --chunks uloží každou část do samostatného souboru.
+ * - --charset REŽIM vybere znakovou sadu eu (výchozí), jp, utf8-eu nebo utf8-jp.
+ * - --version zobrazí verzi programu.
+ * - --lib-versions zobrazí verze knihoven.
  *
  * @par Licence:
  * GNU General Public License v3 (GPLv3)
@@ -49,10 +49,10 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <errno.h>
+#include "../common/cli_output.h"
 
 #include "libs/tmz/tmz.h"
 #include "libs/tmz/tmz_blocks.h"
-#include "libs/tmz/tmz_mzfile.h"
 #include "libs/tzx/tzx.h"
 #include "libs/mzf/mzf.h"
 #include "libs/mzf/mzf_tools.h"
@@ -60,21 +60,21 @@
 
 
 /** @brief Verze programu bsd2dat. */
-#define BSD2DAT_VERSION "1.2.1"
+#define BSD2DAT_VERSION "1.3.0"
 
 
-/** @brief Maximalni delka cesty k vystupnimu souboru. */
+/** @brief Maximální délka cesty k výstupnímu souboru včetně ukončení. */
 #define MAX_PATH_LENGTH  1024
 
 
-/** @brief Znakova sada pro zobrazeni nazvu souboru (nastaveno z --charset). */
+/** @brief Znaková sada pro zobrazení názvu souboru (nastaveno z --charset). */
 static en_MZF_NAME_ENCODING name_encoding = MZF_NAME_ASCII_EU;
 
 
 /**
- * @brief Vrati textovy nazev typu MZF souboru.
+ * @brief Vrátí textový název typu MZF souboru.
  * @param ftype Hodnota MZF ftype pole.
- * @return Staticky retezec s nazvem typu.
+ * @return Statický řetězec s názvem typu.
  */
 static const char* mzf_ftype_name ( uint8_t ftype ) {
     switch ( ftype ) {
@@ -87,13 +87,13 @@ static const char* mzf_ftype_name ( uint8_t ftype ) {
 
 
 /**
- * @brief Extrahuje bazovy nazev souboru z cesty (bez adresare a pripony).
+ * @brief Extrahuje základní název souboru z cesty (bez adresáře a přípony).
  *
- * Z cesty "path/to/file.tmz" vrati "file".
+ * Z cesty "path/to/file.tmz" vrátí "file".
  *
- * @param path Vstupni cesta k souboru.
- * @param[out] buf Vystupni buffer pro bazovy nazev.
- * @param buf_size Velikost vystupniho bufferu.
+ * @param path Vstupní cesta k souboru.
+ * @param[out] buf Výstupní buffer pro základní název.
+ * @param buf_size Velikost výstupního bufferu.
  *
  * @pre path != NULL, buf != NULL, buf_size > 0.
  * @post buf obsahuje nulou ukonceny retezec.
@@ -110,29 +110,6 @@ static void extract_basename ( const char *path, char *buf, size_t buf_size ) {
     if ( dot && dot != buf ) {
         *dot = '\0';
     }
-}
-
-
-/**
- * @brief Vytvori kopii TMZ bloku pro bezpecne parsovani.
- *
- * Parse funkce modifikuji data bloku (konverze endianity),
- * takze pro opakovane cteni je nutne pracovat s kopii.
- *
- * @param block Zdrojovy blok (nesmi byt NULL).
- * @param[out] copy Vystupni struktura kopie bloku.
- * @param[out] data_copy Alokovany buffer s kopii dat.
- * @return true pri uspechu, false pri chybe alokace.
- *
- * @post Pri uspechu data_copy ukazuje na novy buffer, ktery musi volajici uvolnit.
- */
-static bool copy_block ( const st_TZX_BLOCK *block, st_TZX_BLOCK *copy, uint8_t **data_copy ) {
-    *data_copy = malloc ( block->length );
-    if ( !*data_copy ) return false;
-    memcpy ( *data_copy, block->data, block->length );
-    *copy = *block;
-    copy->data = *data_copy;
-    return true;
 }
 
 
@@ -157,98 +134,32 @@ static void extract_dirname ( const char *path, char *buf, size_t buf_size ) {
 
 
 /**
- * @brief Hlavička a kusy BSD z bloku 0x45 nebo 0x46 s částmi BSD_CHUNK.
- *
- * 0x45: kusy z bloku v1.0. 0x46: data všech částí s rolí BSD_CHUNK v pořadí
- * částí (profil BASIC-1Z016 nebo TAPEMZ-V1-LEGACY bsd), každá musí mít 258 B.
- * Hlavička je v pořadí hostitele, bajt 11h zůstává podle bloku.
- *
- * @param block Blok.
- * @param[out] header Hlavička.
- * @param[out] chunks Kusy po 258 B (alokované, uvolní volající free()).
- * @param[out] count Počet kusů.
- * @return EXIT_SUCCESS; EXIT_FAILURE = blok není BSD, je poškozený, nemá žádný
- *         kus nebo selhala alokace (*chunks je pak NULL).
- */
-static int bsd_block_chunks ( const st_TZX_BLOCK *block, st_MZF_HEADER *header, uint8_t **chunks, uint16_t *count ) {
-    *chunks = NULL;
-    *count = 0;
-    if ( block->id == TMZ_BLOCK_ID_MZ_BASIC_DATA ) {
-        st_TZX_BLOCK copy;
-        uint8_t *dc;
-        if ( !copy_block ( block, &copy, &dc ) ) return EXIT_FAILURE;
-        en_TZX_ERROR err;
-        uint8_t *cd = NULL;
-        st_TMZ_MZ_BASIC_DATA *bsd = tmz_block_parse_mz_basic_data ( &copy, &cd, &err );
-        int ok = bsd && bsd->chunk_count > 0;
-        if ( ok ) {
-            *header = bsd->mzf_header;
-            *chunks = malloc ( ( size_t ) bsd->chunk_count * TMZ_BASIC_CHUNK_SIZE );
-            ok = ( *chunks != NULL );
-            if ( ok ) {
-                memcpy ( *chunks, cd, ( size_t ) bsd->chunk_count * TMZ_BASIC_CHUNK_SIZE );
-                *count = bsd->chunk_count;
-            }
-        }
-        free ( dc );
-        return ok ? EXIT_SUCCESS : EXIT_FAILURE;
-    }
-    if ( block->id != TMZ_BLOCK_ID_MZ_FILE ) return EXIT_FAILURE;
-    st_TMZ_MZFILE mf;
-    if ( tmz_mzfile_parse ( block, &mf ) != TZX_OK ) return EXIT_FAILURE;
-    uint32_t n = 0;
-    for ( uint8_t k = 0; k < mf.part_count; k++ ) {
-        if ( mf.parts[k].role == TMZ_PART_ROLE_BSD_CHUNK ) n++;
-    }
-    int ok = ( n > 0 );
-    if ( ok ) {
-        *chunks = malloc ( ( size_t ) n * TMZ_BASIC_CHUNK_SIZE );
-        ok = ( *chunks != NULL );
-    }
-    uint32_t i = 0;
-    for ( uint8_t k = 0; ok && k < mf.part_count; k++ ) {
-        if ( mf.parts[k].role != TMZ_PART_ROLE_BSD_CHUNK ) continue;
-        uint32_t size = 0;
-        const uint8_t *d = tmz_mzfile_part_data ( &mf, &mf.parts[k], &size, NULL );
-        ok = ( d && size == TMZ_BASIC_CHUNK_SIZE );
-        if ( ok ) memcpy ( *chunks + ( size_t ) i++ * TMZ_BASIC_CHUNK_SIZE, d, TMZ_BASIC_CHUNK_SIZE );
-    }
-    if ( ok ) {
-        memcpy ( header, mf.header, sizeof ( st_MZF_HEADER ) );
-        mzf_header_swap_endianity ( header );   /* 11h zůstává podle bloku */
-        *count = ( uint16_t ) n;
-    } else {
-        free ( *chunks );
-        *chunks = NULL;
-    }
-    tmz_mzfile_free ( &mf );
-    return ok ? EXIT_SUCCESS : EXIT_FAILURE;
-}
-
-
-/**
  * @brief Exportuje data BSD z bloku 0x45 nebo 0x46 do jednoho binárního souboru.
  *
  * Spojí datové části všech kusů (včetně posledního s ID 0xFFFF, který nese
  * data jako ostatní) do jednoho souboru.
  *
+ * @param input Vypůjčená cesta ke vstupu, který výstup nesmí nahradit.
+ * @pre Platné cesty i blok po dobu volání, stabilní výstupní adresář.
+ * @post Zveřejní jen úplné soubory. Při chybě ponechá dříve dokončené části.
  * @param block Blok 0x45 nebo 0x46 s částmi BSD_CHUNK.
  * @param block_index Index bloku v TMZ souboru (pro diagnostiku).
  * @param output_path Cesta k výstupnímu souboru.
  * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě.
  */
-static int export_solid ( const st_TZX_BLOCK *block, uint32_t block_index, const char *output_path ) {
+static int export_solid ( const char *input, const st_TZX_BLOCK *block, uint32_t block_index, const char *output_path ) {
     st_MZF_HEADER header;
     uint8_t *chunks_data = NULL;
     uint16_t chunk_count = 0;
-    if ( bsd_block_chunks ( block, &header, &chunks_data, &chunk_count ) != EXIT_SUCCESS ) {
+    if ( tmz_block_bsd_chunks ( block, &header, &chunks_data, &chunk_count ) != EXIT_SUCCESS ) {
         fprintf ( stderr, "Error: block [%u] is not a valid BSD block\n", block_index );
         return EXIT_FAILURE;
     }
 
     size_t total_size = ( size_t ) chunk_count * TMZ_BASIC_CHUNK_DATA_SIZE;
 
-    FILE *fp = fopen ( output_path, "wb" );
+    CliOutput output;
+    FILE *fp = cli_output_begin ( &output, input, output_path );
     if ( !fp ) {
         fprintf ( stderr, "Error: cannot create output file '%s'\n", output_path );
         free ( chunks_data );
@@ -256,9 +167,18 @@ static int export_solid ( const st_TZX_BLOCK *block, uint32_t block_index, const
     }
     for ( uint16_t i = 0; i < chunk_count; i++ ) {
         const uint8_t *chunk = chunks_data + ( size_t ) i * TMZ_BASIC_CHUNK_SIZE;
-        fwrite ( chunk + 2, 1, TMZ_BASIC_CHUNK_DATA_SIZE, fp );
+        if ( fwrite ( chunk + 2, 1, TMZ_BASIC_CHUNK_DATA_SIZE, fp ) != TMZ_BASIC_CHUNK_DATA_SIZE ) {
+            cli_output_finish ( &output, 0 );
+            fprintf ( stderr, "Error: cannot write '%s'\n", output_path );
+            free ( chunks_data );
+            return EXIT_FAILURE;
+        }
     }
-    fclose ( fp );
+    if ( cli_output_finish ( &output, chunk_count != 0 ) != EXIT_SUCCESS ) {
+        fprintf ( stderr, "Error: cannot finish '%s'\n", output_path );
+        free ( chunks_data );
+        return EXIT_FAILURE;
+    }
 
     char fname[MZF_FNAME_UTF8_BUF_SIZE];
     mzf_tools_get_fname_ex ( &header, fname, sizeof ( fname ), name_encoding );
@@ -280,18 +200,21 @@ static int export_solid ( const st_TZX_BLOCK *block, uint32_t block_index, const
  * Vytvoří adresář a do něj uloží každý kus jako samostatný soubor
  * pojmenovaný prefix_NNNN.dat, kde NNNN je ID kusu (do kusu s ID 0xFFFF).
  *
+ * @param input Vypůjčená cesta ke vstupu, který výstup nesmí nahradit.
+ * @pre Platné cesty i blok po dobu volání, stabilní výstupní adresář.
+ * @post Zveřejní jen úplné soubory. Při chybě ponechá dříve dokončené části.
  * @param block Blok 0x45 nebo 0x46 s částmi BSD_CHUNK.
  * @param block_index Index bloku v TMZ souboru (pro diagnostiku).
  * @param output_dir Cesta k výstupnímu adresáři.
  * @param prefix Prefix názvu souborů kusů.
  * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě.
  */
-static int export_chunks ( const st_TZX_BLOCK *block, uint32_t block_index,
+static int export_chunks ( const char *input, const st_TZX_BLOCK *block, uint32_t block_index,
                             const char *output_dir, const char *prefix ) {
     st_MZF_HEADER header;
     uint8_t *chunks_data = NULL;
     uint16_t chunk_count = 0;
-    if ( bsd_block_chunks ( block, &header, &chunks_data, &chunk_count ) != EXIT_SUCCESS ) {
+    if ( tmz_block_bsd_chunks ( block, &header, &chunks_data, &chunk_count ) != EXIT_SUCCESS ) {
         fprintf ( stderr, "Error: block [%u] is not a valid BSD block\n", block_index );
         return EXIT_FAILURE;
     }
@@ -316,16 +239,22 @@ static int export_chunks ( const st_TZX_BLOCK *block, uint32_t block_index,
         chunk_id = endianity_bswap16_LE ( chunk_id );
 
         char chunk_path[MAX_PATH_LENGTH];
-        snprintf ( chunk_path, sizeof ( chunk_path ), "%s/%s_%04X.dat", output_dir, prefix, chunk_id );
+        int length = snprintf ( chunk_path, sizeof ( chunk_path ), "%s/%s_%04X.dat", output_dir, prefix, chunk_id );
 
-        FILE *fp = fopen ( chunk_path, "wb" );
+        CliOutput output;
+        FILE *fp = length >= 0 && (size_t) length < sizeof chunk_path ?
+                   cli_output_begin ( &output, input, chunk_path ) : NULL;
         if ( !fp ) {
             fprintf ( stderr, "Error: cannot create chunk file '%s'\n", chunk_path );
             free ( chunks_data );
             return EXIT_FAILURE;
         }
-        fwrite ( chunk + 2, 1, TMZ_BASIC_CHUNK_DATA_SIZE, fp );
-        fclose ( fp );
+        int ok = fwrite ( chunk + 2, 1, TMZ_BASIC_CHUNK_DATA_SIZE, fp ) == TMZ_BASIC_CHUNK_DATA_SIZE;
+        if ( cli_output_finish ( &output, ok ) != EXIT_SUCCESS ) {
+            fprintf ( stderr, "Error: cannot finish chunk '%s'\n", chunk_path );
+            free ( chunks_data );
+            return EXIT_FAILURE;
+        }
         exported++;
 
         if ( chunk_id == TMZ_BASIC_LAST_CHUNK_ID ) break;
@@ -354,14 +283,14 @@ static bool is_bsd_block ( const st_TZX_BLOCK *block ) {
     st_MZF_HEADER h;
     uint8_t *c = NULL;
     uint16_t n = 0;
-    bool ok = ( bsd_block_chunks ( block, &h, &c, &n ) == EXIT_SUCCESS );
+    bool ok = ( tmz_block_bsd_chunks ( block, &h, &c, &n ) == EXIT_SUCCESS );
     free ( c );
     return ok;
 }
 
 
 /**
- * @brief Vypise verze vsech pouzitych knihoven na stdout.
+ * @brief Vypíše verze všech použitých knihoven na stdout.
  */
 static void print_lib_versions ( void ) {
     printf ( "Library versions:\n" );
@@ -373,8 +302,8 @@ static void print_lib_versions ( void ) {
 
 
 /**
- * @brief Vypise napovedu programu.
- * @param prog_name Nazev spusteneho programu (argv[0]).
+ * @brief Vypíše nápovědu programu.
+ * @param prog_name Název spuštěného programu (argv[0]).
  */
 static void print_usage ( const char *prog_name ) {
     fprintf ( stderr, "Usage: %s <input.tmz> [options]\n\n", prog_name );
@@ -400,13 +329,16 @@ static void print_usage ( const char *prog_name ) {
  * výstup leží vedle vstupního souboru, s --output a více bloky vedle
  * --output.
  *
- * @param argc Pocet argumentu.
- * @param argv Pole argumentu.
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
+ * @param argc Počet argumentů.
+ * @param argv Pole argumentů vypůjčené od systému.
+ * @pre Platné argumenty procesu a stabilní cesty po celou dobu převodu.
+ * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě čtení, zápisu nebo argumentů.
+ * @post Informace zapisuje na stdout, chyby na stderr. Jednotlivé hotové soubory
+ * zůstávají na disku i při pozdější chybě. Vstup nelze použít jako výstup.
  */
 int main ( int argc, char *argv[] ) {
 
-    /* kontrola --version a --lib-versions pred kontrolou minimalniho poctu argumentu */
+    /* kontrola --version a --lib-versions před kontrolou minimálního počtu argumentů */
     for ( int i = 1; i < argc; i++ ) {
         if ( strcmp ( argv[i], "--version" ) == 0 ) {
             printf ( "bsd2dat %s\n", BSD2DAT_VERSION );
@@ -423,14 +355,14 @@ int main ( int argc, char *argv[] ) {
         return EXIT_FAILURE;
     }
 
-    /* vychozi parametry */
+    /* výchozí parametry */
     const char *input_file = NULL;
     const char *output_path = NULL;
     int selected_index = -1;
     bool list_only = false;
     bool chunks_mode = false;
 
-    /* parsovani argumentu */
+    /* zpracování argumentů */
     int positional = 0;
     for ( int i = 1; i < argc; i++ ) {
         if ( strcmp ( argv[i], "--output" ) == 0 ) {
@@ -490,7 +422,7 @@ int main ( int argc, char *argv[] ) {
         return EXIT_FAILURE;
     }
 
-    /* nacteni TMZ/TZX souboru */
+    /* načtení souboru TMZ/TZX */
     st_HANDLER in_handler;
     st_DRIVER in_driver;
     generic_driver_file_init ( &in_driver );
@@ -511,7 +443,7 @@ int main ( int argc, char *argv[] ) {
         return EXIT_FAILURE;
     }
 
-    /* spocitat BSD bloky */
+    /* spočítat bloky BSD */
     uint32_t bsd_count = 0;
     for ( uint32_t i = 0; i < file->block_count; i++ ) {
         if ( is_bsd_block ( &file->blocks[i] ) ) {
@@ -536,7 +468,7 @@ int main ( int argc, char *argv[] ) {
         }
     }
 
-    /* rezim --list */
+    /* režim --list */
     if ( list_only ) {
         printf ( "=== %s ===\n\n", input_file );
         printf ( "File type: %s, Version: %u.%u, Blocks: %u\n\n",
@@ -552,7 +484,7 @@ int main ( int argc, char *argv[] ) {
                 st_MZF_HEADER hdr;
                 uint8_t *chunks_data = NULL;
                 uint16_t chunk_count = 0;
-                if ( bsd_block_chunks ( &file->blocks[i], &hdr, &chunks_data, &chunk_count ) != EXIT_SUCCESS ) continue;
+                if ( tmz_block_bsd_chunks ( &file->blocks[i], &hdr, &chunks_data, &chunk_count ) != EXIT_SUCCESS ) continue;
 
                 char fname[MZF_FNAME_UTF8_BUF_SIZE];
                 mzf_tools_get_fname_ex ( &hdr, fname, sizeof ( fname ), name_encoding );
@@ -593,6 +525,11 @@ int main ( int argc, char *argv[] ) {
 
     int result = EXIT_SUCCESS;
     uint32_t target_count = ( selected_index >= 0 ) ? 1 : bsd_count;
+    if ( output_path && strlen ( output_path ) >= MAX_PATH_LENGTH ) {
+        fprintf ( stderr, "Error: output path too long\n" );
+        tzx_free ( file );
+        return EXIT_FAILURE;
+    }
     uint32_t extracted = 0;
 
     for ( uint32_t i = 0; i < file->block_count; i++ ) {
@@ -604,7 +541,7 @@ int main ( int argc, char *argv[] ) {
         }
 
         if ( chunks_mode ) {
-            /* rezim chunku - export do adresare */
+            /* režim částí - export do adresáře */
             char dir_path[MAX_PATH_LENGTH];
             char prefix[MAX_PATH_LENGTH];
 
@@ -624,11 +561,11 @@ int main ( int argc, char *argv[] ) {
                            basename, extracted + 1 );
             }
 
-            if ( export_chunks ( &file->blocks[i], i, dir_path, prefix ) != EXIT_SUCCESS ) {
+            if ( export_chunks ( input_file, &file->blocks[i], i, dir_path, prefix ) != EXIT_SUCCESS ) {
                 result = EXIT_FAILURE;
             }
         } else {
-            /* rezim solid - export do jednoho souboru */
+            /* souvislý režim - export do jednoho souboru */
             char out_path[MAX_PATH_LENGTH];
 
             if ( target_count == 1 ) {
@@ -643,7 +580,7 @@ int main ( int argc, char *argv[] ) {
                            dirname, basename, extracted + 1 );
             }
 
-            if ( export_solid ( &file->blocks[i], i, out_path ) != EXIT_SUCCESS ) {
+            if ( export_solid ( input_file, &file->blocks[i], i, out_path ) != EXIT_SUCCESS ) {
                 result = EXIT_FAILURE;
             }
         }
@@ -652,7 +589,7 @@ int main ( int argc, char *argv[] ) {
         if ( selected_index >= 0 ) break;
     }
 
-    printf ( "\nExtracted %u BSD block(s).\n", extracted );
+    if ( result == EXIT_SUCCESS ) printf ( "\nExtracted %u BSD block(s).\n", extracted );
 
     tzx_free ( file );
     return result;

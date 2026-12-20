@@ -13,7 +13,7 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
 # Varovani + -pipe (vyhne se TEMP problemum na Windows)
-add_compile_options(-Wall -Wextra -Wpedantic -Wjump-misses-init -pipe)
+add_compile_options(-Wall -Wextra -Wpedantic $<$<COMPILE_LANGUAGE:C>:-Wjump-misses-init> -pipe)
 add_link_options(-pipe)
 
 # Linux/POSIX: round() a dalsi funkce z math.h jsou v libm, kterou je nutne
@@ -191,66 +191,80 @@ target_link_libraries(tmzinfo PRIVATE tmz mzf sharpmz_ascii generic_driver endia
 
 # mzf2tmz
 add_executable(mzf2tmz
+    src/tools/common/cli_output.c
     src/tools/mzf2tmz/mzf2tmz.c
 )
 target_link_libraries(mzf2tmz PRIVATE tmz mzf sharpmz_ascii generic_driver endianity cmt_stream wav mztape zxtape tzx cmtspeed mzcmt_turbo mzcmt_fastipl mzcmt_fsk mzcmt_slow mzcmt_direct mzcmt_bsd)
 
 # tmz2mzf
 add_executable(tmz2mzf
+    src/tools/common/cli_output.c
     src/tools/tmz2mzf/tmz2mzf.c
 )
 target_link_libraries(tmz2mzf PRIVATE tmz mzf sharpmz_ascii generic_driver endianity cmt_stream wav mztape zxtape tzx cmtspeed mzcmt_turbo mzcmt_fastipl mzcmt_fsk mzcmt_slow mzcmt_direct mzcmt_bsd)
 
 # tmz2wav
 add_executable(tmz2wav
+    src/tools/common/cli_output.c
     src/tools/tmz2wav/tmz2wav.c
 )
 target_link_libraries(tmz2wav PRIVATE tmz mzf sharpmz_ascii generic_driver endianity cmt_stream wav mztape zxtape tzx cmtspeed mzcmt_turbo mzcmt_fastipl mzcmt_fsk mzcmt_slow mzcmt_direct mzcmt_bsd)
 
 # tap2tmz
 add_executable(tap2tmz
+    src/tools/common/cli_output.c
     src/tools/tap2tmz/tap2tmz.c
 )
 target_link_libraries(tap2tmz PRIVATE tmz mzf sharpmz_ascii generic_driver endianity cmt_stream wav mztape zxtape tzx cmtspeed mzcmt_turbo mzcmt_fastipl mzcmt_fsk mzcmt_slow mzcmt_direct mzcmt_bsd)
 
 # tmz2tap
 add_executable(tmz2tap
+    src/tools/common/cli_output.c
     src/tools/tmz2tap/tmz2tap.c
 )
 target_link_libraries(tmz2tap PRIVATE tmz mzf sharpmz_ascii generic_driver endianity cmt_stream wav mztape zxtape tzx cmtspeed mzcmt_turbo mzcmt_fastipl mzcmt_fsk mzcmt_slow mzcmt_direct mzcmt_bsd)
 
 # tmzconv
 add_executable(tmzconv
+    src/tools/common/cli_output.c
     src/tools/tmzconv/tmzconv.c
 )
 target_link_libraries(tmzconv PRIVATE tmz mzf sharpmz_ascii generic_driver endianity cmt_stream wav mztape zxtape tzx cmtspeed mzcmt_turbo mzcmt_fastipl mzcmt_fsk mzcmt_slow mzcmt_direct mzcmt_bsd)
 
 # tmzedit
 add_executable(tmzedit
+    src/tools/common/cli_output.c
     src/tools/tmzedit/tmzedit.c
 )
 target_link_libraries(tmzedit PRIVATE tmz mzf sharpmz_ascii generic_driver endianity cmt_stream wav mztape zxtape tzx cmtspeed mzcmt_turbo mzcmt_fastipl mzcmt_fsk mzcmt_slow mzcmt_direct mzcmt_bsd)
 
 # wav2tmz
+add_library(wav_import STATIC src/libs/wav_import/wav_import.c)
+target_link_libraries(wav_import PRIVATE tmz wav_analyzer)
+
 add_executable(wav2tmz
+    src/tools/common/cli_output.c
     src/tools/wav2tmz/wav2tmz.c
 )
-target_link_libraries(wav2tmz PRIVATE wav_analyzer tmz tzx mzf sharpmz_ascii generic_driver endianity wav cmtspeed)
+target_link_libraries(wav2tmz PRIVATE wav_import wav_analyzer tmz tzx mzf sharpmz_ascii generic_driver endianity wav cmtspeed)
 
 # dat2bsd
 add_executable(dat2bsd
+    src/tools/common/cli_output.c
     src/tools/dat2bsd/dat2bsd.c
 )
 target_link_libraries(dat2bsd PRIVATE tmz mzf sharpmz_ascii generic_driver endianity cmt_stream wav mztape zxtape tzx cmtspeed mzcmt_turbo mzcmt_fastipl mzcmt_fsk mzcmt_slow mzcmt_direct mzcmt_bsd)
 
 # bsd2dat
 add_executable(bsd2dat
+    src/tools/common/cli_output.c
     src/tools/bsd2dat/bsd2dat.c
 )
 target_link_libraries(bsd2dat PRIVATE tmz mzf sharpmz_ascii generic_driver endianity cmt_stream wav mztape zxtape tzx cmtspeed mzcmt_turbo mzcmt_fastipl mzcmt_fsk mzcmt_slow mzcmt_direct mzcmt_bsd)
 
 # extract_preloader - extraktor TurboCopy TURBO preloader binarky z WAV
 add_executable(extract_preloader
+    src/tools/common/cli_output.c
     src/tools/extract_preloader/extract_preloader.c
 )
 target_link_libraries(extract_preloader PRIVATE wav_analyzer mzf sharpmz_ascii generic_driver endianity wav cmt_stream cmtspeed m)
@@ -571,4 +585,54 @@ add_executable(test_ic_sinclair_all
 target_link_libraries(test_ic_sinclair_all PRIVATE wav_analyzer mzf sharpmz_ascii generic_driver endianity wav cmt_stream cmtspeed m)
 
 # Adresar pro docasne soubory testu (WAV vystup roundtrip testu)
-file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/temp)
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/temp")
+
+# Testy běží v adresáři sestavení a zapisují do jeho vlastní složky temp.
+# Vstupy odvozujeme od stromu zdrojů i při více úrovních adresářů sestavení.
+file(RELATIVE_PATH test_data_root "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/tstdata")
+get_property(data_candidates DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+foreach(target IN LISTS data_candidates)
+    if(target MATCHES "^test_")
+        target_compile_definitions(${target} PRIVATE TSTDATA_DIR="${test_data_root}")
+    endif()
+endforeach()
+
+add_library(tape_document STATIC src/libs/tape_document/tape_document.c)
+target_link_libraries(tape_document PRIVATE tmz mzf sharpmz_ascii tzx wav generic_driver endianity)
+add_executable(test_tape_document tests/test_tape_document.c)
+target_link_libraries(test_tape_document PRIVATE tape_document)
+
+# Skupinové cíle omezují opakovanou kontrolu společných závislostí v Make.
+add_custom_target(tapemz_libs DEPENDS tape_document wav_import tmz)
+add_custom_target(tapemz_cli DEPENDS tmzinfo mzf2tmz tmz2mzf tmz2wav wav2tmz tap2tmz
+                  tmz2tap tmzconv tmzedit dat2bsd bsd2dat)
+
+# Knihovny, nástroje a testy sdílejí jeden strom. Každá skupina používá
+# jen úklidové předpisy, které CMake vytvořil pro její cíle.
+if(CMAKE_GENERATOR MATCHES "Makefiles")
+    get_property(local_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(target IN LISTS local_targets)
+        get_target_property(kind "${target}" TYPE)
+        if(kind STREQUAL "STATIC_LIBRARY")
+            set(group libs)
+        elseif(kind STREQUAL "EXECUTABLE")
+            if(target MATCHES "^test_")
+                set(group tests)
+            else()
+                set(group cli)
+            endif()
+        else()
+            continue()
+        endif()
+        string(APPEND clean_${group} "include(CMakeFiles/${target}.dir/cmake_clean.cmake)\n")
+    endforeach()
+    foreach(group IN ITEMS libs cli tests)
+        file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/${group}-clean.cmake" CONTENT "${clean_${group}}")
+    endforeach()
+endif()
+
+option(BUILD_GUI "Build the TapeMZ! desktop application" OFF)
+if(BUILD_GUI)
+    enable_language(CXX)
+    add_subdirectory(src/tapemz)
+endif()

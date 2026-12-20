@@ -1,7 +1,7 @@
 /**
  * @file   tap2tmz.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.0.0
+ * @version 1.1.0
  * @brief  Konverzni utility TAP (ZX Spectrum) -> TMZ/TZX.
  *
  * Nacte TAP soubor (ZX Spectrum kazetovy format) a prekonvertuje
@@ -21,7 +21,7 @@
  * @endcode
  *
  * @par Volby:
- * - --pause <ms>    : pauza po kazdem bloku v ms (vychozi: 1000)
+ * - --pause &lt;ms&gt;    : pauza po kazdem bloku v ms (vychozi: 1000)
  * - --tmz           : pouzit TMZ signaturu misto TZX
  * - --version       : zobrazit verzi programu
  * - --lib-versions  : zobrazit verze knihoven
@@ -46,6 +46,7 @@
  */
 
 #include <stdio.h>
+#include "../common/cli_driver.h"
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
@@ -55,7 +56,7 @@
 #include "libs/tzx/tzx.h"
 
 /** @brief Verze programu tap2tmz (z @version v hlavicce souboru). */
-#define TAP2TMZ_VERSION  "1.0.0"
+#define TAP2TMZ_VERSION  "1.1.0"
 
 
 /**
@@ -152,9 +153,12 @@ static void print_usage ( const char *prog_name ) {
  * prekonvertuje kazdy blok na TZX 0x10. Pokud vystupni soubor
  * jiz existuje, prida bloky na konec. Pokud ne, vytvori novy.
  *
- * @param argc Pocet argumentu.
- * @param argv Pole argumentu.
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
+ * @param argc Počet argumentů.
+ * @param argv Pole argumentů vypůjčené od systému.
+ * @pre Platné argumenty procesu a stabilní cílový adresář po dobu převodu.
+ * @post Informace zapisuje na stdout, chyby na stderr. Výstup nesmí být vstupem.
+ * Původní cíl nahradí až po úspěšném zavření pracovního souboru.
+ * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě převodu, zápisu nebo argumentů.
  */
 int main ( int argc, char *argv[] ) {
 
@@ -355,16 +359,15 @@ int main ( int argc, char *argv[] ) {
     st_DRIVER out_driver;
     generic_driver_file_init ( &out_driver );
 
-    st_HANDLER *h_out = generic_driver_open_file ( &out_handler, &out_driver,
-                                                    (char*) output_file, FILE_DRIVER_OPMODE_W );
+    CliOutput pending;
+    st_HANDLER *h_out = cli_driver_begin ( &pending, &out_handler, &out_driver, input_file, output_file );
     if ( !h_out ) {
         fprintf ( stderr, "Error: cannot create output file '%s'\n", output_file );
         tzx_free ( tmz_file );
         return EXIT_FAILURE;
     }
 
-    en_TZX_ERROR tmz_err = tzx_save ( h_out, tmz_file );
-    generic_driver_close ( h_out );
+    en_TZX_ERROR tmz_err = cli_tzx_finish ( &pending, tzx_save ( h_out, tmz_file ) );
 
     if ( tmz_err != TZX_OK ) {
         fprintf ( stderr, "Error: failed to write output: %s\n", tzx_error_string ( tmz_err ) );

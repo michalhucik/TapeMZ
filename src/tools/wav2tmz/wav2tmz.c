@@ -1,7 +1,7 @@
 /**
  * @file   wav2tmz.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 2.13.0
+ * @version 2.14.0
  * @brief  Konverzni utilita WAV -> MZF/TMZ - dekodovani Sharp MZ kazetovych nahravek.
  *
  * Analyzuje WAV soubor obsahujici nahravku magnetofonove kazety
@@ -17,12 +17,12 @@
  * @endcode
  *
  * @par Volby:
- * - -o <soubor>                : vystupni soubor (aktivuje ukladani, vychozi: input_N.mzf nebo input.tmz)
+ * - -o &lt;soubor&gt;                : vystupni soubor (aktivuje ukladani, vychozi: input_N.mzf nebo input.tmz)
  * - --output-format <mzf|tmz> : format vystupu (aktivuje ukladani, vychozi: mzf)
  * - --append-tmz               : pridat bloky do existujiciho TMZ souboru
  * - --overwrite-mzf                : prepsat existujici vystupni soubory
  * - --schmitt                  : pouzit Schmitt trigger misto zero-crossing
- * - --tolerance <N>            : tolerance detekce leaderu (0.02-0.35, výchozí 0.20)
+ * - --tolerance &lt;N&gt;            : tolerance detekce leaderu (0.02-0.35, výchozí 0.20)
  * - --preprocess               : zapnout preprocessing (zpetna kompatibilita)
  * - --no-preprocess            : vypnout preprocessing (DC offset + HP filtr + normalizace)
  * - --histogram                : vypsat histogram delek pulzu
@@ -30,10 +30,10 @@
  * - --channel <L|R>            : vyber kanalu ze sterea (vychozi: L)
  * - --invert                   : invertovat polaritu signalu
  * - --keep-unknown             : ulozit neidentifikovane bloky jako Direct Recording
- * - --raw-format <direct>      : format pro neidentifikovane bloky (vychozi: direct)
- * - --pass <N>                 : pocet pruchodu (vychozi: 1, zatim nepouzit)
- * - --pulse-mode <mode>        : rezim ukladani delek pulzu: approximate, exact (vychozi: approximate)
- * - --charset <mode>           : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
+ * - --raw-format &lt;direct&gt;      : format pro neidentifikovane bloky (vychozi: direct)
+ * - --pass &lt;N&gt;                 : pocet pruchodu (vychozi: 1, zatim nepouzit)
+ * - --pulse-mode &lt;mode&gt;        : rezim ukladani delek pulzu: approximate, exact (vychozi: approximate)
+ * - --charset &lt;mode&gt;           : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
  * - --recover                  : zapnout vsechny recovery mody
  * - --recover-bsd              : obnovit nekompletni BSD soubory (chybejici terminator, chybejici kusy)
  * - --recover-body             : ponechat neuplne telo (FM, TURBO, FASTIPL, CPM-TAPE, zbytek 00h)
@@ -63,6 +63,7 @@
  */
 
 #include <stdio.h>
+#include "../common/cli_driver.h"
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -78,10 +79,11 @@
 #include "libs/tzx/tzx.h"
 #include "libs/cmtspeed/cmtspeed.h"
 #include "libs/wav_analyzer/wav_analyzer.h"
+#include "libs/wav_import/wav_import.h"
 
 
 /** @brief Verze programu wav2tmz. */
-#define WAV2TMZ_VERSION "2.13.0"
+#define WAV2TMZ_VERSION "2.14.0"
 
 
 /** @brief Znakova sada pro zobrazeni nazvu souboru (nastaveno z --charset). */
@@ -103,16 +105,6 @@ typedef enum en_PULSE_MODE {
 
 /** @brief Aktualni rezim ukladani delek pulzu (nastaveno z --pulse-mode). */
 static en_PULSE_MODE pulse_mode = PULSE_MODE_APPROXIMATE;
-
-/** @brief Vychozi pauza po bloku v milisekundach (1 s). */
-#define DEFAULT_PAUSE_MS    1000
-
-/** @brief Velikost datove casti jednoho BSD chunku v bajtech. */
-#define BSD_CHUNK_DATA_SIZE 256
-
-/** @brief Velikost jednoho BSD chunku v bajtech (2B ID + 256B data). */
-#define BSD_CHUNK_SIZE      258
-
 
 /**
  * @brief Vypise verze vsech pouzitych knihoven na stdout.
@@ -235,71 +227,6 @@ static void generate_tmz_output_name ( const char *input_path,
 
 
 /**
- * @brief Zjistí, zda se má do bloku zapsat checksum jiný než vypočtený.
- *
- * Platí pro záznam s chybou CRC a pro obnovený soubor, jehož tělo je doplněné nulami:
- * přehrání TMZ se pak chová jako poškozená páska a ROM ohlásí chybu.
- *
- * @param fr Výsledek souboru. Nesmí být NULL.
- * @return 1 = aspoň jedna část má poškozený checksum, 0 = ne.
- */
-static int has_damaged_checksum ( const st_WAV_ANALYZER_FILE_RESULT *fr ) {
-    return fr->header_crc_stored_valid || fr->body_crc_stored_valid
-           || ( fr->recovery_status & ( WAV_RECOVERY_PARTIAL_BODY | WAV_RECOVERY_HEADER_ONLY ) );
-}
-
-
-/**
- * @brief Nastaví v argumentech profilu bajty checksumu poškozených částí.
- *
- * Checksum přečtený z pásky se zapíše beze změny. U neúplného těla checksum na
- * pásce není: zapíše se počet jedniček v těle zvýšený o 1, tedy záměrně neplatná hodnota.
- *
- * @param fr Výsledek souboru. Nesmí být NULL.
- * @param[in,out] a Argumenty profilu; ukazatele míří do ck_h a ck_b.
- * @param[out] ck_h Buffer 2 B pro hlavičku, musí žít do volání tmz_profile_build_block().
- * @param[out] ck_b Buffer 2 B pro tělo, totéž.
- */
-static void set_tape_checksums ( const st_WAV_ANALYZER_FILE_RESULT *fr, st_TMZ_PROFILE_ARGS *a, uint8_t *ck_h, uint8_t *ck_b ) {
-    if ( fr->header_crc_stored_valid ) {
-        ck_h[0] = ( uint8_t ) ( fr->header_crc_stored >> 8 );
-        ck_h[1] = ( uint8_t ) fr->header_crc_stored;
-        a->ck_header = ck_h;
-    }
-    uint16_t body_ck = fr->body_crc_stored;
-    if ( !fr->body_crc_stored_valid ) {
-        if ( !( fr->recovery_status & ( WAV_RECOVERY_PARTIAL_BODY | WAV_RECOVERY_HEADER_ONLY ) ) || !fr->mzf ) return;
-        body_ck = 1;
-        for ( uint32_t i = 0; i < fr->mzf->body_size; i++ ) {
-            for ( uint8_t v = fr->mzf->body[i]; v; v &= ( uint8_t ) ( v - 1 ) ) body_ck++;
-        }
-    }
-    ck_b[0] = ( uint8_t ) ( body_ck >> 8 );
-    ck_b[1] = ( uint8_t ) body_ck;
-    a->ck_body = ck_b;
-}
-
-
-/**
- * @brief Blok 0x46 ROM-800-NOMINAL pro poškozený záznam NORMAL 1:1.
- *
- * @param fr Výsledek souboru s MZF. Nesmí být NULL.
- * @return Nový blok, nebo NULL při chybě (vypíše ji na stderr).
- */
-static st_TZX_BLOCK* create_block_damaged ( const st_WAV_ANALYZER_FILE_RESULT *fr ) {
-    st_TMZ_PROFILE_ARGS a;
-    uint8_t ck_h[2], ck_b[2];
-    en_TMZ_PROFILE_ERROR pe;
-    tmz_profile_args_init ( &a );
-    a.pause_ms = DEFAULT_PAUSE_MS;
-    set_tape_checksums ( fr, &a, ck_h, ck_b );
-    st_TZX_BLOCK *b = tmz_profile_build_block ( "ROM-800-NOMINAL", &a, &fr->mzf->header, fr->mzf->body, fr->mzf->body_size, &pe );
-    if ( !b ) fprintf ( stderr, "Error: profile ROM-800-NOMINAL: %s\n", tmz_profile_error_string ( pe ) );
-    return b;
-}
-
-
-/**
  * @brief Popíše obnovu souboru jednou větou (pro blok 0x30).
  *
  * @param fr Výsledek souboru. Nesmí být NULL.
@@ -351,26 +278,30 @@ static void recovery_tag ( const st_WAV_ANALYZER_FILE_RESULT *fr, char *buf, siz
 
 
 /**
- * @brief Ulozi MZF soubor na disk.
+ * @brief Uloží MZF do samostatného souboru.
+ * @param input_path Vypůjčená cesta vstupního záznamu, který nesmí být přepsán.
  *
- * @param mzf MZF data k ulozeni. Nesmi byt NULL.
- * @param output_path Cesta k vystupnimu souboru.
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
+ * @param mzf Vypůjčená data k uložení, nesmí být NULL.
+ * @param output_path Cesta k výstupnímu souboru.
+ * @pre Platné cesty a data po dobu volání. Stabilní cílový adresář.
+ * @post Dokončený výstup nahrazuje cíl až po úspěšném zavření proudu.
+ * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě převodu, zápisu či kolizi cest.
  */
-static int save_mzf ( const st_MZF *mzf, const char *output_path ) {
+static int save_mzf ( const st_MZF *mzf, const char *input_path, const char *output_path ) {
     st_HANDLER h;
     st_DRIVER d;
 
     generic_driver_file_init ( &d );
 
-    if ( !generic_driver_open_file ( &h, &d, ( char* ) output_path, FILE_DRIVER_OPMODE_W ) ) {
+    CliOutput pending;
+    if ( !cli_driver_begin ( &pending, &h, &d, input_path, output_path ) ) {
         fprintf ( stderr, "Error: cannot create output file '%s'\n", output_path );
         return EXIT_FAILURE;
     }
 
     en_MZF_ERROR err = mzf_save ( &h, mzf );
 
-    generic_driver_close ( &h );
+    if ( cli_output_finish ( &pending, err == MZF_OK ) != EXIT_SUCCESS && err == MZF_OK ) err = MZF_ERROR_IO;
 
     if ( err != MZF_OK ) {
         fprintf ( stderr, "Error: failed to save MZF: %s\n", mzf_error_string ( err ) );
@@ -378,624 +309,6 @@ static int save_mzf ( const st_MZF *mzf, const char *output_path ) {
     }
 
     return EXIT_SUCCESS;
-}
-
-
-/**
- * @brief Prevede WAV kazetovy format na cilovy stroj TMZ.
- *
- * MZ-80B ma vlastni model, ostatni formaty jsou MZ-800 (vychozi).
- *
- * @param fmt WAV kazetovy format.
- * @return Odpovidajici en_TMZ_MACHINE hodnota.
- */
-static en_TMZ_MACHINE wav_format_to_machine ( en_WAV_TAPE_FORMAT fmt ) {
-    if ( fmt == WAV_TAPE_FORMAT_MZ80B ) return TMZ_MACHINE_MZ80B;
-    return TMZ_MACHINE_MZ800;
-}
-
-
-/**
- * @brief Prevede WAV kazetovy format na pulzni sadu TMZ.
- *
- * MZ-80B pouziva vlastni pulzni sadu, ostatni formaty pouzivaji MZ-800.
- *
- * @param fmt WAV kazetovy format.
- * @return Odpovidajici en_TMZ_PULSESET hodnota.
- */
-static en_TMZ_PULSESET wav_format_to_pulseset ( en_WAV_TAPE_FORMAT fmt ) {
-    if ( fmt == WAV_TAPE_FORMAT_MZ80B ) return TMZ_PULSESET_80B;
-    return TMZ_PULSESET_800;
-}
-
-
-/**
- * @brief Prevede WAV kazetovy format na TMZ formatovou variantu.
- *
- * Mapuje detekovany format z analyzeru na odpovidajici en_TMZ_FORMAT.
- * CPM-CMT se mapuje na TMZ_FORMAT_NORMAL (pouziva standardni FM kodovani).
- *
- * @param fmt WAV kazetovy format.
- * @return Odpovidajici en_TMZ_FORMAT hodnota.
- */
-static en_TMZ_FORMAT wav_format_to_tmz_format ( en_WAV_TAPE_FORMAT fmt ) {
-    switch ( fmt ) {
-        case WAV_TAPE_FORMAT_NORMAL:    return TMZ_FORMAT_NORMAL;
-        case WAV_TAPE_FORMAT_MZ80B:     return TMZ_FORMAT_NORMAL;
-        case WAV_TAPE_FORMAT_CPM_CMT:   return TMZ_FORMAT_NORMAL;
-        case WAV_TAPE_FORMAT_TURBO:     return TMZ_FORMAT_TURBO;
-        case WAV_TAPE_FORMAT_FASTIPL:   return TMZ_FORMAT_FASTIPL;
-        case WAV_TAPE_FORMAT_SINCLAIR:  return TMZ_FORMAT_SINCLAIR;
-        case WAV_TAPE_FORMAT_FSK:       return TMZ_FORMAT_FSK;
-        case WAV_TAPE_FORMAT_SLOW:      return TMZ_FORMAT_SLOW;
-        case WAV_TAPE_FORMAT_DIRECT:    return TMZ_FORMAT_DIRECT;
-        case WAV_TAPE_FORMAT_CPM_TAPE:  return TMZ_FORMAT_CPM_TAPE;
-        default:                        return TMZ_FORMAT_NORMAL;
-    }
-}
-
-
-/**
- * @brief Prevede WAV kazetovy format na rychlost CMTSPEED pro blok 0x41.
- *
- * CPM-CMT pouziva 2:1 rychlost (CMTSPEED_2_1_CPM).
- * Ostatni formaty nemaji presnou rychlost z dekoderu, pouzivaji CMTSPEED_NONE.
- *
- * @param fmt WAV kazetovy format.
- * @return Odpovidajici en_CMTSPEED hodnota.
- */
-static en_CMTSPEED wav_format_to_speed ( en_WAV_TAPE_FORMAT fmt ) {
-    if ( fmt == WAV_TAPE_FORMAT_CPM_CMT ) return CMTSPEED_2_1_CPM;
-    return CMTSPEED_NONE;
-}
-
-
-/**
- * @brief Referenci SHORT pul-perioda NORMAL FM pri 1200 Bd (us).
- *
- * Odvozeno z mereni realnych nahravek: leader avg ~249 us
- * pri 44100 Hz odpovidajici standardni rychlosti 1:1.
- */
-#define NORMAL_1200BD_SHORT_US  249.0
-
-/** @brief Tolerancni okno pro detekci 1:1 rychlosti (+-15 %). */
-#define SPEED_1_1_TOLERANCE     0.15
-
-/**
- * @brief Nejmenší relativní odchylka odhadu rychlosti NORMAL (bez zapisovače) od nejbližší
- *        en_CMTSPEED, nad kterou wav2tmz varuje.
- *
- * Skutečný práh je větší z této hodnoty a rozlišení vzorkování (1 vzorek na půlvlnu
- * leaderu): při 44,1 kHz má půlvlna 2:1 asi 5 vzorků a odhad z průměru se liší
- * o desítky procent, aniž by rychlost byla nevyjádřitelná.
- */
-#define SPEED_APPROX_WARN       0.05
-
-
-/**
- * @brief Odhadne rychlostni pomer z prumerne pul-periody leaderu.
- *
- * Porovna prumer leaderu s referencni hodnotou NORMAL 1200 Bd
- * (~249 us) a najde nejblizsi en_CMTSPEED. Pokud je prumer
- * v tolerancnim okne 1:1, vrati CMTSPEED_1_1 (standardni rychlost).
- *
- * @param leader_avg_us Prumerna pul-perioda leaderu (us).
- * @return Nejblizsi en_CMTSPEED hodnota.
- */
-static en_CMTSPEED estimate_speed_from_leader ( double leader_avg_us ) {
-    if ( leader_avg_us <= 0.0 ) return CMTSPEED_1_1;
-
-    double ratio = NORMAL_1200BD_SHORT_US / leader_avg_us;
-
-    /* 1:1 tolerance: ~212-286 us */
-    if ( ratio >= ( 1.0 - SPEED_1_1_TOLERANCE ) &&
-         ratio <= ( 1.0 + SPEED_1_1_TOLERANCE ) ) {
-        return CMTSPEED_1_1;
-    }
-
-    /* najdeme nejblizsi en_CMTSPEED */
-    en_CMTSPEED best = CMTSPEED_2_1;
-    double best_diff = 1e9;
-
-    for ( int s = CMTSPEED_1_1; s < CMTSPEED_COUNT; s++ ) {
-        double divisor = cmtspeed_get_divisor ( ( en_CMTSPEED ) s );
-        if ( divisor <= 0.0 ) continue;
-        double diff = fabs ( ratio - divisor );
-        if ( diff < best_diff ) {
-            best_diff = diff;
-            best = ( en_CMTSPEED ) s;
-        }
-    }
-
-    return best;
-}
-
-
-/**
- * @brief Vytvori TMZ blok 0x40 (MZ Standard Data) z dekodovaneho souboru.
- *
- * Pouziva se pro formaty NORMAL a MZ-80B, ktere pouzivaji standardni
- * rychlost pro svuj model pocitace.
- *
- * @param file_result Vysledek dekodovani jednoho souboru. Nesmi byt NULL.
- * @return Novy alokovy TMZ blok, nebo NULL pri chybe.
- *         Volajici musi uvolnit data po appendu do TMZ souboru.
- */
-static st_TZX_BLOCK* create_block_standard ( const st_WAV_ANALYZER_FILE_RESULT *file_result ) {
-    return tmz_block_from_mzf (
-        file_result->mzf,
-        wav_format_to_machine ( file_result->format ),
-        wav_format_to_pulseset ( file_result->format ),
-        DEFAULT_PAUSE_MS
-    );
-}
-
-
-/**
- * @brief Vytvori TMZ blok 0x41 (MZ Turbo Data) z dekodovaneho souboru.
- *
- * Pouziva se pro nestandardni formaty: TURBO, FASTIPL, SINCLAIR,
- * CPM-CMT, CPM-TAPE, FSK, SLOW, DIRECT. Vsechna volitelna casovaci
- * pole jsou nastavena na 0 (= pouzit vychozi hodnoty pro dany format).
- * U FSK a SLOW nese pole speed úroveň rychlosti z file_result->fsl_speed;
- * nezjištěnou úroveň (-1) zapíše jako 0 a vypíše varování na stderr.
- *
- * @param file_result Vysledek dekodovani jednoho souboru. Nesmi byt NULL.
- * @return Novy alokovany TMZ blok, nebo NULL pri chybe.
- *         Volajici musi uvolnit data po appendu do TMZ souboru.
- */
-static st_TZX_BLOCK* create_block_turbo ( const st_WAV_ANALYZER_FILE_RESULT *file_result ) {
-    const st_MZF *mzf = file_result->mzf;
-
-    st_TMZ_MZ_TURBO_DATA params;
-    memset ( &params, 0, sizeof ( params ) );
-
-    params.machine = ( uint8_t ) wav_format_to_machine ( file_result->format );
-    params.pulseset = ( uint8_t ) wav_format_to_pulseset ( file_result->format );
-    params.format = ( uint8_t ) wav_format_to_tmz_format ( file_result->format );
-
-    /*
-     * Rychlost: pro NORMAL FM odhadneme z leader avg,
-     * pro CPM-CMT je pevne 2:1, ostatni CMTSPEED_NONE.
-     */
-    if ( file_result->format == WAV_TAPE_FORMAT_NORMAL ||
-         file_result->format == WAV_TAPE_FORMAT_MZ80B ||
-         file_result->format == WAV_TAPE_FORMAT_TURBO ||
-         file_result->format == WAV_TAPE_FORMAT_FASTIPL ) {
-        /*
-         * NORMAL/MZ-80B/TURBO/FASTIPL: rychlost odhadneme z leader avg.
-         * Pro TURBO a FASTIPL file_result->leader obsahuje datovy leader
-         * (nastaveno wav_analyzerem), ne preloader/header leader.
-         */
-        params.speed = ( uint8_t ) estimate_speed_from_leader (
-                                       file_result->leader.avg_period_us );
-    } else if ( file_result->format == WAV_TAPE_FORMAT_FSK || file_result->format == WAV_TAPE_FORMAT_SLOW ) {
-        /* FSK/SLOW: pole speed nese úroveň rychlosti, určenou z bajtu zpoždění v zavaděči */
-        if ( file_result->fsl_speed >= 0 ) {
-            params.speed = ( uint8_t ) file_result->fsl_speed;
-        } else {
-            params.speed = 0;
-            fprintf ( stderr, "Warning: %s speed level not recognized from the loader, level 0 written\n",
-                      wav_tape_format_name ( file_result->format ) );
-        }
-    } else {
-        params.speed = ( uint8_t ) wav_format_to_speed ( file_result->format );
-    }
-
-    params.pause_ms = DEFAULT_PAUSE_MS;
-
-    /*
-     * Exact pulse mode: ulozit namerene delky pulzu z histogramu.
-     * Pro FM formaty (NORMAL, MZ-80B) s dostupnymi histogramovymi daty
-     * pouzijeme custom pulse rezim (speed=0, pulse fields != 0).
-     */
-    if ( pulse_mode == PULSE_MODE_EXACT &&
-         file_result->short_pulse_us > 0.0 && file_result->long_pulse_us > 0.0 &&
-         ( file_result->format == WAV_TAPE_FORMAT_NORMAL ||
-           file_result->format == WAV_TAPE_FORMAT_MZ80B ) ) {
-        params.speed = ( uint8_t ) CMTSPEED_NONE;
-        /* jednotka 0,1 us: seconds = value / 1e7, tj. value = us * 10 */
-        uint16_t short_val = ( uint16_t ) round ( file_result->short_pulse_us * 10.0 );
-        uint16_t long_val = ( uint16_t ) round ( file_result->long_pulse_us * 10.0 );
-        params.long_high = long_val;
-        params.long_low = long_val;
-        params.short_high = short_val;
-        params.short_low = short_val;
-    }
-
-    params.flags = 0;
-    memcpy ( &params.mzf_header, &mzf->header, sizeof ( st_MZF_HEADER ) );
-    params.body_size = ( uint16_t ) mzf->body_size;
-
-    return tmz_block_create_mz_turbo ( &params, mzf->body, ( uint16_t ) mzf->body_size );
-}
-
-
-/**
- * @brief Vytvoří blok 0x46 profilu BASIC-1Z016 z dekódovaného souboru BSD.
- *
- * Převede ploché datové tělo MZF (z dekodéru) zpět na kusy: každý kus má
- * 2 B ID (LE) + 256 B dat. Poslední kus dostane ID=0xFFFF a nese poslední
- * porci dat (tak zapisuje BASIC 1Z-016). Blok sestaví
- * profil BASIC-1Z016 s výchozí pauzou; struktura zdroje (tón, kopie) se
- * nezachová.
- *
- * @param file_result Výsledek dekódování jednoho souboru BSD. Nesmí být NULL.
- * @return Nový alokovaný blok, nebo NULL při chybě (víc než 254 kusů nebo chyba
- *         profilu; důvod vypíše na stderr).
- *         Volající musí uvolnit data po appendu do TMZ souboru.
- *
- * @note Alokuje docasny buffer pro chunky, ktery je uvolnen pred navratem.
- */
-static st_TZX_BLOCK* create_block_bsd ( const st_WAV_ANALYZER_FILE_RESULT *file_result ) {
-    const st_MZF *mzf = file_result->mzf;
-
-    /* pocet chunku: minimalne 1 (terminacni) */
-    uint16_t total_chunks;
-    if ( mzf->body_size == 0 ) {
-        total_chunks = 1;
-    } else {
-        total_chunks = ( uint16_t ) ( ( mzf->body_size + BSD_CHUNK_DATA_SIZE - 1 ) / BSD_CHUNK_DATA_SIZE );
-    }
-
-    /* alokace bufferu pro chunky */
-    uint32_t chunks_size = ( uint32_t ) total_chunks * BSD_CHUNK_SIZE;
-    uint8_t *chunks = ( uint8_t* ) calloc ( 1, chunks_size );
-    if ( !chunks ) return NULL;
-
-    /* naplneni chunku - posledni = terminacni (ID=0xFFFF) */
-    for ( uint32_t i = 0; i < total_chunks; i++ ) {
-        uint8_t *chunk = &chunks[i * BSD_CHUNK_SIZE];
-
-        /* posledni chunk = terminacni, ostatni sekvencni */
-        uint16_t chunk_id = ( i == ( uint32_t ) ( total_chunks - 1 ) )
-                            ? 0xFFFF
-                            : ( uint16_t ) i;
-
-        /* 2B ID v little-endian */
-        chunk[0] = ( uint8_t ) ( chunk_id & 0xFF );
-        chunk[1] = ( uint8_t ) ( chunk_id >> 8 );
-
-        /* 256B dat (zbytek nulovy z calloc) */
-        if ( mzf->body && mzf->body_size > 0 ) {
-            uint32_t offset = i * BSD_CHUNK_DATA_SIZE;
-            if ( offset < mzf->body_size ) {
-                uint32_t remaining = mzf->body_size - offset;
-                uint32_t copy_size = remaining < BSD_CHUNK_DATA_SIZE ? remaining : BSD_CHUNK_DATA_SIZE;
-                memcpy ( &chunk[2], &mzf->body[offset], copy_size );
-            }
-        }
-    }
-
-    /* priprava hlavicky: fsize/fstrt/fexec musi byt 0 pro BSD */
-    st_MZF_HEADER bsd_header;
-    memcpy ( &bsd_header, &mzf->header, sizeof ( st_MZF_HEADER ) );
-    bsd_header.fsize = 0;
-    bsd_header.fstrt = 0;
-    bsd_header.fexec = 0;
-
-    st_TMZ_PROFILE_ARGS a;
-    tmz_profile_args_init ( &a );
-    a.pause_ms = DEFAULT_PAUSE_MS;
-    en_TMZ_PROFILE_ERROR pe;
-    st_TZX_BLOCK *block = tmz_profile_build_block ( "BASIC-1Z016", &a, &bsd_header, chunks,
-                                                    chunks_size, &pe );
-    if ( !block ) {
-        if ( total_chunks > 254 ) {
-            fprintf ( stderr, "Error: BSD file with %u chunks cannot be stored (BASIC-1Z016 allows 254)\n",
-                      ( unsigned ) total_chunks );
-        } else {
-            fprintf ( stderr, "Error: profile BASIC-1Z016: %s\n", tmz_profile_error_string ( pe ) );
-        }
-    }
-
-    free ( chunks );
-    return block;
-}
-
-
-/**
- * @brief Vytvori TZX blok 0x10 (Standard Speed Data) z TAP dat ZX bloku.
- *
- * Struktura bloku 0x10: [2B pause_ms LE] [2B data_len LE] [data].
- * TAP data obsahuji flag + payload + checksum (primo z dekoderu).
- *
- * @param file_result Vysledek dekodovani jednoho ZX bloku. Nesmi byt NULL.
- * @return Novy alokovany TZX blok, nebo NULL pri chybe.
- *         Volajici musi uvolnit data po appendu do TMZ souboru.
- */
-static st_TZX_BLOCK* create_block_zx ( const st_WAV_ANALYZER_FILE_RESULT *file_result ) {
-    if ( !file_result->tap_data || file_result->tap_data_size == 0 ) return NULL;
-
-    uint16_t pause_ms = DEFAULT_PAUSE_MS;
-    uint16_t data_len = ( uint16_t ) file_result->tap_data_size;
-    uint32_t total = 4 + data_len; /* 2B pause + 2B data_len + data */
-
-    st_TZX_BLOCK *block = ( st_TZX_BLOCK* ) calloc ( 1, sizeof ( st_TZX_BLOCK ) );
-    if ( !block ) return NULL;
-
-    block->id = TZX_BLOCK_ID_STANDARD_SPEED;
-    block->length = total;
-    block->data = ( uint8_t* ) calloc ( 1, total );
-    if ( !block->data ) {
-        free ( block );
-        return NULL;
-    }
-
-    /* 2B pause LE */
-    block->data[0] = ( uint8_t ) ( pause_ms & 0xFF );
-    block->data[1] = ( uint8_t ) ( ( pause_ms >> 8 ) & 0xFF );
-
-    /* 2B data length LE */
-    block->data[2] = ( uint8_t ) ( data_len & 0xFF );
-    block->data[3] = ( uint8_t ) ( ( data_len >> 8 ) & 0xFF );
-
-    /* TAP data */
-    memcpy ( block->data + 4, file_result->tap_data, data_len );
-
-    return block;
-}
-
-
-/** @brief Standardni ZX Spectrum pilot pulz (T-states pri 3.5 MHz). */
-#define ZX_PILOT_TSTATES    2168
-/** @brief Standardni ZX Spectrum 1. sync pulz (T-states). */
-#define ZX_SYNC1_TSTATES    667
-/** @brief Standardni ZX Spectrum 2. sync pulz (T-states). */
-#define ZX_SYNC2_TSTATES    735
-/** @brief Standardni ZX Spectrum ZERO bit pulz (T-states). */
-#define ZX_ZERO_TSTATES     855
-/** @brief Standardni ZX Spectrum ONE bit pulz (T-states). */
-#define ZX_ONE_TSTATES      1710
-/** @brief Standardni ZX Spectrum pilot pulz (us). */
-#define ZX_PILOT_US         619.4
-/** @brief TZX CPU takt (Hz). 1 T-state = 1/3500000 s = 0.2857 us. */
-#define TZX_CPU_FREQ        3500000.0
-
-
-/**
- * @brief Vytvori TZX blok 0x11 (Turbo Speed Data) z TAP dat SINCLAIR bloku.
- *
- * SINCLAIR format pouziva ZX Spectrum protokol pri ruznych rychlostech.
- * Casovaci parametry jsou skalovany z prumerne pul-periody leader tonu
- * vuci standardnimu ZX casovani (pilot = 2168 T-states = 619.4 us).
- *
- * Struktura bloku 0x11:
- * [2B pilot] [2B sync1] [2B sync2] [2B zero] [2B one]
- * [2B pilot_count] [1B used_bits] [2B pause] [3B data_len] [data]
- *
- * @param file_result Vysledek dekodovani jednoho SINCLAIR bloku. Nesmi byt NULL.
- * @return Novy alokovany TZX blok, nebo NULL pri chybe.
- *         Volajici musi uvolnit data po appendu do TMZ souboru.
- */
-static st_TZX_BLOCK* create_block_sinclair ( const st_WAV_ANALYZER_FILE_RESULT *file_result ) {
-    if ( !file_result->tap_data || file_result->tap_data_size == 0 ) return NULL;
-
-    /* skalovaci faktor z leader avg vuci standardnimu ZX pilotu */
-    double ratio = file_result->leader.avg_period_us / ZX_PILOT_US;
-
-    uint16_t pilot_pulse = ( uint16_t ) round ( ZX_PILOT_TSTATES * ratio );
-    uint16_t sync1_pulse = ( uint16_t ) round ( ZX_SYNC1_TSTATES * ratio );
-    uint16_t sync2_pulse = ( uint16_t ) round ( ZX_SYNC2_TSTATES * ratio );
-    uint16_t zero_pulse  = ( uint16_t ) round ( ZX_ZERO_TSTATES * ratio );
-    uint16_t one_pulse   = ( uint16_t ) round ( ZX_ONE_TSTATES * ratio );
-    uint16_t pilot_count = ( uint16_t ) file_result->leader.pulse_count;
-    uint16_t pause_ms    = DEFAULT_PAUSE_MS;
-    uint32_t data_len    = file_result->tap_data_size;
-
-    /* blok 0x11: 18B hlavicka + data */
-    uint32_t header_size = 18;
-    uint32_t total = header_size + data_len;
-
-    st_TZX_BLOCK *block = ( st_TZX_BLOCK* ) calloc ( 1, sizeof ( st_TZX_BLOCK ) );
-    if ( !block ) return NULL;
-
-    block->id = TZX_BLOCK_ID_TURBO_SPEED;
-    block->length = total;
-    block->data = ( uint8_t* ) calloc ( 1, total );
-    if ( !block->data ) {
-        free ( block );
-        return NULL;
-    }
-
-    uint8_t *d = block->data;
-
-    /* 00-01: pilot pulse LE */
-    d[0] = ( uint8_t ) ( pilot_pulse & 0xFF );
-    d[1] = ( uint8_t ) ( pilot_pulse >> 8 );
-    /* 02-03: sync1 pulse LE */
-    d[2] = ( uint8_t ) ( sync1_pulse & 0xFF );
-    d[3] = ( uint8_t ) ( sync1_pulse >> 8 );
-    /* 04-05: sync2 pulse LE */
-    d[4] = ( uint8_t ) ( sync2_pulse & 0xFF );
-    d[5] = ( uint8_t ) ( sync2_pulse >> 8 );
-    /* 06-07: zero bit pulse LE */
-    d[6] = ( uint8_t ) ( zero_pulse & 0xFF );
-    d[7] = ( uint8_t ) ( zero_pulse >> 8 );
-    /* 08-09: one bit pulse LE */
-    d[8] = ( uint8_t ) ( one_pulse & 0xFF );
-    d[9] = ( uint8_t ) ( one_pulse >> 8 );
-    /* 0A-0B: pilot tone length (pulse count) LE */
-    d[10] = ( uint8_t ) ( pilot_count & 0xFF );
-    d[11] = ( uint8_t ) ( pilot_count >> 8 );
-    /* 0C: used bits in last byte */
-    d[12] = 8;
-    /* 0D-0E: pause after block LE */
-    d[13] = ( uint8_t ) ( pause_ms & 0xFF );
-    d[14] = ( uint8_t ) ( pause_ms >> 8 );
-    /* 0F-11: data length (3 bytes LE) */
-    d[15] = ( uint8_t ) ( data_len & 0xFF );
-    d[16] = ( uint8_t ) ( ( data_len >> 8 ) & 0xFF );
-    d[17] = ( uint8_t ) ( ( data_len >> 16 ) & 0xFF );
-    /* 12...: TAP data */
-    memcpy ( &d[18], file_result->tap_data, data_len );
-
-    return block;
-}
-
-
-/**
- * @brief Vytvoří blok 0x46 záznamu CPM-TAPE podle rozpoznané varianty.
- *
- * Intercopy -> profil IC-10.2-CPM (1500, 2400, 2800, 3200, 3600), Pezik ->
- * PEZIK-2.0A (2400/3200), obojí s rychlostí z dekodéru, pauza výchozí profilu. Hlavička a tělo jdou do bloku beze
- * změny (checksum generuje player z dat).
- *
- * @param file_result Výsledek dekódování (format CPM_TAPE, mzf). Nesmí být NULL.
- * @return Nový blok (uvolní volající), nebo NULL při chybě profilu (vypíše důvod,
- *         např. tělo Pezik nad 16 KB).
- */
-static st_TZX_BLOCK* create_block_cpmtape ( const st_WAV_ANALYZER_FILE_RESULT *file_result ) {
-    st_TMZ_PROFILE_ARGS a;
-    tmz_profile_args_init ( &a );
-    const char *id = ( file_result->cpmtape_variant == WAV_CPMTAPE_INTERCOPY ) ? "IC-10.2-CPM" : "PEZIK-2.0A";
-    a.bd = file_result->cpmtape_bd ? file_result->cpmtape_bd : 2400;
-    en_TMZ_PROFILE_ERROR pe;
-    const st_MZF *m = file_result->mzf;
-    st_TZX_BLOCK *b = tmz_profile_build_block ( id, &a, &m->header, m->body, m->body_size, &pe );
-    if ( !b ) fprintf ( stderr, "Error: profile %s: %s\n", id, tmz_profile_error_string ( pe ) );
-    return b;
-}
-
-
-/**
- * @brief Blok 0x46 profilem zapisovače, který analyzér rozpoznal.
- *
- * TurboCopy (format NORMAL = Loader N, TURBO = Loader Y) -> TC-1.21 s poměrem
- * a/b (tc_a, tc_b); Intercopy NORMAL / TURBO / FAST IPL -> IC-10.2-NORMAL /
- * -TURBO / -FASTIPL s bd. Ostatní případy (writer UNKNOWN, jiný formát) blok
- * nevytvoří a o bloku rozhodne formát jako dřív.
- *
- * @param file_result Výsledek dekódování. Nesmí být NULL.
- * @param[out] out_block Nový blok (NULL při chybě profilu, chyba vypsána na stderr).
- * @return 1 = případ patří profilu (blok v *out_block), 0 = nepatří.
- */
-static int create_block_writer ( const st_WAV_ANALYZER_FILE_RESULT *file_result, st_TZX_BLOCK **out_block ) {
-    const char *id = NULL;
-    st_TMZ_PROFILE_ARGS a;
-    uint8_t ck_h[2], ck_b[2];
-    tmz_profile_args_init ( &a );
-    a.pause_ms = DEFAULT_PAUSE_MS;
-    set_tape_checksums ( file_result, &a, ck_h, ck_b );
-    en_WAV_TAPE_FORMAT f = file_result->format;
-    if ( file_result->writer == WAV_WRITER_TURBOCOPY && ( f == WAV_TAPE_FORMAT_NORMAL || f == WAV_TAPE_FORMAT_TURBO ) ) {
-        id = "TC-1.21";
-        a.tc_a = file_result->tc_a;
-        a.tc_b = file_result->tc_b;
-        a.loader = ( f == WAV_TAPE_FORMAT_TURBO );
-    } else if ( file_result->writer == WAV_WRITER_INTERCOPY ) {
-        if ( f == WAV_TAPE_FORMAT_NORMAL ) id = "IC-10.2-NORMAL";
-        else if ( f == WAV_TAPE_FORMAT_TURBO ) id = "IC-10.2-TURBO";
-        else if ( f == WAV_TAPE_FORMAT_FASTIPL ) id = "IC-10.2-FASTIPL";
-        a.bd = file_result->ic_bd;
-    }
-    if ( !id ) return 0;
-    en_TMZ_PROFILE_ERROR pe;
-    const st_MZF *m = file_result->mzf;
-    *out_block = tmz_profile_build_block ( id, &a, &m->header, m->body, m->body_size, &pe );
-    if ( !*out_block ) fprintf ( stderr, "Error: profile %s: %s\n", id, tmz_profile_error_string ( pe ) );
-    return 1;
-}
-
-
-/**
- * @brief Vytvori TMZ blok z dekodovaneho souboru podle jeho formatu.
- *
- * Mapovani formatu na TMZ bloky:
- *   - NORMAL, MZ-80B        -> blok 0x40 (MZ Standard Data); NORMAL 1:1 s poškozeným
- *                              checksumem -> blok 0x46 ROM-800-NOMINAL s bajty checksumu
- *   - TURBO, FASTIPL, CPM-CMT, FSK, SLOW, DIRECT
- *                            -> blok 0x41 (MZ Turbo Data)
- *   - CPM-TAPE               -> blok 0x46 (IC-10.2-CPM / PEZIK-2.0A)
- *   - BSD                    -> blok 0x46 (BASIC-1Z016)
- *   - ZX_SPECTRUM            -> blok 0x10 (Standard Speed Data)
- *   - SINCLAIR               -> blok 0x11 (Turbo Speed Data)
- *
- * Před tímto mapováním create_block_writer() zapíše rozpoznaný zapisovač
- * TurboCopy / Intercopy jako blok 0x46 (TC-1.21, IC-10.2-*).
- *
- * @param file_result Vysledek dekodovani jednoho souboru. Nesmi byt NULL.
- * @param sample_rate Vzorkovací frekvence WAV v Hz (rozlišení pro varování o rychlosti
- *                    NORMAL); 0 = neznámá, platí jen SPEED_APPROX_WARN.
- * @return Novy alokovany TMZ blok, nebo NULL pri chybe.
- *         Volajici musi uvolnit data po appendu do TMZ souboru.
- * @note Vedlejší efekt: varování na stderr (nevyjádřitelná rychlost), nemění výsledek.
- */
-static st_TZX_BLOCK* create_tmz_block_from_result ( const st_WAV_ANALYZER_FILE_RESULT *file_result,
-                                                    uint32_t sample_rate ) {
-    st_TZX_BLOCK *pb = NULL;
-    if ( create_block_writer ( file_result, &pb ) ) return pb;
-    switch ( file_result->format ) {
-        /* ZX Spectrum -> blok 0x10 (Standard Speed Data) */
-        case WAV_TAPE_FORMAT_ZX_SPECTRUM:
-            return create_block_zx ( file_result );
-
-        /* SINCLAIR -> blok 0x11 (Turbo Speed Data s casovanim z leaderu) */
-        case WAV_TAPE_FORMAT_SINCLAIR:
-            return create_block_sinclair ( file_result );
-
-        /* NORMAL FM - 1200 Bd -> blok 0x40, jina rychlost -> blok 0x41 */
-        case WAV_TAPE_FORMAT_NORMAL:
-        case WAV_TAPE_FORMAT_MZ80B:
-        {
-            /* v exact rezimu vzdy pouzijeme blok 0x41 s custom pulse fields */
-            if ( pulse_mode == PULSE_MODE_EXACT &&
-                 file_result->short_pulse_us > 0.0 &&
-                 file_result->long_pulse_us > 0.0 ) {
-                return create_block_turbo ( file_result );
-            }
-
-            en_CMTSPEED speed = estimate_speed_from_leader (
-                                    file_result->leader.avg_period_us );
-            /* zapisovač neznámý a rychlost daleko od en_CMTSPEED: blok 0x41 ji vyjádří jen přibližně */
-            if ( speed != CMTSPEED_1_1 && file_result->leader.avg_period_us > 0.0 ) {
-                double ratio = NORMAL_1200BD_SHORT_US / file_result->leader.avg_period_us;
-                double div = cmtspeed_get_divisor ( speed );
-                double tol = SPEED_APPROX_WARN;
-                if ( sample_rate > 0 ) {
-                    double res = 1e6 / ( sample_rate * file_result->leader.avg_period_us );
-                    if ( res > tol ) tol = res;
-                }
-                if ( div > 0.0 && fabs ( ratio / div - 1.0 ) > tol ) {
-                    fprintf ( stderr, "Warning: NORMAL speed estimate %.2fx differs from nearest %s by %.0f %%, %s written\n",
-                              ratio, cmtspeed_get_ratiotxt ( speed ), fabs ( ratio / div - 1.0 ) * 100.0,
-                              cmtspeed_get_ratiotxt ( speed ) );
-                }
-            }
-            if ( speed == CMTSPEED_1_1 ) {
-                /* poškozený záznam: blok 0x40 checksum nenese, 0x46 ho uloží věrně */
-                if ( file_result->format == WAV_TAPE_FORMAT_NORMAL && has_damaged_checksum ( file_result ) ) {
-                    return create_block_damaged ( file_result );
-                }
-                /* kategorie 1: standardni 1200 Bd -> blok 0x40 */
-                return create_block_standard ( file_result );
-            } else {
-                /* kategorie 2: jina rychlost -> blok 0x41 format=NORMAL */
-                return create_block_turbo ( file_result );
-            }
-        }
-
-        /* BSD chunkovany format */
-        case WAV_TAPE_FORMAT_BSD:
-            return create_block_bsd ( file_result );
-
-        /* CPM-TAPE -> blok 0x46 podle varianty */
-        case WAV_TAPE_FORMAT_CPM_TAPE:
-            return create_block_cpmtape ( file_result );
-
-        /* nestandardni formaty (kategorie 3, 4, mimo) -> blok 0x41 */
-        case WAV_TAPE_FORMAT_TURBO:
-        case WAV_TAPE_FORMAT_FASTIPL:
-        case WAV_TAPE_FORMAT_CPM_CMT:
-        case WAV_TAPE_FORMAT_FSK:
-        case WAV_TAPE_FORMAT_SLOW:
-        case WAV_TAPE_FORMAT_DIRECT:
-            return create_block_turbo ( file_result );
-
-        default:
-            /* nerozpoznany format -> pouzijeme standardni blok 0x40 */
-            return create_block_standard ( file_result );
-    }
 }
 
 
@@ -1042,10 +355,12 @@ static void format_description_text ( const char *input_path,
  * 2. Pro kazdy dekodovany soubor odpovidajici datovy blok (0x40/0x41/0x46)
  *
  * @param result Vysledek analyzy WAV souboru. Nesmi byt NULL.
- * @param input_path Cesta k vstupnimu WAV souboru (pro metadata).
- * @param output_path Cesta k vystupnimu TMZ souboru.
+ * @param input_path Cesta ke vstupnímu WAV pro metadata a ochranu zdroje.
+ * @param output_path Cesta k výstupnímu TMZ souboru.
  * @param append_tmz 1 = pripojit k existujicimu souboru, 0 = chyba pokud existuje.
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
+ * @pre Platné cesty a data po dobu volání. Stabilní cílový adresář.
+ * @post Dokončený výstup nahrazuje cíl až po úspěšném zavření proudu.
+ * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě převodu, zápisu či kolizi cest.
  */
 static int save_tmz ( const st_WAV_ANALYZER_RESULT *result,
                       const char *input_path,
@@ -1189,7 +504,10 @@ static int save_tmz ( const st_WAV_ANALYZER_RESULT *result,
                 }
             }
 
-            st_TZX_BLOCK *block = create_tmz_block_from_result ( file_result, result->sample_rate );
+            char message[WAV_IMPORT_MESSAGE_SIZE];
+            st_TZX_BLOCK *block = wav_import_block ( file_result, result->sample_rate,
+                                                      pulse_mode == PULSE_MODE_EXACT, message );
+            if ( message[0] ) fputs ( message, stderr );
             if ( !block ) {
                 fprintf ( stderr, "Error: failed to create TMZ block for file %u (%s)\n",
                           fi, wav_tape_format_name ( file_result->format ) );
@@ -1223,15 +541,15 @@ static int save_tmz ( const st_WAV_ANALYZER_RESULT *result,
     st_DRIVER d;
     generic_driver_file_init ( &d );
 
-    st_HANDLER *h_out = generic_driver_open_file ( &h, &d, ( char* ) output_path, FILE_DRIVER_OPMODE_W );
+    CliOutput pending;
+    st_HANDLER *h_out = cli_driver_begin ( &pending, &h, &d, input_path, output_path );
     if ( !h_out ) {
         fprintf ( stderr, "Error: cannot create output file '%s'\n", output_path );
         tzx_free ( tmz_file );
         return EXIT_FAILURE;
     }
 
-    tzx_err = tzx_save ( h_out, tmz_file );
-    generic_driver_close ( h_out );
+    tzx_err = cli_tzx_finish ( &pending, tzx_save ( h_out, tmz_file ) );
 
     if ( tzx_err != TZX_OK ) {
         fprintf ( stderr, "Error: failed to write TMZ file: %s\n",
@@ -1256,7 +574,7 @@ static int save_tmz ( const st_WAV_ANALYZER_RESULT *result,
         if ( fr->tap_data && fr->tap_data_size > 0 ) {
             /* ZX Spectrum / SINCLAIR blok */
             if ( fr->format == WAV_TAPE_FORMAT_SINCLAIR ) {
-                double ratio = fr->leader.avg_period_us / ZX_PILOT_US;
+                double ratio = fr->leader.avg_period_us / WAV_IMPORT_ZX_PILOT_US;
                 fprintf ( stdout, "  [%u] SINCLAIR flag=0x%02X, %u bytes, speed=%.2fx (%.0f us), CRC: %s\n",
                           i + 1, fr->tap_data[0], fr->tap_data_size,
                           1.0 / ratio, fr->leader.avg_period_us,
@@ -1304,6 +622,7 @@ static int save_tmz ( const st_WAV_ANALYZER_RESULT *result,
  *
  * @param argc Pocet argumentu prikazove radky.
  * @param argv Pole argumentu prikazove radky.
+ * @post Výstupy nezapisuje přes zdrojovou nahrávku. Každý zveřejňuje samostatně.
  * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě. V režimu MZF je
  *         chyba i to, že analyzer našel bloky, ale žádný nešlo uložit
  *         (bloky bez dat MZF, např. SINCLAIR).
@@ -1575,7 +894,7 @@ int main ( int argc, char *argv[] ) {
                     fprintf ( stderr, "Warning: overwriting existing file '%s'\n", out_name );
                 }
 
-                if ( save_mzf ( result.files[i].mzf, out_name ) == EXIT_SUCCESS ) {
+                if ( save_mzf ( result.files[i].mzf, input_path, out_name ) == EXIT_SUCCESS ) {
                     saved++;
                     fprintf ( stdout, "Saved: %s (%s, %u bytes%s)\n",
                               out_name,

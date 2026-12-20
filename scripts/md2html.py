@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """
-Konverze Markdown souboru z dist-docs/ do HTML v html-docs/.
+Převod uživatelské dokumentace z Markdownu do HTML.
 
-Pouziti:
-    python3 scripts/md2html.py [dist-docs/]
+Použití:
+    python3 scripts/md2html.py [docs/] [html-docs/]
 
-Generuje html-docs/cz/*.html a html-docs/en/*.html ze vsech .md souboru
-v dist-docs/cz/ a dist-docs/en/. Pouziva Python modul 'markdown' s rozsirenim
-'tables' a 'fenced_code'.
+Čte české a anglické podklady ze složek cz a en. Bez druhého argumentu
+aktualizuje verzované HTML, s ním zapisuje do určené výstupní složky.
+Složku img vedle textů zkopíruje beze změny.
+Vyžaduje modul markdown s rozšířeními tables a fenced_code.
 """
 
 import os
+import shutil
 import sys
 import markdown
 
@@ -26,6 +28,7 @@ code { background: #f6f8fa; padding: 0.2em 0.4em; border-radius: 3px; font-size:
 pre { background: #f6f8fa; padding: 16px; border-radius: 6px; overflow-x: auto; }
 pre code { background: none; padding: 0; }
 table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+img { max-width: 100%; }
 th, td { border: 1px solid #dfe2e5; padding: 6px 13px; }
 th { background: #f6f8fa; font-weight: 600; }
 tr:nth-child(2n) { background: #f6f8fa; }
@@ -85,8 +88,8 @@ def convert_file(src_path, dst_path, lang):
 
 
 def main():
-    src_dir = sys.argv[1] if len(sys.argv) > 1 else "dist-docs"
-    dst_dir = "html-docs"
+    src_dir = sys.argv[1] if len(sys.argv) > 1 else "docs"
+    dst_dir = sys.argv[2] if len(sys.argv) > 2 else "html-docs"
 
     if not os.path.isdir(src_dir):
         print(f"Error: source directory '{src_dir}' not found", file=sys.stderr)
@@ -110,6 +113,11 @@ def main():
             convert_file(src_path, dst_path, lang)
             count += 1
             print(f"  {src_path} -> {dst_path}")
+
+        # Obrázky příruček leží vedle textů, odkazy na ně se nemění.
+        images = os.path.join(lang_src, "img")
+        if os.path.isdir(images):
+            shutil.copytree(images, os.path.join(lang_dst, "img"), dirs_exist_ok=True)
 
     print(f"\nGenerated {count} HTML files.")
 

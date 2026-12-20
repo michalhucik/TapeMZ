@@ -5,7 +5,9 @@
  *         (1. soubor nesmí vzít data 2. nahrávky).
  *
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
- * Spouštět z build/.
+ * Spouštět z adresáře sestavení.
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -27,9 +29,9 @@ int main ( void ) {
     st_HANDLER h;
     st_DRIVER d;
     generic_driver_file_init ( &d );
-    st_HANDLER *hp = generic_driver_open_file ( &h, &d, ( char* ) "../tstdata/ic-turbo.wav", FILE_DRIVER_OPMODE_RO );
+    st_HANDLER *hp = generic_driver_open_file ( &h, &d, ( char* ) TSTDATA_DIR "/ic-turbo.wav", FILE_DRIVER_OPMODE_RO );
     if ( !hp ) {
-        printf ( "FAIL: cannot open ../tstdata/ic-turbo.wav\n" );
+        printf ( "FAIL: cannot open %s/ic-turbo.wav\n", TSTDATA_DIR );
         return 1;
     }
     st_WAV_ANALYZER_CONFIG cfg;

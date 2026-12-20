@@ -20,6 +20,8 @@
  *
  * Copyright (C) 2026 Michal Hucik <hucik@ordoz.com>
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -36,8 +38,8 @@
 #include "tstdata_skip.h"
 
 
-/** @brief Cesta k testovaci nahravce (relativni z build/). */
-static const char *g_wav_path = "../tstdata/basic-bsd-incomplete.wav";
+/** @brief Cesta k testovací nahrávce podle TSTDATA_DIR. */
+static const char *g_wav_path = TSTDATA_DIR "/basic-bsd-incomplete.wav";
 
 
 /**

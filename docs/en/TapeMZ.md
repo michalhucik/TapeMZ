@@ -2,6 +2,12 @@
 
 [![CI](https://github.com/michalhucik/TapeMZ/actions/workflows/ci.yml/badge.svg)](https://github.com/michalhucik/TapeMZ/actions/workflows/ci.yml)
 
+The TMZ format, C libraries, command-line tools and the graphical program TapeMZ! for tape images and recordings of Sharp MZ and ZX Spectrum computers.
+
+![TapeMZ! with the list of programs on a tape](https://raw.githubusercontent.com/michalhucik/TapeMZ/main/docs/en/img/gui-records.png)
+
+The [graphical interface manual](https://github.com/michalhucik/TapeMZ/blob/main/docs/en/gui-tapemz.md) shows what the program can do.
+
 ## 1. Introduction
 
 TapeMZ (TMZ) is a new file format for preserving the contents of cassette tapes from Sharp MZ computers (MZ-700, MZ-800, MZ-1500, MZ-80B) and ZX Spectrum. It was created in response to the long-standing absence of a unified format capable of faithfully capturing the complete contents of a tape - including non-standard speeds, turbo loaders, proprietary encodings, and multi-block programs.
@@ -379,15 +385,28 @@ The project includes 11 command-line tools for conversion, analysis, and editing
 
 Detailed documentation for each tool with examples is in separate **tools-*.md** files.
 
-## 9. Future Plans
+## 9. TapeMZ! GUI / mz800emu
 
-### 9.1 GUI Application
+### 9.1 GUI Application TapeMZ! 0.1.0-dev
 
-A graphical application is in preparation, enabling:
-- Drag & drop file transfers between virtual tapes
-- Visual tape content editor
-- Clear block display with metadata
-- Interactive format conversion
+A development build. It opens TMZ, TZX, TAP, MZF, MZT and WAV recordings, each tape in its own window or in a shared one.
+
+- A list of programs and blocks with a filter, renaming, copying and moving between tapes
+- Playback, waveform display and export to audio and other tape formats
+- Tape checks, a hexdump with editing, BASIC listing and Z80 disassembly
+- Recovery of programs from damaged recordings, tape comparison and batch conversion
+- English and ten other languages
+
+The [graphical interface manual](https://github.com/michalhucik/TapeMZ/blob/main/docs/en/gui-tapemz.md) describes it with screenshots. In the program, F1 opens a short guide and Shift+F1 the list of shortcuts.
+
+| Purpose | Command |
+|---|---|
+| Build | `make gui` |
+| Run on Windows | `build/desktop/tapemz.exe` |
+| Run on Linux and macOS | `./build/desktop/tapemz` |
+| macOS application | `make portable-mac` |
+| GUI package | `make release-gui` |
+| GUI and CLI packages | `make release` |
 
 ### 9.2 Integration into mz800emu
 

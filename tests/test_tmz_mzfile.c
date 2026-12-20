@@ -3,8 +3,10 @@
  * @brief  Testy bloku 0x46 MZ File (spec TMZ v1.1 kap. 4): vektory
  *         tstdata/tmz-v2, zápis tam a zpět, poškozené vstupy.
  *
- * Spouštět z build/ (vstupy ../tstdata/tmz-v2/).
+ * Vektory jsou ve složce tmz-v2 referenční sady.
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -72,7 +74,7 @@ static st_TZX_BLOCK* block_from_bytes ( const uint8_t *bytes, uint32_t len ) {
 
 /** @brief Vektor V1: pole bloku podle spec 11.1. */
 static void test_v1 ( void ) {
-    st_TZX_BLOCK *b = load_first_block ( "../tstdata/tmz-v2/v1-rom-800-nominal.tmz" );
+    st_TZX_BLOCK *b = load_first_block ( TSTDATA_DIR "/tmz-v2/v1-rom-800-nominal.tmz" );
     CHECK ( b && b->id == TMZ_BLOCK_ID_MZ_FILE, "V1 loaded, id 0x46" );
     if ( !b ) return;
     st_TMZ_MZFILE mf;
@@ -107,7 +109,7 @@ static void test_all_vectors ( void ) {
                                    "v4-custom-x", "v6-rom-800-exact" };
     for ( size_t i = 0; i < sizeof ( names ) / sizeof ( names[0] ); i++ ) {
         char path[128], msg[160];
-        snprintf ( path, sizeof ( path ), "../tstdata/tmz-v2/%s.tmz", names[i] );
+        snprintf ( path, sizeof ( path ), "%s/tmz-v2/%s.tmz", TSTDATA_DIR, names[i] );
         st_TZX_BLOCK *b = load_first_block ( path );
         st_TMZ_MZFILE mf;
         en_TZX_ERROR e = b ? tmz_mzfile_parse ( b, &mf ) : TZX_ERROR_IO;
@@ -123,7 +125,7 @@ static void test_all_vectors ( void ) {
 
 /** @brief V3 (inline) a V4 (výřez): data částí. */
 static void test_sources ( void ) {
-    st_TZX_BLOCK *b = load_first_block ( "../tstdata/tmz-v2/v3-tc-3to1-loader-y.tmz" );
+    st_TZX_BLOCK *b = load_first_block ( TSTDATA_DIR "/tmz-v2/v3-tc-3to1-loader-y.tmz" );
     st_TMZ_MZFILE mf;
     if ( !b || tmz_mzfile_parse ( b, &mf ) != TZX_OK ) { CHECK ( 0, "V3 parse" ); return; }
     uint32_t sz;
@@ -136,7 +138,7 @@ static void test_sources ( void ) {
     tmz_mzfile_free ( &mf );
     tmz_block_free ( b );
 
-    b = load_first_block ( "../tstdata/tmz-v2/v4-custom-x.tmz" );
+    b = load_first_block ( TSTDATA_DIR "/tmz-v2/v4-custom-x.tmz" );
     if ( !b || tmz_mzfile_parse ( b, &mf ) != TZX_OK ) { CHECK ( 0, "V4 parse" ); return; }
     const uint8_t *s = tmz_mzfile_part_data ( &mf, &mf.parts[0], &sz, &pe );
     CHECK ( s == mf.body && sz == 4, "V4 slice 0..4" );
@@ -172,7 +174,7 @@ static void test_sources ( void ) {
 
 /** @brief Poškozené bloky: parse vrátí chybu, nikdy nečte mimo data. */
 static void test_malformed ( void ) {
-    st_TZX_BLOCK *b = load_first_block ( "../tstdata/tmz-v2/v1-rom-800-nominal.tmz" );
+    st_TZX_BLOCK *b = load_first_block ( TSTDATA_DIR "/tmz-v2/v1-rom-800-nominal.tmz" );
     if ( !b ) { CHECK ( 0, "V1 for malformed" ); return; }
     st_TMZ_MZFILE mf;
     uint8_t *m = malloc ( b->length );
@@ -276,7 +278,7 @@ static void test_malformed ( void ) {
 
 /** @brief tmz_block_to_mzf nad 0x46, názvy rolí a rodin, verze formátu. */
 static void test_to_mzf_and_names ( void ) {
-    st_TZX_BLOCK *b = load_first_block ( "../tstdata/tmz-v2/v2-tc-2to1-loader-n.tmz" );
+    st_TZX_BLOCK *b = load_first_block ( TSTDATA_DIR "/tmz-v2/v2-tc-2to1-loader-n.tmz" );
     en_TZX_ERROR e;
     st_MZF *m = b ? tmz_block_to_mzf ( b, &e ) : NULL;
     CHECK ( m && e == TZX_OK && m->body_size == 1024 && m->header.fsize == 1024 && m->header.fstrt == 0x1200

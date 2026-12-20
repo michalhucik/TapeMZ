@@ -13,7 +13,7 @@
  * @endcode
  *
  * @par Volby:
- * - --charset <mode>       : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
+ * - --charset &lt;mode&gt;       : znakova sada: eu (vychozi), jp, utf8-eu, utf8-jp
  * - --lint                 : u bloků 0x46 zkontrolovat rezervy čtecího bodu
  *                            a shodu s registrem profilů (návrat 1 při varování)
  * - --version              : zobrazit verzi programu
@@ -1095,7 +1095,13 @@ static void print_lib_versions ( void ) {
 
 
 /**
- * @brief Hlavni funkce - nacte soubor a vypise jeho obsah.
+ * @brief Načte a vypíše kontejner TMZ nebo TZX podle přepínačů.
+ * @param argc Počet argumentů.
+ * @param argv Pole argumentů vypůjčené od systému.
+ * @pre Platné argumenty procesu. Vstup je po dobu čtení stabilní.
+ * @post Výpis směřuje na stdout, chyby na stderr. Vstup se nemění.
+ * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě argumentů či načtení
+ * nebo při varování v režimu --lint.
  */
 int main ( int argc, char *argv[] ) {
 

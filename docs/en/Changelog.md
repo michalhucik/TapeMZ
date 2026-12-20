@@ -1,5 +1,35 @@
 # Changelog
 
+## Release 1.3.0 (in preparation)
+
+Compared with release 1.2.1 the tools write files more safely and `tmz2wav` plays the TZX block 19h. The graphical
+interface TapeMZ! is new, for now as the development version 0.1.0-dev.
+
+### Tools
+
+- All tools that write files first save to a work file next to the target (`*.tapemz-part`) and replace the target
+  only after a complete write. When a write fails, the original file stays unchanged.
+- Converting a file onto itself is refused. In release 1.2.1 tmz2wav, tmz2tap, tmzconv, dat2bsd, bsd2dat and, with
+  the overwrite option, tmz2mzf and wav2tmz could overwrite their own input. Only tmzedit may replace the original.
+- Writing through a symbolic link and replacing a file that has several hard links are refused too.
+- tmz2wav plays the TZX block 19h (Generalized Data), both the pilot and the data symbols. Before it ended with
+  "Unsupported block type".
+- wav2tmz `--schmitt`: corrected signal polarity and length of the first pulse (wav_analyzer).
+- extract_preloader saves both the body and the header, or neither of them after an error.
+- Tool versions: mzf2tmz 1.13.0, tmz2mzf 1.5.0, tmz2wav 1.4.0, wav2tmz 2.14.0, tap2tmz 1.1.0, tmz2tap 1.1.0,
+  tmzconv 1.2.0, tmzedit 1.8.0, dat2bsd 1.2.0, bsd2dat 1.3.0, tmzinfo 1.7.2 (unchanged).
+
+### Graphical interface TapeMZ!
+
+- Opens TMZ, TZX, TAP, MZF, MZT and WAV recordings, each tape in its own window or tab.
+- A list of records with playback, editing, copying and moving between tapes, panels for the signal, checks,
+  hex dump, recovery of damaged recordings and export.
+- English and ten other languages. The manual is `gui-tapemz.md`.
+
+### Libraries
+
+Versions: cmt_stream v2.2.0, generic_driver v2.3.0, tmz v1.15.0, tzx v1.5.0, wav_analyzer v1.16.1.
+
 ## 2026-12-09
 
 ### Release 1.2.1

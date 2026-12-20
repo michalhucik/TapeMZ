@@ -427,6 +427,9 @@ static void ck_merged ( const char *name, const st_RES *r, const uint8_t *body )
     ck ( name, r->br.crc_status == WAV_CRC_OK, "body CRC OK" );
     ck ( name, r->info.recovery_status == WAV_RECOVERY_COPY_MERGED, "status COPY_MERGED" );
     ck ( name, r->info.merged_bytes > 0, "merged_bytes > 0" );
+    uint32_t counted = 0;
+    for ( uint32_t i = 0; i < BODY_SIZE; ++i ) counted += ( r->info.copy2_mask[i / 8] >> ( i % 8 ) ) & 1;
+    ck ( name, counted == r->info.merged_bytes, "merge map matches copy count" );
 }
 
 /** @brief Sloučení dvou poškozených kopií těla. */
@@ -623,6 +626,8 @@ static void case_bsd ( st_WAV_PULSE_SEQUENCE *s ) {
     }
     ck ( n, r.rec == WAV_RECOVERY_BSD_GAPS, "status BSD_GAPS" );
     ck ( n, r.info.gap_chunks == 1, "gap_chunks == 1" );
+    ck ( n, r.info.origin[0] == WAV_BYTE_READ && r.info.origin[1] == WAV_BYTE_PADDING &&
+         r.info.origin[2] == WAV_BYTE_READ && r.info.origin[3] == WAV_BYTE_READ, "BSD gap map" );
     mzf_free ( r.mzf ); free ( r.br.data );
 
     n = "U7 gaps and a missing terminator";

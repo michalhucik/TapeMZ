@@ -1,7 +1,7 @@
 /**
  * @file   dat2bsd.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.1.0
+ * @version 1.2.0
  * @brief  Import binárního souboru do TMZ jako datový soubor BASICu (blok 0x46, BASIC-1Z016).
  *
  * Načte libovolný binární soubor, rozřeže ho na kusy po 256 B
@@ -17,10 +17,10 @@
  * @endcode
  *
  * @par Volby:
- * - --name <název>      : název souboru v MZF hlavičce (výchozí: odvozeno ze vstupu)
- * - --ftype <typ>       : brd (0x04, zapisuje WOPEN# BASICu 1Z-016) nebo bsd (0x03) (výchozí: brd)
- * - --machine <typ>     : generic, mz700, mz800, mz1500, mz80b (výchozí: mz800), jen do PROFILE_ARGS
- * - --pause <ms>        : pauza za posledním kusem v ms (výchozí: 1000)
+ * - --name &lt;název&gt;      : název souboru v MZF hlavičce (výchozí: odvozeno ze vstupu)
+ * - --ftype &lt;typ&gt;       : brd (0x04, zapisuje WOPEN# BASICu 1Z-016) nebo bsd (0x03) (výchozí: brd)
+ * - --machine &lt;typ&gt;     : generic, mz700, mz800, mz1500, mz80b (výchozí: mz800), jen do PROFILE_ARGS
+ * - --pause &lt;ms&gt;        : pauza za posledním kusem v ms (výchozí: 1000)
  * - --version           : zobrazit verzi programu
  * - --lib-versions      : zobrazit verze knihoven
  *
@@ -48,6 +48,7 @@
  */
 
 #include <stdio.h>
+#include "../common/cli_driver.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -62,15 +63,7 @@
 
 
 /** @brief Verze programu dat2bsd. */
-#define DAT2BSD_VERSION "1.1.0"
-
-
-/**
- * @brief Nejvíc kusů včetně posledního (ID 0xFFFF).
- *
- * Blok 0x46 má nejvýš 255 částí: hlavička a 254 kusů (profil BASIC-1Z016).
- */
-#define MAX_CHUNKS  254
+#define DAT2BSD_VERSION "1.2.0"
 
 
 /**
@@ -227,83 +220,18 @@ static int load_binary_file ( const char *path, uint8_t **out_data, size_t *out_
 
 
 /**
- * @brief Sestavi pole BSD/BRD chunku z raw dat.
- *
- * Rozreze vstupni data na 256B bloky s 2B chunk ID (LE).
- * Poslední kus dostane ID=0xFFFF a nese poslední porci dat (doplněnou
- * nulami). Tak zapisuje BASIC 1Z-016; BSD dekodér
- * jeho data zahrnuje do těla.
- *
- * Pokud data_size == 0, vytvoří se jediný kus (ID 0xFFFF, nulová data).
- *
- * @param data Vstupní binární data (může být NULL při data_size==0).
- * @param data_size Velikost vstupních dat v bajtech.
- * @param[out] out_chunks Výstupní pole kusů (chunk_count * 258 B).
- * @param[out] out_chunk_count Počet kusů (včetně posledního).
- * @return 0 při úspěchu, -1 při chybě (alokace, víc než MAX_CHUNKS kusů; hlášku vypíše).
- *
- * @post Pri uspechu volajici vlastni *out_chunks a musi ho uvolnit pres free().
- */
-static int build_chunks ( const uint8_t *data, size_t data_size,
-                           uint8_t **out_chunks, uint16_t *out_chunk_count ) {
-
-    /* pocet chunku: minimalne 1 (terminacni) */
-    uint32_t total_chunks;
-    if ( data_size == 0 ) {
-        total_chunks = 1;
-    } else {
-        total_chunks = (uint32_t) ( ( data_size + TMZ_BASIC_CHUNK_DATA_SIZE - 1 ) / TMZ_BASIC_CHUNK_DATA_SIZE );
-    }
-
-    if ( total_chunks > MAX_CHUNKS ) {
-        fprintf ( stderr, "Error: input file too large (%zu bytes, max %u chunks * 256 = %u bytes, profile BASIC-1Z016)\n",
-                  data_size, (unsigned) MAX_CHUNKS, (unsigned) ( MAX_CHUNKS * TMZ_BASIC_CHUNK_DATA_SIZE ) );
-        return -1;
-    }
-
-    size_t chunks_bytes = (size_t) total_chunks * TMZ_BASIC_CHUNK_SIZE;
-
-    uint8_t *chunks = calloc ( 1, chunks_bytes );
-    if ( !chunks ) return -1;
-
-    for ( uint32_t i = 0; i < total_chunks; i++ ) {
-        uint8_t *chunk = chunks + (size_t) i * TMZ_BASIC_CHUNK_SIZE;
-
-        /* posledni chunk = terminacni (ID=0xFFFF), ostatni sekvencni */
-        uint16_t chunk_id = ( i == total_chunks - 1 )
-                            ? TMZ_BASIC_LAST_CHUNK_ID
-                            : (uint16_t) i;
-        uint16_t id_le = endianity_bswap16_LE ( chunk_id );
-        memcpy ( chunk, &id_le, 2 );
-
-        /* chunk data (256B, zbytek nulovy z calloc) */
-        if ( data && data_size > 0 ) {
-            size_t offset = (size_t) i * TMZ_BASIC_CHUNK_DATA_SIZE;
-            if ( offset < data_size ) {
-                size_t remaining = data_size - offset;
-                size_t copy_size = ( remaining < TMZ_BASIC_CHUNK_DATA_SIZE )
-                                   ? remaining : TMZ_BASIC_CHUNK_DATA_SIZE;
-                memcpy ( chunk + 2, data + offset, copy_size );
-            }
-        }
-    }
-
-    *out_chunks = chunks;
-    *out_chunk_count = (uint16_t) total_chunks;
-    return 0;
-}
-
-
-/**
  * @brief Hlavní funkce - import binárního souboru do TMZ jako blok 0x46 BASIC-1Z016.
  *
  * Zpracuje argumenty příkazové řádky, načte binární soubor,
  * rozřeže ho na kusy, sestaví MZF hlavičku a vytvoří TMZ soubor
  * s blokem 0x46 (tmz_profile_build_block, profil BASIC-1Z016).
  *
- * @param argc Pocet argumentu.
- * @param argv Pole argumentu.
- * @return EXIT_SUCCESS pri uspechu, EXIT_FAILURE pri chybe.
+ * @param argc Počet argumentů.
+ * @param argv Pole argumentů vypůjčené od systému.
+ * @pre Platné argumenty procesu a stabilní cílový adresář po dobu převodu.
+ * @post Informace zapisuje na stdout, chyby na stderr. Výstup nesmí být vstupem.
+ * Původní cíl nahradí až po úspěšném zavření pracovního souboru.
+ * @return EXIT_SUCCESS při úspěchu, EXIT_FAILURE při chybě převodu, zápisu nebo argumentů.
  */
 int main ( int argc, char *argv[] ) {
 
@@ -416,10 +344,16 @@ int main ( int argc, char *argv[] ) {
     }
 
     /* sestaveni chunku */
-    uint8_t *chunks = NULL;
     uint16_t chunk_count = 0;
 
-    if ( build_chunks ( data, data_size, &chunks, &chunk_count ) != 0 ) {
+    uint8_t *chunks = tmz_basic_pack ( data, data_size, &chunk_count );
+    if ( !chunks ) {
+        if ( data_size > TMZ_BASIC_MAX_CHUNKS * TMZ_BASIC_CHUNK_DATA_SIZE ) {
+            fprintf ( stderr, "Error: input file too large (%zu bytes, max %u chunks * 256 = %u bytes, profile BASIC-1Z016)\n",
+                      data_size, (unsigned) TMZ_BASIC_MAX_CHUNKS, (unsigned) ( TMZ_BASIC_MAX_CHUNKS * TMZ_BASIC_CHUNK_DATA_SIZE ) );
+        } else {
+            fprintf ( stderr, "Error: cannot allocate BASIC chunks\n" );
+        }
         free ( data );
         return EXIT_FAILURE;
     }
@@ -459,15 +393,15 @@ int main ( int argc, char *argv[] ) {
     st_DRIVER out_driver;
     generic_driver_file_init ( &out_driver );
 
-    st_HANDLER *h_out = generic_driver_open_file ( &out_handler, &out_driver, (char*) output_file, FILE_DRIVER_OPMODE_W );
+    CliOutput pending;
+    st_HANDLER *h_out = cli_driver_begin ( &pending, &out_handler, &out_driver, input_file, output_file );
     if ( !h_out ) {
         fprintf ( stderr, "Error: cannot create output file '%s'\n", output_file );
         tmz_block_free ( block );
         return EXIT_FAILURE;
     }
 
-    en_TZX_ERROR tmz_err = tzx_save ( h_out, &tmz_file );
-    generic_driver_close ( h_out );
+    en_TZX_ERROR tmz_err = cli_tzx_finish ( &pending, tzx_save ( h_out, &tmz_file ) );
 
     if ( tmz_err != TZX_OK ) {
         fprintf ( stderr, "Error: failed to write TMZ file: %s\n", tzx_error_string ( tmz_err ) );

@@ -6,6 +6,7 @@ make test ho předává. Dočasné soubory jsou v BUILD_DIR/temp/cli, testovací
 data v <repozitář>/tstdata. Výpis je anglicky.
 """
 import math
+from output import check_output, check_conversions, check_no_links
 import os
 import random
 import re
@@ -169,10 +170,26 @@ rc, o = run_tool("tmz2wav", tzx, wav)
 check(rc == 0 and "STOP TAPE" in o and os.path.exists(wav) and os.path.getsize(wav) > 44,
       "tmz2wav reports Pause 0 as a tape stop and keeps going", o)
 
+# --- tmz2wav: pilot 19h se stejnými délkami a počtem jako samostatný tón.
+pilot = struct.pack("<HI2BI2B", 0, 1, 1, 1, 0, 0, 0) + struct.pack("<BHBH", 0, 1000, 0, 10)
+generalized = b"\x19" + struct.pack("<I", len(pilot)) + pilot
+gdb_waves = []
+for name, data in [("pilot", generalized), ("tone", tone)]:
+    path = os.path.join(TMP, name + ".tzx")
+    target = os.path.join(TMP, name + ".wav")
+    open(path, "wb").write(b"ZXTape!\x1a\x01\x14" + data)
+    rc, o = run_tool("tmz2wav", path, target)
+    check(rc == 0 and os.path.exists(target), "tmz2wav renders " + name, o)
+    if rc == 0 and os.path.exists(target):
+        gdb_waves.append(open(target, "rb").read())
+check(len(gdb_waves) == 2 and len(gdb_waves[0]) > 44 and gdb_waves[0] == gdb_waves[1],
+      "Generalized Data pilot matches Pure Tone", o)
+
 # --- tmz2wav: chyba bloku = rc 1, WAV se uloží
 bad = os.path.join(TMP, "bad.tzx")
-csw = bytes([0x19]) + struct.pack("<I", 14) + bytes(14)   # 0x19 Generalized Data: player ho nepřehraje
-open(bad, "wb").write(b"ZXTape!\x1a\x01\x14" + tone + csw + tone)
+# Generalized Data s jedním pilotním symbolem, ale bez povinné tabulky.
+bad_symbols = bytes([0x19]) + struct.pack("<IHI", 14, 0, 1) + bytes([1, 1]) + bytes(6)
+open(bad, "wb").write(b"ZXTape!\x1a\x01\x14" + tone + bad_symbols + tone)
 badwav = os.path.join(TMP, "bad.wav")
 rc, o = run_tool("tmz2wav", bad, badwav)
 check(rc != 0 and os.path.exists(badwav) and "1 block(s) failed" in o,
@@ -425,6 +442,9 @@ with open(p_dat, "wb") as f:
 p_tmz = os.path.join(bdir, "d18.tmz")
 rc, o = run_tool("dat2bsd", p_dat, p_tmz, "--name", "DATA")
 check(rc == 0, "dat2bsd rc 0", o)
+check_output(exe, p_tmz)
+check_no_links(exe)
+check_conversions(exe, mzf_big())
 rc, info = run_tool("tmzinfo", p_tmz)
 check("ID 0x46" in info and "BASIC-1Z016" in info, "dat2bsd writes block 0x46 BASIC-1Z016", info)
 check("Type     : 0x04" in info, "dat2bsd default ftype 0x04", info)

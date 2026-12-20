@@ -1,8 +1,10 @@
 /**
  * @file   test_tmz_part_fm.c
  * @brief  Testy převodu TLV části na parametry FM a zpět (spec TMZ v1.1 kap. 5, 6.1).
- *         Spouštět z build/ (vektory ../tstdata/tmz-v2/).
+ *         Vektory jsou ve složce tmz-v2 referenční sady.
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -57,7 +59,7 @@ static void test_vectors_roundtrip ( void ) {
                                    "v4-custom-x", "v6-rom-800-exact" };
     for ( size_t i = 0; i < sizeof ( names ) / sizeof ( names[0] ); i++ ) {
         char path[128], msg[160];
-        snprintf ( path, sizeof ( path ), "../tstdata/tmz-v2/%s.tmz", names[i] );
+        snprintf ( path, sizeof ( path ), "%s/tmz-v2/%s.tmz", TSTDATA_DIR, names[i] );
         st_TZX_BLOCK *b = load_first_block ( path );
         st_TMZ_MZFILE mf;
         if ( !b || tmz_mzfile_parse ( b, &mf ) != TZX_OK ) { CHECK ( 0, path ); continue; }
@@ -81,7 +83,7 @@ static void test_vectors_roundtrip ( void ) {
 
 /** @brief Hodnoty z V3 část 2 (TC 3/1 tělo) a V6 (kontexty ROM). */
 static void test_values ( void ) {
-    st_TZX_BLOCK *b = load_first_block ( "../tstdata/tmz-v2/v3-tc-3to1-loader-y.tmz" );
+    st_TZX_BLOCK *b = load_first_block ( TSTDATA_DIR "/tmz-v2/v3-tc-3to1-loader-y.tmz" );
     st_TMZ_MZFILE mf;
     if ( !b || tmz_mzfile_parse ( b, &mf ) != TZX_OK ) { CHECK ( 0, "V3 load" ); return; }
     static st_MZCMT_FM_PARAMS p;
@@ -95,7 +97,7 @@ static void test_values ( void ) {
     tmz_mzfile_free ( &mf );
     tmz_block_free ( b );
 
-    b = load_first_block ( "../tstdata/tmz-v2/v6-rom-800-exact.tmz" );
+    b = load_first_block ( TSTDATA_DIR "/tmz-v2/v6-rom-800-exact.tmz" );
     if ( !b || tmz_mzfile_parse ( b, &mf ) != TZX_OK ) { CHECK ( 0, "V6 load" ); return; }
     CHECK ( tmz_part_fm_decode ( mf.parts[0].tlv, mf.parts[0].tlv_length, 3546895, &p, &c ) == TMZ_PART_OK
             && p.context_count == 22 && p.copies == 1 && p.copy_sep == 256 && p.timebase == 3546895,

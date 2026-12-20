@@ -1,0 +1,195 @@
+{
+  "origin": "Syntetické vstupy definované v tests/tape/reference.py bez souborů z atlasu.",
+  "use": "Regresní zkoušky projektu. Vzorky neobsahují uživatelská data.",
+  "samples": {
+    "program.mzf": {
+      "size": 132,
+      "sha256": "7ed14d218fc376324161129eaa01556d39cd11b46e84f02f2354b120a4a3523f",
+      "hint": "MZF",
+      "expected": [
+        "MZF 0 0 0 0",
+        "0 132 OK 01 4 0 470 494 240 278 4142434445464748494a4b4c4d4e4f500d"
+      ]
+    },
+    "long-name.m12": {
+      "size": 128,
+      "sha256": "81347f961f75741f980e9942337e22b03c853b6c1a92fcd0af2ab5d70b436917",
+      "hint": "MZF",
+      "expected": [
+        "MZF 0 0 0 0",
+        "0 128 OK 01 0 0 470 494 240 278 3132333435363738393041424344454647"
+      ]
+    },
+    "speed.mzt": {
+      "size": 388,
+      "sha256": "af70fc0080d03f6340f4be11cc2ed832e7bed2eb98afc901e21442adda93cf47",
+      "hint": "MZF",
+      "expected": [
+        "MZF 0 0 0 0",
+        "0 132 OK 01 4 0 470 494 240 278 4142434445464748494a4b4c4d4e4f500d",
+        "132 128 OK 00 0 1 235 247 120 139 434d5453504545440d0000000000000000",
+        "260 128 OK 01 0 0 235 247 120 139 3132333435363738393041424344454647"
+      ]
+    },
+    "tail.mzt": {
+      "size": 135,
+      "sha256": "5e9038071adfb57efbc3071cd4c0f254260a1cd71404a7b40d5c42bc1a058c28",
+      "hint": "MZF",
+      "expected": [
+        "MZF 0 0 0 0",
+        "0 132 OK 01 4 0 470 494 240 278 4142434445464748494a4b4c4d4e4f500d",
+        "132 3 TAIL 00 0 0 0 0 0 0"
+      ]
+    },
+    "short-header.mzf": {
+      "size": 127,
+      "sha256": "68d05621c4deac2e9f59f1d268e92f24ecb0a91a13048095024d7588e5eec255",
+      "hint": "MZF",
+      "expected": [
+        "MZF 0 0 0 0",
+        "0 127 SHORT 00 0 0 0 0 0 0"
+      ]
+    },
+    "short-body.mzf": {
+      "size": 130,
+      "sha256": "d4e08a90f4db6d9024afd66f18df359deb775298deb4bcbd30c3797ed713d7a6",
+      "hint": "MZF",
+      "expected": [
+        "MZF 0 0 0 0",
+        "0 130 SHORT 01 2 0 470 494 240 278 4142434445464748494a4b4c4d4e4f500d"
+      ]
+    },
+    "empty.tmz": {
+      "size": 10,
+      "sha256": "4b0c51733054d716b55e731f1d07fc3611ea5ae924d69b594f7d526e499f7bf3",
+      "hint": "RAW",
+      "expected": [
+        "TMZ 0 0 0 0"
+      ]
+    },
+    "boundaries.tmz": {
+      "size": 137,
+      "sha256": "928809b92e7df2caf8a9f48553e3191dac4b613fb9adb65d1a39800c0cb91500",
+      "hint": "RAW",
+      "expected": [
+        "TMZ 0 0 0 0",
+        "10 5 OK 21 0 0 0 0 0 0",
+        "15 3 OK 24 0 0 0 0 0 0",
+        "18 9 OK 10 0 0 0 0 0 0",
+        "27 21 OK 11 0 0 0 0 0 0",
+        "48 5 OK 12 0 0 0 0 0 0",
+        "53 6 OK 13 0 0 0 0 0 0",
+        "59 13 OK 14 0 0 0 0 0 0",
+        "72 10 OK 15 0 0 0 0 0 0",
+        "82 1 OK 25 0 0 0 0 0 0",
+        "83 1 OK 22 0 0 0 0 0 0",
+        "84 3 OK 20 0 0 0 0 0 0",
+        "87 6 OK 2b 0 0 0 0 0 0",
+        "93 5 OK 30 0 0 0 0 0 0",
+        "98 6 OK 31 0 0 0 0 0 0",
+        "104 9 OK 32 0 0 0 0 0 0",
+        "113 24 OK 35 0 0 0 0 0 0"
+      ]
+    },
+    "boundaries.tzx": {
+      "size": 137,
+      "sha256": "d30d150eac4b2ee4e5d0f4887daab3c7c07c114597e874d6690a85e85d981df5",
+      "hint": "RAW",
+      "expected": [
+        "TZX 0 0 0 0",
+        "10 5 OK 21 0 0 0 0 0 0",
+        "15 3 OK 24 0 0 0 0 0 0",
+        "18 9 OK 10 0 0 0 0 0 0",
+        "27 21 OK 11 0 0 0 0 0 0",
+        "48 5 OK 12 0 0 0 0 0 0",
+        "53 6 OK 13 0 0 0 0 0 0",
+        "59 13 OK 14 0 0 0 0 0 0",
+        "72 10 OK 15 0 0 0 0 0 0",
+        "82 1 OK 25 0 0 0 0 0 0",
+        "83 1 OK 22 0 0 0 0 0 0",
+        "84 3 OK 20 0 0 0 0 0 0",
+        "87 6 OK 2b 0 0 0 0 0 0",
+        "93 5 OK 30 0 0 0 0 0 0",
+        "98 6 OK 31 0 0 0 0 0 0",
+        "104 9 OK 32 0 0 0 0 0 0",
+        "113 24 OK 35 0 0 0 0 0 0"
+      ]
+    },
+    "mixed.tmz": {
+      "size": 23,
+      "sha256": "a8ce37bc24852a131d5bca301411e5e64174e0865736d961cf34efa47dbedc9d",
+      "hint": "RAW",
+      "expected": [
+        "TMZ 0 0 0 0",
+        "10 5 OK 30 0 0 0 0 0 0",
+        "15 5 OK 12 0 0 0 0 0 0",
+        "20 3 OK 20 0 0 0 0 0 0"
+      ]
+    },
+    "huge.tmz": {
+      "size": 15,
+      "sha256": "9d6fe0174c281bc7bffdb23da05d7ed2438f17f7a3d160e589a6a074127e93dc",
+      "hint": "RAW",
+      "expected": [
+        "TMZ 0 0 0 0",
+        "10 5 SHORT 46 0 0 0 0 0 0"
+      ]
+    },
+    "loop.tzx": {
+      "size": 17,
+      "sha256": "2a0fa79e725b75ba2f7f98e6b899ebfe7686abfe75149b4d70a13dbb6226fd35",
+      "hint": "RAW",
+      "expected": [
+        "TZX 0 0 0 0",
+        "10 3 OK 24 0 0 0 0 0 0",
+        "13 3 OK 20 0 0 0 0 0 0",
+        "16 1 OK 25 0 0 0 0 0 0"
+      ]
+    },
+    "signature.mzf": {
+      "size": 13,
+      "sha256": "2233189bc8a9d7c716d81205df5e49fbea198369befd4c0dda81d1fd497dbe29",
+      "hint": "MZF",
+      "expected": [
+        "TZX 0 0 0 0",
+        "10 3 OK 20 0 0 0 0 0 0"
+      ]
+    },
+    "data.tap": {
+      "size": 6,
+      "sha256": "c933a1a50b6a5c9722dbcd1b63978063d1281c571c2e931fb024decbe74f7c55",
+      "hint": "TAP",
+      "expected": [
+        "TAP 0 0 0 0",
+        "0 6 OK ff 0 0 0 0 0 0"
+      ]
+    },
+    "xor.tap": {
+      "size": 6,
+      "sha256": "4e0f0abb1ca99b1560f989c51fa356db9d0e296d2b475696b3d8630fc1b35dd2",
+      "hint": "TAP",
+      "expected": [
+        "TAP 0 0 0 0",
+        "0 6 XOR ff 0 0 0 0 0 0"
+      ]
+    },
+    "truncated.tap": {
+      "size": 5,
+      "sha256": "406d3ab75d4df843cf2aa3714041ed0fe20ee700079fb8926f4b3bdc93d04df8",
+      "hint": "TAP",
+      "expected": [
+        "TAP 0 0 0 0",
+        "0 5 SHORT 00 0 0 0 0 0 0"
+      ]
+    },
+    "stereo.wav": {
+      "size": 52,
+      "sha256": "999b8bd7d5b6498542adef077b5737480c3efcab6cc285c050c12d527e70afdb",
+      "hint": "RAW",
+      "expected": [
+        "WAV 48000 2 16 2",
+        "0 52 OK 00 8 0 0 0 0 0"
+      ]
+    }
+  }
+}

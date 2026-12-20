@@ -3,12 +3,15 @@
  * @brief  Vektory TMZ v1.1 přehrané generátorem FM proti záznamům z emulátoru
  *         z emulátoru (spec kap. 6.4, 6.6, 12). ROM-800-EXACT: shoda na T;
  *         TC-1.21: struktura přesně, průměr do 0,05 tiku, půlvlna do 30 T
- *         (kromě první v části). Spouštět z build/.
+ *         (kromě první v části). Spouštět z adresáře sestavení.
  *
  * Záznamy tstdata/ref/<jméno>.hwh jsou hrany signálu z emulátoru (formát .hwh)
  * (popis tstdata/popis.txt). Jde o emulaci (mz800emu 2.0.6 devel), ne o HW.
  * Porovnání je ve sdílené hlavičce tmz_ref_compare.h.
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * Negativní kontrola započítá jen změřené rozdíly, chyba přípravy znamená selhání.
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -69,7 +72,7 @@ static void check_vector ( const char *vec, const char *ref, int exact ) {
         g_failures++;
         return;
     }
-    ref_compare_block ( b, ref, exact, g_mutate, &g_failures, vec );
+    ref_compare_block ( b, ref, exact, g_mutate, &g_failures, NULL, vec );
     tmz_block_free ( b );
 }
 
@@ -104,22 +107,22 @@ int main ( int argc, char **argv ) {
     if ( tstdata_skip ( "test_tmz_v2_ref" ) ) return 0;
     /* "--mutate": změní SHORT druhou půlvlnu o 1 jednotku; test pak musí selhat */
     g_mutate = ( argc > 1 && strcmp ( argv[1], "--mutate" ) == 0 );
-    check_vector ( "../tstdata/tmz-v2/v6-rom-800-exact.tmz", "../tstdata/ref/rom800-save-emutest.hwh", 1 );
-    check_vector ( "../tstdata/tmz-v2/v2-tc-2to1-loader-n.tmz", "../tstdata/ref/tc121-2to1-loaderN-emutest.hwh", 0 );
-    check_vector ( "../tstdata/tmz-v2/v3-tc-3to1-loader-y.tmz", "../tstdata/ref/tc121-3to1-loaderY-emutest.hwh", 0 );
+    check_vector ( TSTDATA_DIR "/tmz-v2/v6-rom-800-exact.tmz", TSTDATA_DIR "/ref/rom800-save-emutest.hwh", 1 );
+    check_vector ( TSTDATA_DIR "/tmz-v2/v2-tc-2to1-loader-n.tmz", TSTDATA_DIR "/ref/tc121-2to1-loaderN-emutest.hwh", 0 );
+    check_vector ( TSTDATA_DIR "/tmz-v2/v3-tc-3to1-loader-y.tmz", TSTDATA_DIR "/ref/tc121-3to1-loaderY-emutest.hwh", 0 );
 
     /* BASIC-1Z016 z hlavičky a kusů záznamu proti záznamu z emulátoru, shoda na T */
     {
-        st_TZX_BLOCK *b = basic_block ( "../tstdata/ref/basic1z016-data300.bin", 1000 );
+        st_TZX_BLOCK *b = basic_block ( TSTDATA_DIR "/ref/basic1z016-data300.bin", 1000 );
         if ( !b ) {
             printf ( "FAIL: BASIC-1Z016 block not built\n" );
             g_failures++;
         } else {
-            ref_compare_block ( b, "../tstdata/ref/basic1z016-data300-emutest.hwh", 1, g_mutate, &g_failures,
+            ref_compare_block ( b, TSTDATA_DIR "/ref/basic1z016-data300-emutest.hwh", 1, g_mutate, &g_failures, NULL,
                                 "BASIC-1Z016 data300" );
             int neg = 0;
             printf ( "(expected failures below)\n" );
-            ref_compare_block ( b, "../tstdata/ref/basic1z016-data300-emutest.hwh", 1, 1, &neg, "negative BASIC" );
+            ref_compare_block ( b, TSTDATA_DIR "/ref/basic1z016-data300-emutest.hwh", 1, 1, &g_failures, &neg, "negative BASIC" );
             printf ( "%s: BASIC mutation detected\n", neg > 0 ? "OK" : "FAIL" );
             if ( neg == 0 ) g_failures++;
             tmz_block_free ( b );
@@ -129,9 +132,9 @@ int main ( int argc, char **argv ) {
     /* srovnání hlídá i úrovně; převrácené úrovně musí selhat */
     {
         int neg = 0;
-        st_TZX_BLOCK *b = load_first_block ( "../tstdata/tmz-v2/v6-rom-800-exact.tmz" );
+        st_TZX_BLOCK *b = load_first_block ( TSTDATA_DIR "/tmz-v2/v6-rom-800-exact.tmz" );
         printf ( "(expected failures below)\n" );
-        if ( b ) ref_compare_block ( b, "../tstdata/ref/rom800-save-emutest.hwh", 1, 2, &neg, "negative levels" );
+        if ( b ) ref_compare_block ( b, TSTDATA_DIR "/ref/rom800-save-emutest.hwh", 1, 2, &g_failures, &neg, "negative levels" );
         if ( b ) tmz_block_free ( b );
         printf ( "%s: inverted levels detected\n", ( b && neg > 0 ) ? "OK" : "FAIL" );
         if ( !b || neg == 0 ) g_failures++;

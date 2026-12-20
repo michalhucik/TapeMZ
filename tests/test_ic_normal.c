@@ -13,6 +13,8 @@
  * 1200, 2400, 2800 a 3200 Bd. Pred kazdou kopii je kratky audio prefix
  * (synteticky hlas), ktery dekoder ignoruje.
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -34,7 +36,7 @@
 #define EXPECTED_FTYPE      0x01
 
 /** @brief Cesta k testovaci nahravce. */
-static const char *g_wav_path = "../tstdata/ic-normal.wav";
+static const char *g_wav_path = TSTDATA_DIR "/ic-normal.wav";
 
 
 int main ( int argc, char *argv[] ) {

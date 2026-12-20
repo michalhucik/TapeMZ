@@ -2,8 +2,10 @@
  * @file   test_tmz_mzt.c
  * @brief  MZT a hlavička CMTSPEED (spec 10): ukázky UniCMT, V5, poškozené vstupy,
  *         import na bloky UNICMT a export tam a zpět.
- *         Spouštět z build/.
+ *         Spouštět z adresáře sestavení.
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -102,8 +104,8 @@ static int roundtrip ( const char *src, const char *ref, en_TMZ_MZT_MODE mode, i
 
 int main ( void ) {
     if ( tstdata_skip ( "test_tmz_mzt" ) ) return 0;
-    static const char *const sp[3] = { "../tstdata/unicmt/1xspeed.mzf", "../tstdata/unicmt/2xspeed.mzf",
-                                       "../tstdata/unicmt/3xspeed.mzf" };
+    static const char *const sp[3] = { TSTDATA_DIR "/unicmt/1xspeed.mzf", TSTDATA_DIR "/unicmt/2xspeed.mzf",
+                                       TSTDATA_DIR "/unicmt/3xspeed.mzf" };
     static const uint16_t pv[3][4] = { { 470, 494, 240, 278 }, { 235, 247, 120, 139 }, { 156, 164, 80, 92 } };
     for ( int i = 0; i < 3; i++ ) {
         uint32_t n;
@@ -120,7 +122,7 @@ int main ( void ) {
 
     /* interkar_plain: 3 MZF bez CMTSPEED, všechny 1x */
     uint32_t n;
-    uint8_t *d = load ( "../tstdata/unicmt/interkar_plain.mzt", &n );
+    uint8_t *d = load ( TSTDATA_DIR "/unicmt/interkar_plain.mzt", &n );
     st_TMZ_MZT m;
     int ok = d && tmz_mzt_parse ( d, n, &m ) == EXIT_SUCCESS && m.count == 3 && m.cmtspeed_count == 0
              && m.items[1].offset == 0x402 && m.items[2].offset == 0x23C2 && m.items[2].body_size == 0xB43E
@@ -130,7 +132,7 @@ int main ( void ) {
     free ( d );
 
     /* interkar_2x: soubor, CMTSPEED 2x, 2 soubory s rychlostí 2x */
-    d = load ( "../tstdata/unicmt/interkar_2x.mzt", &n );
+    d = load ( TSTDATA_DIR "/unicmt/interkar_2x.mzt", &n );
     ok = d && tmz_mzt_parse ( d, n, &m ) == EXIT_SUCCESS && m.count == 4 && m.cmtspeed_count == 1
          && !m.items[0].is_cmtspeed && m.items[0].pulses_us[0] == 470
          && m.items[1].is_cmtspeed && m.items[1].offset == 0x402
@@ -146,7 +148,7 @@ int main ( void ) {
     free ( d );
 
     /* zbytek kratší než hlavička (CP/M výplň) tolerantní čtení přijme a ohlásí */
-    d = load ( "../tstdata/unicmt/interkar_plain.mzt", &n );
+    d = load ( TSTDATA_DIR "/unicmt/interkar_plain.mzt", &n );
     {
         uint8_t *pad = d ? realloc ( d, n + 50 ) : NULL;
         if ( pad ) {
@@ -176,7 +178,7 @@ int main ( void ) {
     CHECK ( !tmz_mzt_is_cmtspeed ( fake, NULL ), "CMTSPEED name with type 01h is not CMTSPEED" );
 
     /* V5 */
-    d = load ( "../tstdata/tmz-v2/v5-mzt-cmtspeed.mzt", &n );
+    d = load ( TSTDATA_DIR "/tmz-v2/v5-mzt-cmtspeed.mzt", &n );
     ok = d && tmz_mzt_parse ( d, n, &m ) == EXIT_SUCCESS && m.count == 3 && m.items[1].is_cmtspeed
          && m.items[2].pulses_us[1] == 247;
     CHECK ( ok, "V5: file, CMTSPEED 2x, file" );
@@ -184,7 +186,7 @@ int main ( void ) {
     free ( d );
 
     /* import (Task 3): interkar_2x -> 3 bloky UNICMT, 1x, 2x, 2x */
-    d = load ( "../tstdata/unicmt/interkar_2x.mzt", &n );
+    d = load ( TSTDATA_DIR "/unicmt/interkar_2x.mzt", &n );
     st_TZX_BLOCK **blk = NULL;
     uint32_t nb = 0;
     int lead = -1, trail = -1;
@@ -243,15 +245,15 @@ int main ( void ) {
 
     /* export (Task 4): tam a zpět bajtově shodné s ukázkami UniCMT */
     int w = 0;
-    CHECK ( roundtrip ( "../tstdata/unicmt/interkar_2x.mzt", "../tstdata/unicmt/interkar_2x.mzt", TMZ_MZT_UNICMT, &w ) && w == 0,
+    CHECK ( roundtrip ( TSTDATA_DIR "/unicmt/interkar_2x.mzt", TSTDATA_DIR "/unicmt/interkar_2x.mzt", TMZ_MZT_UNICMT, &w ) && w == 0,
             "interkar_2x -> TMZ -> --mzt-unicmt byte-identical" );
-    CHECK ( roundtrip ( "../tstdata/unicmt/interkar_3x.mzt", "../tstdata/unicmt/interkar_3x.mzt", TMZ_MZT_UNICMT, &w ) && w == 0,
+    CHECK ( roundtrip ( TSTDATA_DIR "/unicmt/interkar_3x.mzt", TSTDATA_DIR "/unicmt/interkar_3x.mzt", TMZ_MZT_UNICMT, &w ) && w == 0,
             "interkar_3x -> TMZ -> --mzt-unicmt byte-identical" );
-    CHECK ( roundtrip ( "../tstdata/unicmt/interkar_2x.mzt", "../tstdata/unicmt/interkar_plain.mzt", TMZ_MZT_CLASSIC, &w ) && w == 2,
+    CHECK ( roundtrip ( TSTDATA_DIR "/unicmt/interkar_2x.mzt", TSTDATA_DIR "/unicmt/interkar_plain.mzt", TMZ_MZT_CLASSIC, &w ) && w == 2,
             "interkar_2x -> TMZ -> --mzt = interkar_plain, 2 warnings" );
-    CHECK ( roundtrip ( "../tstdata/unicmt/interkar_plain.mzt", "../tstdata/unicmt/interkar_plain.mzt", TMZ_MZT_UNICMT, &w ) && w == 0,
+    CHECK ( roundtrip ( TSTDATA_DIR "/unicmt/interkar_plain.mzt", TSTDATA_DIR "/unicmt/interkar_plain.mzt", TMZ_MZT_UNICMT, &w ) && w == 0,
             "plain -> TMZ -> --mzt-unicmt without CMTSPEED" );
-    CHECK ( roundtrip ( "../tstdata/tmz-v2/v5-mzt-cmtspeed.mzt", "../tstdata/tmz-v2/v5-mzt-cmtspeed.mzt", TMZ_MZT_UNICMT, &w ),
+    CHECK ( roundtrip ( TSTDATA_DIR "/tmz-v2/v5-mzt-cmtspeed.mzt", TSTDATA_DIR "/tmz-v2/v5-mzt-cmtspeed.mzt", TMZ_MZT_UNICMT, &w ),
             "V5 round trip" );
 
     /* návrat na 1x vloží 1xspeed; stejná rychlost za sebou jen jednou */

@@ -2,6 +2,12 @@
 
 [![CI](https://github.com/michalhucik/TapeMZ/actions/workflows/ci.yml/badge.svg)](https://github.com/michalhucik/TapeMZ/actions/workflows/ci.yml)
 
+Formát TMZ, knihovny v C, nástroje pro příkazovou řádku a grafický program TapeMZ! pro obrazy pásek a nahrávky počítačů Sharp MZ a ZX Spectrum.
+
+![TapeMZ! se seznamem programů na pásce](https://raw.githubusercontent.com/michalhucik/TapeMZ/main/docs/cz/img/gui-records.png)
+
+[Příručka grafického rozhraní](https://github.com/michalhucik/TapeMZ/blob/main/docs/cz/gui-tapemz.md) ukazuje, co program umí.
+
 ## 1. Úvod
 
 TapeMZ (TMZ) je nový souborový formát pro uchovávání obsahu magnetofonových kazet počítačů Sharp MZ (MZ-700, MZ-800, MZ-1500, MZ-80B) a ZX Spectrum. Vznikl jako odpověď na dlouhodobou absenci jednotného formátu, který by dokázal věrně zachytit kompletní obsah kazety - včetně nestandardních rychlostí, turbo loaderů, proprietárních kódování a víceblokových programů.
@@ -379,15 +385,36 @@ Projekt obsahuje 11 příkazových nástrojů pro konverze, analýzu a editaci:
 
 Podrobná dokumentace každého nástroje s příklady je v samostatných souborech **tools-*.md**.
 
-## 9. Budoucí plány
+### 8.1 Ukládání výsledků
 
-### 9.1 GUI aplikace
+Převodníky nejdřív zapisují do pracovního souboru vedle cíle. Například pro `kazeta.tmz` vznikne `kazeta.tmz.tapemz-part`. Výsledek se na cílovém místě objeví po úspěšném zápisu a uzavření. Vyhraďte dostatek místa pro celý nový soubor i při připojování dat. Při exportu několika souborů zůstávají dříve dokončené výsledky uložené, i když další zápis selže.
 
-V přípravě je grafická aplikace umožňující:
-- Drag & drop přenosy souborů mezi virtuálními páskami
-- Vizuální editor páskového obsahu
-- Přehledné zobrazení bloků s metadaty
-- Interaktivní konverze mezi formáty
+Pokud pracovní soubor už existuje, nástroj jej nepřepíše. Ověřte, zda ještě běží jiný převod do stejného cíle. Po přerušení lze zvolit jiné výstupní jméno. Pracovní soubor může obsahovat neúplná data.
+
+Pravidla pro přepsání cíle určuje konkrétní nástroj. Převod do vstupního souboru, zápis přes symbolický odkaz nebo nahrazení souboru s více pevnými odkazy se odmítne. Pro záměrnou úpravu původního kontejneru slouží `tmzedit`. Chcete-li uchovat originál, zadejte přes `-o` jiný, dosud neexistující soubor.
+
+## 9. TapeMZ! GUI / mz800emu
+
+### 9.1 GUI aplikace TapeMZ! 0.1.0-dev
+
+Vývojové sestavení. Otevírá TMZ, TZX, TAP, MZF, MZT a nahrávky WAV, každou pásku v samostatném okně nebo ve společném.
+
+- Seznam programů a bloků s filtrem, přejmenováním, kopírováním a přesunem mezi páskami
+- Přehrávání, průběh signálu a export do zvuku i jiných páskových formátů
+- Kontrola pásky, Hexdump s úpravami, výpis BASICu a disassemblování Z80
+- Obnova programů z poškozených nahrávek, porovnání pásek a dávkový převod
+- Angličtina a deset dalších jazyků
+
+Návod se snímky je v [příručce grafického rozhraní](https://github.com/michalhucik/TapeMZ/blob/main/docs/cz/gui-tapemz.md). V programu otevře stručnou příručku klávesa F1 a přehled zkratek Shift+F1.
+
+| Cíl | Příkaz |
+|---|---|
+| Sestavení | `make gui` |
+| Spuštění ve Windows | `build/desktop/tapemz.exe` |
+| Spuštění v Linuxu a macOS | `./build/desktop/tapemz` |
+| Aplikace pro macOS | `make portable-mac` |
+| Balík GUI | `make release-gui` |
+| Balíky GUI i CLI | `make release` |
 
 ### 9.2 Integrace do mz800emu
 

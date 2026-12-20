@@ -5,7 +5,7 @@
  * Veřejná kopie repozitáře (GitHub) nemá adresář tstdata/. Test, který
  * z něj čte, tam vypíše SKIP a skončí 0; plné pokrytí se ověřuje jen
  * v soukromém repozitáři. Přítomnost dat se pozná podle souboru
- * TSTDATA_MARKER (testy běží z build/).
+ * TSTDATA_MARKER v cestě odvozené od adresáře sestavení.
  */
 
 #ifndef TSTDATA_SKIP_H
@@ -13,8 +13,15 @@
 
 #include <stdio.h>
 
-/** @brief Soubor, podle kterého test pozná přítomnost tstdata/ (relativně k build/). */
-#define TSTDATA_MARKER "../tstdata/popis.txt"
+#ifndef TSTDATA_DIR
+/** @brief Kořen vstupů jako řetězcový literál bez koncového lomítka.
+ * CMake předá cestu z adresáře sestavení. Pro ruční překlad platí původní
+ * rozložení se složkou build přímo v kořeni projektu. Makro nemá vedlejší účinky. */
+#define TSTDATA_DIR "../tstdata"
+#endif
+
+/** @brief Cesta k souboru pro kontrolu dostupnosti referenčních dat, bez vedlejších účinků. */
+#define TSTDATA_MARKER TSTDATA_DIR "/popis.txt"
 
 
 /**

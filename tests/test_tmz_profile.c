@@ -5,8 +5,11 @@
  *         parametry, PROFILE_ARGS, odmítnutí neplatných parametrů;
  *         profil MZ800EMU-CMT proti mztape (MZ800_SANE) při 17 734 475
  *         a 14 318 180 Hz a tiky PULSES proti vydání 1.1.0.
- *         Spouštět z build/.
+ *         Spouštět z adresáře sestavení.
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * Negativní kontrola započítá jen změřené rozdíly, chyba přípravy znamená selhání.
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -48,7 +51,7 @@ static uint8_t g_hdr_le[128];
  */
 static int load_emutest ( void ) {
     uint8_t raw[1152];
-    FILE *f = fopen ( "../tstdata/ref/emutest.mzf", "rb" );
+    FILE *f = fopen ( TSTDATA_DIR "/ref/emutest.mzf", "rb" );
     if ( !f ) return EXIT_FAILURE;
     size_t n = fread ( raw, 1, sizeof ( raw ), f );
     fclose ( f );
@@ -80,7 +83,7 @@ static void build_and_compare ( const char *id, const st_TMZ_PROFILE_ARGS *args,
     snprintf ( label, sizeof ( label ), "%s vs %s", id, hwh );
     CHECK ( b != NULL, label );
     if ( !b ) return;
-    ref_compare_block ( b, hwh, exact, 0, &g_failures, label );
+    ref_compare_block ( b, hwh, exact, 0, &g_failures, NULL, label );
     tmz_block_free ( b );
 }
 
@@ -517,13 +520,13 @@ int main ( void ) {
         st_MZF_HEADER ic_hdr = g_hdr;
         ( ( uint8_t* ) &ic_hdr )[0x11] = 0x0D;
         tmz_profile_args_init ( &ca );
-        build_and_compare ( "IC-10.2-CPM", &ca, &ic_hdr, "../tstdata/ref/ic102-cpm-2400-emutest.hwh", 0 );
+        build_and_compare ( "IC-10.2-CPM", &ca, &ic_hdr, TSTDATA_DIR "/ref/ic102-cpm-2400-emutest.hwh", 0 );
         /* další rychlosti: záznamy ze zdrojové pásky ROM (11h hlavičky = 00h jako emutest.mzf) */
         static const struct { uint16_t bd; const char *ref; } icr[] = {
-            { 1500, "../tstdata/ref/ic102-cpm-1500-emutest.hwh" },
-            { 2800, "../tstdata/ref/ic102-cpm-2800-emutest.hwh" },
-            { 3200, "../tstdata/ref/ic102-cpm-3200-emutest.hwh" },
-            { 3600, "../tstdata/ref/ic102-cpm-3600-emutest.hwh" },
+            { 1500, TSTDATA_DIR "/ref/ic102-cpm-1500-emutest.hwh" },
+            { 2800, TSTDATA_DIR "/ref/ic102-cpm-2800-emutest.hwh" },
+            { 3200, TSTDATA_DIR "/ref/ic102-cpm-3200-emutest.hwh" },
+            { 3600, TSTDATA_DIR "/ref/ic102-cpm-3600-emutest.hwh" },
         };
         for ( size_t i = 0; i < sizeof ( icr ) / sizeof ( icr[0] ); i++ ) {
             tmz_profile_args_init ( &ca );
@@ -535,11 +538,11 @@ int main ( void ) {
          * dlouhá půlvlna LOW = 2. půlka koncového bitu (h) + pauza + 1. půlka pilotního
          * bitu 0 těla (h); musí se rovnat 2h + pauza části hlavičky (v T).
          */
-        static const char *const icp[5] = { "../tstdata/ref/ic102-cpm-1500-emutest.hwh",
-                                            "../tstdata/ref/ic102-cpm-2400-emutest.hwh",
-                                            "../tstdata/ref/ic102-cpm-2800-emutest.hwh",
-                                            "../tstdata/ref/ic102-cpm-3200-emutest.hwh",
-                                            "../tstdata/ref/ic102-cpm-3600-emutest.hwh" };
+        static const char *const icp[5] = { TSTDATA_DIR "/ref/ic102-cpm-1500-emutest.hwh",
+                                            TSTDATA_DIR "/ref/ic102-cpm-2400-emutest.hwh",
+                                            TSTDATA_DIR "/ref/ic102-cpm-2800-emutest.hwh",
+                                            TSTDATA_DIR "/ref/ic102-cpm-3200-emutest.hwh",
+                                            TSTDATA_DIR "/ref/ic102-cpm-3600-emutest.hwh" };
         static const uint16_t icbd[5] = { 1500, 2400, 2800, 3200, 3600 };
         for ( size_t i = 0; i < 5; i++ ) {
             tmz_profile_args_init ( &ca );
@@ -588,13 +591,13 @@ int main ( void ) {
             ca.bd = 3200;
             st_TZX_BLOCK *bn = tmz_profile_build_block ( "IC-10.2-CPM", &ca, &g_hdr, g_body, 1024, &ce );
             int neg = 0;
-            if ( bn ) ref_compare_block ( bn, icr[3].ref, 0, 0, &neg, "negative" );
+            if ( bn ) ref_compare_block ( bn, icr[3].ref, 0, 0, &g_failures, &neg, "negative" );
             CHECK ( bn && neg > 0, "IC-10.2-CPM 3200 does not match the 3600 reference" );
             tmz_block_free ( bn );
         }
         static const struct { uint16_t bd; const char *ref; } pz[] = {
-            { 2400, "../tstdata/ref/pezik20a-2400-emutest-model.hwh" },
-            { 3200, "../tstdata/ref/pezik20a-3200-emutest-model.hwh" },
+            { 2400, TSTDATA_DIR "/ref/pezik20a-2400-emutest-model.hwh" },
+            { 3200, TSTDATA_DIR "/ref/pezik20a-3200-emutest-model.hwh" },
         };
         for ( size_t i = 0; i < 2; i++ ) {
             tmz_profile_args_init ( &ca );
@@ -603,7 +606,7 @@ int main ( void ) {
             char label[96];
             snprintf ( label, sizeof ( label ), "PEZIK-2.0A bd=%u vs model (exact)", pz[i].bd );
             CHECK ( bp != NULL, label );
-            if ( bp ) ref_compare_concat ( bp, pz[i].ref, 1, &g_failures, label );
+            if ( bp ) ref_compare_concat ( bp, pz[i].ref, 1, &g_failures, NULL, label );
             tmz_block_free ( bp );
         }
         /* test umí selhat: 2400 proti referenci 3200 */
@@ -611,7 +614,7 @@ int main ( void ) {
         ca.bd = 2400;
         st_TZX_BLOCK *bn = tmz_profile_build_block ( "PEZIK-2.0A", &ca, &g_hdr, g_body, 1024, &ce );
         int neg = 0;
-        if ( bn ) ref_compare_concat ( bn, pz[1].ref, 1, &neg, "negative" );
+        if ( bn ) ref_compare_concat ( bn, pz[1].ref, 1, &g_failures, &neg, "negative" );
         CHECK ( bn && neg > 0, "Pezik 2400 does not match the 3200 reference" );
         tmz_block_free ( bn );
         /* ARGS */
@@ -725,7 +728,7 @@ int main ( void ) {
     st_TMZ_PROFILE_ARGS a;
     tmz_profile_args_init ( &a );
     a.gap_rom = 1;
-    build_and_compare ( "ROM-800-EXACT", &a, &g_hdr, "../tstdata/ref/rom800-save-emutest.hwh", 1 );
+    build_and_compare ( "ROM-800-EXACT", &a, &g_hdr, TSTDATA_DIR "/ref/rom800-save-emutest.hwh", 1 );
 
     /*
      * TC-1.21 Loader N. Pásku, kterou TurboCopy v emulátoru načetl, vyrobily
@@ -735,11 +738,11 @@ int main ( void ) {
     st_MZF_HEADER tc_hdr = g_hdr;
     ( ( uint8_t* ) &tc_hdr )[0x11] = 0x0D;
     static const struct { en_CMTSPEED s; const char *ref; } tc[] = {
-        { CMTSPEED_2_1, "../tstdata/ref/tc121-2to1-loaderN-emutest.hwh" },
-        { CMTSPEED_7_3, "../tstdata/ref/tc121-7to3-loaderN-emutest.hwh" },
-        { CMTSPEED_8_3, "../tstdata/ref/tc121-8to3-loaderN-emutest.hwh" },
-        { CMTSPEED_3_2, "../tstdata/ref/tc121-3to2-loaderN-emutest.hwh" },
-        { CMTSPEED_9_7, "../tstdata/ref/tc121-9to7-loaderN-emutest.hwh" },
+        { CMTSPEED_2_1, TSTDATA_DIR "/ref/tc121-2to1-loaderN-emutest.hwh" },
+        { CMTSPEED_7_3, TSTDATA_DIR "/ref/tc121-7to3-loaderN-emutest.hwh" },
+        { CMTSPEED_8_3, TSTDATA_DIR "/ref/tc121-8to3-loaderN-emutest.hwh" },
+        { CMTSPEED_3_2, TSTDATA_DIR "/ref/tc121-3to2-loaderN-emutest.hwh" },
+        { CMTSPEED_9_7, TSTDATA_DIR "/ref/tc121-9to7-loaderN-emutest.hwh" },
     };
     for ( size_t i = 0; i < sizeof ( tc ) / sizeof ( tc[0] ); i++ ) {
         tmz_profile_args_init ( &a );
@@ -750,7 +753,7 @@ int main ( void ) {
     /* TC-1.21 Loader Y 3:1 (předzavaděč z mzcmt_turbo; tělo programu jako u Loader N) */
     tmz_profile_args_init ( &a );
     a.speed = CMTSPEED_3_1;
-    build_and_compare ( "TC-1.21", &a, &tc_hdr, "../tstdata/ref/tc121-3to1-loaderY-emutest.hwh", 0 );
+    build_and_compare ( "TC-1.21", &a, &tc_hdr, TSTDATA_DIR "/ref/tc121-3to1-loaderY-emutest.hwh", 0 );
 
     /*
      * Intercopy V10.2: 3 režimy x 5 rychlostí proti záznamům z emulátoru.
@@ -763,7 +766,7 @@ int main ( void ) {
         for ( int mi = 0; mi < 3; mi++ ) {
             for ( int si = 0; si < 5; si++ ) {
                 char ref[128];
-                snprintf ( ref, sizeof ( ref ), "../tstdata/ref/ic102-%s-%u-emutest.hwh", modes[mi][1], bds[si] );
+                snprintf ( ref, sizeof ( ref ), "%s/ref/ic102-%s-%u-emutest.hwh", TSTDATA_DIR, modes[mi][1], bds[si] );
                 tmz_profile_args_init ( &a );
                 a.bd = bds[si];
                 build_and_compare ( modes[mi][0], &a, &tc_hdr, ref, 0 );
@@ -778,7 +781,7 @@ int main ( void ) {
             st_TZX_BLOCK *bn = tmz_profile_build_block ( "IC-10.2-NORMAL", &a, &tc_hdr, g_body, 1024, &pe2 );
             if ( bn ) {
                 printf ( "(expected failures below)\n" );
-                ref_compare_block ( bn, "../tstdata/ref/ic102-normal-2400-emutest.hwh", 0, 0, &neg, "negative" );
+                ref_compare_block ( bn, TSTDATA_DIR "/ref/ic102-normal-2400-emutest.hwh", 0, 0, &g_failures, &neg, "negative" );
                 tmz_block_free ( bn );
             }
             CHECK ( bn && neg > 0, "IC 1200 does not match the 2400 recording" );

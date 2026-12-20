@@ -1,0 +1,154 @@
+About TapeMZ!...
+Append
+Arrange windows on this display
+Author
+BASIC data cannot exceed 65024 bytes.
+BASIC data from file
+BASIC data from file...
+BASIC-1Z016: %zu bytes, %zu chunks, %zu padding bytes.
+Batch conversion
+Batch conversion...
+Binary data
+Block
+Blocks
+Body
+Cannot open the data file.
+Clear
+Clear recent files
+Clear recent folders
+Close
+Comment
+Compare
+Control flow
+Create TMZ
+Custom
+DATA
+DROP FILES HERE
+Details
+Discard
+Drag to resize the inspector. Double-click to restore automatic width.
+Duplicate Process
+Edit
+Emulator
+Enter 1 to 16 printable ASCII characters.
+Entire file
+Exec
+Export
+Export...
+File
+File type
+Filter
+Filter by file name or path
+Format
+Gap
+Generic
+Get MZF
+Header
+Help
+Keyboard Shortcuts...
+Hexdump
+ID
+Info
+MZF from binary...
+Machine tag
+Metadata only. This tag has no effect on timing.
+Move to New Window
+Name
+Name (ASCII)
+Name bytes
+Name encoding
+New Tape
+New Tape...
+New Window
+Next
+No matching tapes.
+No recent files
+OFFSET
+Offset
+Open Recent
+Open Tape...
+Origin
+Padding is kept when extracting the data.
+Page
+Pause
+Play
+Previous
+Exit
+Raw
+Reading...
+Recent files
+Record audio
+Record audio...
+Records
+Records / Blocks
+Recovery
+Redo
+Reload
+Reload from disk
+Reload from disk?
+Reloading discards edits and undo history. The file on disk will not be changed.
+Remove from history
+Rename
+Report
+Reset inspector widths on this display
+Reset layout
+Reset window size and scale
+Return to Main Window
+Save As...
+Save Copy As...
+Selection
+Settings...
+Shift+click to open in a new window
+Signal
+Size mismatch
+Start
+Status
+Switch tape
+TAPE
+TOOLS
+Tape images and recordings for Sharp MZ computers
+Text
+Undo
+Unknown
+Unsaved tapes only
+Up / Down to select    Enter to switch    Esc to cancel
+User Manual
+Value
+View
+View bytes
+Word LE
+Zoom to selection
+Index collection
+Indexing collection
+Collection: %zu files, %zu of %zu entries
+All entries
+Same MZF
+Same body
+Errors
+File, name, format or SHA-256
+Collection saved.
+Counts include all matching SHA-256 entries, even hidden rows. Click a file to open it.
+Back
+Save filtered CSV...
+Read error
+The tape differs from the collection. Rebuild the index before selecting an entry.
+Add files...
+Load plan...
+Output folder...
+Prepare preview
+Save plan...
+Select an existing folder.
+Source files: %zu
+Cassette labels
+Cassette labels...
+Cassette title
+Single side
+Mark this side as B
+Include the list of physical entries
+Width (mm)
+Height (mm)
+Save printable HTML...
+Width 40-100 mm, height 8-30 mm. Use 100% print scale. Long titles may be shortened on the labels.
+Enter a cassette title and check the label size.
+Print up to 10000 entries or choose labels only.
+Select a non-empty tape image for each side.

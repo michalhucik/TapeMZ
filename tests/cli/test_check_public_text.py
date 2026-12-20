@@ -27,6 +27,9 @@ BAD = [
     " * plan 18 converts",
     " * docs/tmz-v2-specification.md kap. 9",
     " * (docs/existing-mzformats.md)",
+    " * devdocs/roadmap.md",
+    " * viz devdocs",
+    " * viz dist-docs/cz/TapeMZ.md",
     "/** @brief Rezervované ID (spec v1.1 tab. bloků, D14). */",
     "    double hook = 0;   /* háček zavaděče FAST IPL V07, R3 2.4) */",
     " * @brief Rychlost Intercopy V10.2 (R3 2.1, ověřeno E10).",
@@ -49,7 +52,7 @@ GOOD = [
     "uint8_t e10 = 0;",
     " * DIRECT, D400h, C4h",
     " * Intercopy V10.2",
-    "see dist-docs/cz/tools-wav2tmz.md",
+    "see docs/cz/tools-wav2tmz.md",
     "viz docs/cz/tmz-v1.1-specification.md",
     "tělo nad 16 KB se nepřehraje",
     "body of 16384 bytes (16 KB parts)",
@@ -63,6 +66,44 @@ GOOD = [
     "-include devtools/emu-verify/emu-verify.mk",
 ]
 fails = 0
+labels = "tests/gui-harness/common-ui.txt"
+reload_label = "Reload from disk (F5)"
+if (cpt.find(reload_label, labels) or cpt.find(reload_label, labels.replace("/", "\\")) or
+        not cpt.find(reload_label) or not cpt.find("Issue (F5)", labels) or
+        not cpt.find(reload_label + " (D7)", labels)):
+    print("FAIL: shortcut label scope")
+    fails += 1
+vendor = "src/tapemz/vendor/imgui/imgui.h"
+if (cpt.find("See docs/FAQ.md", vendor) or not cpt.find("See docs/FAQ.md") or
+        not cpt.find("See docs/FAQ.md and docs/private.md", vendor)):
+    print("FAIL: third-party documentation scope")
+    fails += 1
+# Převzatý uikit smí mít označení zkoušek emulátoru, nic dalšího a nikde jinde.
+for taken in ("src/tapemz/uikit/ui_window.h", "src\\tapemz\\uikit\\ui_table_tool.cpp"):
+    if cpt.find(" * (S18).", taken) or not cpt.find(" * (S18) devtools/x.py", taken) or not cpt.find("plán 17", taken):
+        print("FAIL: taken uikit scope")
+        fails += 1
+if not cpt.find(" * (S18).", "src/tapemz/uikit/ui_fonts.cpp") or not cpt.find(" * (S18).", "src/tapemz/main.cpp"):
+    print("FAIL: taken uikit scope is too wide")
+    fails += 1
+# Povolený význam nesmí skrýt soukromou cestu nebo druhý identifikátor ve stejném řádku.
+for path, line in (
+        ("src/tapemz/workspace.cpp", 'ui::Text("%zu KB")'),
+        ("src/tapemz/editor.hpp", "Aktuální revize dokumentu."),
+        ("src/tapemz/vendor/imgui/imgui.cpp", "See docs/CHANGELOG.txt"),
+        ("src/locale/tapemz.pot", 'msgid "Reload from disk (F5)"'),
+        ("src/locale/tapemz.pot", 'msgid "Next match (F3)"'),
+        ("src/tapemz/hex_view.cpp", '_("Next match (F3)")'),
+        ("src/locale/cs/LC_MESSAGES/tapemz.po", 'msgstr "Otevřít. F1: příručka"')):
+    if cpt.find(line, path) or not cpt.find(line + " devtools/example.py", path):
+        print(f"FAIL: GUI exception scope in {path}")
+        fails += 1
+for path in ("src/tapemz/main.cpp", "src/tapemz/editor.hpp", "src/libs/tape_ops/z80/opcodes.inc",
+             "src/locale/tapemz.pot", "src/locale/cs/LC_MESSAGES/tapemz.po"):
+    if not path.endswith(cpt.EXT) or not all(cpt.find(line, path) for line in
+            ("revize C4", "revize 2026-10-18", "docs/private.md", "devtools/z80_reference.c", "(D7)")):
+        print(f"FAIL: private reference in {path}")
+        fails += 1
 for s in BAD:
     if not cpt.find(s):
         print("FAIL: not detected: %r" % s)

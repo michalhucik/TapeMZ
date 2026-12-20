@@ -1,6 +1,6 @@
 /**
  * @file   extract_preloader.c
- * @version 1.0.1
+ * @version 1.1.0
  * @brief  Extraktor TurboCopy TURBO preloader binarky z WAV nahravky.
  *
  * Pouziva nizkourovenove API wav_analyzeru (preprocessing, pulse extraction,
@@ -9,10 +9,10 @@
  * do binarniho souboru.
  *
  * Pouziti:
- *   extract_preloader [--dump-charset <mode>] <input.wav> <output.bin>
+ *   extract_preloader [--dump-charset &lt;mode&gt;] &lt;input.wav&gt; &lt;output.bin&gt;
  *
  * @par Volby:
- * - --dump-charset <mode> : znakova sada textoveho sloupce hex dumpu:
+ * - --dump-charset &lt;mode&gt; : znakova sada textoveho sloupce hex dumpu:
  *   raw (vychozi), eu, jp, utf8-eu, utf8-jp
  *
  * @par Licence:
@@ -22,6 +22,7 @@
  */
 
 #include <stdio.h>
+#include "../common/cli_output.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -63,6 +64,16 @@ static void hex_dump ( const uint8_t *data, uint32_t size, uint16_t base_addr ) 
 }
 
 
+/**
+ * @brief Vyhledá předzavaděč TurboCopy a uloží jeho tělo a dostupnou hlavičku.
+ * @param argc Počet argumentů.
+ * @param argv Pole argumentů vypůjčené od systému.
+ * @pre Platné argumenty procesu, čitelný vstup WAV a stabilní cesty.
+ * @post Výpis směřuje na stdout a chyby na stderr. Výstupní cesty určuje volající.
+ * Oba pracovní soubory se připraví před zveřejněním. Při chybě nahrazení hlavičky
+ * už může být uloženo nové tělo. Vstup nelze použít jako jeden z cílů.
+ * @return Nula po uložení těla i hlavičky, jedna při chybě nebo chybějícím předzavaděči.
+ */
 int main ( int argc, char *argv[] ) {
     const char *wav_path = NULL;
     const char *out_path = NULL;
@@ -226,47 +237,33 @@ int main ( int argc, char *argv[] ) {
             printf ( "=== Hex dump of preloader body ===\n" );
             hex_dump ( mzf->body, mzf->body_size, ( uint16_t ) mzf->header.fstrt );
 
-            /* ulozeni do souboru */
-            FILE *fout = fopen ( out_path, "wb" );
-            if ( !fout ) {
-                fprintf ( stderr, "ERROR: cannot create '%s'\n", out_path );
-                mzf_free ( mzf );
-                free ( hdr_res.data );
-                free ( body_res.data );
-                wav_leader_list_destroy ( &leaders );
-                wav_pulse_sequence_destroy ( &seq );
-                return 1;
-            }
-
-            size_t written = fwrite ( mzf->body, 1, mzf->body_size, fout );
-            fclose ( fout );
-
-            if ( written != mzf->body_size ) {
-                fprintf ( stderr, "ERROR: write failed (%zu of %u bytes)\n",
-                          written, mzf->body_size );
-                mzf_free ( mzf );
-                free ( hdr_res.data );
-                free ( body_res.data );
-                wav_leader_list_destroy ( &leaders );
-                wav_pulse_sequence_destroy ( &seq );
-                return 1;
-            }
-
-            printf ( "\nSaved %u bytes to '%s'\n", mzf->body_size, out_path );
-
-            /* ulozime tez celou hlavicku do .hdr souboru */
+            /* Oba cíle ověříme před prvním zápisem. Přesun dvou souborů není společná operace. */
+            CliOutput body = { 0 }, header = { 0 };
             char hdr_path[512];
-            snprintf ( hdr_path, sizeof ( hdr_path ), "%s.hdr", out_path );
-            FILE *fhdr = fopen ( hdr_path, "wb" );
-            if ( fhdr ) {
-                /* zapiseme v surovem tvaru (LE, jak je na pasce) */
-                st_MZF_HEADER raw_hdr;
-                memcpy ( &raw_hdr, &mzf->header, sizeof ( st_MZF_HEADER ) );
-                mzf_header_swap_endianity ( &raw_hdr ); /* host->LE, 11h beze změny */
-                fwrite ( &raw_hdr, 1, sizeof ( st_MZF_HEADER ), fhdr );
-                fclose ( fhdr );
-                printf ( "Saved header (128 bytes) to '%s'\n", hdr_path );
+            int length = snprintf ( hdr_path, sizeof hdr_path, "%s.hdr", out_path );
+            int ok = length > 0 && (size_t) length < sizeof hdr_path &&
+                     cli_output_begin ( &body, wav_path, out_path ) &&
+                     cli_output_begin ( &header, wav_path, hdr_path );
+            if ( ok ) {
+                st_MZF_HEADER raw_hdr = mzf->header;
+                mzf_header_swap_endianity ( &raw_hdr );
+                ok = fwrite ( mzf->body, 1, mzf->body_size, body.stream ) == mzf->body_size &&
+                     fwrite ( &raw_hdr, 1, sizeof raw_hdr, header.stream ) == sizeof raw_hdr &&
+                     fflush ( body.stream ) == 0 && fflush ( header.stream ) == 0;
             }
+            if ( body.stream ) ok = cli_output_finish ( &body, ok ) == EXIT_SUCCESS;
+            if ( header.stream ) ok = cli_output_finish ( &header, ok ) == EXIT_SUCCESS;
+            if ( !ok ) {
+                fprintf ( stderr, "ERROR: cannot save preloader and header for '%s'\n", out_path );
+                mzf_free ( mzf );
+                free ( hdr_res.data );
+                free ( body_res.data );
+                wav_leader_list_destroy ( &leaders );
+                wav_pulse_sequence_destroy ( &seq );
+                return 1;
+            }
+            printf ( "\nSaved %u bytes to '%s'\n", mzf->body_size, out_path );
+            printf ( "Saved header (128 bytes) to '%s'\n", hdr_path );
 
             found = 1;
             mzf_free ( mzf );

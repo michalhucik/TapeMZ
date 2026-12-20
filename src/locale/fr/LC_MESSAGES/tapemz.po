@@ -1,0 +1,4513 @@
+# Překlady TapeMZ! se společnými výrazy z mzdisku.
+msgid ""
+msgstr ""
+"Project-Id-Version: TapeMZ 0.1.0-dev\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TapeMZ\n"
+"PO-Revision-Date: 2026-12-16 07:00+0100\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "All files"
+msgstr "Tous les fichiers"
+
+msgid "Append"
+msgstr "Ajout"
+
+msgid "Author"
+msgstr "Auteur"
+
+msgid "Batch conversion"
+msgstr "Conversion par lots"
+
+msgid "Batch conversion..."
+msgstr "Conversion par lots..."
+
+msgid "Block"
+msgstr "Bloc"
+
+msgid "Blocks"
+msgstr "Blocs"
+
+msgid "Body"
+msgstr "Corps"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Clear"
+msgstr "Effacer"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Comment"
+msgstr "Commentaire"
+
+msgid "Compare"
+msgstr "Comparer"
+
+msgid "Custom"
+msgstr "Personnalisé"
+
+msgid "DATA"
+msgstr "DONNÉES"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Discard"
+msgstr "Abandonner"
+
+msgid "Edit"
+msgstr "Édition"
+
+msgid "Emulator"
+msgstr "Émulateur"
+
+msgid "Encoding"
+msgstr "Encodage"
+
+msgid "Entire file"
+msgstr "Fichier entier"
+
+msgid "Exec"
+msgstr "Exec"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "File"
+msgstr "Fichier"
+
+msgid "Filter"
+msgstr "Filtre"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Gap"
+msgstr "Espace"
+
+msgid "Get MZF"
+msgstr "Export MZF"
+
+msgid "Header"
+msgstr "En-tête"
+
+msgid "Help"
+msgstr "Aide"
+
+msgid "Hexdump"
+msgstr "Hexdump"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Inspector"
+msgstr "Inspecteur"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Name encoding"
+msgstr "Encodage des noms"
+
+msgid "New Tape"
+msgstr "Nouvelle cassette"
+
+msgid "New Tape..."
+msgstr "Nouvelle cassette..."
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "OFFSET"
+msgstr "OFFSET"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Offset"
+msgstr "Offset"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Open Folder"
+msgstr "Ouvrir le dossier"
+
+msgid "Open Recent"
+msgstr "Ouvrir un récent"
+
+msgid "Origin"
+msgstr "Origine"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Play"
+msgstr "Lecture"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Raw"
+msgstr "Brut"
+
+msgid "Record audio"
+msgstr "Enregistrer le son"
+
+msgid "Record audio..."
+msgstr "Enregistrer le son..."
+
+msgid "Records"
+msgstr "Entrées"
+
+msgid "Recovery"
+msgstr "Récupération"
+
+msgid "Redo"
+msgstr "Rétablir"
+
+msgid "Remember recent paths after exit"
+msgstr "Mémoriser les chemins à la fermeture"
+
+msgid "Rename"
+msgstr "Renommer"
+
+msgid "Report"
+msgstr "Rapport"
+
+msgid "Reset Settings..."
+msgstr "Réinitialiser..."
+
+msgid "Restore defaults"
+msgstr "Réglages par défaut"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Save As"
+msgstr "Enregistrer sous"
+
+msgid "Save As..."
+msgstr "Enregistrer sous..."
+
+msgid "Save failed"
+msgstr "Échec de l'enregistrement"
+
+msgid "Selection"
+msgstr "Sélection"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Settings folder"
+msgstr "Dossier des réglages"
+
+msgid "Settings..."
+msgstr "Paramètres..."
+
+msgid "Signal"
+msgstr "Signal"
+
+msgid "Size mismatch"
+msgstr "Taille incohérente"
+
+msgid "Start"
+msgstr "Début"
+
+msgid "Status"
+msgstr "État"
+
+msgid "TAPE"
+msgstr "CASSETTE"
+
+msgid "TOOLS"
+msgstr "OUTILS"
+
+msgid "Tape"
+msgstr "Cassette"
+
+msgid "Text"
+msgstr "Texte"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "UI scale"
+msgstr "Échelle de l'interface"
+
+msgid "Undo"
+msgstr "Annuler"
+
+msgid "Unknown"
+msgstr "Inconnu"
+
+msgid "Value"
+msgstr "Valeur"
+
+msgid "View"
+msgstr "Affichage"
+
+msgid "View bytes"
+msgstr "Voir les octets"
+
+msgid "Word LE"
+msgstr "Mot LE"
+
+msgid "Zoom to selection"
+msgstr "Zoomer sur la sélection"
+
+msgid "User Manual"
+msgstr "Manuel d'utilisation"
+
+msgid "New Window"
+msgstr "Nouvelle fenêtre"
+
+msgid "Recent"
+msgstr "Récents"
+
+msgid "Size"
+msgstr "Taille"
+
+msgid "Duplicate Process"
+msgstr "Dupliquer le processus"
+
+msgid "Shift+click to open in a new window"
+msgstr "Maj+clic ouvre dans une nouvelle fenêtre"
+
+msgid "About TapeMZ!..."
+msgstr "À propos de TapeMZ!..."
+
+msgid "Arrange windows on this display"
+msgstr "Disposer les fenêtres sur cet écran"
+
+msgid "Cannot open folder."
+msgstr "Impossible d'ouvrir le dossier."
+
+msgid "Clear recent files"
+msgstr "Effacer la liste des fichiers récents"
+
+msgid "Control flow"
+msgstr "Flux de contrôle"
+
+msgid "Export..."
+msgstr "Exporter..."
+
+msgid "Filter by file name or path"
+msgstr "Filtrer par nom de fichier ou chemin"
+
+msgid "MZF from binary..."
+msgstr "MZF à partir d'un binaire..."
+
+msgid "Move to New Window"
+msgstr "Déplacer vers une nouvelle fenêtre"
+
+msgid "No matching tapes."
+msgstr "Aucune bande correspondante."
+
+msgid "No recent files"
+msgstr "Aucun fichier récent"
+
+msgid "Open tapes in new windows"
+msgstr "Ouvrir les bandes dans de nouvelles fenêtres"
+
+msgid "Records / Blocks"
+msgstr "Enregistrements / Blocs"
+
+msgid "Reload"
+msgstr "Recharger"
+
+msgid "Reload from disk"
+msgstr "Recharger depuis le disque"
+
+msgid "Reload from disk?"
+msgstr "Recharger depuis le disque ?"
+
+msgid "Reloading discards edits and undo history. The file on disk will not be changed."
+msgstr "Le rechargement efface les modifications et leur historique. Le fichier sur le disque restera intact."
+
+msgid "Reset Settings"
+msgstr "Réinitialiser les paramètres"
+
+msgid "Reset window size and scale"
+msgstr "Réinitialiser la taille et l'échelle de la fenêtre"
+
+msgid "Restore defaults? Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
+msgstr "Rétablir les valeurs par défaut ? Les fichiers récents, les dossiers mémorisés et les favoris seront conservés. Enregistrez pour réinitialiser la disposition des fenêtres au prochain démarrage."
+
+msgid "Return to Main Window"
+msgstr "Revenir à la fenêtre principale"
+
+msgid "Save Copy As..."
+msgstr "Enregistrer une copie sous..."
+
+msgid "Save to restore the default window layout on the next start."
+msgstr "Enregistrez pour rétablir la disposition des fenêtres au prochain démarrage."
+
+msgid "Select folder"
+msgstr "Choisir un dossier"
+
+msgid "Settings are read-only."
+msgstr "Les paramètres sont en lecture seule."
+
+msgid "Switch tape"
+msgstr "Changer de bande"
+
+msgid "Unsaved tapes only"
+msgstr "Bandes non enregistrées uniquement"
+
+msgid "Up / Down to select    Enter to switch    Esc to cancel"
+msgstr "Haut / Bas pour choisir    Entrée pour changer    Échap pour annuler"
+
+msgid "Wait for pending operations to finish."
+msgstr "Attendez la fin des opérations en cours."
+
+msgid "Are you sure you want to overwrite it?"
+msgstr "Voulez-vous vraiment le remplacer ?"
+
+msgid "Bookmarks"
+msgstr "Favoris"
+
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "Create Directory"
+msgstr "Créer un dossier"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Devices"
+msgstr "Périphériques"
+
+msgid "Directory Path:"
+msgstr "Chemin du dossier :"
+
+msgid "Edit path\nYou can also right click on path buttons"
+msgstr "Modifier le chemin\nUn clic droit sur les boutons du chemin fonctionne aussi"
+
+msgid "File Name:"
+msgstr "Nom du fichier :"
+
+msgid "File name"
+msgstr "Nom du fichier"
+
+msgid "Places"
+msgstr "Emplacements"
+
+msgid "Reset search"
+msgstr "Réinitialiser la recherche"
+
+msgid "Reset to current directory"
+msgstr "Revenir au dossier actuel"
+
+msgid "The selected file already exists!"
+msgstr "Le fichier sélectionné existe déjà !"
+
+msgid "B"
+msgstr "B"
+
+msgid "KiB"
+msgstr "KiB"
+
+msgid "MiB"
+msgstr "MiB"
+
+msgid "GiB"
+msgstr "GiB"
+
+msgid "Name bytes"
+msgstr "Octets du nom"
+
+msgid "Clear recent folders"
+msgstr "Effacer les dossiers récents"
+
+msgid "Page"
+msgstr "Page"
+
+msgid "Add marker"
+msgstr "Ajouter un repère"
+
+msgid "Add region"
+msgstr "Ajouter une zone"
+
+msgid "Clear selection"
+msgstr "Désélectionner"
+
+msgid "Click to seek. Drag to select. Ctrl + wheel to zoom."
+msgstr "Cliquez pour vous déplacer. Faites glisser pour sélectionner. Ctrl + molette pour zoomer."
+
+msgid "Done"
+msgstr "Terminé"
+
+msgid "End (exclusive)"
+msgstr "Fin (exclue)"
+
+msgid "Exact range..."
+msgstr "Plage exacte..."
+
+msgid "First sample"
+msgstr "Premier échantillon"
+
+msgid "Fit"
+msgstr "Ajuster"
+
+msgid "Invalid range."
+msgstr "Plage incorrecte."
+
+msgid "Loop"
+msgstr "Boucle"
+
+msgid "Marker name"
+msgstr "Nom du repère"
+
+msgid "Monitor volume only"
+msgstr "Volume d'écoute uniquement"
+
+msgid "Next block"
+msgstr "Bloc suivant"
+
+msgid "Previous block"
+msgstr "Bloc précédent"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Repeat"
+msgstr "Répéter"
+
+msgid "Resume"
+msgstr "Reprendre"
+
+#, c-format
+msgid "Selected: %s - %s (%u samples)"
+msgstr "Sélection : %s - %s (%u échantillons)"
+
+msgid "Set in"
+msgstr "Définir le début"
+
+msgid "Set out"
+msgstr "Définir la fin"
+
+msgid "Stop"
+msgstr "Arrêter"
+
+#, c-format
+msgid "Total samples: %u"
+msgstr "Total des échantillons : %u"
+
+msgid "Cannot create a new recording at this path."
+msgstr "Impossible de créer un enregistrement à cet emplacement."
+
+msgid "Cannot finalize the WAV. Keep the file for recovery."
+msgstr "Impossible de finaliser le WAV. Gardez le fichier pour la récupération."
+
+msgid "Cannot update the recording on disk."
+msgstr "Impossible de mettre à jour l'enregistrement sur le disque."
+
+msgid "Cannot write the WAV header."
+msgstr "Impossible d'écrire l'en-tête WAV."
+
+msgid "Choose a new file for the recording."
+msgstr "Choisissez un nouveau fichier pour l'enregistrement."
+
+msgid "Choose file and record..."
+msgstr "Choisir un fichier et enregistrer..."
+
+msgid "Default recording device"
+msgstr "Périphérique d'enregistrement par défaut"
+
+#, c-format
+msgid "Device: %u Hz, %u channel(s)"
+msgstr "Périphérique : %u Hz, canaux : %u"
+
+#, c-format
+msgid "Disk space available: %.1f MiB"
+msgstr "Espace libre : %.1f Mio"
+
+msgid "Finalizing recording..."
+msgstr "Finalisation de l'enregistrement..."
+
+msgid "Incomplete audio frame."
+msgstr "Trame audio incomplète."
+
+msgid "Invalid output path or PCM format."
+msgstr "Chemin de sortie ou format PCM incorrect."
+
+msgid "Left"
+msgstr "Gauche"
+
+msgid "Mono"
+msgstr "Mono"
+
+msgid "No samples were recorded."
+msgstr "Aucun échantillon enregistré."
+
+#, c-format
+msgid "PCM16, up to %.1f min per file (2000 MiB)"
+msgstr "PCM16, jusqu'à %.1f min par fichier (2000 Mio)"
+
+#, c-format
+msgid "PCM16: %u Hz, %u channel(s), %.2f s"
+msgstr "PCM16 : %u Hz, canaux : %u, %.2f s"
+
+msgid "Recording input disconnected."
+msgstr "Entrée d'enregistrement déconnectée."
+
+msgid "Recording input stopped supplying samples."
+msgstr "L'entrée ne fournit plus d'échantillons."
+
+msgid "Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."
+msgstr "L'enregistrement commence après le choix d'un nouveau fichier WAV. Le retour audio est désactivé. L'enregistrement s'arrête à la taille limite."
+
+msgid "Recording write failed. Check free disk space."
+msgstr "Erreur d'écriture. Vérifiez l'espace libre sur le disque."
+
+msgid "Refresh devices"
+msgstr "Actualiser les périphériques"
+
+msgid "Right"
+msgstr "Droite"
+
+msgid "Sample rate"
+msgstr "Fréquence d'échantillonnage"
+
+#, c-format
+msgid "Samples at limits: %u"
+msgstr "Échantillons aux limites : %u"
+
+msgid "Stereo"
+msgstr "Stéréo"
+
+msgid "Stop and open WAV"
+msgstr "Arrêter et ouvrir le WAV"
+
+#, c-format
+msgid "Time to size limit: %.1f min"
+msgstr "Temps avant la limite : %.1f min"
+
+msgid "8-bit samples are stored as 16-bit integers."
+msgstr "Les échantillons de 8 bits sont stockés sous forme d'entiers de 16 bits."
+
+msgid "Accept conversion and listed losses"
+msgstr "Accepter la conversion et les pertes indiquées"
+
+msgid "All program headers and bodies match. This does not test a real recorder or ROM."
+msgstr "Tous les en-têtes et les données des programmes correspondent. Ce test ne vérifie ni le magnétophone réel ni la ROM."
+
+msgid "Audio / mono"
+msgstr "Audio / mono"
+
+msgid "Audio format"
+msgstr "Format audio"
+
+#, c-format
+msgid "Audio verification incomplete: %s"
+msgstr "Vérification audio incomplète : %s"
+
+msgid "Building diagnostics"
+msgstr "Préparation du diagnostic"
+
+msgid "Channel"
+msgstr "Canal"
+
+msgid "Choose a branch"
+msgstr "Choisir une branche"
+
+msgid "Converted to 46h"
+msgstr "Converti en 46h"
+
+#, c-format
+msgid "Decoded programs matching byte for byte: %u"
+msgstr "Programmes décodés identiques octet par octet : %u"
+
+msgid "Decoding records"
+msgstr "Décodage des enregistrements"
+
+msgid "Detecting pulses"
+msgstr "Détection des impulsions"
+
+#, c-format
+msgid "Duration: %.3f s"
+msgstr "Durée : %.3f s"
+
+msgid "Extracts programs in file order. Original pulses, pauses and routing are not stored."
+msgstr "Extrait les programmes dans l'ordre du fichier. Les impulsions, les pauses et le parcours d'origine sont perdus."
+
+msgid "Filtering samples"
+msgstr "Filtrage des échantillons"
+
+#, c-format
+msgid "Frames [%u, %u), %zu bytes"
+msgstr "Trames [%u, %u), %zu octets"
+
+#, c-format
+msgid "Index %u"
+msgstr "Indice %u"
+
+#, c-format
+msgid "Index %u    %02Xh    %s"
+msgstr "Indice %u    %02Xh    %s"
+
+#, c-format
+msgid "Index %u at %08Xh"
+msgstr "Indice %u à %08Xh"
+
+#, c-format
+msgid "Invalid Select at index %u"
+msgstr "Bloc Select incorrect à l'indice %u"
+
+msgid "Invert polarity"
+msgstr "Inverser la polarité"
+
+msgid "Isolated block. The preceding signal level and machine context are not applied."
+msgstr "Bloc isolé. Le niveau du signal et le contexte machine précédents sont ignorés."
+
+msgid "Keeps all channels and the sample rate. Selections and conversions omit auxiliary chunks."
+msgstr "Conserve tous les canaux et la fréquence d'échantillonnage. Les sélections et conversions omettent les blocs auxiliaires."
+
+msgid "Kept"
+msgstr "Conservé"
+
+msgid "MZ extensions cannot be saved as standard TZX."
+msgstr "Les extensions MZ ne peuvent pas être enregistrées en TZX standard."
+
+#, c-format
+msgid "Omitted entries: %zu"
+msgstr "Entrées omises : %zu"
+
+msgid "Only standard ZX blocks are copied. Pauses and control flow are lost."
+msgstr "Seuls les blocs ZX standard sont copiés. Les pauses et le contrôle du déroulement sont perdus."
+
+msgid "Open as new TMZ"
+msgstr "Ouvrir comme nouveau TMZ"
+
+#, c-format
+msgid "Output: %zu bytes"
+msgstr "Sortie : %zu octets"
+
+msgid "Pause (ms)"
+msgstr "Pause (ms)"
+
+msgid "Prepare full recording"
+msgstr "Préparer tout l'enregistrement"
+
+msgid "Prepare selection"
+msgstr "Préparer la sélection"
+
+msgid "Prepare signal"
+msgstr "Préparer le signal"
+
+msgid "Preview export"
+msgstr "Aperçu de l'exportation"
+
+#, c-format
+msgid "Processing source index %u"
+msgstr "Traitement de l'indice source %u"
+
+msgid "Release audio"
+msgstr "Libérer l'audio"
+
+#, c-format
+msgid "Rendered: %.2f s"
+msgstr "Durée générée : %.2f s"
+
+msgid "Renders a single linear waveform. Timing is quantized to the selected rate."
+msgstr "Produit un signal linéaire unique. Les durées sont arrondies selon la fréquence d'échantillonnage choisie."
+
+msgid "Save as new file..."
+msgstr "Enregistrer dans un nouveau fichier..."
+
+msgid "Save as..."
+msgstr "Enregistrer sous..."
+
+msgid "Select at index"
+msgstr "Select à l'indice"
+
+msgid "Selected entry only"
+msgstr "Entrée sélectionnée uniquement"
+
+msgid "Target"
+msgstr "Cible"
+
+msgid "Upgrade details"
+msgstr "Détails de la mise à niveau"
+
+msgid "Upgrade legacy blocks to 46h"
+msgstr "Convertir les anciens blocs en 46h"
+
+#, c-format
+msgid "Upgraded: %zu   Kept legacy: %zu"
+msgstr "Convertis : %zu   Anciens conservés : %zu"
+
+msgid "Uses the MZ-800 SANE defaults and 1:1 fallback speed. Other blocks stay in place."
+msgstr "Utilise les valeurs par défaut de MZ-800 SANE et la vitesse de secours 1:1. Les autres blocs restent en place."
+
+msgid "Verify by decoding the exported audio"
+msgstr "Vérifier en décodant l'audio exporté"
+
+msgid "Waiting"
+msgstr "En attente"
+
+msgid "Drag to resize the inspector. Double-click to restore automatic width."
+msgstr "Faites glisser pour redimensionner l'inspecteur. Un double-clic rétablit la largeur automatique."
+
+msgid "Reset inspector widths on this display"
+msgstr "Réinitialiser les largeurs de l'inspecteur sur cet écran"
+
+msgid "Tape images and recordings for Sharp MZ computers"
+msgstr "Images de cassette et enregistrements pour ordinateurs Sharp MZ"
+
+msgid "Open Tape..."
+msgstr "Ouvrir une cassette..."
+
+msgid "DROP FILES HERE"
+msgstr "DÉPOSER LES FICHIERS ICI"
+
+msgid "Recent files"
+msgstr "Fichiers récents"
+
+msgid "Remove from history"
+msgstr "Retirer de l'historique"
+
+msgid "BASIC data from file..."
+msgstr "Données BASIC depuis un fichier..."
+
+msgid "BASIC data from file"
+msgstr "Données BASIC depuis un fichier"
+
+msgid "Binary data"
+msgstr "Données binaires"
+
+msgid "Name (ASCII)"
+msgstr "Nom (ASCII)"
+
+msgid "Create TMZ"
+msgstr "Créer un TMZ"
+
+msgid "File type"
+msgstr "Type de fichier"
+
+msgid "Machine tag"
+msgstr "Machine"
+
+msgid "Generic"
+msgstr "Générique"
+
+msgid "Reading..."
+msgstr "Lecture..."
+
+msgid "Padding is kept when extracting the data."
+msgstr "Les octets de remplissage sont conservés à l'extraction."
+
+#, c-format
+msgid "BASIC-1Z016: %zu bytes, %zu chunks, %zu padding bytes."
+msgstr "BASIC-1Z016 : %zu octets, %zu fragments, %zu octets de remplissage."
+
+msgid "Metadata only. This tag has no effect on timing."
+msgstr "Métadonnées uniquement. Cette étiquette ne modifie pas les durées."
+
+msgid "Cannot open the data file."
+msgstr "Impossible d'ouvrir le fichier de données."
+
+msgid "BASIC data cannot exceed 65024 bytes."
+msgstr "Les données BASIC sont limitées à 65024 octets."
+
+msgid "Enter 1 to 16 printable ASCII characters."
+msgstr "Saisissez de 1 à 16 caractères ASCII imprimables."
+
+msgid "Reset layout"
+msgstr "Réinitialiser la disposition"
+
+msgid "Index collection"
+msgstr "Indexer la collection"
+
+msgid "Indexing collection"
+msgstr "Indexation de la collection"
+
+#, c-format
+msgid "Collection: %zu files, %zu of %zu entries"
+msgstr "Collection : %zu fichiers, %zu entrées sur %zu"
+
+msgid "All entries"
+msgstr "Toutes les entrées"
+
+msgid "Same MZF"
+msgstr "Même MZF"
+
+msgid "Same body"
+msgstr "Mêmes données"
+
+msgid "Errors"
+msgstr "Erreurs"
+
+msgid "File, name, format or SHA-256"
+msgstr "Fichier, nom, format ou SHA-256"
+
+msgid "Collection saved."
+msgstr "Collection enregistrée."
+
+msgid "Counts include all matching SHA-256 entries, even hidden rows. Click a file to open it."
+msgstr "Le total inclut toutes les entrées de même empreinte SHA-256, même masquées. Cliquez sur un fichier pour l'ouvrir."
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Save filtered CSV..."
+msgstr "Enregistrer la sélection en CSV..."
+
+msgid "Read error"
+msgstr "Erreur de lecture"
+
+msgid "The tape differs from the collection. Rebuild the index before selecting an entry."
+msgstr "La bande diffère du catalogue. Recréez l'index avant de sélectionner une entrée."
+
+msgid "Add files..."
+msgstr "Ajouter des fichiers..."
+
+msgid "Load plan..."
+msgstr "Charger un plan..."
+
+msgid "Output folder..."
+msgstr "Dossier de sortie..."
+
+msgid "Prepare preview"
+msgstr "Préparer l'aperçu"
+
+msgid "Save plan..."
+msgstr "Enregistrer le plan..."
+
+msgid "Select an existing folder."
+msgstr "Sélectionnez un dossier existant."
+
+#, c-format
+msgid "Source files: %zu"
+msgstr "Fichiers sources : %zu"
+
+msgid "Cassette labels"
+msgstr "Étiquettes de cassette"
+
+msgid "Cassette labels..."
+msgstr "Étiquettes de cassette..."
+
+msgid "Cassette title"
+msgstr "Titre de la cassette"
+
+msgid "Single side"
+msgstr "Une seule face"
+
+msgid "Mark this side as B"
+msgstr "Marquer cette face comme B"
+
+msgid "Include the list of physical entries"
+msgstr "Inclure la liste des entrées physiques"
+
+msgid "Width (mm)"
+msgstr "Largeur (mm)"
+
+msgid "Height (mm)"
+msgstr "Hauteur (mm)"
+
+msgid "Save printable HTML..."
+msgstr "Enregistrer le HTML à imprimer..."
+
+msgid "Width 40-100 mm, height 8-30 mm. Use 100% print scale. Long titles may be shortened on the labels."
+msgstr "Largeur 40-100 mm, hauteur 8-30 mm. Imprimez à 100%. Les titres longs peuvent être tronqués."
+
+msgid "Enter a cassette title and check the label size."
+msgstr "Saisissez un titre et vérifiez la taille de l'étiquette."
+
+msgid "Print up to 10000 entries or choose labels only."
+msgstr "Imprimez au plus 10000 entrées ou seulement les étiquettes."
+
+msgid "Select a non-empty tape image for each side."
+msgstr "Choisissez une image de bande non vide pour chaque face."
+
+msgid "BASIC listing (1Z-016)"
+msgstr "Listing BASIC (1Z-016)"
+
+msgid "Z80 disassembly"
+msgstr "Désassemblage Z80"
+
+msgid "Select a complete type 05h program with valid line lengths and a final zero word."
+msgstr "Sélectionnez un programme complet de type 05h avec des longueurs de ligne valides et un mot nul final."
+
+msgid "Assumes 1Z-016. Click a line to inspect its bytes. Unknown bytes appear as {XX}."
+msgstr "Dialecte présumé : 1Z-016. Cliquez sur une ligne pour voir ses octets. Les octets inconnus apparaissent sous la forme {XX}."
+
+#, c-format
+msgid "Escaped bytes: %u"
+msgstr "Octets en notation numérique : %u"
+
+msgid "Save listing..."
+msgstr "Enregistrer le listing..."
+
+msgid "Select a complete MZF program, a ZX data block with a valid XOR or a binary file up to 64 KiB."
+msgstr "Sélectionnez un programme MZF complet, un bloc de données ZX avec XOR valide ou un fichier binaire de 64 Kio au plus."
+
+msgid "Base (hex)"
+msgstr "Base (hex)"
+
+msgid "Offset (hex)"
+msgstr "Décalage (hex)"
+
+msgid "The offset must be inside the body and the last address must fit in 16 bits."
+msgstr "Le décalage doit rester dans les données et la dernière adresse doit tenir sur 16 bits."
+
+msgid "Linear view. Data may look like code. Click a line to inspect its bytes."
+msgstr "Vue linéaire. Les données peuvent ressembler à du code. Cliquez sur une ligne pour voir ses octets."
+
+msgid "Incomplete instruction at the end of the body."
+msgstr "Instruction incomplète à la fin des données."
+
+msgid "Undocumented instruction or ignored prefix."
+msgstr "Instruction non documentée ou préfixe ignoré."
+
+#, c-format
+msgid "Files selected: %zu"
+msgstr "Fichiers sélectionnés : %zu"
+
+msgid "Pulse histogram and leaders"
+msgstr "Histogramme des impulsions et signaux pilotes"
+
+#, c-format
+msgid "%.2f to %.2f us: %.0f pulses"
+msgstr "De %.2f à %.2f µs : %.0f impulsions"
+
+#, c-format
+msgid "%.2f to %.2f us, bin %.1f us, outside %u"
+msgstr "De %.2f à %.2f µs, classe %.1f µs, hors plage %u"
+
+#, c-format
+msgid "Peak %.2f us"
+msgstr "Pic %.2f µs"
+
+#, c-format
+msgid "Estimated threshold %.2f us"
+msgstr "Seuil estimé %.2f µs"
+
+msgid "These decisions describe the main scan. Additional passes may recover more programs."
+msgstr "Ces décisions concernent la passe principale. Des passes supplémentaires peuvent récupérer plus de programmes."
+
+msgid "Start (s)"
+msgstr "Début (s)"
+
+msgid "Pulses"
+msgstr "Impulsions"
+
+msgid "Mean (us)"
+msgstr "Moyenne (µs)"
+
+msgid "Std. dev. (us)"
+msgstr "Écart type (µs)"
+
+msgid "Main scan"
+msgstr "Passe principale"
+
+msgid "Record found"
+msgstr "Enregistrement trouvé"
+
+msgid "Already processed"
+msgstr "Déjà traité"
+
+msgid "Inside CPM-TAPE"
+msgstr "Dans CPM-TAPE"
+
+msgid "Rejected"
+msgstr "Rejeté"
+
+#, c-format
+msgid "Records added: %u"
+msgstr "Enregistrements ajoutés : %u"
+
+msgid "Read"
+msgstr "Lu"
+
+msgid "Copy 2"
+msgstr "Copie 2"
+
+msgid "Zero fill"
+msgstr "Remplissage par des zéros"
+
+msgid "Bad checksum"
+msgstr "Somme de contrôle incorrecte"
+
+#, c-format
+msgid "Outside export: %u frames (%.4f s). Gaps can include silence."
+msgstr "Hors export : %u trames (%.4f s). Les lacunes peuvent inclure du silence."
+
+msgid "Gaps and overlaps"
+msgstr "Lacunes et chevauchements"
+
+msgid "Overlap"
+msgstr "Chevauchement"
+
+msgid "Header recovered from copy 2."
+msgstr "En-tête récupéré depuis la copie 2."
+
+msgid "Header size estimated from the body."
+msgstr "Taille indiquée dans l'en-tête déduite des données."
+
+#, c-format
+msgid "Copies differ at %u bytes despite valid checksums."
+msgstr "Malgré des sommes de contrôle valides, les copies diffèrent sur %u octets."
+
+#, c-format
+msgid "Body: %u B, copy 2: %u B, zero fill: %u B"
+msgstr "Données : %u o, copie 2 : %u o, zéros ajoutés : %u o"
+
+msgid "Body byte sources"
+msgstr "Origine des octets de données"
+
+msgid "Export byte map..."
+msgstr "Exporter la carte des octets..."
+
+#, c-format
+msgid "Monitor peak %.3f    DC %+.4f    At limits %u"
+msgstr "Pic du moniteur %.3f    CC %+.4f    Aux limites %u"
+
+msgid "Detection and recovery settings"
+msgstr "Détection et récupération"
+
+msgid "Remove DC"
+msgstr "Supprimer la composante continue"
+
+msgid "High pass"
+msgstr "Passe-haut"
+
+msgid "Normalize"
+msgstr "Normaliser"
+
+msgid "Schmitt trigger"
+msgstr "Bascule de Schmitt"
+
+msgid "Threshold"
+msgstr "Seuil"
+
+msgid "Pulse tolerance"
+msgstr "Tolérance des impulsions"
+
+msgid "Measured timing"
+msgstr "Durées mesurées"
+
+msgid "Keep unknown intervals"
+msgstr "Garder les intervalles inconnus"
+
+msgid "Recover header"
+msgstr "Récupérer l'en-tête"
+
+msgid "Recover body"
+msgstr "Récupérer les données"
+
+msgid "Recover BSD"
+msgstr "Récupérer BSD"
+
+msgid "Recovery can produce incomplete or incorrect data. Verify checksums before use."
+msgstr "Les données récupérées peuvent être incomplètes ou incorrectes. Vérifiez les sommes de contrôle avant utilisation."
+
+#, c-format
+msgid "Saved scan passes: %zu"
+msgstr "Passes enregistrées : %zu"
+
+msgid "Repeat saved analysis"
+msgstr "Répéter l'analyse enregistrée"
+
+msgid "Analyze all"
+msgstr "Tout analyser"
+
+msgid "Analyze selection"
+msgstr "Analyser la sélection"
+
+msgid "Drag across the signal to limit analysis to part of the recording."
+msgstr "Faites glisser sur le signal pour limiter l'analyse à une partie de l'enregistrement."
+
+msgid "Retry with Schmitt trigger (0.25)"
+msgstr "Réessayer avec Schmitt (0,25)"
+
+msgid "Uses the previous frame range and the current channel, polarity and filter settings."
+msgstr "Utilise la plage de trames précédente et les réglages actuels du canal, de la polarité et des filtres."
+
+msgid "Reanalyze and keep surrounding records"
+msgstr "Réanalyser en conservant les enregistrements voisins"
+
+msgid "This replaces whole records inside the selection. Analyze selection starts a separate result list."
+msgstr "Remplace les enregistrements entiers dans la sélection. Analyser la sélection crée une liste de résultats distincte."
+
+#, c-format
+msgid "Combined coverage [%u, %u), retries: %u"
+msgstr "Couverture totale [%u, %u), nouvelles tentatives : %u"
+
+msgid "Pulse diagnostics describe the last selection. Save the combined TMZ separately from the session."
+msgstr "Le diagnostic des impulsions concerne la dernière sélection. Enregistrez le TMZ combiné séparément de la session."
+
+#, c-format
+msgid "Last scan: channel %u, frames [%u, %u), %u pulses, %u leaders"
+msgstr "Dernière analyse : canal %u, trames [%u, %u), %u impulsions, %u signaux pilotes"
+
+#, c-format
+msgid "Schmitt threshold: %.2f"
+msgstr "Seuil de Schmitt : %.2f"
+
+msgid "No records detected. Check the channel, polarity and detection settings."
+msgstr "Aucun enregistrement détecté. Vérifiez le canal, la polarité et les paramètres de détection."
+
+msgid "Unavailable"
+msgstr "Indisponible"
+
+msgid "Check data"
+msgstr "Vérifier les données"
+
+msgid "Decoded"
+msgstr "Décodé"
+
+#, c-format
+msgid "Scan pass %u, source channel %u"
+msgstr "Passe %u, canal source %u"
+
+#, c-format
+msgid "Frames [%u, %u)    Short / long: %.2f / %.2f us"
+msgstr "Trames [%u, %u)    Court / long : %.2f / %.2f µs"
+
+#, c-format
+msgid "Read %u of %u bytes"
+msgstr "%u octets lus sur %u"
+
+msgid "Export labels..."
+msgstr "Exporter les étiquettes..."
+
+msgid "TMZ contains the listed records. Gaps, waveform and timing may change. Check damaged records and second copies."
+msgstr "Le TMZ contient les enregistrements indiqués. Les pauses, la forme du signal et les durées peuvent changer. Vérifiez les enregistrements endommagés et les secondes copies."
+
+msgid "I have reviewed the results"
+msgstr "J'ai vérifié les résultats"
+
+msgid "Open as TMZ"
+msgstr "Ouvrir en TMZ"
+
+msgid "Save TMZ as..."
+msgstr "Enregistrer le TMZ sous..."
+
+msgid "Open selected record"
+msgstr "Ouvrir la sélection"
+
+#, c-format
+msgid "%u Hz, %u channels, %u frames"
+msgstr "%u Hz, %u canaux, %u trames"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Cannot read the session."
+msgstr "Lecture de la session impossible."
+
+msgid "Checking the recording..."
+msgstr "Vérification de l'enregistrement..."
+
+msgid "Choose recording..."
+msgstr "Choisir un enregistrement..."
+
+msgid "Choose the original audio. The session will open only if its checksum matches."
+msgstr "Choisissez l'audio original. La session ne s'ouvrira que si la somme de contrôle correspond."
+
+msgid "Invalid session size."
+msgstr "Taille de session incorrecte."
+
+msgid "Locate session recording"
+msgstr "Localiser l'enregistrement de la session"
+
+msgid "Select the saved WAV excerpt used by this session."
+msgstr "Choisissez l'extrait WAV enregistré pour cette session."
+
+msgid "This recording does not match the session. Choose another file."
+msgstr "Cet enregistrement ne correspond pas à la session. Choisissez un autre fichier."
+
+msgid "Add to batch"
+msgstr "Ajouter au lot"
+
+msgid "Down"
+msgstr "Descendre"
+
+msgid "Join complete MZF, M12 or MZT files without changing program bytes or speeds."
+msgstr "Assembler des fichiers MZF, M12 ou MZT complets sans modifier les octets ni la vitesse des programmes."
+
+msgid "Open as new tape"
+msgstr "Ouvrir comme nouvelle bande"
+
+msgid "Open multiple files"
+msgstr "Ouvrir plusieurs fichiers"
+
+msgid "Open separately"
+msgstr "Ouvrir séparément"
+
+msgid "Preparing a combined image..."
+msgstr "Préparation de l'image combinée..."
+
+msgid "Preview combined tape"
+msgstr "Aperçu de la bande combinée"
+
+#, c-format
+msgid "Tape order (%zu)"
+msgstr "Ordre sur la bande (%zu)"
+
+msgid "Up"
+msgstr "Monter"
+
+msgid "Use ROM-800-NOMINAL for single MZF, UNICMT for MZT and a 1000 ms pause for ZX TAP. Keep existing TMZ and TZX blocks."
+msgstr "Utiliser ROM-800-NOMINAL pour chaque MZF, UNICMT pour les MZT et une pause de 1000 ms pour les ZX TAP. Conserver les blocs TMZ et TZX existants."
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Baud"
+msgstr "Bauds"
+
+msgid "Default"
+msgstr "Par défaut"
+
+msgid "Default (1:1)"
+msgstr "Par défaut (1:1)"
+
+#, c-format
+msgid "Evidence: %s"
+msgstr "Justification : %s"
+
+msgid "Include preloader"
+msgstr "Inclure le préchargeur"
+
+msgid "Leader pulses"
+msgstr "Impulsions d'amorce"
+
+msgid "Long H/L (us)"
+msgstr "Long H/L (us)"
+
+msgid "MZF profile"
+msgstr "Profil MZF"
+
+msgid "Omit"
+msgstr "Omettre"
+
+msgid "Profile default"
+msgstr "Valeur du profil"
+
+msgid "ROM (22000 / 11000)"
+msgstr "ROM (22000 / 11000)"
+
+msgid "ROM-800-NOMINAL for single programs, UNICMT for multi-record tapes."
+msgstr "ROM-800-NOMINAL pour un seul programme, UNICMT pour les bandes à plusieurs enregistrements."
+
+msgid "Short (11000 / 5500)"
+msgstr "Court (11000 / 5500)"
+
+msgid "Short H/L (us)"
+msgstr "Court H/L (us)"
+
+msgid "Speed"
+msgstr "Vitesse"
+
+msgid "TurboCopy ratio"
+msgstr "Rapport TurboCopy"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Apply target"
+msgstr "Appliquer la cible"
+
+msgid "Call"
+msgstr "Appel"
+
+#, c-format
+msgid "Change target from index %u. Current target: %d. This changes the recording."
+msgstr "Modifier la cible depuis l'indice %u. Cible actuelle : %d. L'enregistrement sera modifié."
+
+msgid "From"
+msgstr "De"
+
+msgid "Incoming / outgoing only"
+msgstr "Entrants / sortants uniquement"
+
+msgid "Index"
+msgstr "Indice"
+
+msgid "Issue"
+msgstr "Problème"
+
+msgid "Jump"
+msgstr "Saut"
+
+msgid "Length (s)"
+msgstr "Durée (s)"
+
+#, c-format
+msgid "Links: %zu   Warnings: %u   Selected: %u"
+msgstr "Liens : %zu   Alertes : %u   Sélection : %u"
+
+msgid "New index"
+msgstr "Nouvel indice"
+
+msgid "No matching control links."
+msgstr "Aucun lien de contrôle correspondant."
+
+msgid "Return"
+msgstr "Retour"
+
+msgid "Select"
+msgstr "Sélection"
+
+msgid "Select an occurrence to seek to its exact position. Stops are single points."
+msgstr "Choisissez une occurrence pour atteindre sa position exacte. Chaque arrêt est un point."
+
+msgid "Set..."
+msgstr "Définir..."
+
+msgid "Show prepared signal occurrences"
+msgstr "Afficher les occurrences du signal préparé"
+
+msgid "Static links by physical index. Normal steps to the next block are hidden. Signal shows actual playback."
+msgstr "Liens statiques par indice physique. Les transitions normales au bloc suivant sont masquées. Signal montre la lecture réelle."
+
+msgid "To"
+msgstr "Vers"
+
+msgid "Warnings only"
+msgstr "Alertes uniquement"
+
+msgid "About TapeMZ!"
+msgstr "À propos de TapeMZ!"
+
+msgid "Additional audio codecs enabled through libsndfile."
+msgstr "Codecs audio supplémentaires activés via libsndfile."
+
+msgid "Additional audio codecs unavailable in this build."
+msgstr "Codecs audio supplémentaires indisponibles dans cette version."
+
+msgid "Close help"
+msgstr "Fermer l'aide"
+
+msgid "Copy diagnostics"
+msgstr "Copier le diagnostic"
+
+msgid "Diagnostics copied."
+msgstr "Diagnostic copié."
+
+msgid "Libraries"
+msgstr "Bibliothèques"
+
+msgid "Project website"
+msgstr "Site du projet"
+
+msgid "Space"
+msgstr "Espace"
+
+msgid "TapeMZ! help"
+msgstr "Aide de TapeMZ!"
+
+msgid "Third-party licenses"
+msgstr "Licences tierces"
+
+#, c-format
+msgid "%u B at %08Xh   %s"
+msgstr "%u o à %08Xh   %s"
+
+#, c-format
+msgid "%u entries"
+msgstr "%u entrées"
+
+#, c-format
+msgid "%u issues"
+msgstr "%u problèmes"
+
+#, c-format
+msgid "%zu / %u entries"
+msgstr "%zu / %u entrées"
+
+#, c-format
+msgid "%zu selected"
+msgstr "%zu sélectionnées"
+
+msgid "Actual"
+msgstr "Réel"
+
+msgid "Analyze and recover..."
+msgstr "Analyser et récupérer..."
+
+msgid "Append from system clipboard"
+msgstr "Ajouter depuis le presse-papiers système"
+
+msgid "Audacity labels"
+msgstr "Marqueurs Audacity"
+
+msgid "Audio recording"
+msgstr "Enregistrement audio"
+
+msgid "Available bytes"
+msgstr "Octets disponibles"
+
+msgid "BASIC"
+msgstr "BASIC"
+
+msgid "BASIC DATA"
+msgstr "DONNÉES BASIC"
+
+#, c-format
+msgid "BLOCK %u"
+msgstr "BLOC %u"
+
+msgid "BYTES"
+msgstr "OCTETS"
+
+msgid "Binary"
+msgstr "Binaire"
+
+msgid "Bit depth"
+msgstr "Résolution en bits"
+
+msgid "Byte"
+msgstr "Octet"
+
+msgid "CURSOR"
+msgstr "CURSEUR"
+
+msgid "Cancel import"
+msgstr "Annuler l'importation"
+
+msgid "Cancel opening"
+msgstr "Annuler l'ouverture"
+
+msgid "Cancel save"
+msgstr "Annuler l'enregistrement"
+
+msgid "Cannot index the decoded audio."
+msgstr "Impossible d'indexer l'audio décodé."
+
+msgid "Cannot read the chunks."
+msgstr "Impossible de lire les fragments."
+
+msgid "Cannot save desktop settings."
+msgstr "Impossible d'enregistrer les paramètres."
+
+msgid "Channels"
+msgstr "Canaux"
+
+msgid "Character array"
+msgstr "Tableau de caractères"
+
+#, c-format
+msgid "Chunk ID: %04Xh"
+msgstr "ID du fragment : %04Xh"
+
+#, c-format
+msgid "Chunks: %u"
+msgstr "Fragments : %u"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Comparison"
+msgstr "Comparaison"
+
+msgid "Copied to the tape clipboard."
+msgstr "Copie dans le presse-papiers de bande effectuée."
+
+msgid "Copy hex"
+msgstr "Copier en hex"
+
+msgid "Copy selection"
+msgstr "Copier la sélection"
+
+msgid "Copy to system clipboard"
+msgstr "Copier dans le presse-papiers système"
+
+msgid "Could not read the entire file."
+msgstr "Lecture du fichier incomplète."
+
+msgid "Current"
+msgstr "Actuel"
+
+#, c-format
+msgid "Data: %zu bytes"
+msgstr "Données : %zu octets"
+
+msgid "Declared"
+msgstr "Déclaré"
+
+#, c-format
+msgid "Decoded frames: %u"
+msgstr "Trames décodées : %u"
+
+#, c-format
+msgid "ENTRY %u"
+msgstr "ENTRÉE %u"
+
+msgid "EXEC"
+msgstr "EXEC"
+
+msgid "End (s)"
+msgstr "Fin (s)"
+
+msgid "End frame"
+msgstr "Trame de fin"
+
+msgid "Enter a valid pattern."
+msgstr "Saisissez un motif valide."
+
+msgid "Entries"
+msgstr "Entrées"
+
+#, c-format
+msgid "Entry %u / %u"
+msgstr "Entrée %u / %u"
+
+msgid "Entry ID"
+msgstr "ID de l'entrée"
+
+msgid "Excerpt"
+msgstr "Extrait"
+
+msgid "Expected bytes"
+msgstr "Octets attendus"
+
+#, c-format
+msgid "Expected: %u bytes"
+msgstr "Attendu : %u octets"
+
+msgid "Export markers..."
+msgstr "Exporter les marqueurs..."
+
+msgid "Extract DAT"
+msgstr "Extraire DAT"
+
+msgid "Extract chunk"
+msgstr "Extraire le fragment"
+
+msgid "Extract payload"
+msgstr "Extraire les données utiles"
+
+msgid "FILE POSITION"
+msgstr "POSITION DANS LE FICHIER"
+
+msgid "Find duplicates in this tape"
+msgstr "Chercher les doublons sur cette bande"
+
+msgid "Find text"
+msgstr "Rechercher du texte"
+
+msgid "First frame"
+msgstr "Première trame"
+
+msgid "First minute"
+msgstr "Première minute"
+
+#, c-format
+msgid "Flag: %02Xh"
+msgstr "Indicateur : %02Xh"
+
+msgid "Frames"
+msgstr "Trames"
+
+msgid "Go to offset"
+msgstr "Aller à la position"
+
+msgid "Hex bytes"
+msgstr "Octets hex"
+
+msgid "Identical document bytes"
+msgstr "Octets des documents identiques"
+
+msgid "Import markers..."
+msgstr "Importer les marqueurs..."
+
+msgid "Insert from system clipboard"
+msgstr "Insérer depuis le presse-papiers système"
+
+msgid "Inspect issue"
+msgstr "Examiner le problème"
+
+msgid "Issues"
+msgstr "Problèmes"
+
+msgid "Last minute"
+msgstr "Dernière minute"
+
+msgid "Length"
+msgstr "Longueur"
+
+msgid "Locate on both signals"
+msgstr "Localiser sur les deux signaux"
+
+msgid "Long"
+msgstr "Long"
+
+msgid "MZF HEADER"
+msgstr "EN-TÊTE MZF"
+
+msgid "MZF program"
+msgstr "Programme MZF"
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "NAME"
+msgstr "NOM"
+
+msgid "Next entry"
+msgstr "Entrée suivante"
+
+msgid "No blocks"
+msgstr "Aucun bloc"
+
+msgid "No issues"
+msgstr "Aucun problème"
+
+msgid "No issues found."
+msgstr "Aucun problème détecté."
+
+msgid "No match in this range."
+msgstr "Aucun résultat dans cette plage."
+
+msgid "No matching entries."
+msgstr "Aucune entrée correspondante."
+
+msgid "Number array"
+msgstr "Tableau numérique"
+
+msgid "Offset outside this range."
+msgstr "Position hors de cette plage."
+
+msgid "Open as new WAV"
+msgstr "Ouvrir en nouveau WAV"
+
+msgid "Open full WAV"
+msgstr "Ouvrir le WAV entier"
+
+msgid "Open recording range"
+msgstr "Ouvrir une plage de l'enregistrement"
+
+msgid "Open selection as WAV"
+msgstr "Ouvrir la sélection en WAV"
+
+msgid "Open session..."
+msgstr "Ouvrir une session..."
+
+msgid "Original container"
+msgstr "Conteneur original"
+
+#, c-format
+msgid "Parameters: %04Xh %04Xh"
+msgstr "Paramètres : %04Xh %04Xh"
+
+#, c-format
+msgid "Parts    %u"
+msgstr "Parties    %u"
+
+msgid "Paste after this row"
+msgstr "Coller après cette ligne"
+
+msgid "Paste at end"
+msgstr "Coller à la fin"
+
+#, c-format
+msgid "Payload: %u bytes"
+msgstr "Données utiles : %u octets"
+
+msgid "Previous entry"
+msgstr "Entrée précédente"
+
+msgid "Raw bytes"
+msgstr "Octets bruts"
+
+msgid "Reading and indexing"
+msgstr "Lecture et indexation"
+
+msgid "Recording settings"
+msgstr "Réglages d'enregistrement"
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "Retry import"
+msgstr "Réessayer l'importation"
+
+msgid "Review XOR"
+msgstr "Vérifier XOR"
+
+msgid "Review size..."
+msgstr "Vérifier la taille..."
+
+msgid "SOURCE"
+msgstr "SOURCE"
+
+msgid "START"
+msgstr "DÉBUT"
+
+msgid "STATUS"
+msgstr "ÉTAT"
+
+msgid "Save WAV first..."
+msgstr "Enregistrer le WAV d'abord..."
+
+#, c-format
+msgid "Save changes to %s?"
+msgstr "Enregistrer les modifications de %s ?"
+
+msgid "Save export report (JSON)..."
+msgstr "Enregistrer le rapport d'export (JSON)..."
+
+#, c-format
+msgid "Save markers for %s in a session?"
+msgstr "Enregistrer les marqueurs de %s dans une session ?"
+
+msgid "Save recovered WAV..."
+msgstr "Enregistrer le WAV récupéré..."
+
+msgid "Save report..."
+msgstr "Enregistrer le rapport..."
+
+msgid "Save selection..."
+msgstr "Enregistrer la sélection..."
+
+msgid "Save session..."
+msgstr "Enregistrer la session..."
+
+msgid "Select all visible"
+msgstr "Tout sélectionner à l'écran"
+
+msgid "Session and markers"
+msgstr "Session et marqueurs"
+
+msgid "Short"
+msgstr "Court"
+
+msgid "Show report"
+msgstr "Afficher le rapport"
+
+#, c-format
+msgid "Snapshot: %s, %u bytes"
+msgstr "Instantané : %s, %u octets"
+
+msgid "Source file"
+msgstr "Fichier source"
+
+msgid "Source frames"
+msgstr "Trames source"
+
+msgid "Source size"
+msgstr "Taille source"
+
+msgid "TAPE STRUCTURE"
+msgstr "STRUCTURE DE LA BANDE"
+
+msgid "TYPE"
+msgstr "TYPE"
+
+msgid "Tape exceeds 128 MiB."
+msgstr "La bande dépasse 128 Mio."
+
+msgid "Tape images"
+msgstr "Images de bande"
+
+msgid "Toggle inspector"
+msgstr "Afficher ou masquer l'inspecteur"
+
+msgid "UNICMT / µs"
+msgstr "UNICMT / µs"
+
+msgid "Unsaved changes"
+msgstr "Modifications non enregistrées"
+
+msgid "Untitled"
+msgstr "Sans titre"
+
+msgid "Usage: tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [file ...]"
+msgstr "Utilisation : tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [fichier ...]"
+
+msgid "Use prepared sound"
+msgstr "Utiliser le son préparé"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "WAV recording"
+msgstr "Enregistrement WAV"
+
+msgid "Working WAV"
+msgstr "WAV de travail"
+
+msgid "Writing and verifying"
+msgstr "Écriture et vérification"
+
+#, c-format
+msgid "XOR: %02Xh / %02Xh"
+msgstr "XOR : %02Xh / %02Xh"
+
+msgid "ZX TAP"
+msgstr "ZX TAP"
+
+msgid "ZX data"
+msgstr "Données ZX"
+
+msgid "ZX header"
+msgstr "En-tête ZX"
+
+msgid "ZX interpretation"
+msgstr "Interprétation ZX"
+
+#, c-format
+msgid "%u Hz, %u channels, %u bits. Total: %u frames (%.3f s)."
+msgstr "%u Hz, %u canaux, %u bits. Total : %u trames (%.3f s)."
+
+#, c-format
+msgid "%u frames, %.3f s. Times in this copy start at zero."
+msgstr "%u trames, %.3f s. Le temps de cette copie commence à zéro."
+
+msgid "A session is already waiting for this recording."
+msgstr "Une session attend déjà cet enregistrement."
+
+msgid "Cannot build the tape index. Check available memory and the 262144 entry limit."
+msgstr "Impossible de créer l'index de la bande. Vérifiez la mémoire disponible et la limite de 262144 entrées."
+
+msgid "Cannot read desktop settings. This session will not overwrite them."
+msgstr "Impossible de lire les paramètres du bureau. Cette session ne les écrasera pas."
+
+msgid "Cannot save this session. Check the recording and marker names."
+msgstr "Impossible d'enregistrer cette session. Vérifiez l'enregistrement et les noms des marqueurs."
+
+msgid "Check chunk IDs. Gaps are not filled and all chunks are kept in tape order."
+msgstr "Vérifiez les identifiants des fragments. Les lacunes et l'ordre des fragments sur la bande sont conservés."
+
+#, c-format
+msgid "Choose up to %u frames (%.3f s). The end frame is excluded."
+msgstr "Choisissez au plus %u trames (%.3f s). La trame de fin est exclue."
+
+msgid "Copied to the system clipboard. Keep this instance open until you paste."
+msgstr "Copié dans le presse-papiers du système. Gardez cette instance ouverte jusqu'au collage."
+
+msgid "DAT excludes IDs and keeps all 256 bytes per chunk, including padding."
+msgstr "DAT omet les identifiants et conserve les 256 octets de chaque fragment, remplissage compris."
+
+#, c-format
+msgid "Different monitor rates: %u and %u Hz"
+msgstr "Fréquences d'écoute différentes : %u et %u Hz"
+
+msgid "Drop at the line to move on this tape."
+msgstr "Déposez sur la ligne pour déplacer sur cette bande."
+
+msgid "Drop here to append to the end of the tape"
+msgstr "Déposez ici pour ajouter en fin de bande"
+
+msgid "Drop on another tape to copy after a row or on the bottom bar to append."
+msgstr "Déposez sur une autre bande pour copier après une ligne ou sur la barre du bas pour ajouter à la fin."
+
+msgid "Each duplicate points to an earlier occurrence. Open another tape to compare documents."
+msgstr "Chaque doublon renvoie à une occurrence antérieure. Ouvrez une autre bande pour comparer les documents."
+
+msgid "Finish the current file selection first."
+msgstr "Terminez d'abord la sélection des fichiers."
+
+#, c-format
+msgid "First different byte or end: %08Xh    %zu / %zu bytes"
+msgstr "Premier octet différent ou fin : %08Xh    %zu / %zu octets"
+
+msgid "Hide identical entries at the same position"
+msgstr "Masquer les entrées identiques à la même position"
+
+#, c-format
+msgid "Identical U8 monitor signals: %u samples at %u Hz"
+msgstr "Signaux d'écoute U8 identiques : %u échantillons à %u Hz"
+
+msgid "No matching data block directly after this header."
+msgstr "Aucun bloc de données correspondant juste après cet en-tête."
+
+msgid "Not enough memory to copy the export report."
+msgstr "Mémoire insuffisante pour copier le rapport d'exportation."
+
+msgid "Only sample data and format are copied. Source metadata and cues stay in the original."
+msgstr "Seuls les échantillons et le format sont copiés. Les métadonnées et repères restent dans l'original."
+
+msgid "Open a .tmzsession file and choose its recording, or pass the recording first. Use F1 for the manual or Shift+F1 for shortcuts."
+msgstr "Ouvrez un fichier .tmzsession et choisissez son enregistrement ou passez d'abord l'enregistrement. F1 : manuel, Maj+F1 : raccourcis."
+
+#, c-format
+msgid "Possible interrupted recording: %u complete frames. Use only for PCM16 recordings without trailing metadata. Extra chunks would be treated as sound."
+msgstr "Enregistrement peut-être interrompu : %u trames complètes. Réservé au PCM16 sans métadonnées finales. Les fragments suivants seraient lus comme du son."
+
+msgid "Prepare both signals to compare the monitor samples."
+msgstr "Préparez les deux signaux pour comparer les échantillons d'écoute."
+
+#, c-format
+msgid "Rows: %zu   (zero-based physical indices)"
+msgstr "Lignes : %zu   (indices physiques à partir de zéro)"
+
+msgid "Save the current markers before opening another session."
+msgstr "Enregistrez les marqueurs avant d'ouvrir une autre session."
+
+msgid "Select a non-empty range within the size limit."
+msgstr "Choisissez une plage non vide respectant la taille limite."
+
+msgid "Select a smaller range to open in the editor (128 MiB)."
+msgstr "Choisissez une plage plus petite pour l'éditeur (128 Mio)."
+
+msgid "Structural checks do not verify playback. Save changes to a new file."
+msgstr "Le contrôle de structure ne vérifie pas la lecture. Enregistrez les modifications dans un nouveau fichier."
+
+msgid "The WAV is a decoded working copy. Hexdump also shows the original container."
+msgstr "Le WAV est une copie de travail décodée. La vue hexadécimale montre aussi le conteneur original."
+
+msgid "The export preview changed or closed. Prepare the export again."
+msgstr "L'aperçu a changé ou a été fermé. Préparez à nouveau l'exportation."
+
+msgid "The file contains incomplete or invalid entries. Your current tape was kept."
+msgstr "Le fichier contient des entrées incomplètes ou incorrectes. La bande actuelle est conservée."
+
+msgid "The file is no longer a tape of the same format. Open it separately to inspect it."
+msgstr "Le fichier n'a plus le même format de bande. Ouvrez-le séparément pour l'examiner."
+
+msgid "The file size changed while reading."
+msgstr "La taille du fichier a changé pendant la lecture."
+
+msgid "The open recording differs from the selected file. Reopen it before loading the session."
+msgstr "L'enregistrement ouvert diffère du fichier choisi. Rouvrez-le avant de charger la session."
+
+#, c-format
+msgid "The size field matches the last address (%04Xh). Check before converting."
+msgstr "La taille correspond à la dernière adresse (%04Xh). Vérifiez avant conversion."
+
+msgid "The source file remains unchanged."
+msgstr "Le fichier source reste intact."
+
+msgid "The source tape changed. Drag the entry again."
+msgstr "La bande source a changé. Faites à nouveau glisser l'entrée."
+
+msgid "The tape changed during reload. Your current tape was kept."
+msgstr "Bande modifiée pendant le rechargement. La bande actuelle est conservée."
+
+#, c-format
+msgid "U8 monitor: first difference at sample %u (%.6f s)"
+msgstr "Écoute U8 : premier écart à l'échantillon %u (%.6f s)"
+
+msgid "UniCMT ignores the leading speed header."
+msgstr "UniCMT ignore l'en-tête de vitesse initial."
+
+msgid "Uses the current mono signal before monitor gain. Tape stops become continuous audio. Prepare again to apply changed settings."
+msgstr "Utilise le signal mono actuel avant gain d'écoute. Le son reste continu aux arrêts. Relancez la préparation après modification des réglages."
+
+msgid "Wait for the current operation before editing."
+msgstr "Attendez la fin de l'opération avant de modifier."
+
+msgid "Wait for the current operation before opening a session."
+msgstr "Attendez la fin de l'opération avant d'ouvrir une session."
+
+msgid "XOR covers the flag, payload and checksum. It cannot locate a bad byte."
+msgstr "XOR couvre le drapeau, les données et la somme de contrôle. Il ne localise pas l'octet en erreur."
+
+msgid "Clipboard format does not match this tape. Use Export to convert it first."
+msgstr "Le format du presse-papiers ne correspond pas à cette bande. Convertissez-le avec Exporter."
+
+#, c-format
+msgid "Clipboard: %s"
+msgstr "Presse-papiers : %s"
+
+#, c-format
+msgid "Comment preview: %s"
+msgstr "Aperçu du commentaire : %s"
+
+msgid "Copy all"
+msgstr "Tout copier"
+
+msgid "Copy as MZF"
+msgstr "Copier en MZF"
+
+msgid "Copy binary"
+msgstr "Copier en binaire"
+
+msgid "Copy entries here or in another open document to combine tapes."
+msgstr "Copiez des entrées ici ou dans un autre document ouvert pour combiner les bandes."
+
+msgid "Copy entry"
+msgstr "Copier l'entrée"
+
+msgid "Could not copy tape entries to the system clipboard."
+msgstr "Impossible de copier les entrées dans le presse-papiers du système."
+
+#, c-format
+msgid "Declared: %u B    Available: %u B"
+msgstr "Déclaré : %u o    Disponible : %u o"
+
+msgid "Dismiss"
+msgstr "Fermer"
+
+msgid "Drag a complete entry to a different editable tape."
+msgstr "Faites glisser une entrée complète sur une autre bande modifiable."
+
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+msgid "Edit body byte"
+msgstr "Modifier un octet du corps"
+
+msgid "Insert after"
+msgstr "Insérer après"
+
+msgid "Japanese character set"
+msgstr "Jeu de caractères japonais"
+
+msgid "Keep control blocks and intervening entries together."
+msgstr "Gardez ensemble les blocs de contrôle et les entrées intermédiaires."
+
+msgid "MZF import uses ROM-800-NOMINAL for one program or UNICMT for a tape."
+msgstr "L'import MZF utilise ROM-800-NOMINAL pour un programme ou UNICMT pour une bande."
+
+msgid "Name (16 bytes)"
+msgstr "Nom (16 octets)"
+
+msgid "New name bytes"
+msgstr "Nouveaux octets du nom"
+
+msgid "No valid TapeMZ! entries on the system clipboard."
+msgstr "Aucune entrée TapeMZ! valide dans le presse-papiers du système."
+
+msgid "Open as new MZF"
+msgstr "Ouvrir comme nouveau MZF"
+
+msgid "Open both sides"
+msgstr "Ouvrir les deux faces"
+
+msgid "Open corrected MZF"
+msgstr "Ouvrir le MZF corrigé"
+
+msgid "Original name bytes"
+msgstr "Octets du nom initial"
+
+#, c-format
+msgid "%zu / 16 B + 0D terminator"
+msgstr "%zu / 16 o + terminaison 0D"
+
+msgid "A single MZF program can hold at most 65535 bytes."
+msgstr "Un programme MZF accepte au plus 65535 octets."
+
+#, c-format
+msgid "A: %u entries    B: %u entries"
+msgstr "A : %u entrées    B : %u entrées"
+
+msgid "Add comment"
+msgstr "Ajouter un commentaire"
+
+msgid "An extra Machine Info block will restore the clock at the start of B."
+msgstr "Un bloc Machine Info supplémentaire rétablira l'horloge au début de B."
+
+msgid "Apply byte"
+msgstr "Appliquer l'octet"
+
+msgid "Apply header and body"
+msgstr "Appliquer l'en-tête et le corps"
+
+msgid "Block 10h may contain non-ZX data. The first and last bytes are excluded."
+msgstr "Le bloc 10h peut contenir des données non ZX. Le premier et le dernier octet sont exclus."
+
+#, c-format
+msgid "Body: %zu bytes"
+msgstr "Corps : %zu octets"
+
+#, c-format
+msgid "Byte at %08Xh: %02Xh -> %02Xh"
+msgstr "Octet à %08Xh : %02Xh -> %02Xh"
+
+msgid "Cancel split"
+msgstr "Annuler la division"
+
+msgid "Cannot insert a legacy snapshot or reserved TZX block into TMZ."
+msgstr "Impossible d'insérer un ancien instantané ou un bloc TZX réservé dans TMZ."
+
+msgid "Changing the checksum cannot repair lost data. Only use this for a ZX block after checking its contents."
+msgstr "Modifier la somme de contrôle ne restaure aucune donnée perdue. À utiliser uniquement après vérification du contenu d'un bloc ZX."
+
+msgid "Check split"
+msgstr "Vérifier la division"
+
+msgid "Check the field ranges and address space."
+msgstr "Vérifiez les limites des champs et l'espace d'adressage."
+
+msgid "Clear clipboard"
+msgstr "Vider le presse-papiers"
+
+msgid "Overwrite nonstandard name data"
+msgstr "Écraser les données de nom non standard"
+
+msgid "Recalculate ZX XOR"
+msgstr "Recalculer le XOR ZX"
+
+msgid "Replace ZX checksum only"
+msgstr "Remplacer uniquement la somme ZX"
+
+msgid "Replace all 104 comment bytes"
+msgstr "Remplacer les 104 octets du commentaire"
+
+msgid "Replace body from clipboard and recalculate size"
+msgstr "Remplacer le corps depuis le presse-papiers et recalculer la taille"
+
+msgid "Replace name"
+msgstr "Remplacer le nom"
+
+msgid "Select complete tape entries first."
+msgstr "Sélectionnez d'abord des entrées complètes."
+
+msgid "Side B starts with the selected entry. Both sides open as new documents. Check playback and loaders separately."
+msgstr "La face B commence à l'entrée choisie. Chaque face s'ouvre dans un nouveau document. Vérifiez séparément la lecture et les chargeurs."
+
+#, c-format
+msgid "Size field %04Xh matches the inclusive end address: %04Xh + %u - 1."
+msgstr "La taille %04Xh correspond à l'adresse finale incluse : %04Xh + %u - 1."
+
+msgid "Split into sides A and B"
+msgstr "Diviser en faces A et B"
+
+msgid "The body does not fit the MZF size or address space."
+msgstr "Le corps dépasse la taille MZF ou l'espace d'adressage."
+
+msgid "The selection changed. Repeat the edit."
+msgstr "Sélection modifiée. Recommencez la modification."
+
+msgid "The system clipboard transfer limit is 64 MiB."
+msgstr "Le transfert par presse-papiers système est limité à 64 Mio."
+
+msgid "The tape clipboard is empty."
+msgstr "Le presse-papiers de bande est vide."
+
+msgid "This area may contain loader code or binary data. The unused bytes will be cleared."
+msgstr "Cette zone peut contenir du code de chargement ou des données binaires. Les octets inutilisés seront effacés."
+
+msgid "This may be an incomplete recording. The new MZF will use the available body length. No missing bytes will be added. Timing and other entries are omitted."
+msgstr "Enregistrement peut-être incomplet. Le nouveau MZF utilisera la longueur disponible sans ajouter les octets manquants. Temporisation et autres entrées seront omises."
+
+msgid "Unchanged"
+msgstr "Inchangé"
+
+#, c-format
+msgid "Up and Down move blocks %u to %u together."
+msgstr "Haut et Bas déplacent ensemble les blocs %u à %u."
+
+msgid "Use the measured length in a separate copy"
+msgstr "Utiliser la longueur mesurée dans une copie séparée"
+
+#, c-format
+msgid "ZX XOR: %02Xh   Calculated: %02Xh"
+msgstr "XOR ZX : %02Xh   Calculé : %02Xh"
+
+#, c-format
+msgid "ZX XOR: %02Xh -> %02Xh"
+msgstr "XOR ZX : %02Xh -> %02Xh"
+
+msgid "ZX block"
+msgstr "Bloc ZX"
+
+msgid "entries"
+msgstr "entrées"
+
+msgid "Add 1 to 255 valid archive fields."
+msgstr "Ajoutez de 1 à 255 champs d'archive valides."
+
+msgid "Add field"
+msgstr "Ajouter un champ"
+
+msgid "Add or update the field before saving the block."
+msgstr "Ajoutez ou actualisez le champ avant d'enregistrer le bloc."
+
+msgid "After selection"
+msgstr "Après la sélection"
+
+msgid "All four lengths are required. The speed byte will be set to zero."
+msgstr "Les quatre durées sont requises. L'octet de vitesse sera mis à zéro."
+
+msgid "Apply block timing"
+msgstr "Appliquer les durées du bloc"
+
+msgid "Apply part changes"
+msgstr "Appliquer les modifications de partie"
+
+msgid "Apply recording format"
+msgstr "Appliquer le format d'enregistrement"
+
+msgid "Apply to this clock region"
+msgstr "Appliquer à cette zone d'horloge"
+
+msgid "Archive info"
+msgstr "Infos d'archive"
+
+#, c-format
+msgid "Before: %u Hz   After: %u Hz"
+msgstr "Avant : %u Hz   Après : %u Hz"
+
+msgid "Block index"
+msgstr "Indice du bloc"
+
+msgid "Block timing"
+msgstr "Durées du bloc"
+
+msgid "Block type"
+msgstr "Type de bloc"
+
+msgid "Changing the recording does not install a loader. Apply any pending timing edits first."
+msgstr "Modifier l'enregistrement n'installe aucun chargeur. Appliquez d'abord les durées en attente."
+
+msgid "Check the duration, count and ASCII text."
+msgstr "Vérifiez la durée, le nombre et le texte ASCII."
+
+#, c-format
+msgid "Current reader: %s. Short, long and period margins: %.2f / %.2f / %.2f us"
+msgstr "Lecteur actuel : %s. Marges courte, longue et période : %.2f / %.2f / %.2f us"
+
+msgid "Custom pulses"
+msgstr "Impulsions personnalisées"
+
+#, c-format
+msgid "Default clock for indices %u to %u in physical order. Explicit part timebases take priority. Branches may change the playback order."
+msgstr "Horloge par défaut des indices %u à %u en ordre physique. Les bases de temps explicites ont priorité. Les branchements peuvent modifier l'ordre de lecture."
+
+msgid "Deselect"
+msgstr "Désélectionner"
+
+msgid "Edit timing"
+msgstr "Modifier les durées"
+
+msgid "End of tape"
+msgstr "Fin de bande"
+
+msgid "Field"
+msgstr "Champ"
+
+msgid "Fixed by TIMEBASE"
+msgstr "Fixé par TIMEBASE"
+
+msgid "Inherited from Machine Info"
+msgstr "Hérité de Machine Info"
+
+msgid "Insert at"
+msgstr "Insérer à"
+
+msgid "Insert block"
+msgstr "Insérer un bloc"
+
+msgid "Long high (0.1 us)"
+msgstr "Long haut (0,1 us)"
+
+msgid "Long low (0.1 us)"
+msgstr "Long bas (0,1 us)"
+
+msgid "Low margin"
+msgstr "Marge faible"
+
+msgid "MZ file parts"
+msgstr "Parties du fichier MZ"
+
+msgid "Manual timing clears the block profile and its arguments. Other tags are preserved. Check playback after the edit."
+msgstr "Le réglage manuel efface le profil du bloc et ses arguments. Les autres balises restent intactes. Vérifiez la lecture."
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Milliseconds"
+msgstr "Millisecondes"
+
+msgid "Nominal"
+msgstr "Nominal"
+
+msgid "Only existing fields can be changed. Switching part or reader rate resets pending edits."
+msgstr "Seuls les champs existants sont modifiables. Changer de partie ou de fréquence annule les modifications en attente."
+
+msgid "Part"
+msgstr "Partie"
+
+msgid "Preserved binary field"
+msgstr "Champ binaire conservé"
+
+msgid "Preview MZ file clocks"
+msgstr "Aperçu des horloges MZ"
+
+msgid "Price"
+msgstr "Prix"
+
+#, c-format
+msgid "Profile: %s"
+msgstr "Profil : %s"
+
+msgid "Protection"
+msgstr "Protection"
+
+msgid "Publisher"
+msgstr "Éditeur"
+
+msgid "Pulse count"
+msgstr "Nombre d'impulsions"
+
+msgid "Pulse length (T-states)"
+msgstr "Durée d'impulsion (cycles T)"
+
+msgid "Pure tone"
+msgstr "Son pur"
+
+msgid "Reader Hz"
+msgstr "Lecteur Hz"
+
+msgid "Reader margins in us: short, long, period"
+msgstr "Marges en us : court, long, période"
+
+msgid "Recalculate the pilot, sync and data pulses at 3.5 MHz. Review the values before applying."
+msgstr "Recalculer les impulsions pilotes, de synchronisation et de données à 3,5 MHz. Vérifiez avant application."
+
+msgid "Recording format"
+msgstr "Format d'enregistrement"
+
+msgid "Recording format and speed"
+msgstr "Format et vitesse d'enregistrement"
+
+msgid "Remove field"
+msgstr "Retirer le champ"
+
+msgid "Replace block"
+msgstr "Remplacer le bloc"
+
+msgid "Replace custom pulses"
+msgstr "Remplacer les impulsions personnalisées"
+
+msgid "Reset fields"
+msgstr "Réinitialiser les champs"
+
+msgid "Reset timing"
+msgstr "Réinitialiser les durées"
+
+msgid "Seconds"
+msgstr "Secondes"
+
+msgid "Set pulse lengths..."
+msgstr "Régler les durées d'impulsion..."
+
+msgid "Short high (0.1 us)"
+msgstr "Court haut (0,1 us)"
+
+msgid "Short low (0.1 us)"
+msgstr "Court bas (0,1 us)"
+
+msgid "Sinclair speed"
+msgstr "Vitesse Sinclair"
+
+msgid "Start of tape"
+msgstr "Début de bande"
+
+msgid "TLV entries (* required)"
+msgstr "Entrées TLV (* obligatoires)"
+
+msgid "Text (ASCII)"
+msgstr "Texte (ASCII)"
+
+msgid "Title"
+msgstr "Titre"
+
+msgid "Unreadable"
+msgstr "Illisible"
+
+msgid "Update field"
+msgstr "Actualiser le champ"
+
+msgid "Use custom timing"
+msgstr "Durées personnalisées"
+
+msgid "Year"
+msgstr "Année"
+
+msgid "Zero gap and pulse values use the format defaults."
+msgstr "Une pause ou impulsion à zéro utilise la valeur par défaut du format."
+
+msgid "Replaces the current list and settings. Review all paths before preparing."
+msgstr "Remplace la liste et les réglages actuels. Vérifiez les chemins avant la préparation."
+
+msgid "Require successful MZF / MZT decoding"
+msgstr "Exiger un décodage MZF / MZT réussi"
+
+msgid "Resume by skipping byte-identical outputs"
+msgstr "Reprendre en ignorant les sorties identiques octet par octet"
+
+msgid "Saved"
+msgstr "Enregistré"
+
+msgid "Select branches from the last preview (shared by identical tapes)"
+msgstr "Choisir les branches du dernier aperçu (communes aux bandes identiques)"
+
+msgid "Selecting paths..."
+msgstr "Sélection des chemins..."
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Synthesis rate"
+msgstr "Fréquence de synthèse"
+
+msgid "TapeMZ! batch plan"
+msgstr "Plan de traitement TapeMZ!"
+
+msgid "Treat matching MZF sizes as end addresses"
+msgstr "Interpréter les tailles MZF concordantes comme adresses de fin"
+
+msgid "Write pending files"
+msgstr "Écrire les fichiers en attente"
+
+msgid "Writing verified files"
+msgstr "Écriture des fichiers vérifiés"
+
+#, c-format
+msgid "%u of %u"
+msgstr "%u sur %u"
+
+msgid "Audio to TMZ"
+msgstr "Audio vers TMZ"
+
+msgid "Back to inputs"
+msgstr "Retour aux entrées"
+
+msgid "Cancelled."
+msgstr "Annulé."
+
+msgid "Extract each MZF"
+msgstr "Extraire chaque MZF"
+
+msgid "Failed inputs only"
+msgstr "Échecs uniquement"
+
+msgid "File conversions can change timing, omit metadata or discard unsupported entries. Existing files are never replaced."
+msgstr "Les conversions peuvent modifier les durées, omettre des métadonnées ou écarter des entrées incompatibles. Aucun fichier existant ne sera remplacé."
+
+msgid "I accept these outputs and listed losses"
+msgstr "J'accepte ces sorties et les pertes indiquées"
+
+msgid "Includes file paths. Use a new name."
+msgstr "Contient des chemins de fichiers. Utilisez un nouveau nom."
+
+msgid "Name: {stem}, {index}, {side}"
+msgstr "Nom : {stem}, {index}, {side}"
+
+msgid "Only for type 01h when the size equals start + available bytes - 1. Check all warnings before writing."
+msgstr "Uniquement type 01h si taille = début + octets disponibles - 1. Vérifiez les avertissements avant écriture."
+
+msgid "Output"
+msgstr "Sortie"
+
+#, c-format
+msgid "Pending: %u (%.2f MiB)    Saved: %u    Errors: %u"
+msgstr "En attente : %u (%.2f Mio)    Enregistrés : %u    Erreurs : %u"
+
+msgid "Preparing outputs"
+msgstr "Préparation des sorties"
+
+msgid "Ready"
+msgstr "Prêt"
+
+msgid "Above 128 MiB, open a RIFF WAV recording with PCM or float samples."
+msgstr "Au-delà de 128 Mio, ouvrez un RIFF WAV en PCM ou en virgule flottante."
+
+msgid "Expected a non-empty file."
+msgstr "Fichier non vide attendu."
+
+msgid "Expected mono or stereo WAV with PCM or IEEE float samples."
+msgstr "WAV mono ou stéréo en PCM ou en virgule flottante IEEE attendu."
+
+msgid "Incomplete WAV frames."
+msgstr "Trames WAV incomplètes."
+
+msgid "Invalid RIFF length."
+msgstr "Longueur RIFF incorrecte."
+
+msgid "Invalid WAV chunk header."
+msgstr "En-tête de fragment WAV incorrect."
+
+msgid "Invalid WAV format chunk."
+msgstr "Fragment de format WAV incorrect."
+
+msgid "Invalid or oversized recording range."
+msgstr "Plage d'enregistrement incorrecte ou trop grande."
+
+msgid "Multiple WAV data chunks are not supported."
+msgstr "Les fragments de données WAV multiples ne sont pas pris en charge."
+
+msgid "Recording changed while reading."
+msgstr "Enregistrement modifié pendant la lecture."
+
+msgid "Recording changed. Reopen it before choosing the range."
+msgstr "Enregistrement modifié. Rouvrez-le avant de choisir la plage."
+
+msgid "Truncated WAV chunk."
+msgstr "Fragment WAV tronqué."
+
+#, c-format
+msgid "%s: %u blocks. Import only, loading was not tested."
+msgstr "%s : %u blocs. Import seul, chargement non testé."
+
+msgid "Cannot create a separate session."
+msgstr "Impossible de créer une session distincte."
+
+msgid "Cannot request the emulator tape list."
+msgstr "Impossible de demander la liste des bandes à l'émulateur."
+
+msgid "Cannot save a working copy."
+msgstr "Impossible d'enregistrer une copie de travail."
+
+msgid "Check import"
+msgstr "Vérifier l'import"
+
+msgid "Check the emulator folder and tape format."
+msgstr "Vérifiez le dossier de l'émulateur et le format de bande."
+
+msgid "Emulator could not open this tape."
+msgstr "L'émulateur n'a pas pu ouvrir cette bande."
+
+msgid "Emulator did not finish in 30 seconds."
+msgstr "L'émulateur n'a pas terminé en 30 secondes."
+
+msgid "Emulator folder"
+msgstr "Dossier de l'émulateur"
+
+msgid "Emulator inspection requires RapidJSON."
+msgstr "La vérification par émulateur exige RapidJSON."
+
+msgid "Emulator reported a different tape path."
+msgstr "L'émulateur indique un autre chemin de bande."
+
+msgid "Emulator response too large."
+msgstr "Réponse de l'émulateur trop longue."
+
+msgid "Emulator started."
+msgstr "Émulateur lancé."
+
+msgid "Machine"
+msgstr "Machine"
+
+msgid "No valid cassette response from this emulator version."
+msgstr "Réponse de cassette incorrecte pour cette version de l'émulateur."
+
+msgid "Open in emulator"
+msgstr "Ouvrir dans l'émulateur"
+
+msgid "Partial list returned by emulator."
+msgstr "Liste partielle renvoyée par l'émulateur."
+
+msgid "Reserved TZX blocks may be misread as MZ data by the emulator."
+msgstr "L'émulateur peut confondre les blocs TZX réservés avec des données MZ."
+
+msgid "Result belongs to another revision."
+msgstr "Résultat d'une autre révision."
+
+msgid "The emulator did not report an inserted tape."
+msgstr "L'émulateur ne signale aucune bande insérée."
+
+msgid "Use a trusted emulator. A separate tape copy is inserted in STOP, without booting or pressing Play. Session files remain on disk."
+msgstr "Utilisez un émulateur de confiance. Une copie est insérée en mode STOP, sans démarrage ni appui sur Play. Les fichiers de session restent sur le disque."
+
+msgid "Waiting for the emulator..."
+msgstr "Attente de l'émulateur..."
+
+msgid " Existing output matches byte for byte."
+msgstr " La sortie existante est identique octet par octet."
+
+msgid "Audio verification failed: "
+msgstr "Échec de la vérification audio : "
+
+msgid "Cannot create a temporary batch file."
+msgstr "Impossible de créer le fichier temporaire du lot."
+
+msgid "Cannot identify Select source."
+msgstr "Source Select non identifiée."
+
+msgid "Cannot read staged data."
+msgstr "Données temporaires illisibles."
+
+msgid "Cannot recognize this tape."
+msgstr "Bande non reconnue."
+
+msgid "Cannot verify the corrected MZF."
+msgstr "Impossible de vérifier le MZF corrigé."
+
+msgid "Check data at frame "
+msgstr "Vérifiez les données à la trame "
+
+msgid "Choose a tape format and source files."
+msgstr "Choisissez un format de bande et des fichiers source."
+
+msgid "Choose an output folder."
+msgstr "Choisissez un dossier de sortie."
+
+msgid "Clock, signal level and playback state can carry across tape boundaries. Check the combined signal."
+msgstr "L'horloge, le niveau et l'état de lecture peuvent persister entre les bandes. Vérifiez le signal combiné."
+
+msgid "Combined image exceeds 128 MiB or 262144 entries."
+msgstr "L'image combinée dépasse 128 Mio ou 262144 entrées."
+
+msgid "Combined record boundaries changed."
+msgstr "Les limites des enregistrements combinés ont changé."
+
+msgid "Combining would change UniCMT timing. Use TMZ instead."
+msgstr "La fusion modifierait les durées UniCMT. Utilisez TMZ."
+
+msgid "Expected a readable file up to 128 MiB."
+msgstr "Fichier lisible de 128 Mio maximum attendu."
+
+msgid "Go back to inputs and choose the Select branches."
+msgstr "Revenez aux entrées et choisissez les branches Select."
+
+msgid "Header and body only. Timing is omitted."
+msgstr "En-tête et corps seuls. Durées omises."
+
+msgid "Incomplete input file."
+msgstr "Fichier d'entrée incomplet."
+
+msgid "Incomplete program or trailing speed header."
+msgstr "Programme incomplet ou en-tête de vitesse final."
+
+msgid "Invalid Select menu."
+msgstr "Menu Select incorrect."
+
+msgid "Invalid combined record."
+msgstr "Enregistrement combiné incorrect."
+
+msgid "Invalid output name. Use {stem}, {side} or {index}, without a path."
+msgstr "Nom de sortie incorrect. Utilisez {stem}, {side} ou {index} sans chemin."
+
+msgid "MZT assembly requires MZF, M12 or MZT files."
+msgstr "L'assemblage MZT exige des fichiers MZF, M12 ou MZT."
+
+msgid "No complete MZF programs."
+msgstr "Aucun programme MZF complet."
+
+msgid "No output data."
+msgstr "Aucune donnée de sortie."
+
+msgid "Only detected records are saved."
+msgstr "Seuls les enregistrements détectés sont conservés."
+
+msgid "Only the rendered signal is included."
+msgstr "Seul le signal généré est inclus."
+
+msgid "Original timing and routing are not stored."
+msgstr "Durées et parcours d'origine non conservés."
+
+msgid "Pauses and control flow are omitted."
+msgstr "Pauses et contrôle de flux omis."
+
+msgid "Possible end address replaced with the measured MZF length. "
+msgstr "Adresse de fin possible remplacée par la longueur MZF mesurée. "
+
+msgid "Preview stopped. Only completed items are shown."
+msgstr "Aperçu arrêté. Seules les entrées terminées sont affichées."
+
+msgid "Select index "
+msgstr "Indice Select "
+
+msgid "Skipped entries: "
+msgstr "Entrées ignorées : "
+
+msgid "Stopped. Completed files remain on disk."
+msgstr "Arrêté. Les fichiers terminés restent sur disque."
+
+msgid "Temporary storage is full or unavailable."
+msgstr "Stockage temporaire plein ou indisponible."
+
+msgid "Too many batch outputs."
+msgstr "Trop de sorties dans le lot."
+
+msgid "Too many name collisions."
+msgstr "Trop de conflits de noms."
+
+msgid "Unknown filename placeholder."
+msgstr "Paramètre de nom de fichier inconnu."
+
+msgid "Unsupported batch target."
+msgstr "Destination du lot non prise en charge."
+
+msgid "Use non-empty tape images. Decode recordings in Recovery first."
+msgstr "Utilisez des images de bande non vides. Décodez d'abord les enregistrements dans Récupération."
+
+msgid "Verified programs: "
+msgstr "Programmes vérifiés : "
+
+msgid "Cannot save plan. Use a new name and check the size limit (16 MiB)."
+msgstr "Plan non enregistré. Changez de nom et vérifiez la limite de taille (16 Mio)."
+
+msgid "Choose files, a folder and a naming pattern first."
+msgstr "Choisissez les fichiers, un dossier et un modèle de nom."
+
+msgid "Invalid or unsupported batch plan."
+msgstr "Plan incorrect ou non pris en charge."
+
+msgid "Invalid path or plan too large."
+msgstr "Chemin incorrect ou plan trop volumineux."
+
+msgid "This plan requires audio codecs."
+msgstr "Ce plan exige des codecs audio."
+
+msgid "Too many Select branches."
+msgstr "Trop de branches Select."
+
+msgid "Body slice"
+msgstr "Extrait du corps"
+
+msgid "CPU clock (Hz)"
+msgstr "Horloge CPU (Hz)"
+
+msgid "Cannot create the recording block."
+msgstr "Impossible de créer le bloc d'enregistrement."
+
+msgid "Cannot preserve all parts of this block."
+msgstr "Impossible de conserver toutes les parties du bloc."
+
+msgid "Confirm replacement of the custom pulses."
+msgstr "Confirmez le remplacement des impulsions personnalisées."
+
+msgid "Copies"
+msgstr "Copies"
+
+msgid "Copy separation"
+msgstr "Écart des copies"
+
+msgid "Custom pulses require Normal, Turbo or Fast IPL and four lengths from 1 to 65535."
+msgstr "Les impulsions personnalisées exigent Normal, Turbo ou Fast IPL et quatre durées de 1 à 65535."
+
+msgid "End bits"
+msgstr "Bits de fin"
+
+msgid "End pattern"
+msgstr "Motif final"
+
+msgid "Final long mark"
+msgstr "Marque longue finale"
+
+msgid "Final long pulses"
+msgstr "Impulsions longues finales"
+
+msgid "First half of one"
+msgstr "Première moitié du un"
+
+msgid "First half of zero"
+msgstr "Première moitié du zéro"
+
+msgid "Flag byte"
+msgstr "Octet indicateur"
+
+msgid "Initial level"
+msgstr "Niveau initial"
+
+msgid "Inline data"
+msgstr "Données intégrées"
+
+msgid "Invalid MZ file block."
+msgstr "Bloc de fichier MZ incorrect."
+
+msgid "Invalid block metadata."
+msgstr "Métadonnées de bloc incorrectes."
+
+msgid "Invalid machine or pulse set."
+msgstr "Machine ou jeu d'impulsions incorrect."
+
+msgid "Invalid parameter width or value."
+msgstr "Largeur ou valeur de paramètre incorrecte."
+
+msgid "Invalid part index."
+msgstr "Indice de partie incorrect."
+
+msgid "LSB first"
+msgstr "LSB en premier"
+
+msgid "Leader count"
+msgstr "Impulsions initiales"
+
+msgid "Long first (ticks)"
+msgstr "Longue 1 (ticks)"
+
+msgid "Long gap (pulses)"
+msgstr "Intervalle long (impulsions)"
+
+msgid "Long marks"
+msgstr "Marques longues"
+
+msgid "Long second (ticks)"
+msgstr "Longue 2 (ticks)"
+
+msgid "No changes."
+msgstr "Aucun changement."
+
+msgid "One pulse (T-states)"
+msgstr "Impulsion du un (cycles T)"
+
+msgid "Outside the selected clock region."
+msgstr "Hors de la zone d'horloge choisie."
+
+msgid "Pause (ticks)"
+msgstr "Pause (ticks)"
+
+msgid "Pause level"
+msgstr "Niveau de pause"
+
+msgid "Pilot bits"
+msgstr "Bits pilotes"
+
+msgid "Pilot count"
+msgstr "Nombre de pilotes"
+
+msgid "Pilot pattern"
+msgstr "Motif pilote"
+
+msgid "Pilot pulse (T-states)"
+msgstr "Impulsion pilote (cycles T)"
+
+msgid "Pulse (T-states)"
+msgstr "Impulsion (cycles T)"
+
+msgid "Pulse set"
+msgstr "Jeu d'impulsions"
+
+msgid "ROM version"
+msgstr "Version ROM"
+
+msgid "Reader N"
+msgstr "Lecteur N"
+
+msgid "Reader routine"
+msgstr "Routine de lecture"
+
+msgid "Second half of one"
+msgstr "Seconde moitié du un"
+
+msgid "Second half of zero"
+msgstr "Seconde moitié du zéro"
+
+msgid "Select a TMZ file block."
+msgstr "Choisissez un bloc de fichier TMZ."
+
+msgid "Select a complete 40h or 41h program."
+msgstr "Choisissez un programme 40h ou 41h complet."
+
+msgid "Select a supported timing block."
+msgstr "Choisissez un bloc de temporisation pris en charge."
+
+msgid "Select a valid clock and a following MZ file block."
+msgstr "Choisissez une horloge valide et un bloc de fichier MZ suivant."
+
+msgid "Short first (ticks)"
+msgstr "Courte 1 (ticks)"
+
+msgid "Short gap (pulses)"
+msgstr "Intervalle court (impulsions)"
+
+msgid "Short marks"
+msgstr "Marques courtes"
+
+msgid "Short second (ticks)"
+msgstr "Courte 2 (ticks)"
+
+msgid "Signal level"
+msgstr "Niveau du signal"
+
+msgid "Start bits"
+msgstr "Bits de début"
+
+msgid "Stop flag"
+msgstr "Indicateur d'arrêt"
+
+msgid "Sync 1 (T-states)"
+msgstr "Synchro 1 (cycles T)"
+
+msgid "Sync 2 (T-states)"
+msgstr "Synchro 2 (cycles T)"
+
+msgid "Sync bits"
+msgstr "Bits de synchro"
+
+msgid "Sync pattern"
+msgstr "Motif de synchro"
+
+msgid "T-states per sample"
+msgstr "Cycles T par échantillon"
+
+msgid "The part has changed."
+msgstr "La partie a changé."
+
+msgid "Timebase (Hz)"
+msgstr "Base de temps (Hz)"
+
+msgid "Trailing short pulses"
+msgstr "Impulsions courtes finales"
+
+msgid "Unknown source"
+msgstr "Source inconnue"
+
+msgid "Unsupported recording format or speed."
+msgstr "Format ou vitesse d'enregistrement non pris en charge."
+
+msgid "Used bits in last byte"
+msgstr "Bits utilisés du dernier octet"
+
+msgid "Zero pulse (T-states)"
+msgstr "Impulsion du zéro (cycles T)"
+
+msgid "A jump, call or selection would lose its target."
+msgstr "Un saut, un appel ou un choix perdrait sa cible."
+
+msgid "Append control blocks as a complete tape."
+msgstr "Ajoutez les blocs de contrôle sous forme de bande complète."
+
+msgid "Both sides need at least one entry."
+msgstr "Chaque face exige au moins une entrée."
+
+msgid "CMTSPEED requires timing controls."
+msgstr "CMTSPEED exige des contrôles de durée."
+
+msgid "Cannot edit a control boundary alone."
+msgstr "Impossible de modifier une limite de contrôle seule."
+
+msgid "Cannot move a group or loop across this control block."
+msgstr "Un groupe ou une boucle ne peut franchir ce bloc de contrôle."
+
+msgid "Cannot move past the end of the tape."
+msgstr "Impossible de dépasser la fin de bande."
+
+msgid "Cannot rebuild the tape index."
+msgstr "Impossible de reconstruire l'index de bande."
+
+msgid "Cannot represent character at position "
+msgstr "Caractère non représentable à la position "
+
+msgid "Change exceeds the undo memory limit."
+msgstr "La modification dépasse la mémoire d'annulation."
+
+msgid "Check the ZX checksum option."
+msgstr "Vérifiez l'option de somme ZX."
+
+msgid "Do not branch across a loop boundary."
+msgstr "Ne franchissez pas la limite d'une boucle par un saut."
+
+msgid "Do not separate a CMTSPEED header from its program."
+msgstr "Ne séparez pas l'en-tête CMTSPEED de son programme."
+
+msgid "Expected a TMZ or TZX tape."
+msgstr "Bande TMZ ou TZX attendue."
+
+msgid "Expected complete entries."
+msgstr "Entrées complètes attendues."
+
+msgid "Invalid Machine Info or changed extension data."
+msgstr "Machine Info incorrect ou données d'extension modifiées."
+
+msgid "Invalid byte offset or value."
+msgstr "Position ou valeur d'octet incorrecte."
+
+msgid "Invalid control block."
+msgstr "Bloc de contrôle incorrect."
+
+msgid "Invalid relative target or distance."
+msgstr "Cible relative ou distance incorrecte."
+
+msgid "Invalid selection or destination."
+msgstr "Sélection ou destination incorrecte."
+
+msgid "Invalid source ranges for the inserted records."
+msgstr "Plages source incorrectes pour les entrées insérées."
+
+msgid "Keep calls and returns on the same side."
+msgstr "Gardez appels et retours sur la même face."
+
+msgid "Keep the ZX header and data together."
+msgstr "Gardez ensemble l'en-tête et les données ZX."
+
+msgid "Loop end without loop start."
+msgstr "Fin de boucle sans début."
+
+msgid "Maximum field length in bytes: "
+msgstr "Longueur maximale du champ en octets : "
+
+msgid "Mismatched group or loop."
+msgstr "Groupe ou boucle sans correspondance."
+
+msgid "Missing container header."
+msgstr "En-tête de conteneur absent."
+
+msgid "No ZX checksum to update."
+msgstr "Aucune somme ZX à actualiser."
+
+msgid "No history in that direction."
+msgstr "Aucun historique dans ce sens."
+
+msgid "No more entry identifiers available."
+msgstr "Plus d'identifiants d'entrée disponibles."
+
+msgid "Read-only format."
+msgstr "Format en lecture seule."
+
+msgid "Replacement requires exactly one record."
+msgstr "Le remplacement exige exactement une entrée."
+
+msgid "Resolve invalid entries first."
+msgstr "Corrigez d'abord les entrées incorrectes."
+
+msgid "Select a complete group or loop to move its control blocks."
+msgstr "Sélectionnez le groupe ou la boucle en entier pour déplacer ses blocs de contrôle."
+
+msgid "Select a complete program or ZX block."
+msgstr "Choisissez un programme complet ou un bloc ZX."
+
+msgid "Select a different target on this tape."
+msgstr "Choisissez une autre cible sur cette bande."
+
+msgid "Select a valid jump, call or menu entry."
+msgstr "Choisissez un saut, un appel ou un choix de menu valide."
+
+msgid "Select an entry first."
+msgstr "Sélectionnez une entrée d'abord."
+
+msgid "Side B would lose its UniCMT speed. Convert to TMZ before splitting."
+msgstr "La face B perdrait sa vitesse UniCMT. Convertissez en TMZ avant de diviser."
+
+msgid "Tape must contain 1 byte to 128 MiB."
+msgstr "La bande doit faire de 1 octet à 128 Mio."
+
+msgid "Target beyond the signed 16-bit range."
+msgstr "Cible hors plage des entiers signés de 16 bits."
+
+msgid "The tape contains an incomplete or invalid entry."
+msgstr "La bande contient une entrée incomplète ou incorrecte."
+
+msgid "This change would alter UniCMT timing for another program."
+msgstr "Cela modifierait les durées UniCMT d'un autre programme."
+
+msgid "This move would cross a group, loop or clock boundary."
+msgstr "Le déplacement franchirait une limite de groupe, de boucle ou d'horloge."
+
+msgid "Unclosed group or loop."
+msgstr "Groupe ou boucle non fermé."
+
+msgid "Unclosed loop."
+msgstr "Boucle non fermée."
+
+msgid "Unexpected record boundaries."
+msgstr "Limites d'enregistrement inattendues."
+
+msgid "Cannot compute the collection fingerprint."
+msgstr "Impossible de calculer l'empreinte de la collection."
+
+msgid "Different"
+msgstr "Différent"
+
+msgid "Filter the collection to fit the 64 MiB CSV limit."
+msgstr "Filtrez la collection pour limiter le CSV à 64 Mio."
+
+msgid "First occurrence"
+msgstr "Première occurrence"
+
+msgid "Invalid block"
+msgstr "Bloc incorrect"
+
+msgid "Possible end address"
+msgstr "Adresse finale possible"
+
+msgid "Same entry"
+msgstr "Même entrée"
+
+msgid "The collection exceeds 262144 rows. Select fewer files."
+msgstr "La collection dépasse 262144 lignes. Sélectionnez moins de fichiers."
+
+msgid "Trailing bytes"
+msgstr "Octets restants"
+
+msgid "Truncated"
+msgstr "Tronqué"
+
+msgid "Unpaired"
+msgstr "Sans paire"
+
+msgid "Unparsed"
+msgstr "Non analysé"
+
+msgid "XOR mismatch"
+msgstr "XOR incorrect"
+
+msgid "Expected a label file up to 2 MiB and a valid recording."
+msgstr "Fichier de repères de 2 Mio maximum et enregistrement valide attendus."
+
+msgid "Invalid label or recording range at line"
+msgstr "Repère ou plage incorrecte à la ligne"
+
+msgid "Invalid or unsupported TapeMZ! session."
+msgstr "Session TapeMZ! incorrecte ou non prise en charge."
+
+msgid "No labels found."
+msgstr "Aucun repère trouvé."
+
+msgid "This session belongs to a different recording. Open the matching source first."
+msgstr "Cette session appartient à un autre enregistrement. Ouvrez d'abord la source correspondante."
+
+msgid "A decoded record cannot be stored as TMZ."
+msgstr "Impossible de stocker un enregistrement décodé en TMZ."
+
+msgid "Analysis requires mono or stereo at 8 to 384 kHz."
+msgstr "L'analyse exige du mono ou de la stéréo de 8 à 384 kHz."
+
+msgid "Analyze this recording first."
+msgstr "Analysez d'abord cet enregistrement."
+
+msgid "Cannot extend this scan history."
+msgstr "Impossible d'étendre l'historique d'analyse."
+
+msgid "Cannot read the audio channel."
+msgstr "Canal audio illisible."
+
+msgid "Cannot represent an unknown interval as direct recording."
+msgstr "Impossible de représenter un intervalle inconnu en enregistrement direct."
+
+msgid "Checksum mismatch"
+msgstr "Somme de contrôle incorrecte"
+
+msgid "Direct recording"
+msgstr "Enregistrement direct"
+
+msgid "Failed"
+msgstr "Échec"
+
+msgid "Fewer programs recovered. Previous results kept."
+msgstr "Moins de programmes récupérés. Résultats précédents conservés."
+
+msgid "Invalid WAV, truncated data or unavailable channel."
+msgstr "WAV incorrect, données tronquées ou canal indisponible."
+
+msgid "Invalid sample range."
+msgstr "Plage d'échantillons incorrecte."
+
+msgid "Missing WAV format chunk."
+msgstr "Bloc de format WAV absent."
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "No usable replacement. Previous results kept."
+msgstr "Aucun remplacement utilisable. Résultats précédents conservés."
+
+msgid "Select a range inside the previous scan."
+msgstr "Choisissez une plage de l'analyse précédente."
+
+msgid "Select at most 64 million frames per analysis."
+msgstr "Sélectionnez au plus 64 millions de trames par analyse."
+
+msgid "Selection cuts through a record. Include the whole record."
+msgstr "La sélection coupe un enregistrement. Incluez-le en entier."
+
+msgid "copies differ"
+msgstr "copies différentes"
+
+msgid "Audio output exceeds the size limit or cannot be written."
+msgstr "Sortie audio trop grande ou impossible à écrire."
+
+msgid "Cannot finalize audio output."
+msgstr "Impossible de finaliser la sortie audio."
+
+msgid "Cannot initialize audio encoder."
+msgstr "Impossible d'initialiser l'encodeur audio."
+
+msgid "Cannot read audio format, channels or sample rate."
+msgstr "Impossible de lire le format, les canaux ou la fréquence d'échantillonnage."
+
+msgid "FLAC export requires integer PCM of at most 24 bits."
+msgstr "L'export FLAC exige du PCM entier de 24 bits maximum."
+
+msgid "Incomplete audio data."
+msgstr "Données audio incomplètes."
+
+msgid "Invalid audio file size."
+msgstr "Taille de fichier audio incorrecte."
+
+msgid "Lossy source. Compression may have shifted pulse edges."
+msgstr "Source avec pertes. La compression peut avoir décalé les fronts des impulsions."
+
+msgid "This build does not include libsndfile."
+msgstr "Cette version n'inclut pas libsndfile."
+
+msgid "Unsupported audio conversion."
+msgstr "Conversion audio non prise en charge."
+
+msgid "Unsupported sample encoding."
+msgstr "Codage des échantillons non pris en charge."
+
+msgid "Branch leaves a loop"
+msgstr "Branche hors de la boucle"
+
+msgid "Empty loop"
+msgstr "Boucle vide"
+
+msgid "Invalid Select menu"
+msgstr "Menu Select incorrect"
+
+msgid "Invalid call sequence"
+msgstr "Séquence d'appels incorrecte"
+
+msgid "Invalid jump"
+msgstr "Saut incorrect"
+
+msgid "Invalid loop count"
+msgstr "Nombre de boucles incorrect"
+
+msgid "Loop end without loop start"
+msgstr "Fin de boucle sans début"
+
+msgid "Loop nesting limit exceeded"
+msgstr "Trop de boucles imbriquées"
+
+msgid "No Call block on this tape"
+msgstr "Aucun bloc Call sur cette bande"
+
+msgid "No Return block on this tape"
+msgstr "Aucun bloc Return sur cette bande"
+
+msgid "Self reference"
+msgstr "Autoréférence"
+
+msgid "Target inside a different loop"
+msgstr "Cible dans une autre boucle"
+
+msgid "Target outside the tape"
+msgstr "Cible hors bande"
+
+msgid "Too many links. The list is incomplete."
+msgstr "Trop de liens. Liste incomplète."
+
+msgid "Unclosed loop"
+msgstr "Boucle non fermée"
+
+msgid "I/O error"
+msgstr "Erreur d'E/S"
+
+msgid "checksum mismatch"
+msgstr "somme de contrôle incorrecte"
+
+msgid "data decoding failed"
+msgstr "échec du décodage des données"
+
+msgid "incomplete data block"
+msgstr "bloc de données incomplet"
+
+msgid "invalid parameter"
+msgstr "paramètre incorrect"
+
+msgid "memory allocation failed"
+msgstr "échec de l'allocation mémoire"
+
+msgid "no detectable signal in WAV"
+msgstr "aucun signal détectable dans le WAV"
+
+msgid "no leader tone found"
+msgstr "aucune tonalité pilote trouvée"
+
+msgid "output buffer overflow"
+msgstr "débordement du tampon de sortie"
+
+msgid "success"
+msgstr "succès"
+
+msgid "tapemark detection failed"
+msgstr "marque de bande non détectée"
+
+msgid "unknown tape format"
+msgstr "format de bande inconnu"
+
+msgid "unsupported WAV format"
+msgstr "format WAV non pris en charge"
+
+msgid "An unused speed header will not produce audio."
+msgstr "Un en-tête de vitesse inutilisé ne produira aucun son."
+
+msgid "Audio exceeds 256 MiB. Select a shorter range."
+msgstr "Audio supérieur à 256 Mio. Réduisez la plage."
+
+msgid "BSD / BRD data cannot be stored as an ordinary MZF. Use Extract DAT."
+msgstr "Les données BSD / BRD ne peuvent pas être stockées en MZF ordinaire. Utilisez Extraire DAT."
+
+msgid "Block data exceeds the memory limit."
+msgstr "Les données du bloc dépassent la limite mémoire."
+
+msgid "Body length differs from the MZF header."
+msgstr "La longueur du corps diffère de l'en-tête MZF."
+
+msgid "Body lengths differ."
+msgstr "Longueurs de corps différentes."
+
+msgid "Cannot allocate BASIC chunks."
+msgstr "Allocation des fragments BASIC impossible."
+
+msgid "Cannot index decoded data."
+msgstr "Indexation des données décodées impossible."
+
+msgid "Cannot open the encoded waveform."
+msgstr "Ouverture du signal encodé impossible."
+
+msgid "Cannot upgrade this MZ block."
+msgstr "Mise à niveau du bloc MZ impossible."
+
+msgid "Choose a branch in Signal or Export before rendering."
+msgstr "Choisissez une branche dans Signal ou Exporter avant le rendu."
+
+msgid "Choose a valid MZF source."
+msgstr "Choisissez une source MZF valide."
+
+msgid "Converted MZ blocks use version 1.1 timing. Verify playback before replacing the original."
+msgstr "Les blocs MZ convertis utilisent les durées de la version 1.1. Vérifiez la lecture avant de remplacer l'original."
+
+msgid "Converter busy. Retry paste when conversion finishes."
+msgstr "Convertisseur occupé. Recommencez le collage après conversion."
+
+msgid "Converter busy. Try again when conversion finishes."
+msgstr "Convertisseur occupé. Réessayez après conversion."
+
+msgid "Could not encode WAV."
+msgstr "Échec de l'encodage WAV."
+
+msgid "Extra decoded program."
+msgstr "Programme décodé supplémentaire."
+
+msgid "First differing body byte: "
+msgstr "Premier octet différent du corps : "
+
+msgid "First differing header byte: "
+msgstr "Premier octet différent de l'en-tête : "
+
+msgid "Incomplete decoded program."
+msgstr "Programme décodé incomplet."
+
+msgid "Incomplete or invalid record. Select a complete record instead."
+msgstr "Enregistrement incomplet ou incorrect. Choisissez un enregistrement complet."
+
+msgid "Incomplete signal."
+msgstr "Signal incomplet."
+
+msgid "Invalid Select block."
+msgstr "Bloc Select incorrect."
+
+msgid "Invalid audio selection."
+msgstr "Sélection audio incorrecte."
+
+msgid "Invalid jump or call target."
+msgstr "Cible de saut ou d'appel incorrecte."
+
+msgid "Invalid loop count or depth."
+msgstr "Nombre ou profondeur de boucles incorrects."
+
+msgid "Invalid original program."
+msgstr "Programme original incorrect."
+
+msgid "Invalid range or recording parameters."
+msgstr "Plage ou paramètres d'enregistrement incorrects."
+
+msgid "Invalid timing parameters."
+msgstr "Paramètres de durée incorrects."
+
+msgid "Missing decoded program."
+msgstr "Programme décodé manquant."
+
+msgid "No compatible MZF records."
+msgstr "Aucune entrée MZF compatible."
+
+msgid "No data blocks in this range."
+msgstr "Aucun bloc de données dans cette plage."
+
+msgid "No playable audio in this range."
+msgstr "Aucun son lisible dans cette plage."
+
+msgid "No programs to verify."
+msgstr "Aucun programme à vérifier."
+
+msgid "No standard speed ZX blocks."
+msgstr "Aucun bloc ZX à vitesse standard."
+
+msgid "Original ZX checksum mismatch preserved."
+msgstr "Erreur de somme ZX d'origine conservée."
+
+msgid "Playback occurrence limit reached."
+msgstr "Limite d'occurrences de lecture atteinte."
+
+msgid "Playback step limit reached."
+msgstr "Limite d'étapes de lecture atteinte."
+
+msgid "Program bytes match but the decoder reported recovery or unclassified data."
+msgstr "Les octets correspondent mais le décodeur signale une récupération ou des données non classées."
+
+msgid "Reserved TZX blocks and snapshots cannot be interpreted as MZ data. Export as TZX."
+msgstr "Les blocs TZX réservés et les instantanés ne sont pas interprétables en données MZ. Exportez en TZX."
+
+msgid "Routing and group blocks require the surrounding tape."
+msgstr "Les blocs de parcours et de groupe exigent le reste de la bande."
+
+msgid "Select a WAV recording first."
+msgstr "Choisissez d'abord un enregistrement WAV."
+
+msgid "Select requires a branch choice."
+msgstr "Select exige un choix de branche."
+
+msgid "Select requires the surrounding tape."
+msgstr "Select exige le reste de la bande."
+
+msgid "Signal exceeds the memory limit."
+msgstr "Le signal dépasse la limite mémoire."
+
+msgid "Some legacy blocks cannot be upgraded and have been preserved."
+msgstr "Certains anciens blocs impossibles à mettre à niveau ont été conservés."
+
+msgid "Source index"
+msgstr "Indice source"
+
+msgid "Source index "
+msgstr "Indice source "
+
+msgid "Stop commands will be continued immediately in WAV."
+msgstr "En WAV, la lecture reprend immédiatement après chaque arrêt."
+
+msgid "TZX cannot represent MZ extensions."
+msgstr "TZX ne représente pas les extensions MZ."
+
+msgid "The encoder changed the audio length or rate."
+msgstr "L'encodeur a changé la durée ou la fréquence audio."
+
+msgid "Unbalanced playback stack."
+msgstr "Pile de lecture déséquilibrée."
+
+msgid "Unexpected signal format."
+msgstr "Format de signal inattendu."
+
+msgid "Unknown target machine."
+msgstr "Machine cible inconnue."
+
+msgid "Unrecognized input format."
+msgstr "Format d'entrée non reconnu."
+
+msgid "Unsupported playback block."
+msgstr "Bloc de lecture non pris en charge."
+
+msgid "Unsupported sample rate."
+msgstr "Fréquence non prise en charge."
+
+msgid "Use the UNICMT profile for tapes with speed headers."
+msgstr "Utilisez le profil UNICMT pour les bandes avec en-têtes de vitesse."
+
+msgid "Compare, batch conversion or recording"
+msgstr "Comparer, convertir par lots ou enregistrer"
+
+msgid "Control flow and targets in TZX or TMZ"
+msgstr "Flux et cibles dans TZX ou TMZ"
+
+msgid "Digitize and recover"
+msgstr "Numériser et récupérer"
+
+msgid "Documents up to 128 MiB and 262144 entries. Synthesized mono audio up to 256 MiB. For larger RIFF WAV files, Open offers a range in seconds or frames. Save the excerpt before creating a session."
+msgstr "Documents de 128 Mio et 262144 entrées maximum. Son mono généré limité à 256 Mio. Pour les RIFF WAV plus grands, Ouvrir propose une plage en secondes ou trames. Enregistrez l'extrait avant de créer une session."
+
+msgid "Double-click a row in Report to inspect the affected bytes. A checksum mismatch identifies only the checked range. The damaged byte remains unknown."
+msgstr "Double-cliquez sur une ligne du Rapport pour examiner les octets concernés. Une somme incorrecte désigne seulement la plage vérifiée. L'octet altéré reste inconnu."
+
+msgid "Drag the divider beside the inspector to resize it. Double-click to restore automatic width. Records, Hexdump and Report remember separate widths on each display."
+msgstr "Faites glisser la séparation de l'inspecteur pour régler sa largeur. Double-cliquez pour rétablir la largeur automatique. Entrées, Hexdump et Rapport mémorisent chacun leur largeur par écran."
+
+msgid "Edit and compare"
+msgstr "Modifier et comparer"
+
+msgid "Entry ID follows a record when it moves. Copies get new IDs. IDs apply only to the open document. Hover over the source file to see its original path, SHA-256 and byte range. The JSON catalog omits local paths."
+msgstr "L'identifiant suit l'entrée déplacée. Chaque copie reçoit un nouvel identifiant valable uniquement dans le document ouvert. Survolez la source pour voir le chemin initial, le SHA-256 et la plage d'octets. Le catalogue JSON omet les chemins locaux."
+
+msgid "Extract the selected MZF"
+msgstr "Extraire le MZF choisi"
+
+msgid "Filter records or find bytes in Hexdump"
+msgstr "Filtrer les entrées ou chercher des octets dans Hexdump"
+
+msgid "Formats and limits"
+msgstr "Formats et limites"
+
+msgid "From program to cassette"
+msgstr "Du programme à la cassette"
+
+msgid "Go to hexadecimal offset in Hexdump"
+msgstr "Aller à un décalage hexadécimal dans Hexdump"
+
+msgid "1. Open an MZF or MZT. Choose Signal, a recording profile and a sample rate. Prepare the signal, then press Play."
+msgstr "1. Ouvrez un MZF ou MZT. Dans Signal, choisissez le profil et la fréquence d'échantillonnage. Cliquez sur Préparer le signal puis sur Lecture."
+
+msgid "2. Drag on the waveform to select a range. Use Ctrl + wheel to zoom and Shift + wheel to scroll. A tape stop waits for Resume."
+msgstr "2. Faites glisser sur l'onde pour choisir une plage. Ctrl + molette règle le zoom, Maj + molette fait défiler. Après un arrêt, cliquez sur Reprendre."
+
+msgid "3. Choose Export and preview the conversion. Review the warnings and save to a new file. To test the recording, open the prepared sound as WAV and run Recovery."
+msgstr "3. Dans Export, ouvrez l'aperçu. Vérifiez les avertissements et enregistrez dans un nouveau fichier. Pour tester, ouvrez le son préparé en WAV et lancez Récupération."
+
+msgid "After preparing an export, save its JSON report to record the exact input and output hashes, settings, playback route and warnings. The report describes the preview even if you cancel saving the file."
+msgstr "Après préparation, enregistrez le rapport JSON avec les empreintes des fichiers source et cible, les réglages, le parcours et les avertissements. Le rapport décrit l'aperçu même si vous annulez l'enregistrement."
+
+msgid "Batch conversion and emulation"
+msgstr "Conversion par lots et émulation"
+
+msgid "Between separate instances, Ctrl+Shift+C replaces the system clipboard. Keep the source open. In Records, right-click the destination row to insert or use Ctrl+Shift+Insert to append. The limit is 64 MiB."
+msgstr "Entre instances, Ctrl+Maj+C remplace le contenu du presse-papiers système. Gardez la source ouverte. Dans Entrées, faites un clic droit sur la ligne cible pour insérer ou utilisez Ctrl+Maj+Inser pour ajouter à la fin. Limite de 64 Mio."
+
+msgid "Choose File > Cassette labels to save printable HTML. Select another open tape for side B. The list follows physical order and includes unsaved edits. Print at 100% without browser headers or footers."
+msgstr "Fichier > Étiquettes de cassette enregistre un HTML imprimable. Choisissez une autre bande ouverte pour la face B. La liste respecte l'ordre physique et inclut les modifications non enregistrées. Imprimez à 100% en désactivant les en-têtes et pieds de page du navigateur."
+
+msgid "Compare looks for duplicate entries, matching programs and differences in timing or bytes. The signal comparison uses prepared mono audio."
+msgstr "Comparer recherche les doublons, les programmes identiques et les différences de durée ou d'octets. La comparaison de signaux utilise le son mono préparé."
+
+msgid "In Hexdump, select Entire file to include the container header. Ctrl+G expects a hexadecimal file offset. Click a byte or its ASCII character to inspect the value."
+msgstr "Dans Hexdump, choisissez Fichier entier pour inclure l'en-tête du conteneur. Ctrl+G attend une position hexadécimale. Cliquez sur un octet ou son caractère ASCII pour examiner sa valeur."
+
+msgid "In Recovery, analyze the selection. Check both checksums, gaps and byte sources. Recovery can fill missing data with zeros. Open the recovered tape as a separate TMZ."
+msgstr "Dans Récupération, analysez la sélection. Vérifiez les deux sommes, les lacunes et les sources des octets. Les données manquantes peuvent être remplacées par des zéros. Ouvrez la bande récupérée en TMZ séparé."
+
+msgid "In the file browser, Ctrl+F focuses the filter and Ctrl+L focuses the file or folder name. Typing a new name replaces the selection. Enter accepts an existing folder or a file name."
+msgstr "Dans le navigateur, Ctrl+F active le filtre et Ctrl+L le nom du fichier ou du dossier. Saisir un nom remplace la sélection. Entrée accepte un dossier existant ou un nom de fichier."
+
+msgid "In the file browser, double-click a folder, edit the path or search by name. Use + under Bookmarks to remember a folder. Ctrl and Shift select multiple files."
+msgstr "Dans le navigateur, double-cliquez sur un dossier, modifiez le chemin ou cherchez par nom. Utilisez + sous Favoris pour mémoriser un dossier. Ctrl et Maj permettent la sélection multiple."
+
+msgid "On macOS, use Cmd wherever the menus and this guide show Ctrl, including Cmd+S and Cmd+click."
+msgstr "Sous macOS, utilisez Cmd là où les menus et ce guide indiquent Ctrl, y compris pour Cmd+S et Cmd+clic."
+
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+msgid "MZF, M12, MZT, TMZ, TZX, ZX TAP and WAV. A .tap extension alone does not identify a tape format. Some TZX blocks are available for inspection only."
+msgstr "MZF, M12, MZT, TMZ, TZX, ZX TAP et WAV. L'extension .tap ne suffit pas à identifier le format. Certains blocs TZX sont uniquement consultables."
+
+msgid "Next / previous match in Hexdump"
+msgstr "Résultat suivant / précédent dans Hexdump"
+
+msgid "On the same tape, drop above or below a row to move the selection in tape order. The line marks the insertion point. Select whole groups and loops. Ctrl+Z reverses the entire move."
+msgstr "Sur la même bande, déposez avant ou après une ligne pour déplacer la sélection dans l'ordre de la bande. Le trait indique l'insertion. Sélectionnez les groupes et boucles entiers. Ctrl+Z annule tout le déplacement."
+
+msgid "Open Batch conversion, add files and review the output paths before starting. The batch reads saved files. Save any pending changes first."
+msgstr "Ouvrez Conversion par lots, ajoutez des fichiers et vérifiez les chemins de sortie avant de lancer. Le lot lit les fichiers enregistrés. Enregistrez d'abord les modifications."
+
+msgid "Open Edit to reorder, split or combine tapes. Copy all, switch documents and append to join them. Apply a change before selecting another entry."
+msgstr "Ouvrez Édition pour réordonner, diviser ou réunir les bandes. Utilisez Tout copier, changez de document puis choisissez Ajout. Appliquez les modifications avant de changer d'entrée."
+
+msgid "Open File > Settings. Language controls the interface. Encoding changes how Sharp names are displayed. Neither option changes the tape."
+msgstr "Ouvrez Fichier > Paramètres. Langue règle l'interface et Encodage l'affichage des noms Sharp. La bande reste intacte."
+
+msgid "Open a tape or drop files into the window. Switch documents with the selector in the top bar. An asterisk marks unsaved edits."
+msgstr "Ouvrez une bande ou déposez des fichiers dans la fenêtre. Changez de document via la barre du haut. Un astérisque indique les modifications non enregistrées."
+
+msgid "Open or close a document"
+msgstr "Ouvrir ou fermer un document"
+
+msgid "Play or pause"
+msgstr "Lecture ou pause"
+
+msgid "Press Ctrl+P to search all open tapes by file name or path. Use Up and Down to select a result, Enter to switch or Escape to cancel."
+msgstr "Ctrl+P cherche par nom ou chemin dans les bandes ouvertes. Haut et Bas sélectionnent, Entrée active le résultat et Échap annule."
+
+msgid "Preview UI scale from 75% to 150% in steps of 5%. Drag the slider, type a value or use the arrow keys, Home and End. Double-click the track to return to 100%."
+msgstr "Aperçu de l'échelle de 75% à 150% par pas de 5%. Faites glisser le curseur, saisissez une valeur ou utilisez les flèches, Début et Fin. Double-cliquez sur la piste pour revenir à 100%."
+
+msgid "Quit and review unsaved documents"
+msgstr "Quitter et vérifier les documents non enregistrés"
+
+msgid "Record to a new WAV or open an audio file. Keep the original recording. In Signal, select the channel and a range that includes the leader."
+msgstr "Enregistrez un nouveau WAV ou ouvrez un fichier audio. Gardez l'original. Dans Signal, choisissez le canal et une plage incluant la tonalité pilote."
+
+msgid "Records and blocks"
+msgstr "Entrées et blocs"
+
+msgid "Save a session to keep the selection, markers and current detection settings. Open the .tmzsession file and choose the matching recording if requested."
+msgstr "Enregistrez une session pour conserver la sélection, les marqueurs et les réglages de détection. Ouvrez le fichier .tmzsession et choisissez l'enregistrement correspondant si nécessaire."
+
+msgid "Save applies the settings to other instances using the same folder. Cancel discards the draft. The location of the settings file is shown in the dialog."
+msgstr "Enregistrer applique les réglages aux autres instances utilisant le même dossier. Annuler abandonne le brouillon. La boîte indique le chemin du fichier des paramètres."
+
+msgid "Save asks before replacing an edited tape and checks the original content. Save As switches to a new file. Save Copy As keeps the current path and unsaved changes. For audio, save the excerpt first, then save markers in a separate session."
+msgstr "Enregistrer vérifie l'original et demande confirmation avant remplacement. Enregistrer sous active le nouveau fichier. Enregistrer une copie sous conserve le chemin et les modifications non enregistrées. Pour le son, enregistrez l'extrait puis les marqueurs dans une session séparée."
+
+msgid "Save tape or audio session"
+msgstr "Enregistrer la bande ou la session audio"
+
+msgid "Select or drop multiple files to reorder them before opening, combining or adding them to a batch."
+msgstr "Sélectionnez ou déposez plusieurs fichiers pour les réordonner avant ouverture, fusion ou ajout au lot."
+
+msgid "Set selection start or end"
+msgstr "Définir le début ou la fin de sélection"
+
+msgid "Settings and privacy"
+msgstr "Paramètres et confidentialité"
+
+msgid "The bottom map shows byte positions. Use Signal for time positions. Stops, loops and branches can change the playback time."
+msgstr "La carte du bas indique les positions en octets. Utilisez Signal pour les temps. Arrêts, boucles et branches peuvent modifier la durée."
+
+msgid "Undo or redo a tape edit"
+msgstr "Annuler ou rétablir une modification"
+
+msgid "Use Ctrl+click to toggle entries and Shift+click to select a range. Ctrl+A selects all visible rows. Drag the selection or use Ctrl+C and Ctrl+V to copy entries in tape order. Changing the filter clears the group."
+msgstr "Ctrl+clic inverse la sélection d'une entrée, Maj+clic sélectionne une plage et Ctrl+A toutes les lignes visibles. Faites glisser ou utilisez Ctrl+C et Ctrl+V pour copier dans l'ordre de la bande. Changer le filtre efface la sélection groupée."
+
+msgid "Use Emulator to test a separate copy. The emulator must be installed separately. An emulator test cannot confirm playback on physical hardware."
+msgstr "Utilisez Émulateur pour tester une copie distincte. Installez l'émulateur séparément. Le test ne garantit pas la lecture sur le matériel réel."
+
+msgid "Use F5 to reload a tape image from disk in its current window. Reloading clears undo history. If the file cannot be read or its format changes, the current tape stays open."
+msgstr "F5 recharge la bande du disque dans sa fenêtre et efface l'historique d'annulation. En cas d'erreur de lecture ou de changement de format, la bande actuelle reste ouverte."
+
+msgid "Use Get MZF to extract a complete program. If its body is shorter than declared, check Report before attempting recovery."
+msgstr "Export MZF extrait un programme complet. Si le corps est plus court que prévu, vérifiez le Rapport avant la récupération."
+
+msgid "Use Index collection to search saved tapes without an output folder. Same MZF compares header and body hashes. Same body ignores headers. Save filtered CSV includes file names without directories."
+msgstr "Indexer la collection recherche les bandes enregistrées sans dossier de sortie. Même MZF compare les empreintes de l'en-tête et du corps. Mêmes données ignore les en-têtes. Enregistrer la sélection en CSV inclut les noms sans dossier."
+
+msgid "Use New Tape > BASIC data from file to wrap up to 65024 bytes in a new TMZ. Choose BSD or BRD and check the name and padding before creating the tape. Extracted data includes the padding."
+msgstr "Nouvelle cassette > Données BASIC depuis un fichier place jusqu'à 65024 octets dans un nouveau TMZ. Choisissez BSD ou BRD et vérifiez le nom et le remplissage avant création. Les données extraites incluent le remplissage."
+
+msgid "Use Reanalyze and keep surrounding records to retry a full record. Save the session after scanning. In Recovery, Repeat saved analysis runs the stored passes again."
+msgstr "Utilisez Réanalyser en conservant les enregistrements voisins pour reprendre un enregistrement entier. Enregistrez ensuite la session. Dans Récupération, Répéter l'analyse enregistrée relance les passes enregistrées."
+
+msgid "Use View > Arrange windows on this display to bring the windows of this instance together. They tile if space permits and overlap otherwise."
+msgstr "Affichage > Disposer les fenêtres sur cet écran regroupe les fenêtres de cette instance en mosaïque si possible, sinon elles se chevauchent."
+
+msgid "Use View to move a tape to a new window or return it to the main window. Hold Shift when opening a recent file to request a separate window. Closing the main window quits TapeMZ!."
+msgstr "Dans Affichage, déplacez une bande dans une nouvelle fenêtre ou ramenez-la dans la principale. Maintenez Maj en ouvrant un fichier récent pour une fenêtre séparée. Fermer la fenêtre principale quitte TapeMZ!."
+
+msgid "Use the left Alt key with Ctrl+S to save a copy. Right Alt is reserved for typing characters with AltGr."
+msgstr "Utilisez Alt gauche avec Ctrl+S pour enregistrer une copie. Alt droit reste réservé aux caractères AltGr."
+
+msgid "View > BASIC listing reads a type 05h program as 1Z-016. Click a line for its bytes. Save listing writes a readable text copy. Keep the original program for loading."
+msgstr "Affichage > Listing BASIC lit un programme 05h en 1Z-016. Cliquez sur une ligne pour voir ses octets. Enregistrer le listing crée une copie texte. Gardez l'original pour le chargement."
+
+msgid "View > Reset layout centers all windows on this display and restores inspector visibility and widths. It keeps your scale and open tapes."
+msgstr "Affichage > Réinitialiser la disposition centre les fenêtres sur cet écran et rétablit la visibilité et les largeurs de l'inspecteur. L'échelle et les bandes ouvertes sont conservées."
+
+msgid "View > Z80 disassembly reads a program linearly. Start uses the load address, Exec selects the entry point when available. Change the base or byte offset in hex. Click an instruction to select its bytes in Hexdump."
+msgstr "Affichage > Désassemblage Z80 lit le programme linéairement. Début utilise l'adresse de chargement, Exec le point d'entrée disponible. Modifiez la base ou la position en hexadécimal. Cliquez sur une instruction pour sélectionner ses octets dans Hexdump."
+
+msgid "Scan waveform"
+msgstr "Lire la forme d'onde"
+
+msgid "For a long WAV, scan the waveform to see both channels. Drag to select a range or enter exact frame numbers."
+msgstr "Pour un long WAV, lisez la forme d'onde pour afficher les deux canaux. Faites glisser pour sélectionner une plage ou entrez les numéros de trame exacts."
+
+msgid "Include the recording filename in the session"
+msgstr "Inclure le nom du fichier audio dans la session"
+
+msgid "To move a session and its audio together, include the recording filename when saving. Keep both files in one folder. Check the suggested file before opening it."
+msgstr "Pour déplacer la session avec son audio, incluez le nom du fichier audio lors de la sauvegarde. Gardez les deux fichiers dans le même dossier. Vérifiez le fichier proposé avant de l'ouvrir."
+
+msgid "Remove selected entries?"
+msgstr "Retirer les entrées sélectionnées ?"
+
+msgid "Review and remove the selected entries. Undo restores the whole selection in one step."
+msgstr "Vérifiez et retirez les entrées sélectionnées. Annuler les rétablit toutes en une seule étape."
+
+msgid "Archive Info"
+msgstr "Informations d'archive"
+
+msgid "CSW Recording"
+msgstr "Enregistrement CSW"
+
+msgid "Call Sequence"
+msgstr "Appel de séquence"
+
+msgid "Custom Info"
+msgstr "Informations personnalisées"
+
+msgid "Direct Recording"
+msgstr "Enregistrement direct"
+
+msgid "Generalized Data"
+msgstr "Données généralisées"
+
+msgid "Glue Block"
+msgstr "Bloc de liaison"
+
+msgid "Group End"
+msgstr "Fin de groupe"
+
+msgid "Group Start"
+msgstr "Début de groupe"
+
+msgid "Hardware Type"
+msgstr "Type de matériel"
+
+msgid "Jump to Block"
+msgstr "Saut vers un bloc"
+
+msgid "Loop End"
+msgstr "Fin de boucle"
+
+msgid "Loop Start"
+msgstr "Début de boucle"
+
+msgid "MZ BASIC Data"
+msgstr "Données MZ BASIC"
+
+msgid "MZ Extra Body"
+msgstr "Corps MZ supplémentaire"
+
+msgid "MZ File"
+msgstr "Fichier MZ"
+
+msgid "MZ Loader"
+msgstr "Chargeur MZ"
+
+msgid "MZ Machine Info"
+msgstr "Informations sur la machine MZ"
+
+msgid "MZ Standard Data"
+msgstr "Données MZ standard"
+
+msgid "MZ Turbo Data"
+msgstr "Données MZ turbo"
+
+msgid "Message Block"
+msgstr "Bloc de message"
+
+msgid "Pause / Stop the Tape"
+msgstr "Pause / arrêt de la bande"
+
+msgid "Pulse Sequence"
+msgstr "Séquence d'impulsions"
+
+msgid "Pure Data"
+msgstr "Données pures"
+
+msgid "Pure Tone"
+msgstr "Son pur"
+
+msgid "Return from Sequence"
+msgstr "Retour de séquence"
+
+msgid "Select Block"
+msgstr "Sélection de bloc"
+
+msgid "Set Signal Level"
+msgstr "Réglage du niveau du signal"
+
+msgid "Snapshot (legacy)"
+msgstr "Instantané (ancien format)"
+
+msgid "Standard Speed Data"
+msgstr "Données à vitesse standard"
+
+msgid "Stop the Tape if 48K"
+msgstr "Arrêt de la bande en mode 48K"
+
+msgid "Text Description"
+msgstr "Description textuelle"
+
+msgid "Turbo Speed Data"
+msgstr "Données à vitesse turbo"
+
+msgid "Add a marker at the current position in a recording"
+msgstr "Ajouter un marqueur à la position actuelle dans l'enregistrement"
+
+msgid "Drag either end of the selection. Hold Alt to ignore markers, block boundaries and nearby pulse edges."
+msgstr "Faites glisser une extrémité de la sélection. Maintenez Alt pour ignorer les marqueurs, les limites des blocs et les fronts d'impulsion proches."
+
+msgid "Marker"
+msgstr "Marqueur"
+
+msgid "The recording already has 4096 markers."
+msgstr "L'enregistrement a déjà 4096 marqueurs."
+
+msgid "Put MZF"
+msgstr "Insérer un MZF"
+
+msgid "The target tape changed. Select the programs again."
+msgstr "La cassette cible a changé. Sélectionnez à nouveau les programmes."
+
+msgid "Use ROM-800-NOMINAL for a single program and UNICMT for MZT."
+msgstr "ROM-800-NOMINAL est utilisé pour un programme seul et UNICMT pour MZT."
+
+msgid "Measure both sides"
+msgstr "Mesurer les deux faces"
+
+msgid "Minutes per side"
+msgstr "Minutes par face"
+
+#, c-format
+msgid "Over capacity by %.3f s"
+msgstr "Dépassement de %.3f s"
+
+msgid "Recording time exceeds the frame limit."
+msgstr "La durée dépasse le nombre maximal de trames."
+
+#, c-format
+msgid "Remaining: %.3f s"
+msgstr "Temps restant : %.3f s"
+
+msgid "Rendered"
+msgstr "Signal généré"
+
+msgid "Samples"
+msgstr "Échantillons"
+
+msgid "Mute"
+msgstr "Couper le son"
+
+msgid "Unmute"
+msgstr "Rétablir le son"
+
+msgid "After preparing the signal, the inspector shows the first playback time and number of visits. Click a column heading to sort, reverse and return to tape order."
+msgstr "Après préparation du signal, l'inspecteur indique l'instant de la première lecture et le nombre de passages. Cliquez sur un en-tête pour trier, inverser le tri et revenir à l'ordre de la bande."
+
+msgid "Double-click the waveform to select the interval between markers or block boundaries. Alt disables snapping. Back restores the previous view. The speaker button mutes playback without changing the export."
+msgstr "Double-cliquez sur le signal pour sélectionner l'intervalle entre repères ou limites de blocs. Alt désactive le magnétisme. Retour rétablit la vue précédente. Le bouton du haut-parleur coupe le son sans modifier l'exportation."
+
+msgid "Drop MZF, M12 or MZT files onto a row in tape order with no filter. The line shows where the previewed programs will go after confirmation."
+msgstr "Déposez des fichiers MZF, M12 ou MZT sur une ligne dans l'ordre de la bande, sans filtre. Le trait indique où les programmes de l'aperçu seront insérés après confirmation."
+
+msgid "Use the arrow keys to move through rows. Hold Shift to extend the selection. Enter opens the bytes of the current row."
+msgstr "Utilisez les flèches pour changer de ligne. Maintenez Maj pour étendre la sélection. Entrée affiche les octets de la ligne active."
+
+msgid "A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."
+msgstr "Une sortie distincte est initialement muette. Sélectionnez un court passage, réglez le niveau et rétablissez le son pour le test. Le son exporté reste inchangé."
+
+msgid "Playback device disconnected. Choose an output before continuing."
+msgstr "Périphérique de lecture déconnecté. Choisissez une sortie avant de continuer."
+
+msgid "Playback output"
+msgstr "Sortie de lecture"
+
+msgid "System default"
+msgstr "Par défaut du système"
+
+msgid "Drag across bytes or use Shift with the arrow keys to select a range. Ctrl+C copies the selection as hex text."
+msgstr "Faites glisser la souris sur les octets ou utilisez Maj avec les flèches pour sélectionner une plage. Ctrl+C copie la sélection en texte hexadécimal."
+
+msgid "In Hex mode, A? ?? ?F matches AB 11 AF. Each question mark stands for one hex digit. The character set on the right does not affect the search."
+msgstr "En mode Hex, A? ?? ?F correspond à AB 11 AF. Chaque point d'interrogation remplace un chiffre hexadécimal. Le jeu de caractères à droite n'affecte pas la recherche."
+
+msgid "Back (Alt+Left)"
+msgstr "Précédent (Alt+Gauche)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Suivant (Alt+Droite)"
+
+msgid "Parent folder (Alt+Up)"
+msgstr "Dossier parent (Alt+Haut)"
+
+msgid "Refresh folder (F5)"
+msgstr "Actualiser le dossier (F5)"
+
+msgid "Show names starting with a dot (Ctrl+H)"
+msgstr "Afficher les noms commençant par un point (Ctrl+H)"
+
+msgid "Keep the unused low bits of the last byte unchanged."
+msgstr "Conservez les bits de poids faible inutilisés du dernier octet."
+
+msgid "Raw bit data. The first and last bytes are editable. No checksum is recalculated."
+msgstr "Données binaires brutes. Le premier et le dernier octet sont modifiables. La somme de contrôle ne sera pas recalculée."
+
+msgid "Group name (ASCII)"
+msgstr "Nom du groupe (ASCII)"
+
+msgid "Loop repetitions"
+msgstr "Nombre de passages dans la boucle"
+
+msgid "Alt+Left and Alt+Right follow folder history. Alt+Up opens the parent folder. F5 refreshes the list. Ctrl+H shows or hides names starting with a dot."
+msgstr "Alt+Gauche et Alt+Droite parcourent l'historique des dossiers. Alt+Haut ouvre le dossier parent. F5 actualise la liste. Ctrl+H affiche ou masque les noms commençant par un point."
+
+msgid "Ctrl+Z and Ctrl+Y undo and redo the last 16 marker edits. Importing a list counts as one edit. Loading a session clears this history."
+msgstr "Ctrl+Z et Ctrl+Y annulent et rétablissent les 16 dernières modifications des marqueurs. Importer une liste compte pour une modification. Charger une session efface cet historique."
+
+msgid "In Export, Ctrl+Shift+Enter focuses the confirmation box if a conversion needs approval. Read the warnings, press Space to accept, then use the shortcut again."
+msgstr "Dans Exporter, Ctrl+Maj+Entrée place le focus sur la case de confirmation si la conversion exige votre accord. Lisez les avertissements, appuyez sur Espace pour accepter et utilisez à nouveau le raccourci."
+
+msgid "In blocks 11h, 14h and 15h, edit only the used bits in the last byte. No checksum is recalculated."
+msgstr "Dans les blocs 11h, 14h et 15h, modifiez uniquement les bits utilisés du dernier octet. La somme de contrôle ne sera pas recalculée."
+
+msgid "Select the start of a group to rename it in ASCII. Select the start of a loop to change its repetition count in Block timing."
+msgstr "Sélectionnez le début du groupe pour le renommer en ASCII. Sélectionnez le début de la boucle pour modifier les répétitions dans le minutage du bloc."
+
+msgid "Locate file..."
+msgstr "Localiser le fichier..."
+
+msgid "Suggest a balanced split"
+msgstr "Proposer une répartition équilibrée"
+
+msgid "No automatic split found. Select the start of side B manually."
+msgstr "Aucune division automatique trouvée. Sélectionnez le début de la face B manuellement."
+
+msgid "Choose Suggest a balanced split to place the start of side B by playing time. Check both lengths and any loader dependencies before opening the two sides."
+msgstr "Utilisez Proposer une répartition équilibrée pour placer le début de la face B selon la durée de lecture. Avant d'ouvrir les deux faces, vérifiez leurs durées et les dépendances des chargeurs."
+
+msgid "Group or loop"
+msgstr "Groupe ou boucle"
+
+msgid "First block index"
+msgstr "Indice du premier bloc"
+
+msgid "Last block index (inclusive)"
+msgstr "Indice du dernier bloc (inclus)"
+
+msgid "Create group"
+msgstr "Créer un groupe"
+
+msgid "Create loop"
+msgstr "Créer une boucle"
+
+msgid "Remove markers and keep contents"
+msgstr "Retirer les balises et garder le contenu"
+
+msgid "Insert Machine Info before selection"
+msgstr "Insérer les données de la machine avant la sélection"
+
+msgid "Invalid or unsupported ZIP archive."
+msgstr "Archive ZIP non valide ou non prise en charge."
+
+msgid "No supported tape files in the ZIP archive."
+msgstr "Aucun fichier de cassette pris en charge dans l'archive ZIP."
+
+msgid "Open from ZIP"
+msgstr "Ouvrir depuis un ZIP"
+
+msgid "Opened a working copy. The ZIP archive will not be modified."
+msgstr "Copie de travail ouverte. L'archive ZIP restera intacte."
+
+msgid "Open as new ZX TAP"
+msgstr "Ouvrir comme nouveau ZX TAP"
+
+msgid "ZX block (10h)"
+msgstr "Bloc ZX (10h)"
+
+msgid "ZX header (CODE)"
+msgstr "En-tête ZX (CODE)"
+
+msgid "Use 1 to 65533 bytes. CODE needs a name of 1 to 10 ASCII characters and must fit in 64 KiB."
+msgstr "Utilisez 1 à 65533 octets. CODE exige un nom de 1 à 10 caractères ASCII et doit tenir dans 64 Kio."
+
+msgid "Include unfinalized frames"
+msgstr "Inclure les trames non finalisées"
+
+msgid "Open a ZIP file, filter the list and choose a tape. Save the working copy as a separate file. The archive stays unchanged."
+msgstr "Ouvrez un fichier ZIP, filtrez la liste et choisissez une cassette. Enregistrez la copie de travail dans un fichier séparé. L'archive reste intacte."
+
+msgid "Open a BIN file to create a ZX TAP. To insert a ZX block, enter hex bytes or copy binary data. CODE adds a header and a load address. The machine code is not translated."
+msgstr "Ouvrez un fichier BIN pour créer un ZX TAP. Pour insérer un bloc ZX, saisissez des octets hexadécimaux ou copiez des données binaires. CODE ajoute un en-tête avec l'adresse de chargement. Le code machine reste inchangé."
+
+msgid "Record up to 2000 MiB per WAV. Above 128 MiB, open a range. Include unfinalized frames only for interrupted PCM16 recordings without trailing metadata."
+msgstr "Enregistrez jusqu'à 2000 Mio par WAV. Au-delà de 128 Mio, ouvrez un extrait. N'incluez les trames non finalisées que pour les enregistrements PCM16 interrompus sans métadonnées à la fin."
+
+msgid "Proposed"
+msgstr "Proposition"
+
+msgid "Jump or selection menu"
+msgstr "Saut ou menu de sélection"
+
+msgid "Remove this branch block"
+msgstr "Retirer ce bloc de branchement"
+
+msgid "Insert before #%u. Enter current block indices. Existing links keep their targets."
+msgstr "Insertion avant le bloc #%u. Saisissez les indices actuels des blocs. Les liens existants conservent leurs cibles."
+
+msgid "Diagram"
+msgstr "Schéma"
+
+msgid "System language selects the first supported language from your system at startup. The manual uses the same language. If none matches, TapeMZ! uses English."
+msgstr "Avec la langue par défaut du système, TapeMZ! choisit au démarrage la première langue prise en charge. Le manuel utilise la même langue. Si aucune ne convient, TapeMZ! utilise l'anglais."
+
+msgid "System language"
+msgstr "Langue du système"
+
+msgid "Choose side A or B for {side}."
+msgstr "Choisissez la face A ou B pour {side}."
+
+msgid "Use the arrows to reorder inputs. In output names, {stem} is the source name without its extension, {index} starts at 1 and {side} requires A or B on each row."
+msgstr "Utilisez les flèches pour réordonner les entrées. Dans les noms de sortie, {stem} est le nom source sans extension, {index} commence à 1 et {side} exige A ou B sur chaque ligne."
+
+msgid "Add folder..."
+msgstr "Ajouter un dossier..."
+
+msgid "Include subfolders"
+msgstr "Inclure les sous-dossiers"
+
+msgid "Too many input paths or folder names."
+msgstr "Trop de chemins d'entrée ou de noms de dossiers."
+
+msgid "Name collision"
+msgstr "Conflit de noms"
+
+msgid "The requested name was taken. A number was added."
+msgstr "Le nom demandé était déjà pris. Un numéro a été ajouté."
+
+msgid "Opening a file discards all pending outputs."
+msgstr "Ouvrir un fichier annule toutes les sorties en attente."
+
+msgid "Open source report"
+msgstr "Ouvrir le rapport de la source"
+
+msgid "Open saved file"
+msgstr "Ouvrir le fichier enregistré"
+
+msgid "Save results CSV..."
+msgstr "Enregistrer les résultats en CSV..."
+
+msgid "Report saved."
+msgstr "Rapport enregistré."
+
+msgid "The batch report exceeds 64 MiB."
+msgstr "Le rapport du lot dépasse 64 Mio."
+
+msgid "Use Add folder to include tapes and recordings. Enable Include subfolders before choosing the folder to scan its subfolders too."
+msgstr "Utilisez Ajouter un dossier pour inclure les bandes et les enregistrements. Activez Inclure les sous-dossiers avant de choisir le dossier pour les parcourir aussi."
+
+msgid "Details shows paths and warnings. Save results CSV records the current state of each output without writing pending files. Check diagnostic messages before sharing the report."
+msgstr "Les détails indiquent les chemins et les avertissements. Le rapport CSV indique l'état de chaque sortie sans écrire les fichiers en attente. Vérifiez les messages avant de partager le rapport."
+
+msgid "Edit current menu"
+msgstr "Modifier le menu actuel"
+
+msgid "Apply menu changes"
+msgstr "Appliquer les modifications du menu"
+
+msgid "Editing requires valid targets and non-empty ASCII labels."
+msgstr "La modification nécessite des cibles valides et des libellés ASCII non vides."
+
+msgid "Runs"
+msgstr "Fonctionne"
+
+msgid "Uses hardware"
+msgstr "Utilise le matériel"
+
+msgid "Runs without using hardware"
+msgstr "Fonctionne sans utiliser le matériel"
+
+msgid "Incompatible"
+msgstr "Incompatible"
+
+msgid "Add 1 to 255 entries. Type and ID must be hexadecimal bytes (00-FF)."
+msgstr "Ajoutez de 1 à 255 entrées. Le type et l'ID doivent être des octets hexadécimaux (00-FF)."
+
+msgid "Only the data after the identifier and length can be edited. Application checksums are not updated."
+msgstr "Seules les données après l'identifiant et la longueur sont modifiables. Les sommes de contrôle de l'application ne sont pas recalculées."
+
+msgid "In Recovery or Audio to TMZ, try 0.25 next to Schmitt trigger if noise hides a program. Check the decoded data. Batch plans remember the detection settings."
+msgstr "Si le bruit masque un programme, essayez le bouton 0.25 à côté du trigger de Schmitt dans Récupération ou Audio vers TMZ. Vérifiez les données décodées. Les plans de traitement conservent les réglages de détection."
+
+msgid "Opening files from the desktop reuses the running instance for this profile. Use --new-process to start separately."
+msgstr "Les fichiers du bureau s'ouvrent dans l'instance active de ce profil. Utilisez --new-process pour en lancer une autre."
+
+msgid "When the main window already has a tape, Open and Open Recent use a new window. To do this just once, hold Shift when choosing a recent tape."
+msgstr "Si une cassette est déjà ouverte dans la fenêtre principale, Ouvrir et les fichiers récents utilisent une nouvelle fenêtre. Maintenez Maj en choisissant une cassette récente pour le faire une seule fois."
+
+msgid "These tapes have unsaved changes:"
+msgstr "Ces bandes contiennent des modifications non enregistrées :"
+
+msgid "Discard All"
+msgstr "Tout abandonner"
+
+msgid "Save All"
+msgstr "Tout enregistrer"
+
+msgid "Unapplied values"
+msgstr "Valeurs non appliquées"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "The values entered for this entry were not applied. Apply them before opening another entry?"
+msgstr "Les valeurs saisies pour cette entrée n'ont pas été appliquées. Les appliquer avant d'ouvrir une autre entrée ?"
+
+msgid "This command would discard the values entered in Edit that were not applied yet."
+msgstr "Cette commande abandonnerait les valeurs saisies dans Édition qui ne sont pas encore appliquées."
+
+msgid "Values entered in Edit were not applied yet. Saving applies them first."
+msgstr "Des valeurs saisies dans Édition ne sont pas encore appliquées. L'enregistrement les appliquera d'abord."
+
+msgid "Several forms have unapplied values. Apply or discard them first."
+msgstr "Plusieurs formulaires contiennent des valeurs non appliquées. Appliquez-les ou abandonnez-les d'abord."
+
+msgid "The values cannot be applied. Check the fields and confirmations."
+msgstr "Impossible d'appliquer les valeurs. Vérifiez les champs et les confirmations."
+
+msgid "An unfinished copy is in the way. Another save is running, or an earlier one was interrupted. Check this file and remove it, then save again:"
+msgstr "Une copie inachevée bloque l'enregistrement. Un autre enregistrement est en cours ou un précédent a été interrompu. Vérifiez et supprimez ce fichier, puis enregistrez à nouveau :"
+
+msgid "A file with this name already exists. Choose another name."
+msgstr "Un fichier portant ce nom existe déjà. Choisissez un autre nom."
+
+msgid "The original file is no longer there. Use Save As to keep your changes."
+msgstr "Le fichier d'origine n'est plus là. Utilisez Enregistrer sous pour conserver vos modifications."
+
+msgid "Another program changed the original file. Use Save As to keep your changes."
+msgstr "Un autre programme a modifié le fichier d'origine. Utilisez Enregistrer sous pour conserver vos modifications."
+
+msgid "The original is a link or has more names, so it cannot be replaced. Use Save As to keep your changes."
+msgstr "L'original est un lien ou possède plusieurs noms et ne peut pas être remplacé. Utilisez Enregistrer sous pour conserver vos modifications."
+
+msgid "The original was lost while it was being replaced. Your changes are complete in this file:"
+msgstr "L'original a été perdu pendant son remplacement. Vos modifications sont complètes dans ce fichier :"
+
+msgid "Cannot save the output. Check the folder, its permissions and free space."
+msgstr "Impossible d'enregistrer la sortie. Vérifiez le dossier, ses autorisations et l'espace libre."
+
+msgid "Clear the filter text."
+msgstr "Effacer le texte du filtre."
+
+msgid "Deselect all shown rows."
+msgstr "Désélectionner toutes les lignes affichées."
+
+msgid "Select all shown rows."
+msgstr "Sélectionner toutes les lignes affichées."
+
+msgid "OK##ui_modal_ok"
+msgstr "OK##ui_modal_ok"
+
+msgid "Cancel##ui_modal_cancel"
+msgstr "Annuler##ui_modal_cancel"
+
+msgid "Follow##ui_follow"
+msgstr "Suivre##ui_follow"
+
+msgid "Keep the table at the newest row. Scrolling up switches it off."
+msgstr "Garde le tableau sur la ligne la plus récente. Défiler vers le haut le désactive."
+
+msgid "Browse..."
+msgstr "Parcourir..."
+
+msgid "Apply to all remaining files"
+msgstr "Appliquer à tous les fichiers restants"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Current name"
+msgstr "Nom actuel"
+
+msgid "Don't Save"
+msgstr "Ne pas enregistrer"
+
+msgid "File already exists"
+msgstr "Le fichier existe déjà"
+
+msgid "File changed on disk"
+msgstr "Fichier modifié sur le disque"
+
+msgid "Move anyway"
+msgstr "Déplacer quand même"
+
+msgid "Move files"
+msgstr "Déplacer des fichiers"
+
+msgid "OK##dlg_error_ok"
+msgstr "OK##dlg_error_ok"
+
+msgid "OK##dlg_form_ok"
+msgstr "OK##dlg_form_ok"
+
+msgid "OK##dlg_rename_ok"
+msgstr "OK##dlg_rename_ok"
+
+msgid "Overwrite"
+msgstr "Ecraser"
+
+msgid "Overwriting it discards those changes."
+msgstr "L'écraser supprime ces modifications."
+
+msgid "Reason"
+msgstr "Raison"
+
+msgid "Rename keeps both files: the new one gets a ~N suffix."
+msgstr "Renommer conserve les deux fichiers : le nouveau reçoit le suffixe ~N."
+
+msgid "Rename keeps both files: the new one is saved as %s."
+msgstr "Renommer conserve les deux fichiers : le nouveau est enregistré sous %s."
+
+msgid "Skip"
+msgstr "Ignorer"
+
+msgid "The file is also open in another window."
+msgstr "Le fichier est également ouvert dans une autre fenêtre."
+
+msgid "The file on disk has changed since it was loaded."
+msgstr "Le fichier sur le disque a changé depuis son chargement."
+
+msgid "Cannot open a new window"
+msgstr "Impossible d'ouvrir une nouvelle fenêtre"
+
+msgid "Drag and drop failed"
+msgstr "Échec du glisser-déposer"
+
+msgid "FAILED"
+msgstr "ÉCHOUÉ"
+
+msgid "Open failed"
+msgstr "Échec de l'ouverture"
+
+msgid "Put failed"
+msgstr "Échec de l'import"
+
+msgid "Reload failed"
+msgstr "Échec du rechargement"
+
+msgid "Save Copy As"
+msgstr "Enregistrer une copie sous"
+
+msgid "Cannot create the tape"
+msgstr "Impossible de créer la cassette"
+
+msgid "Cannot load the labels"
+msgstr "Impossible de charger les marqueurs"
+
+msgid "Cannot load the session"
+msgstr "Impossible de charger la session"
+
+msgid "Drag and drop"
+msgstr "Glisser-déposer"
+
+msgid "Edit failed"
+msgstr "Échec de la modification"
+
+msgid "Export failed"
+msgstr "Échec de l'export"
+
+msgid "Load labels"
+msgstr "Charger les marqueurs"
+
+msgid "Load session"
+msgstr "Charger la session"
+
+msgid "No tape loaded"
+msgstr "Aucune cassette chargée"
+
+msgid "Paste"
+msgstr "Coller"
+
+msgid "Paste failed"
+msgstr "Échec du collage"
+
+msgid "Recording failed"
+msgstr "Échec de l'enregistrement audio"
+
+msgid "Remove failed"
+msgstr "Échec de la suppression"
+
+msgid "Settings error"
+msgstr "Erreur de paramètres"
+
+msgid "Info, entries, signal or report"
+msgstr "Infos, entrées, signal ou rapport"
+
+msgid "Hexdump or edit"
+msgstr "Hexdump ou édition"
+
+msgid "Recovery, export or emulator"
+msgstr "Récupération, export ou émulateur"
+
+msgid "Previous or next entry in Hexdump"
+msgstr "Entrée précédente ou suivante dans Hexdump"
+
+msgid "This file is a link or has more names, so it cannot be replaced. Choose another name."
+msgstr "Ce fichier est un lien ou possède plusieurs noms, il ne peut donc pas être remplacé. Choisissez un autre nom."
+
+msgid "This file is open in a window of this program. Close it there first, or choose another name."
+msgstr "Ce fichier est ouvert dans une fenêtre de ce programme. Fermez-le d'abord ou choisissez un autre nom."
+
+msgid "This file needs the extension %s. With another one it would open as a different format."
+msgstr "Ce fichier doit avoir l'extension %s. Avec une autre, il s'ouvrirait dans un format différent."
+
+msgid "Ctrl+S writes straight to the open file. If another program has changed it, you choose Cancel, Save As or Overwrite. A file open in another window is never replaced."
+msgstr "Ctrl+S écrit directement dans le fichier ouvert. Si un autre programme l'a modifié, vous choisissez Annuler, Enregistrer sous ou Écraser. Un fichier ouvert dans une autre fenêtre n'est jamais remplacé."
+
+msgid "Copy: %s"
+msgstr "Copier : %s"
+
+msgid "Move: %s"
+msgstr "Déplacer : %s"
+
+msgid "Hold Ctrl to move to the other tape instead of copying."
+msgstr "Maintenez Ctrl pour déplacer vers l'autre bande au lieu de copier."
+
+msgid "Edit on the source tape has values that were not applied. Apply or discard them first."
+msgstr "Édition sur la bande source contient des valeurs non appliquées. Appliquez-les ou abandonnez-les d'abord."
+
+msgid "Invalid MZF name."
+msgstr "Nom MZF non valide."
+
+msgid "Rename failed"
+msgstr "Échec du renommage"
+
+msgid "Select a complete program."
+msgstr "Choisissez un programme complet."
+
+msgid "Some characters of the current name cannot be shown here. Renaming replaces them."
+msgstr "Certains caractères du nom actuel ne peuvent pas être affichés ici. Le renommage les remplace."
+
+msgid "The unused bytes of the name hold other data. Renaming overwrites them."
+msgstr "Les octets inutilisés du nom contiennent d'autres données. Le renommage les écrase."
+
+msgid "This block also holds a loader with its own copy of the name. Rename the MZF program and convert it again."
+msgstr "Ce bloc contient aussi un chargeur avec sa propre copie du nom. Renommez le programme MZF et convertissez-le à nouveau."
+
+msgid "This block stores the recorded checksum of its header. A new name would not match it."
+msgstr "Ce bloc conserve la somme de contrôle enregistrée de son en-tête. Un nouveau nom n'y correspondrait pas."
+
+msgid "Drag an entry to a row in another tape to insert a copy after that row. Hold Ctrl to move it instead. Drop on the bottom bar to append. Each tape has its own Ctrl+Z."
+msgstr "Faites glisser une entrée sur une ligne d'une autre bande pour insérer une copie après cette ligne. Maintenez Ctrl pour la déplacer. Déposez sur la barre du bas pour ajouter à la fin. Chaque bande a son propre Ctrl+Z."
+
+msgid "Open Records or Blocks with Ctrl+2. Filter the list with Ctrl+F. Select an entry to inspect its size and status. Press Enter to see its bytes."
+msgstr "Ctrl+2 ouvre Entrées ou Blocs. Filtrez avec Ctrl+F. Sélectionnez une entrée pour voir taille et état. Appuyez sur Entrée pour voir les octets."
+
+msgid "Double-click a program in an MZF or MZT to save it to a file. Double-click a TMZ or TZX block to see its bytes. F2 renames a program, Enter confirms the new name. Name bytes in Hexdump selects all 17 bytes of the name."
+msgstr "Double-cliquez sur un programme d'un MZF ou MZT pour l'enregistrer dans un fichier. Sur un bloc TMZ ou TZX, le double-clic affiche ses octets. F2 renomme un programme, Entrée confirme le nom. Octets du nom dans Hexdump sélectionne les 17 octets."
+
+msgid "The source file would stay empty. Copy the entries without Ctrl and close the source tape instead."
+msgstr "Le fichier source serait vide. Copiez les entrées sans Ctrl et fermez la bande source."
+
+msgid "Damaged settings file renamed to desktop.conf.bad, a new one will be used."
+msgstr "Fichier de réglages endommagé renommé en desktop.conf.bad, un nouveau sera utilisé."
+
+msgid "Recent files and folders are remembered after exit. Turn off the history option to keep them only until TapeMZ! closes. Clear the list in File > Open Recent."
+msgstr "Les fichiers et dossiers récents sont conservés à la fermeture. Désactivez l'historique pour les garder seulement jusqu'à la fermeture de TapeMZ!. Effacez la liste via Fichier > Ouvrir un récent."
+
+msgid "Find"
+msgstr "Rechercher"
+
+msgid "Find bytes or text (Ctrl+F)"
+msgstr "Rechercher des octets ou du texte (Ctrl+F)"
+
+msgid "Modified"
+msgstr "Modifié"
+
+msgid "Next match (F3)"
+msgstr "Occurrence suivante (F3)"
+
+msgid "Previous match (Shift+F3)"
+msgstr "Occurrence précédente (Shift+F3)"
+
+msgid "Revert"
+msgstr "Restaurer"
+
+msgid "Write"
+msgstr "Écrire"
+
+msgid "Apply or discard the values entered in Edit first."
+msgstr "Appliquez ou abandonnez d'abord les valeurs saisies dans Édition."
+
+msgid "Bytes changed in Hexdump were not written yet. Saving writes them first."
+msgstr "Les octets modifiés dans Hexdump ne sont pas encore écrits. L'enregistrement les écrit d'abord."
+
+msgid "Change bytes directly in the listing."
+msgstr "Modifier les octets directement dans la liste."
+
+msgid "Character"
+msgstr "Caractère"
+
+msgid "Character %s is not in the %s set."
+msgstr "Le caractère %s n'est pas dans le jeu %s."
+
+msgid "DISPLAY"
+msgstr "AFFICHAGE"
+
+msgid "Discard the changed bytes."
+msgstr "Abandonner les octets modifiés."
+
+msgid "Headers and block parameters are changed in Edit."
+msgstr "Les en-têtes et paramètres de bloc se modifient dans Édition."
+
+msgid "The bytes of this entry cannot be edited."
+msgstr "Les octets de cette entrée ne sont pas modifiables."
+
+msgid "The changed bytes are not on the tape yet. Write them first?"
+msgstr "Les octets modifiés ne sont pas encore sur la bande. Les écrire d'abord ?"
+
+msgid "The checksum is recalculated when the changes are written."
+msgstr "La somme de contrôle est recalculée à l'écriture des modifications."
+
+msgid "This byte belongs to the file structure and cannot be edited."
+msgstr "Cet octet appartient à la structure du fichier et n'est pas modifiable."
+
+msgid "This checksum does not match the data. Correct it in Edit."
+msgstr "Cette somme de contrôle ne correspond pas aux données. Corrigez-la dans Édition."
+
+msgid "This command would discard the bytes changed in Hexdump that were not written yet."
+msgstr "Cette commande abandonnerait les octets modifiés dans Hexdump et pas encore écrits."
+
+msgid "This file has no entries whose bytes can be edited."
+msgstr "Ce fichier n'a aucune entrée dont les octets sont modifiables."
+
+msgid "Type hex digits, or characters after Tab. Ctrl+Enter writes the changes, Esc ends editing."
+msgstr "Tapez des chiffres hexadécimaux, ou des caractères après Tab. Ctrl+Entrée écrit, Échap termine."
+
+msgid "Unwritten bytes"
+msgstr "Octets non écrits"
+
+msgid "Write the changed bytes to the tape (Ctrl+Enter)."
+msgstr "Écrire les octets modifiés sur la bande (Ctrl+Entrée)."
+
+msgid "Edit in Hexdump changes program data directly in the listing. Headers and checksums stay locked. Write puts all changed bytes on the tape as one undo step, saving the file does it too."
+msgstr "Édition dans Hexdump modifie les données du programme directement dans la liste. Les en-têtes et sommes de contrôle restent verrouillés. Écrire met tous les octets modifiés sur la bande en une seule étape d'historique, enregistrer le fichier le fait aussi."
+
+msgid "Write the bytes changed in Hexdump"
+msgstr "Écrire les octets modifiés dans Hexdump"
+
+msgid "Switch between digits and characters while editing in Hexdump"
+msgstr "Alterner chiffres et caractères pendant l'édition dans Hexdump"
+
+msgid "Exit"
+msgstr "Quitter"
+
+msgid "File and Windows"
+msgstr "Fichier et fenêtres"
+
+msgid "Keyboard Shortcuts..."
+msgstr "Raccourcis clavier..."
+
+msgid "Panels"
+msgstr "Panneaux"
+
+msgid "Project Website"
+msgstr "Site web du projet"
+
+msgid "Report a Bug"
+msgstr "Signaler un bogue"
+
+msgid "Close Tape"
+msgstr "Fermer la cassette"
+
+msgid "No unsaved changes."
+msgstr "Aucune modification non enregistrée."
+
+msgid "Not available for this tape format."
+msgstr "Non disponible pour ce format de cassette."
+
+msgid "Nothing to redo."
+msgstr "Rien à rétablir."
+
+msgid "Nothing to undo."
+msgstr "Rien à annuler."
+
+msgid "Playback and signal"
+msgstr "Lecture et signal"
+
+msgid "Select a program first."
+msgstr "Sélectionnez d'abord un programme."
+
+msgid "Select entries first."
+msgstr "Sélectionnez d'abord des entrées."
+
+msgid "Select one program first."
+msgstr "Sélectionnez d'abord un seul programme."
+
+msgid "DISCLAIMER"
+msgstr "AVERTISSEMENT"
+
+msgid "Always work on a copy of your tape file, never on the original."
+msgstr "Travaillez toujours sur une copie du fichier cassette, jamais sur l'original."
+
+msgid "The author provides no warranty and accepts no liability for data loss or damage. Distributed under the GPLv3 license."
+msgstr "L'auteur ne fournit aucune garantie et décline toute responsabilité en cas de perte ou de détérioration de données. Distribué sous licence GPLv3."
+
+#, c-format
+msgid "Checked at %s"
+msgstr "Vérifié à %s"

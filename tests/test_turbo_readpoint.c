@@ -10,6 +10,8 @@
  * s rezervou pod minimem. Ověří také odmítnutí 25:14 a výpočet N
  * z vlastních pulzů.
  * Bez tstdata/ vypíše SKIP a skončí 0 (tests/tstdata_skip.h).
+ *
+ * @pre Referenční vstupy se hledají podle TSTDATA_DIR z adresáře sestavení.
  */
 
 #include <stdio.h>
@@ -52,13 +54,13 @@ static int near ( uint32_t a, uint32_t b, uint32_t tol ) {
  */
 static void test_preloader ( void ) {
     uint8_t mzf[1152], ref_hdr[128], ref_body[90];
-    FILE *f = fopen ( "../tstdata/ref/emutest.mzf", "rb" );
+    FILE *f = fopen ( TSTDATA_DIR "/ref/emutest.mzf", "rb" );
     size_t n1 = f ? fread ( mzf, 1, sizeof ( mzf ), f ) : 0;
     if ( f ) fclose ( f );
-    f = fopen ( "../tstdata/ref/tc121-preloader-header-emutest-3to1.bin", "rb" );
+    f = fopen ( TSTDATA_DIR "/ref/tc121-preloader-header-emutest-3to1.bin", "rb" );
     size_t n2 = f ? fread ( ref_hdr, 1, 128, f ) : 0;
     if ( f ) fclose ( f );
-    f = fopen ( "../tstdata/ref/tc121-preloader-body-emutest-3to1.bin", "rb" );
+    f = fopen ( TSTDATA_DIR "/ref/tc121-preloader-body-emutest-3to1.bin", "rb" );
     size_t n3 = f ? fread ( ref_body, 1, 90, f ) : 0;
     if ( f ) fclose ( f );
     if ( n1 != 1152 || n2 != 128 || n3 != 90 ) {
