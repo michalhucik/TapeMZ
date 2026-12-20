@@ -141,13 +141,15 @@ static std::map<SDL_DisplayID,unsigned> displaySlots() {
  * @details Písma čte ze složky fonts vedle programu, bez nich použije vestavěné.
  * @pre Aktivní kontext ImGui s prázdným atlasem, hlavní vlákno.
  * @post Atlas vlastní načtená písma do zrušení kontextu, měřítko je 100 %.
+ * @param check True zapíše na stderr, že písmo rozhraní nemá japonské znaky. Hledá to CI ve zkušebním běhu.
  */
-static void theme() {
+static void theme(bool check) {
     auto &io = ui::GetIO();
     io.IniFilename = nullptr;
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
     ui_fonts_load(io.Fonts,(std::string(SDL_GetBasePath())+"fonts/").c_str());
     ui_scale_apply_to_imgui();
+    if (check && !ui_font_text()->IsGlyphInFont(0x65E5)) std::fputs("No font with Japanese characters found\n",stderr);
 }
 
 /**
@@ -384,7 +386,7 @@ int main(int argc, char **argv) {
     if (!smoke || windowsTest || dragTest || pickTest || switchTest || closeReadTest) {
         ui::GetIO().ConfigFlags|=ImGuiConfigFlags_ViewportsEnable;
     }
-    theme();
+    theme(smoke);
     float appliedScale=0;
     /* Nastaví rozměry stylu a písma pro další kořen mimo rozsah lokálních stylů. */
     auto applyScale=[&](float dpi) {

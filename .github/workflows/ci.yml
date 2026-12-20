@@ -118,6 +118,10 @@ jobs:
               || { grep -v '^dyld' "$work/dyld.log" | tail -n 8 | while IFS= read -r line; do echo "::error::${line}"; done
                    echo "::error::TapeMZ.app failed ($out)"; exit 1; }
             file "$out" | grep -q 'PC bitmap' || { echo "::error::$out is not a BMP"; exit 1; }
+            if grep 'No font with Japanese characters' "$work/dyld.log"; then
+              find /System/Library/Fonts /Library/Fonts -name '*.tt[cf]' | tail -n 60 | paste -sd ' ' - | sed 's/^/::error::No Japanese font in: /'
+              exit 1
+            fi
             if grep -E '/opt/homebrew|/usr/local' "$work/dyld.log"; then
               echo "::error::TapeMZ.app loads Homebrew libraries"; exit 1
             fi

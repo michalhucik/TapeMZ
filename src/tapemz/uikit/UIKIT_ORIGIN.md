@@ -37,7 +37,8 @@ Nepřevzaté: `ui_font_loader.*`, `ui_chip.*` a `ui_scale_cfg.*`.
 2. **Vlastní načítání písem.** `ui_font_loader.cpp` ověřuje a čte soubory přes
    `stat()` a `fopen()`, které ve Windows neberou cestu v UTF-8. TapeMZ! hledá
    písma ve složce programu, která smí mít diakritiku, a proto používá
-   `ImFileOpen()` a `AddFontFromFileTTF()`. Znaky CJK bere z písma systému,
+   `ImFileOpen()` a `AddFontFromFileTTF()`. Znaky CJK bere z písma systému
+   (Windows, Linux i macOS),
    `NotoSansJP` se nedodává. Ikony Lucide jsou i v základním písmu a znaky
    Sharp proto mají písmo vlastní.
 

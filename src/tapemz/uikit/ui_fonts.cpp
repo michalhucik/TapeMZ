@@ -101,6 +101,12 @@ static void ui_fonts_merge_cjk(ImFontAtlas *atlas)
     if (!root) return;
     const std::string dir = std::string(root) + "/Fonts/";
     if (!ui_fonts_add(atlas, dir + "YuGothR.ttc", true)) ui_fonts_add(atlas, dir + "msgothic.ttc", true);
+#elif defined(__APPLE__)
+    /* Hiragino Sans je písmo systému, Arial Unicode jeho záloha. */
+    for (const char *path : {"/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",
+                             "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+                             "/Library/Fonts/Arial Unicode.ttf"})
+        if (ui_fonts_add(atlas, path, true)) break;
 #else
     for (const char *path : {"/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
                              "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
