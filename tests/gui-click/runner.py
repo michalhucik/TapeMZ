@@ -69,11 +69,13 @@ class Ctx:
 
 
 def run(scenarios, root, only=None):
-    """Spustí scénáře; každý v čistém pracovním adresáři root/<jméno>.
+    """Spustí scénáře; každý v čistém pracovním adresáři root/<jméno> (relativní root se převede na absolutní).
 
     Po zásahu uživatele (clickapp.UserActivity) zastaví i zbylé scénáře
     a ukončí proces kódem EXIT_USER_ACTIVITY. Jinak vrátí souhrn [(jméno, stav, výsledky)].
     """
+    # Scénáře píšou cesty do dialogu souborů a posílají je programu, ten přijme jen absolutní.
+    root = os.path.abspath(root)
     summary = []
     stopped = False
     for name, fn in scenarios:
