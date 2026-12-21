@@ -50,7 +50,9 @@ Každý běh má vlastní plochu, skripty jde pouštět souběžně. Víc než t
 myší nebo přepne okno, harness skončí kódem 3 a bez nové domluvy se znovu nespouští. Pro odezvu oken bez vstupu slouží
 soukromá plocha v `tests/gui-harness/windows_desktop.py`, ta nic nebere.
 
-Vrstva pro Windows je převzatá z mzdisku a pro TapeMZ! zatím vyzkoušená nebyla.
+Vrstva pro Windows je převzatá z mzdisku. Pro TapeMZ! je vyzkoušená na scénářích oken a dotazů ze `scen_dialogs.py`,
+ostatní sady ve Windows zatím neběžely. Klávesy posílá jako skenkódy, písmena ale podle rozložení okna v popředí:
+v české QWERTZ jsou Z a Y prohozené a Ctrl+Z by jinak program dostal jako Ctrl+Y.
 
 ## Jak psát scénář
 

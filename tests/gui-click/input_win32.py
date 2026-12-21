@@ -98,9 +98,26 @@ def _send(inputs):
         raise InputError("SendInput sent %d of %d (err %d)" % (n, len(inputs), ctypes.get_last_error()))
 
 
+user32.GetKeyboardLayout.restype = ctypes.c_void_p
+user32.MapVirtualKeyExW.restype = wt.UINT
+user32.MapVirtualKeyExW.argtypes = (wt.UINT, wt.UINT, ctypes.c_void_p)
+
+
+def _letter_scancode(name):
+    """Skenkód klávesy, která v rozložení okna v popředí píše písmeno `name`, nebo 0.
+
+    Skenkódy v SC jsou polohy americké klávesnice. V české QWERTZ jsou Z a Y prohozené, Ctrl+Z by tak program
+    dostal jako Ctrl+Y. Scénáře myslí písmeno, jako v Xvfb s americkým rozložením.
+    """
+    tid = user32.GetWindowThreadProcessId(user32.GetForegroundWindow(), None)
+    return user32.MapVirtualKeyExW(ord(name.upper()), 0, user32.GetKeyboardLayout(tid))  # 0 = MAPVK_VK_TO_VSC
+
+
 def _key_input(name, up):
     v = SC[name]
     sc, ext = (v if isinstance(v, tuple) else (v, False))
+    if len(name) == 1 and "a" <= name <= "z":
+        sc = _letter_scancode(name) or sc
     flags = KEYEVENTF_SCANCODE | (KEYEVENTF_EXTENDEDKEY if ext else 0) | (KEYEVENTF_KEYUP if up else 0)
     i = INPUT(type=INPUT_KEYBOARD)
     i.u.ki = KEYBDINPUT(0, sc, flags, 0, 0)

@@ -465,6 +465,12 @@ def _ours_on_top(a, timeout=5.0):
         time.sleep(0.1)
 
 
+def _opened(s, name="zvenku.mzt"):
+    """Páska je otevřená: jméno souboru je v hlavičce okna. Jména záznamů kreslí seznam glyfy MZ-CG (sonda je nevidí)
+    a inspektor s textovým jménem se v malém okně nevykreslí."""
+    return any(t["t"] == name for t in s["texts"])
+
+
 def scen_launch_raises_window(ctx):
     """Soubor od druhého spuštění se otevře do prázdného okna a to okno přijde do popředí, i když ho kryje jiný program."""
     a = ctx.start()
@@ -472,7 +478,7 @@ def scen_launch_raises_window(ctx):
     _cover(ctx)
     other = tapes.write(os.path.join(ctx.work, "zvenku.mzt"), tapes.mzf("ZVENKU", 200, 3))
     _forward(ctx, a, other)
-    a.wait(lambda s: any(t["t"] == "ZVENKU" for t in s["texts"]), 6, "zvenku.mzt is open")
+    a.wait(_opened, 6, "zvenku.mzt is open")
     ctx.check(len(rows(a)) == 1, "the empty window shows the tape (%d rows)" % len(rows(a)))
     ctx.check(_ours_on_top(a) is not None, "the window with the tape comes to the front (%s)" % system.foreground())
 
@@ -490,11 +496,11 @@ def scen_launch_under_question(ctx):
     fg = _ours_on_top(a)
     ctx.check(fg is not None, "the window with the question comes to the front (%s)" % system.foreground())
     ctx.check(any(UNSAVED in x[0] for x in modals(a)), "the question is still open")
-    ctx.check(not any(t["t"] == "ZVENKU" for t in a.read()["texts"]), "the file waits for the question")
+    ctx.check(not _opened(a.read()), "the file waits for the question")
     if fg is None:
         return
     a.key("esc", settle=10)
-    a.wait(lambda s: any(t["t"] == "ZVENKU" for t in s["texts"]), 6, "zvenku.mzt opens after the question")
+    a.wait(_opened, 6, "zvenku.mzt opens after the question")
     ctx.check(_ours_on_top(a) is not None, "the window with the tape is in front (%s)" % system.foreground())
 
 
