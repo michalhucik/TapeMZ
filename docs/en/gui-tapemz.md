@@ -77,6 +77,11 @@ A click selects an entry, Ctrl and Shift extend the selection, Ctrl+A selects al
 opening, the bar on the left only marks the current row. The inspector on the right shows details, drag its edge to resize it.
 
 - **Get MZF** (Ctrl+E) saves a program to its own file, **Put MZF** (Insert) adds one to the tape.
+- MZF, M12 and MZT files dropped onto a row of the list are inserted into the tape. While dragging, the list marks the
+  boundary between rows where they go. The **Put MZF** window shows the position, the arrows change the order of the files,
+  **Preview combined tape** prepares the result and **Insert at** (at the end **Append**) confirms it. **Open separately**
+  and **Add to batch** leave the tape unchanged. Inserting works only in an unsorted and unfiltered list, otherwise the
+  files open as when dropped onto the window.
 - **Remove** (Del) asks first. Ctrl+Z restores the whole selection in one step.
 - **Rename**, the F2 key, changes the name of a program.
 - A double-click on a program in an MZF or MZT saves it to a file, on a TMZ or TZX block it shows the bytes. Enter always

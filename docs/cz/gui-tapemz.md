@@ -76,6 +76,10 @@ Klik vybere položku, Ctrl a Shift výběr rozšíří, Ctrl+A vybere všechny v
 jen označuje aktuální řádek. Vpravo je inspektor s podrobnostmi, jeho šířku změníte tažením.
 
 - **Export MZF** (Ctrl+E) uloží program do samostatného souboru, **Vložit MZF** (Insert) ho na pásku přidá.
+- Soubory MZF, M12 a MZT puštěné na řádek seznamu se vloží do pásky. Při tažení seznam vyznačí hranici mezi řádky, kam
+  půjdou. Okno **Vložit MZF** ukáže pozici, pořadí souborů změníte šipkami, **Náhled spojené pásky** připraví výsledek
+  a **Vložit na pozici** (na konci **Přidat na konec**) ho potvrdí. **Otevřít samostatně** a **Přidat do dávky** pásku
+  nezmění. Vkládat jde jen do neseřazeného a nefiltrovaného seznamu, jinak se soubory otevřou jako při puštění do okna.
 - **Odebrat** (Del) se nejdřív zeptá. Ctrl+Z vrátí celé odebrání najednou.
 - **Přejmenovat**, klávesa F2, změní jméno programu.
 - Dvojklik na program v MZF a MZT ho uloží do souboru, u bloku TMZ a TZX ukáže jeho bajty. Enter ukáže bajty vždy.
