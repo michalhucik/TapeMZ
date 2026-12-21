@@ -1,6 +1,6 @@
 # TapeMZ! - příručka grafického rozhraní
 
-Verze aplikace: 0.1.0-dev (vývojová). Součást projektu [TapeMZ](https://github.com/michalhucik/TapeMZ).
+Verze aplikace: 0.1.0. Součást projektu [TapeMZ](https://github.com/michalhucik/TapeMZ).
 
 > **Upozornění:** Pracujte vždy s kopií souboru pásky, nikdy s originálem. Autor neposkytuje žádnou záruku
 > a neodpovídá za ztrátu ani poškození dat. Program je šířen pod licencí GPLv3.

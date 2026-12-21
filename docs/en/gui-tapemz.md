@@ -1,6 +1,6 @@
 # TapeMZ! - Graphical Interface Manual
 
-Application version: 0.1.0-dev (development). Part of the [TapeMZ](https://github.com/michalhucik/TapeMZ) project.
+Application version: 0.1.0. Part of the [TapeMZ](https://github.com/michalhucik/TapeMZ) project.
 
 > **Warning:** Always work with a copy of the tape file, never with the original. The author provides no warranty and is not
 > liable for lost or damaged data. The program is distributed under the GPLv3 license.

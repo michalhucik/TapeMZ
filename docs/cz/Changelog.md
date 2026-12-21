@@ -1,9 +1,12 @@
 # Changelog
 
-## Připravované vydání 1.3.0
+## 2026-12-21
 
-Proti vydání 1.2.1 nástroje bezpečněji zapisují a `tmz2wav` přehraje blok TZX 19h. Nově přibylo grafické
-rozhraní TapeMZ!, zatím jako vývojová verze 0.1.0-dev.
+### Vydání 1.3.0
+
+Archivy `tapemz-cli-1.3.0.zip` s nástroji a `tapemz-gui-0.1.0.zip` s grafickým rozhraním, oba pro Windows x64
+s dokumentací. Proti vydání 1.2.1 nástroje bezpečněji zapisují a `tmz2wav` přehraje blok TZX 19h. Nově přibylo
+grafické rozhraní TapeMZ! 0.1.0.
 
 ### Nástroje
 
@@ -25,6 +28,12 @@ rozhraní TapeMZ!, zatím jako vývojová verze 0.1.0-dev.
 - Seznam záznamů s přehráváním, úpravami, kopírováním a přesunem mezi páskami, panely pro signál, kontrolu,
   Hexdump, obnovu poškozených nahrávek a export.
 - Angličtina a deset dalších jazyků. Popis je v příručce `gui-tapemz.md`.
+
+### Sestavení
+
+- `make help` vypíše cíle pro sestavení, testy, balíky, instalaci a úklid.
+- `make clean` smaže celé stromy sestavení včetně konfigurace CMake, přeložené katalogy a balíky aktuální verze.
+  Starší vydání v `portable/` zůstávají.
 
 ### Knihovny
 

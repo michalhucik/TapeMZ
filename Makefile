@@ -76,9 +76,29 @@ TESTS := \
 # Python pro CLI testy a skripty; přednost má python3
 # (některé distribuce Linuxu příkaz python nemají)
 PYTHON ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
+# Skripty spuštěné z Make nezakládají __pycache__ ve stromu projektu.
+export PYTHONDONTWRITEBYTECODE := 1
 
 
-all: cli
+all: cli ## @build Build the CLI tools (default target)
+
+# Nápověda se skládá z popisů za "## @skupina" u cílů v tomto souboru, ve skupině abecedně. Pořadí a názvy skupin jsou v BEGIN.
+# Každý cíl z .PHONY musí mít popis, hlídá to tests/tape/make_help.py.
+.PHONY: help
+help: ## @general Show this help
+	@awk 'BEGIN { n = split("general|build|test|gui|docs|package|install|clean", key, "|"); \
+	        for (i = 1; i <= n; i++) order[key[i]] = i } \
+	    /^[a-z][a-zA-Z0-9_.-]*:.*## @[a-z]+ / { \
+	        name = substr($$0, 1, index($$0, ":") - 1); text = substr($$0, index($$0, "## @") + 4); \
+	        group = substr(text, 1, index(text, " ") - 1); text = substr(text, index(text, " ") + 1); \
+	        if (group in order) printf "%d\t%s\t%s\n", order[group], name, text }' $(firstword $(MAKEFILE_LIST)) \
+	    | LC_ALL=C sort -t "$$(printf '\t')" -k1,1n -k2,2 \
+	    | awk -F "$$(printf '\t')" 'BEGIN { split("General|Build|Tests|GUI tests|Documentation|Packages|Installation|Cleaning", title, "|") } \
+	        $$1 != last { printf "%s%s:\n", (last == "" ? "" : "\n"), title[$$1]; last = $$1 } \
+	        { printf "  %-26s %s\n", $$2, $$3 }'
+	@echo
+	@echo "Variables: BUILD_DIR=$(BUILD_DIR) JOBS=$(JOBS) PYTHON=$(PYTHON) GUI_HARNESS_JOBS=$(GUI_HARNESS_JOBS)"
+	@echo "           PREFIX=$(PREFIX) DESTDIR=$(DESTDIR)"
 
 # Oddělená konfigurace ponechá sestavení nástrojů bez závislosti na SDL3.
 GUI_PROBE_DIR ?= build-gui-probe
@@ -90,7 +110,7 @@ GUI_TEST_FILES ?= $(wildcard tests/data/speed_2x.mzt tests/data/*.tmz tstdata/tm
 .PHONY: gui-probe gui-probe-clean test-gui gui-harness locale locale-clean gui-clean gui-rebuild
 PO_FILES := $(wildcard src/locale/*/LC_MESSAGES/tapemz.po)
 MO_DIST := $(patsubst src/locale/%,locale/%,$(PO_FILES:.po=.mo))
-locale: $(MO_DIST)
+locale: $(MO_DIST) ## @build Compile the GUI translations into locale/
 
 # Popisy typů bloků se překládají až v rozhraní. Knihovny vracejí stabilní klíče.
 GUI_MESSAGES := src/tapemz/*.cpp src/tapemz/uikit/*.cpp src/tapemz/dialogs/dialogs.c src/tapemz/dialogs/dialogs_imgui.cpp src/tapemz/vendor/igfd/ImGuiFileDialogConfig.h \
@@ -100,7 +120,7 @@ GUI_MESSAGES := src/tapemz/*.cpp src/tapemz/uikit/*.cpp src/tapemz/dialogs/dialo
 
 .PHONY: locale-pot locale-test
 # Při kontrole neaktualizovat verzovanou šablonu, jinak by se skrylo její zastarání.
-locale-test: locale
+locale-test: locale ## @gui Check that the translation catalogs match the sources
 	@mkdir -p $(BUILD_DIR)
 	xgettext --language=C++ --from-code=UTF-8 --keyword=_ --keyword=_L --keyword=N_ --no-wrap \
 	    -o $(BUILD_DIR)/gui-messages.pot $(GUI_MESSAGES)
@@ -109,7 +129,7 @@ locale-test: locale
 	msgcmp --use-untranslated $(BUILD_DIR)/gui-messages.pot src/locale/tapemz.pot
 	$(PYTHON) tests/gui-harness/catalogs.py $(BUILD_DIR)/gui-messages.pot
 
-locale-pot:
+locale-pot: ## @gui Regenerate src/locale/tapemz.pot from the sources
 	xgettext --language=C++ --from-code=UTF-8 --keyword=_ --keyword=_L --keyword=N_ --sort-output --no-wrap \
 	    --package-name=TapeMZ --package-version=$(GUI_VERSION) -o src/locale/tapemz.pot \
 	    $(GUI_MESSAGES)
@@ -118,40 +138,40 @@ locale/%/LC_MESSAGES/tapemz.mo: src/locale/%/LC_MESSAGES/tapemz.po
 	@mkdir -p $(@D)
 	msgfmt --check -o $@ $<
 
-locale-clean:
-	$(RM) $(MO_DIST) $(addprefix $(BUILD_DIR)/desktop/,$(MO_DIST))
+locale-clean: ## @clean Remove the compiled translations
+	$(RM) -r locale $(BUILD_DIR)/desktop/locale
 
-gui-probe: locale
+gui-probe: locale ## @build Build the GUI with the test probe into build-gui-probe/ (not for distribution)
 	cmake -S . -B $(GUI_PROBE_DIR) -G Ninja -DBUILD_GUI=ON -DTAPEMZ_UI_PROBE=ON
 	cmake --build $(GUI_PROBE_DIR) --target tapemz test_tape_ops -j$(JOBS)
 	$(PYTHON) scripts/gui_manual.py $(GUI_PROBE_DIR)
 
 # Běžná aplikace, která navíc na vyžádání vypíše prvky okna pro tests/gui-click/. Nedistribuuje se.
 .PHONY: gui-click-probe gui-click-probe-clean
-gui-click-probe: locale
+gui-click-probe: locale ## @build Build the GUI that lists its window items, for click tests (not for distribution)
 	cmake -S . -B $(GUI_CLICK_DIR) -G Ninja -DBUILD_GUI=ON -DTAPEMZ_UI_PROBE=OFF -DTAPEMZ_CLICK_PROBE=ON
 	cmake --build $(GUI_CLICK_DIR) --target tapemz -j$(JOBS)
 	$(PYTHON) scripts/gui_manual.py $(GUI_CLICK_DIR)
 
-gui-click-probe-clean:
+gui-click-probe-clean: ## @clean Remove build/desktop-click/
 	$(RM) -r "$(GUI_CLICK_DIR)"
 
 # Souběžné kroky zkrátí běh, např. GUI_HARNESS_JOBS=6. Okna pod jednou plochou X11 si berou fokus, tam ponechat 1.
 GUI_HARNESS_JOBS ?= 1
-gui-harness: gui-probe
+gui-harness: gui-probe ## @gui Run the GUI scenarios in the probe build (GUI_HARNESS_JOBS=n runs them in parallel)
 	$(PYTHON) -B tests/gui-harness/runner.py $(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX) --jobs $(GUI_HARNESS_JOBS)
 
-test-gui: locale-test gui-test gui-harness
+test-gui: locale-test gui-test gui-harness ## @gui Run locale-test, gui-test and gui-harness
 
 # Záznam známého programu přes souborový ovladač SDL bez přístupu k mikrofonu.
 .PHONY: test-gui-audio
-test-gui-audio: gui
+test-gui-audio: gui ## @gui Record a known program through the SDL file audio driver
 	cmake --build $(BUILD_DIR)/desktop --target test_tape_deck -j$(JOBS)
 	$(PYTHON) -B tests/tape/record_signal.py "$(BUILD_DIR)/desktop/test_tape_deck$(EXE_SUFFIX)"
 
 # Řídké soubory umožní dosáhnout meze rekordéru a zkontrolovat poslední minutu kazety.
 .PHONY: test-gui-long
-test-gui-long: locale-test gui-probe
+test-gui-long: locale-test gui-probe ## @gui Test recording up to the size limit and reading a 90-minute recording
 	cmake --build $(GUI_PROBE_DIR) --target test_tape_deck test_tape_batch -j$(JOBS)
 	TAPEMZ_TEST_LONG=1 $(GUI_PROBE_DIR)/test_tape_deck$(EXE_SUFFIX)
 	$(PYTHON) -B tests/gui-harness/long_wave.py $(GUI_PROBE_DIR)/test_tape_batch$(EXE_SUFFIX) $(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX)
@@ -159,59 +179,59 @@ test-gui-long: locale-test gui-probe
 
 # Patičky nápovědy a informací o aplikaci přímo z vykreslených pixelů ve skrytém okně.
 .PHONY: test-gui-footer-dpi
-test-gui-footer-dpi: locale-test gui
+test-gui-footer-dpi: locale-test gui ## @gui Check dialog footers from rendered pixels
 	$(PYTHON) -B tests/gui-harness/footer.py "$(BUILD_DIR)/desktop/tapemz$(EXE_SUFFIX)"
 
 # Všechna měřítka a jazyky v obou velikostech okna. Zkouška zapisuje jen do dočasných složek.
 .PHONY: test-gui-export-dpi
-test-gui-export-dpi: locale-test gui-probe
+test-gui-export-dpi: locale-test gui-probe ## @gui Test export in all languages and scales
 	$(PYTHON) tests/gui-harness/runner.py $(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX) --export-dpi
 
 # Tentýž náhled, souhlas a výběr cíle bez událostí myši.
 .PHONY: test-gui-export-keys-dpi
-test-gui-export-keys-dpi: locale-test gui-probe
+test-gui-export-keys-dpi: locale-test gui-probe ## @gui Test export with the keyboard only in all languages and scales
 	$(PYTHON) tests/gui-harness/runner.py $(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX) --export-keys-dpi
 
 # Cesta klávesnicí z úvodu do chybného programu a zpět pro všechny velikosti, jazyky a měřítka.
 .PHONY: test-gui-navigation-dpi
-test-gui-navigation-dpi: locale-test gui-probe
+test-gui-navigation-dpi: locale-test gui-probe ## @gui Test keyboard navigation in all languages and scales
 	$(PYTHON) tests/gui-harness/runner.py $(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX) --navigation-dpi
 
 # Rušená stereofonní nahrávka, ruční obnova i dávka s hysterezí ve všech jazycích.
 .PHONY: test-gui-recovery-dpi
-test-gui-recovery-dpi: locale-test gui-probe
+test-gui-recovery-dpi: locale-test gui-probe ## @gui Test recovery of a damaged recording in all languages
 	$(PYTHON) -B tests/gui-harness/runner.py $(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX) --recovery-dpi
 
 # Kontrola příruček ve skutečném prohlížeči s odděleným profilem.
 .PHONY: test-gui-manual
-test-gui-manual: gui
+test-gui-manual: gui ## @gui Check the user manuals in a real browser
 	$(PYTHON) -B tests/gui-harness/manual_browser.py $(BUILD_DIR)/desktop
 
 # Prohlížeč, výběr více souborů a ruční zadání cest v obou velikostech okna.
 .PHONY: test-gui-browser-dpi
-test-gui-browser-dpi: locale-test gui-probe
+test-gui-browser-dpi: locale-test gui-probe ## @gui Test the file browser in both window sizes
 	$(PYTHON) -B tests/gui-harness/runner.py $(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX) --browser-dpi
 
 # Jazyk systému a přepínače nastavení včetně uložení pro obě velikosti oken.
 .PHONY: test-gui-settings-dpi
-test-gui-settings-dpi: locale-test gui-probe
+test-gui-settings-dpi: locale-test gui-probe ## @gui Test settings and their saving in both window sizes
 	$(PYTHON) tests/gui-harness/runner.py $(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX) --settings-dpi
 
 # Spojování po dvojicích v MZT i TMZ, všechna rozložení a jazyky.
 .PHONY: test-gui-join-dpi
-test-gui-join-dpi: locale-test gui-probe
+test-gui-join-dpi: locale-test gui-probe ## @gui Test joining MZT and TMZ files in all layouts and languages
 	$(PYTHON) tests/gui-harness/runner.py $(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX) --join-dpi
 
 # Na neaktivní ploše Windows se zkouší běžná aplikace a zvlášť klávesy s náhradním fokusem.
 .PHONY: test-gui-win32
-test-gui-win32: gui gui-probe
+test-gui-win32: gui gui-probe ## @gui Test the GUI on a hidden Windows desktop
 	$(PYTHON) -B tests/gui-harness/launch.py "$(BUILD_DIR)/desktop/tapemz$(EXE_SUFFIX)"
 	$(PYTHON) -B tests/gui-harness/windows_desktop.py "$(BUILD_DIR)/desktop/tapemz$(EXE_SUFFIX)"
 	$(PYTHON) -B tests/gui-harness/windows_desktop.py "$(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX)" --keys
 
 # Samostatné Xvfb pro vstup XKB i výměnu dat mezi procesy. Žádné události na ploše uživatele.
 .PHONY: test-gui-x11
-test-gui-x11: gui gui-probe
+test-gui-x11: gui gui-probe ## @gui Test keyboard and clipboard under a separate Xvfb
 	$(PYTHON) -B tests/gui-harness/launch.py "$(BUILD_DIR)/desktop/tapemz$(EXE_SUFFIX)"
 	$(PYTHON) -B tests/gui-harness/keyboard_x11.py $(BUILD_DIR)/desktop/tapemz
 	$(PYTHON) -B tests/gui-harness/keyboard_x11.py $(GUI_PROBE_DIR)/tapemz --lost-release
@@ -219,35 +239,35 @@ test-gui-x11: gui gui-probe
 
 # Porovnání dávkového a přímého převodu s CLI, volitelně také nad kopiemi místní sbírky a sadou wavsrc.
 .PHONY: test-integration
-test-integration: cli gui
+test-integration: cli gui ## @test Compare GUI batch conversion with the CLI (optional TAPE_CORPUS, TAPE_WAV_PROJECT)
 	cmake --build $(BUILD_DIR)/desktop --target test_tape_ops test_tape_batch test_tape_revision -j$(JOBS)
 	$(BUILD_DIR)/desktop/test_tape_ops$(EXE_SUFFIX) --signals
 	$(PYTHON) -B tests/tape/integration.py --cli "$(BUILD_DIR)" --gui "$(BUILD_DIR)/desktop" --suffix="$(EXE_SUFFIX)" $(if $(TAPE_CORPUS),--corpus "$(TAPE_CORPUS)") $(if $(TAPE_WAV_PROJECT),--wave-library "$(TAPE_WAV_PROJECT)")
 
-gui-probe-clean:
+gui-probe-clean: ## @clean Remove build-gui-probe/
 	$(RM) -r "$(GUI_PROBE_DIR)"
 
-gui-clean:
+gui-clean: ## @clean Remove build/desktop/
 	$(RM) -r $(BUILD_DIR)/desktop
 
-gui-rebuild: gui-clean
+gui-rebuild: gui-clean ## @build Clean and rebuild the GUI
 	$(MAKE) gui
 
-gui: locale
+gui: locale ## @build Build the GUI into build/desktop/
 	cmake -S . -B $(BUILD_DIR)/desktop -G Ninja -DBUILD_GUI=ON -DTAPEMZ_UI_PROBE=OFF
 	cmake --build $(BUILD_DIR)/desktop --target tapemz -j$(JOBS)
 	$(PYTHON) scripts/gui_manual.py $(BUILD_DIR)/desktop
 
 # Vývojový ZIP pro Windows vzniká samostatně, bez nástrojů CLI a lokálních dat.
-gui-package: gui
+gui-package: gui ## @package Create the Windows development archive portable/TapeMZ-win64-dev.zip
 	$(GUI_ENV) $(PYTHON) scripts/package_gui.py
 
 # Ověření přednosti ovladačů na ploše, která poskytuje Wayland i X11.
 .PHONY: test-gui-video
-test-gui-video: gui
+test-gui-video: gui ## @gui Check the video driver order on a desktop with Wayland and X11
 	$(PYTHON) -B tests/gui-harness/video.py "$(BUILD_DIR)/desktop/tapemz$(EXE_SUFFIX)" --dual
 
-gui-test: gui
+gui-test: gui ## @gui Build the GUI, run its unit tests and smoke runs
 	$(PYTHON) -B tests/gui-harness/video.py "$(BUILD_DIR)/desktop/tapemz$(EXE_SUFFIX)"
 	cmake --build $(BUILD_DIR)/desktop --target test_tape_document test_tape_export test_tape_ops test_tape_deck test_tape_revision test_tape_session test_tape_batch test_records_model test_tape_manager test_emulator_cancel test_panels_imgui test_save_flow test_window_layout test_hex_edit test_feedback test_dialogs_imgui -j$(JOBS)
 	$(BUILD_DIR)/desktop/test_tape_document$(EXE_SUFFIX)
@@ -280,54 +300,68 @@ endif
 .PHONY: cli libs libs-clean libs-rebuild cli-clean cli-rebuild test-libs test-cli test-cli-refdata docs-html \
         portable-cli portable-gui portable-full portable-cli-clean portable-gui-clean release-cli release-gui
 
-libs: configure
+libs: configure ## @build Build the libraries into build/
 	cmake --build $(BUILD_DIR) --target tapemz_libs -j$(JOBS)
 
-cli: configure
+cli: configure ## @build Build the CLI tools into build/
 	cmake --build $(BUILD_DIR) --target tapemz_cli -j$(JOBS)
 
 # CMake uklízí objekty i binární výstupy pouze zvolené skupiny.
 .PHONY: tests-clean docs-html-clean test-make
+libs-clean: ## @clean Remove only the libraries from build/
+cli-clean: ## @clean Remove only the CLI tools from build/
+tests-clean: ## @clean Remove only the test programs from build/
 libs-clean cli-clean tests-clean:
 	@if [ -f "$(BUILD_DIR)/Makefile" ]; then \
 	    $(MAKE) configure && cmake -E chdir "$(BUILD_DIR)" cmake -P "$@.cmake"; \
 	fi
 
-test-make:
+test-make: ## @test Check the separate build, clean and install targets in a temporary tree
 	$(PYTHON) -B tests/tape/build_targets.py $(TOOLS)
 
-libs-rebuild: libs-clean
+libs-rebuild: libs-clean ## @build Clean and rebuild the libraries
 	$(MAKE) libs
-cli-rebuild: cli-clean
+cli-rebuild: cli-clean ## @build Clean and rebuild the CLI tools
 	$(MAKE) cli
 
-configure: $(BUILD_DIR)/Makefile
+configure: $(BUILD_DIR)/Makefile ## @build Configure the CMake build tree in build/
 
 $(BUILD_DIR)/Makefile: CMakeLists.txt
 	$(CMAKE_CONFIGURE)
 
-# Zachováme konfiguraci a starší vydání. Úklidy nad společným stromem spouštíme postupně.
+# Úklid maže celé stromy sestavení i s konfigurací CMake a balíky aktuální verze. Starší vydání v portable/ zůstávají.
+# Strom mimo projekt smaže, jen když je to strom CMake (CMakeCache.txt). Kořen projektu nesmaže nikdy.
 .NOTPARALLEL: clean
-clean: libs-clean cli-clean tests-clean gui-clean gui-probe-clean locale-clean portable-clean release-clean docs-html-clean
+clean: portable-clean release-clean locale-clean ## @clean Remove all build trees, translations and current packages (older releases stay)
+	@root=$$(pwd -P); for d in "$(BUILD_DIR)" "$(GUI_PROBE_DIR)" build-clang; do \
+	    [ -d "$$d" ] || continue; \
+	    path=$$(cd "$$d" && pwd -P); \
+	    if [ "$$path" = "$$root" ]; then echo "Skipping $$d: it is the project root"; continue; fi; \
+	    case "$$path/" in \
+	        "$$root"/?*) ;; \
+	        *) if [ ! -f "$$d/CMakeCache.txt" ]; then echo "Skipping $$d: not a CMake build tree"; continue; fi ;; \
+	    esac; \
+	    echo "Removing $$d/"; rm -rf "$$d"; \
+	done
 
-rebuild: clean
+rebuild: clean ## @build Remove all build output, then build the CLI tools and the GUI
 	$(MAKE) cli
 	$(MAKE) gui
 
 DOCS_SRC := docs
 
 # Veřejné HTML v repozitáři obnovuje jen původní explicitní cíl html-docs.
-docs-html: docs-html-deps
+docs-html: docs-html-deps ## @docs Build the HTML documentation into build/html-docs/ for packages
 	$(PYTHON) scripts/md2html.py $(DOCS_SRC) "$(HTML_BUILD)"
 
-docs-html-clean:
+docs-html-clean: ## @clean Remove build/html-docs/
 	$(RM) -r "$(HTML_BUILD)"
 
 .PHONY: docs-html-deps
-docs-html-deps:
+docs-html-deps: ## @docs Check that Python Markdown is available
 	@$(PYTHON) -c "import markdown" || { echo "HTML documentation requires Python Markdown."; exit 1; }
 
-html-docs: docs-html-deps
+html-docs: docs-html-deps ## @docs Regenerate the versioned HTML documentation in html-docs/
 	@echo "=== Generating HTML docs from $(DOCS_SRC)/ ==="
 	@$(PYTHON) scripts/md2html.py $(DOCS_SRC)
 	@echo "=== Done ==="
@@ -355,43 +389,43 @@ PORTABLE_ZIP  := portable/$(PORTABLE_NAME).zip
 # Binárky z MSYS2 UCRT64 závisejí jen na KERNEL32.dll a api-ms-win-crt-*.dll
 # (součást Windows 10/11), proto se k nim žádné DLL nepřibalují. Cíl to na
 # Windows kontroluje přes objdump a při jiné závislosti skončí chybou.
-GUI_VERSION := 0.1.0-dev
+GUI_VERSION := 0.1.0
 GUI_NAME := tapemz-gui-$(GUI_VERSION)
 
 # Balíček GUI s přibalenými DLL je určen pro MSYS2 UCRT64.
-portable: portable-cli portable-gui
-portable-full: portable
-release: release-cli release-gui
+portable: portable-cli portable-gui ## @package Build the CLI and GUI packages in portable/
+portable-full: portable ## @package Same as portable
+release: release-cli release-gui ## @package Create the CLI and GUI release archives in portable/
 
-portable-gui: gui docs-html
+portable-gui: gui docs-html ## @package Build portable/tapemz-gui-<version>/
 	$(GUI_ENV) $(PYTHON) scripts/package_gui.py --portable $(GUI_NAME)
 
-portable-gui-clean:
+portable-gui-clean: ## @clean Remove portable/tapemz-gui-<version>/
 	$(RM) -r portable/$(GUI_NAME)
 
-release-gui: portable-gui
+release-gui: portable-gui ## @package Create portable/tapemz-gui-<version>.zip
 	$(GUI_ENV) $(PYTHON) scripts/package_gui.py --release $(GUI_NAME)
 
 # Aplikace TapeMZ.app s přibalenými knihovnami, jen na macOS. Na rozdíl od portable-gui ji jde otevřít
 # z Finderu, pustit na ni soubor a nepotřebuje Homebrew. Stavbu popisuje scripts/macos_app.py.
 .PHONY: portable-mac portable-mac-clean
-portable-mac: gui docs-html
+portable-mac: gui docs-html ## @package Build TapeMZ.app with bundled libraries (macOS only)
 	$(GUI_ENV) $(PYTHON) scripts/macos_app.py $(GUI_VERSION)
 
-portable-mac-clean:
+portable-mac-clean: ## @clean Remove the macOS packages of the current version
 	$(RM) -r portable/$(GUI_NAME)-macos-*
 
 # Kontrola používá výhradně místně sestavené archivy a běžný profil bez sond.
 # Volitelná kontrola obou ZIPů včetně přesunu oken a restartu na neveřejné ploše.
 .PHONY: test-gui-package-win32
-test-gui-package-win32: release-gui $(if $(EXE_SUFFIX),gui-package)
+test-gui-package-win32: release-gui $(if $(EXE_SUFFIX),gui-package) ## @test Same as test-gui-package, plus window moves and restart on a hidden desktop
 	$(GUI_ENV) $(PYTHON) -B tests/gui-harness/packaged.py "$(GUI_NAME)" --win32
 
 .PHONY: test-gui-package
-test-gui-package: release-gui $(if $(EXE_SUFFIX),gui-package)
+test-gui-package: release-gui $(if $(EXE_SUFFIX),gui-package) ## @test Build the GUI release archive and test it outside the project
 	$(GUI_ENV) $(PYTHON) -B tests/gui-harness/packaged.py "$(GUI_NAME)"
 
-portable-cli: cli docs-html
+portable-cli: cli docs-html ## @package Build portable/tapemz-cli-<version>/
 	@echo "=== Building portable package in $(PORTABLE_DIR)/ ==="
 	@rm -rf $(PORTABLE_DIR)
 	@mkdir -p $(PORTABLE_DIR)/bin $(PORTABLE_DIR)/docs/cz/ $(PORTABLE_DIR)/docs/en/
@@ -419,15 +453,15 @@ portable-cli: cli docs-html
 	fi
 	@echo "=== Done: $(PORTABLE_DIR)/ ==="
 
-portable-clean: portable-cli-clean portable-gui-clean portable-mac-clean
+portable-clean: portable-cli-clean portable-gui-clean portable-mac-clean ## @clean Remove the current package folders in portable/
 
-portable-cli-clean:
+portable-cli-clean: ## @clean Remove portable/tapemz-cli-<version>/
 	@rm -rf $(PORTABLE_DIR)
 	@if [ -d portable ] && [ -z "$$(ls -A portable 2>/dev/null)" ]; then rmdir portable; fi
 
 # `make release` zabalí portable/tapemz-cli-X.Y.Z/ do portable/tapemz-cli-X.Y.Z.zip.
 # Archiv obsahuje adresář s verzí v názvu. Vyžaduje příkaz zip.
-release-cli: portable-cli
+release-cli: portable-cli ## @package Create portable/tapemz-cli-<version>.zip (needs zip)
 	@echo "=== Creating $(PORTABLE_ZIP) ==="
 	@rm -f $(PORTABLE_ZIP)
 	@cd portable && zip -rq $(PORTABLE_NAME).zip $(PORTABLE_NAME)
@@ -435,13 +469,13 @@ release-cli: portable-cli
 
 # Kontrola binárek a návodů i spuštění CLI z rozbaleného archivu mimo pracovní strom.
 .PHONY: test-cli-package test-package
-test-cli-package: release-cli
+test-cli-package: release-cli ## @test Build the CLI release archive and test it outside the project
 	$(PYTHON) -B tests/tape/packaged_cli.py "$(PORTABLE_ZIP)" "$(BUILD_DIR)" "$(DOCS_SRC)" $(TOOLS)
 
-test-package: test-cli-package test-gui-package
+test-package: test-cli-package test-gui-package ## @test Test both release archives
 
-release-clean:
-	$(RM) portable/$(GUI_NAME).zip $(PORTABLE_ZIP)
+release-clean: ## @clean Remove the current release archives and the development archive
+	$(RM) portable/$(GUI_NAME).zip $(PORTABLE_ZIP) portable/TapeMZ-win64-dev.zip
 	@if [ -d portable ] && [ -z "$$(ls -A portable 2>/dev/null)" ]; then rmdir portable; fi
 
 # --- Instalace (nástroje a dokumentace) ---
@@ -465,17 +499,17 @@ DESTDIR ?=
 
 # Jednotlivé části lze nasadit samostatně stejně jako v mzdisku.
 .PHONY: install-cli install-cli-docs uninstall-cli uninstall-cli-docs
-install: install-cli install-cli-docs
-uninstall: uninstall-cli uninstall-cli-docs
+install: install-cli install-cli-docs ## @install Install the CLI tools and their documentation (PREFIX, DESTDIR)
+uninstall: uninstall-cli uninstall-cli-docs ## @install Remove the files installed by install (same PREFIX, DESTDIR)
 
-install-cli: cli
+install-cli: cli ## @install Install only the CLI tools
 	@echo "=== Installing TapeMZ tools $(RELEASE_VERSION) into $(DESTDIR)$(PREFIX) ==="
 	@install -d "$(DESTDIR)$(BINDIR)"
 	@for t in $(TOOLS); do \
 	    install -m 0755 $(BUILD_DIR)/$$t$(EXE_SUFFIX) "$(DESTDIR)$(BINDIR)/" || exit 1; \
 	done
 
-install-cli-docs:
+install-cli-docs: ## @install Install only the documentation
 	@echo "=== Installing CLI documentation into $(DESTDIR)$(DOCDIR) ==="
 	@install -d "$(DESTDIR)$(DOCDIR)/cz/img/" "$(DESTDIR)$(DOCDIR)/en/img/"
 	@install -m 0644 $(DOCS_SRC)/cz/*.md "$(DESTDIR)$(DOCDIR)/cz/"
@@ -486,11 +520,11 @@ install-cli-docs:
 	@install -m 0644 $(DOCS_SRC)/cz/TapeMZ.md "$(DESTDIR)$(DOCDIR)/README_cz.md"
 	@if [ -f LICENSE ]; then install -m 0644 LICENSE "$(DESTDIR)$(DOCDIR)/"; fi
 
-uninstall-cli:
+uninstall-cli: ## @install Remove only the CLI tools
 	@echo "=== Uninstalling TapeMZ tools from $(DESTDIR)$(PREFIX) ==="
 	@for t in $(TOOLS); do rm -f "$(DESTDIR)$(BINDIR)/$$t$(EXE_SUFFIX)" || exit 1; done
 
-uninstall-cli-docs:
+uninstall-cli-docs: ## @install Remove only the documentation
 	@echo "=== Uninstalling CLI documentation from $(DESTDIR)$(DOCDIR) ==="
 	@for l in cz en; do \
 	    for f in $(DOCS_SRC)/$$l/*.md; do rm -f "$(DESTDIR)$(DOCDIR)/$$l/$$(basename $$f)"; done; \
@@ -506,11 +540,11 @@ uninstall-cli-docs:
 # Testy v C ze seznamu TESTS, pak kontroly CLI (tests/cli/test_cli.py)
 # a kontrola veřejných textů bez interních odkazů (tests/check_public_text.py).
 # Python skripty potřebují Python; bez něj se přeskočí s výpisem SKIP.
-test: test-libs test-cli
+test: test-libs test-cli ## @test Build and run the C tests, CLI checks and public text checks
 	@echo "=== All tests passed ==="
 .NOTPARALLEL: test
 
-test-libs: configure
+test-libs: configure ## @test Build and run the C tests
 	cmake --build $(BUILD_DIR) -j$(JOBS)
 	@echo "=== Running tests ==="
 	@cd $(BUILD_DIR) && for t in $(TESTS); do \
@@ -519,7 +553,7 @@ test-libs: configure
 	done
 
 # Syntetická referenční sada nepotřebuje soukromý atlas ani grafické knihovny.
-test-cli-refdata: cli
+test-cli-refdata: cli ## @test Check the tools against the synthetic reference data
 	cmake --build $(BUILD_DIR) --target test_tape_document extract_preloader -j$(JOBS)
 	@if command -v $(PYTHON) >/dev/null 2>&1; then \
 	    $(PYTHON) tests/tape/reference.py --build "$(CURDIR)/$(BUILD_DIR)" --suffix="$(EXE_SUFFIX)"; \
@@ -527,22 +561,26 @@ test-cli-refdata: cli
 	    echo "SKIP: $(PYTHON) not found, reference data tests not run"; \
 	fi
 
-test-cli: test-cli-refdata
+test-cli: test-cli-refdata ## @test Run the CLI, sample data and public text checks
 	@echo "--- CLI tests ---"
 	@if command -v $(PYTHON) >/dev/null 2>&1; then \
 	    $(PYTHON) -B "$(CURDIR)/tests/data/make_samples.py" --check || exit 1; \
 	    $(PYTHON) -B "$(CURDIR)/tests/cli/test_cli.py" "$(EXE_SUFFIX)" "$(CURDIR)/$(BUILD_DIR)" || exit 1; \
 	    $(PYTHON) "$(CURDIR)/tests/cli/test_check_public_text.py" || exit 1; \
 	    $(PYTHON) "$(CURDIR)/tests/check_public_text.py" || exit 1; \
+	    $(PYTHON) -B "$(CURDIR)/tests/tape/make_help_clean.py" "$(MAKE)" || exit 1; \
 	else \
 	    echo "SKIP: $(PYTHON) not found, CLI tests not run"; \
 	fi
 
-# Volitelné cíle vývojového prostředí (soubor nemusí existovat).
+# Volitelné cíle vývojového prostředí (soubor nemusí existovat). Nápověda je jen z tohoto souboru.
 -include devtools/emu-verify/emu-verify.mk
 
 # Technická dokumentace TapeMZ! se generuje odděleně od uživatelských příruček.
-.PHONY: docs-doxygen
-docs-doxygen:
+.PHONY: docs-doxygen docs-doxygen-clean
+docs-doxygen: ## @docs Generate the Doxygen documentation into build/doxygen/
 	mkdir -p build/doxygen
 	doxygen Doxyfile.tapemz || { cat build/doxygen/warnings.log; exit 1; }
+
+docs-doxygen-clean: ## @clean Remove build/doxygen/
+	$(RM) -r build/doxygen

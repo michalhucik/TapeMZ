@@ -1,7 +1,7 @@
 # Překlady TapeMZ! se společnými výrazy z mzdisku.
 msgid ""
 msgstr ""
-"Project-Id-Version: TapeMZ 0.1.0-dev\n"
+"Project-Id-Version: TapeMZ 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: TapeMZ\n"
 "PO-Revision-Date: 2026-12-16 07:00+0100\n"

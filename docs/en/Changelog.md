@@ -1,9 +1,12 @@
 # Changelog
 
-## Release 1.3.0 (in preparation)
+## 2026-12-21
 
-Compared with release 1.2.1 the tools write files more safely and `tmz2wav` plays the TZX block 19h. The graphical
-interface TapeMZ! is new, for now as the development version 0.1.0-dev.
+### Release 1.3.0
+
+Archives `tapemz-cli-1.3.0.zip` with the tools and `tapemz-gui-0.1.0.zip` with the graphical interface, both for
+Windows x64 with the documentation. Compared with release 1.2.1 the tools write files more safely and `tmz2wav`
+plays the TZX block 19h. The graphical interface TapeMZ! 0.1.0 is new.
 
 ### Tools
 
@@ -25,6 +28,12 @@ interface TapeMZ! is new, for now as the development version 0.1.0-dev.
 - A list of records with playback, editing, copying and moving between tapes, panels for the signal, checks,
   hex dump, recovery of damaged recordings and export.
 - English and ten other languages. The manual is `gui-tapemz.md`.
+
+### Build
+
+- `make help` lists the build, test, package, install and clean targets.
+- `make clean` removes the whole build trees including the CMake configuration, the compiled translations and the
+  packages of the current version. Older releases in `portable/` stay.
 
 ### Libraries
 

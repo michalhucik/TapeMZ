@@ -6,7 +6,7 @@
 #include <string>
 
 /** @brief Označení vývojové verze GUI, nezávislé na verzi kontejneru TMZ a nástrojů CLI. */
-inline constexpr char desktopVersion[] = "0.1.0-dev";
+inline constexpr char desktopVersion[] = "0.1.0";
 
 /**
  * @brief Obslouží modální okno nápovědy na hlavním vlákně.
