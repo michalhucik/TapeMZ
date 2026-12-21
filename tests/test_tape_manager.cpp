@@ -98,6 +98,52 @@ static bool queue(const fs::path &dir) {
     return true;
 }
 
+/** @brief Ověří cíl a zvednutí okna u požadavků zvenku. @param dir Složka vzorků. @return True při shodě. */
+static bool received(const fs::path &dir) {
+    Rig rig;
+    auto &m=rig.manager;
+    rig.prefs.newWindow=false;
+    // Prázdné okno s fokusem se zvedne, i když fokus už má: program mohl být pod jiným programem.
+    m.receive(program(dir/"one.mzf","ONE"));
+    CHECK(m.state.raise==0 && m.state.focus==0 && m.state.requests.size()==1 && m.state.requests[0].host==0);
+    m.state.raise=UINT64_MAX;
+    m.pump(true);
+    CHECK(rig.failures.empty() && m.state.tapes.size()==1 && m.indexFor(0)==0);
+    // Obsazené okno s fokusem: soubor jde do prvního prázdného okna a to se zvedne.
+    const auto side=m.newPane();
+    m.state.focus=0;
+    m.state.raise=UINT64_MAX;
+    m.receive(program(dir/"two.mzf","TWO"));
+    CHECK(m.state.raise==side && m.state.focus==side && m.state.requests.back().host==side);
+    m.pump(true);
+    CHECK(rig.failures.empty() && m.state.tapes.size()==2 && m.indexFor(side)==1);
+    // Bez prázdného okna vznikne nové až po přečtení, po chybě čtení žádné nezůstane.
+    const auto panes=m.state.panes.size();
+    m.state.raise=UINT64_MAX;
+    m.receive((dir/"missing.mzf").u8string());
+    CHECK(m.state.raise==UINT64_MAX && m.state.panes.size()==panes);
+    m.pump(true);
+    CHECK(rig.failures.size()==1 && m.state.panes.size()==panes);
+    m.receive(program(dir/"three.mzf","THREE"));
+    m.pump(true);
+    CHECK(m.state.panes.size()==panes+1 && m.state.raise==m.state.focus && m.indexFor(m.state.focus)==2);
+    // Bez cesty: nové prázdné okno, pak už existující prázdné okno.
+    m.receive("");
+    const auto empty=m.state.focus;
+    CHECK(m.state.panes.size()==panes+2 && m.state.raise==empty && m.indexFor(empty)==m.state.tapes.size());
+    m.state.focus=0;
+    m.state.raise=UINT64_MAX;
+    m.receive("");
+    CHECK(m.state.panes.size()==panes+2 && m.state.raise==empty && m.state.focus==empty);
+    // Relace patří oknu s fokusem, i když je obsazené.
+    m.state.focus=0;
+    m.receive((dir/"rec.tmzsession").u8string());
+    CHECK(m.state.raise==0 && m.state.requests.back().host==0);
+    m.pump(true);
+    CHECK(rig.failures.size()==2 && rig.failures.back()=="no session");
+    return true;
+}
+
 /** @brief Ověří zavření okna během čtení a posun aktivní pásky. @param dir Složka vzorků. @return True při shodě. */
 static bool closing(const fs::path &dir) {
     Rig rig;
@@ -125,10 +171,10 @@ static bool closing(const fs::path &dir) {
 int main() {
     const auto dir=fs::temp_directory_path()/("tapemz-manager-"+std::to_string(SDL_GetPerformanceCounter()));
     fs::create_directory(dir);
-    const bool ok=windows(dir) && queue(dir) && closing(dir);
+    const bool ok=windows(dir) && queue(dir) && received(dir) && closing(dir);
     std::error_code ignored;
     fs::remove_all(dir,ignored);
     if (!ok) return 1;
-    std::puts("Tape manager: windows, queue and closing passed");
+    std::puts("Tape manager: windows, queue, received and closing passed");
     return 0;
 }

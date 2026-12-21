@@ -170,6 +170,24 @@ static bool resumed(const fs::path &dir) {
     return true;
 }
 
+/** @brief Ověří Save As na vlastní soubor, který mezitím zmizel. @param dir Složka vzorků. @return True při shodě. */
+static bool vanished(const fs::path &dir) {
+    Rig rig;
+    const auto file=dir/"gone.mzf";
+    put(file,program("GONE"));
+    auto t=rig.changed(file,"BACK");
+    CHECK(t);
+    fs::remove(file);
+    // Uložení na původní místo chybějící soubor nevytvoří a radí Save As.
+    CHECK(saveOriginal(*t) && rig.settle() && rig.failures.size()==1 && !fs::exists(file) && t->dirty());
+    // Save As pod stejným jménem soubor založí.
+    save_revision(nullptr,*t);
+    rig.choose(file);
+    CHECK(rig.settle());
+    CHECK(rig.failures.size()==1 && get(file)==program("BACK") && !t->dirty());
+    return true;
+}
+
 /** @brief Ověří, že změněný náhled exportu se nezapíše. @param dir Složka vzorků. @return True při shodě. */
 static bool preview(const fs::path &dir) {
     Rig rig;
@@ -192,10 +210,10 @@ static bool preview(const fs::path &dir) {
 int main() {
     const auto dir=fs::temp_directory_path()/("tapemz-save-"+std::to_string(SDL_GetPerformanceCounter()));
     fs::create_directory(dir);
-    const bool ok=original(dir) && leaving(dir) && resumed(dir) && preview(dir);
+    const bool ok=original(dir) && leaving(dir) && resumed(dir) && vanished(dir) && preview(dir);
     std::error_code ignored;
     fs::remove_all(dir,ignored);
     if (!ok) return 1;
-    std::puts("Save flow: original file, outside change, exit, resumed exit and export preview passed");
+    std::puts("Save flow: original file, outside change, exit, resumed exit, vanished file and export preview passed");
     return 0;
 }

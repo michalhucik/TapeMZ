@@ -9,17 +9,22 @@ namespace ui = ImGui;
 
 namespace desktop {
 
-void revealModal() {
+void revealModal(bool arrived) {
     static ImGuiID seen=0; // Dotaz, který už jednou viděl, se po ručním minimalizování sám nevrací.
     const ImGuiWindow *modal=ui::GetTopMostPopupModal();
     if (!modal) seen=0;
     if (!modal || !modal->Viewport) return;
     const bool fresh=modal->ID!=seen;
     seen=modal->ID;
-    if (!(modal->Viewport->Flags&ImGuiViewportFlags_IsMinimized)) return;
-    if (!fresh && !ui::IsMouseClicked(ImGuiMouseButton_Left)) return;
+    const bool minimized=modal->Viewport->Flags&ImGuiViewportFlags_IsMinimized;
+    const bool clicked=ui::IsMouseClicked(ImGuiMouseButton_Left);
+    // Klik do jiného okna programu, ne do popupu otevřeného nad dotazem (seznam, nabídka).
+    const ImGuiViewportP *hovered=GImGui->MouseViewport;
+    const bool elsewhere=clicked && hovered && hovered!=modal->Viewport &&
+        !(hovered->Window && (hovered->Window->Flags&(ImGuiWindowFlags_Popup|ImGuiWindowFlags_Tooltip)));
+    if (!arrived && !elsewhere && !(minimized && (fresh || clicked))) return;
     if (auto *window=SDL_GetWindowFromID(SDL_WindowID(uintptr_t(modal->Viewport->PlatformHandle)))) {
-        SDL_RestoreWindow(window);
+        if (minimized) SDL_RestoreWindow(window);
         SDL_RaiseWindow(window);
     }
 }

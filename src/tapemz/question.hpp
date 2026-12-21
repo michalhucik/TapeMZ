@@ -21,6 +21,16 @@ void beforeFrame();
  * Opakování držené klávesy ani stisk, který dialog otevřel, se nepočítají. */
 bool escape();
 
+/** @brief Otevře vlastní modální okno nad oknem, ze kterého se volá, a předá tomu oknu fokus.
+ * @details ImGui po zavření modálního okna vrátí fokus oknu, které ho mělo při otevření. Bez předání by to bylo okno,
+ * se kterým uživatel pracoval předtím (například zdroj puštěných souborů), a Ctrl+S by po odpovědi mířilo jinam,
+ * než kde byl dotaz. Je-li aktivní jiné okno programu, aktivuje i okno systému volajícího, jiné aplikaci popředí
+ * nebere (`mzdisk_dlg_focus_host()`).
+ * @param title Jméno modálního okna, jako u ImGui::OpenPopup().
+ * @pre Hlavní vlákno uvnitř okna, které se ptá. Příští Begin v tomto snímku musí být otevírané modální okno.
+ * @post Modální okno je otevřené, fokus ImGui má okno volajícího nebo jeho potomek. */
+void open(const char *title);
+
 /** @brief Umístí následující modální okno doprostřed okna, ze kterého se volá.
  * @param width Pevná šířka v pixelech pro okna s výškou podle obsahu, nula ponechá velikost na volajícím.
  * @details Dlouhá cesta se bez pevné šířky v prvním snímku zalomí do úzkého sloupce a okno se vystředí podle jeho výšky.
@@ -61,6 +71,7 @@ void beginBody(const char *accept);
  * @param enter Hlavní volbu potvrdí i Enter z textového pole okna.
  * @details Jediné tlačítko s vlastním popiskem (Close, OK) je hlavní volbou a platí pro ně Enter. Jediné
  * tlačítko Cancel přerušuje práci, proto na Enter nereaguje.
+ * Když se popisek hlavní volby změní a fokus klávesnice byl na ní, přejde fokus na tlačítko s novým popiskem.
  * @pre Hlavní vlákno uvnitř modálního okna po jeho obsahu. Okno zavírá volající.
  * @return Volba uživatele, Esc podle escape() znamená Cancel. */
 Footer footer(const char *accept,bool enabled=true,const char *cancel=nullptr,bool enter=true);

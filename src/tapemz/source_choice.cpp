@@ -28,7 +28,7 @@ void ZipChoice::draw(Transfer &reader,std::string &error) {
     if (!ui::IsPopupOpen(title)) {
         selected=-1;
         query[0]=0;
-        ui::OpenPopup(title);
+        question::open(title);
     }
     auto size=ui::GetWindowViewport()->Size;
     question::place();
@@ -169,7 +169,7 @@ static void drawOverview(WaveOverview &o,WaveRange &w) {
 void chooseRange(Transfer &reader,std::string &error) {
     if (reader.busy() || !reader.choose) return;
     auto title=_("Open recording range");
-    if (!ui::IsPopupOpen(title)) ui::OpenPopup(title);
+    if (!ui::IsPopupOpen(title)) question::open(title);
     question::place();
     ui::SetNextWindowSizeConstraints({0,0},{ui::GetWindowViewport()->Size.x*.94f,ui::GetWindowViewport()->Size.y*.93f});
     ui::SetNextWindowSize({std::min(ui::GetWindowViewport()->Size.x*.92f,ui::GetFontSize()*34),0});

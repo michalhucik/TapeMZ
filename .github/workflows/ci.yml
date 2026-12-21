@@ -74,6 +74,17 @@ jobs:
         run: xvfb-run -a -s "-screen 0 1600x1000x24" make test-gui test-gui-package
       - name: Test native windows, input and clipboard
         run: make test-gui-x11
+      - name: Click through real windows
+        run: |
+          sudo apt-get install -y openbox python3-pil
+          make test-gui-click
+      - name: Keep the click test results
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: gui-click-linux
+          path: build/gui-click
+          if-no-files-found: ignore
 
   macos:
     name: macOS (Clang)

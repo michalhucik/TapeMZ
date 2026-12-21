@@ -30,6 +30,7 @@ class LaunchInbox {
     size_t cursor=0; /**< Pořadí další položky první zprávy nebo nula pro prázdnou frontu. */
     size_t pending=0; /**< Počet dosud nepřevzatých položek. */
     size_t bytes=0; /**< Zbývající bajty cest a značky dosud nedokončených zpráv. */
+    bool fresh=false; /**< Od posledního arrived() přibyl požadavek. */
     const bool *exiting=nullptr; /**< Vypůjčený příznak ukončení platný po dobu spojení. */
 
     /** @brief Ověří celou zprávu a vloží ji do fronty jediným krokem.
@@ -86,4 +87,14 @@ public:
      * @pre Hlavní vlákno mimo obsluhu zpráv.
      * @return True po převzetí. Při prázdné frontě vrátí false a výstup nemění. */
     bool take(std::string &path);
+
+    /** @brief Zjistí, zda od posledního volání přibyl požadavek zvenku, a příznak smaže.
+     * @details Slouží k jednorázovému upozornění: požadavek pod otevřeným dotazem čeká a okno s dotazem se má ukázat.
+     * @pre Hlavní vlákno mimo obsluhu zpráv.
+     * @return True právě jednou po každé přijaté zprávě nebo add(), jinak false. */
+    bool arrived() noexcept {
+        const bool was=fresh;
+        fresh=false;
+        return was;
+    }
 };

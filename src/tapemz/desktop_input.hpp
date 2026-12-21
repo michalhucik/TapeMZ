@@ -71,14 +71,19 @@ constexpr Uint32 idleDelay(bool minimized,bool visible) { return !minimized ? 0 
 inline void present(SDL_Window *window);
 
 /**
- * @brief Ukáže minimalizované okno, ve kterém čeká modální dotaz.
+ * @brief Ukáže okno, ve kterém čeká modální dotaz, když by ho uživatel neviděl.
  * @details Modální dotaz blokuje všechna okna programu. V minimalizovaném okně by ho uživatel neviděl a ostatní okna
  * by vypadala zamrzle. Okno se obnoví a vynese, když se v něm dotaz právě objevil, a při každém kliknutí do jiného
  * okna programu. Minimalizovat okno s dotazem tedy jde, klik kamkoli ho vrátí.
+ * Klik do jiného okna programu vynese okno s dotazem i neminimalizované: v Linuxu může odpojené okno s dotazem
+ * zapadnout pod hlavní okno, které pak nereaguje a dotaz zakrývá. Rozbalené seznamy a nabídky dotazu se nepočítají.
+ * Soubor zvenku (další spuštění, Finder, Dock) pod dotazem čeká. S @p arrived se okno s dotazem vynese i tehdy, když
+ * minimalizované není, aby uživatel viděl, na co soubor čeká.
+ * @param arrived Právě přišel požadavek zvenku (LaunchInbox::arrived()). Bez otevřeného dotazu nemá vliv.
  * @pre Hlavní vlákno uvnitř snímku ImGui, po vykreslení všech oken a před ImGui::Render().
  * @post Může obnovit a vynést okno systému. Pamatuje si poslední viděný dotaz, jiný stav nemění.
  */
-void revealModal();
+void revealModal(bool arrived=false);
 
 inline void present(SDL_Window *window) {
     if (!(SDL_GetWindowFlags(window)&SDL_WINDOW_MINIMIZED)) {

@@ -494,7 +494,7 @@ bool Batch::draw(SDL_Window *window) {
 #endif
         if (requested>=0) {
             detail=requested;
-            ui::OpenPopup(title.c_str());
+            question::open(title.c_str());
         }
         const auto limit=ui::GetWindowViewport()->Size;
         question::place();

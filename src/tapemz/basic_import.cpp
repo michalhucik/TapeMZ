@@ -60,7 +60,7 @@ void SDLCALL BasicImport::chosen(void *context,const char *const *paths,int filt
 tape::Bytes BasicImport::draw() {
     if (path.empty()) return {};
     const auto title=_("BASIC data from file");
-    if (!ui::IsPopupOpen(title)) ui::OpenPopup(title);
+    if (!ui::IsPopupOpen(title)) question::open(title);
     question::place();
     ui::SetNextWindowSizeConstraints({0,0},{ui::GetWindowViewport()->Size.x*.94f,ui::GetWindowViewport()->Size.y*.93f});
     ui::SetNextWindowSize({std::min(ui::GetWindowViewport()->Size.x*.92f,ui::GetFontSize()*32),0});

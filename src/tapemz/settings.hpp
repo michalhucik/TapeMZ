@@ -18,6 +18,7 @@ struct SettingsDialog {
     Preferences draft; /**< Vlastní upravované předvolby do potvrzení. */
     bool reset=false; /**< Rozložení na disku se obnoví až při úspěšném uložení návrhu. */
     ImVec2 lastSize{}; /**< Velikost dialogu v pixelech při posledním umístění po otevření nebo změně měřítka. */
+    ImGuiID owner=0; /**< Viewport okna, ze kterého uživatel dialog otevřel. Zaniklé okno nahradí hlavní. */
     int preview=0; /**< Měřítko pro příští snímek všech oken. Nula ponechá uloženou hodnotu. */
     double previewAt=0; /**< Čas ImGui, do kterého první klepnutí čeká na dvojklik. Nula umožní okamžitý náhled. */
     bool holdDefault=false; /**< Při dvojkliku drží 100 % do uvolnění myši. */
@@ -30,7 +31,9 @@ struct SettingsDialog {
      * Neplatný vstup ImGui zahodí, hodnoty mimo meze se omezí. Na disk nezapisuje. */
     void scaleControl();
     /** @brief Obslouží modální okno s výběrem jazyka a kódování a při potvrzení uloží nastavení.
-     * @details Při otevření a změně měřítka umístí formulář do horní části okna vlastníka.
+     * @details Dialog patří oknu, ze kterého ho uživatel otevřel (nabídka nebo zkratka v odpojeném okně), jako ostatní
+     * modální okna. Kreslí se v jeho okně systému, aby ho to okno nezakrylo. Při otevření a změně měřítka umístí
+     * formulář do horní části tohoto okna.
      * Značky jazyků jsou součástí výběru. Na úzké ploše se pole přesunou
      * pod popisky a zaškrtávací volby se zarovnají k levému okraji.
      * @param open Požadavek na otevření v tomto snímku.

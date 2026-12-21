@@ -229,6 +229,20 @@ test-gui-win32: gui gui-probe ## @gui Test the GUI on a hidden Windows desktop
 	$(PYTHON) -B tests/gui-harness/windows_desktop.py "$(BUILD_DIR)/desktop/tapemz$(EXE_SUFFIX)"
 	$(PYTHON) -B tests/gui-harness/windows_desktop.py "$(GUI_PROBE_DIR)/tapemz$(EXE_SUFFIX)" --keys
 
+# Proklikávání skutečných oken (jen Linux): sady scen_core a scen_dialogs pod Xvfb a openbox z tests/gui-click/xrun.sh.
+# Výsledky a snímky jsou v $(BUILD_DIR)/gui-click/. Runner končí nulou i při chybě, rozhoduje výpis FAIL a ERROR.
+GUI_CLICK_SETS ?= scen_core scen_dialogs
+.PHONY: test-gui-click
+test-gui-click: gui-click-probe ## @gui Click through real windows under Xvfb and openbox (Linux, GUI_CLICK_SETS)
+	@$(RM) -r "$(BUILD_DIR)/gui-click"; mkdir -p "$(BUILD_DIR)/gui-click"; status=0; \
+	for set in $(GUI_CLICK_SETS); do \
+	    log="$(BUILD_DIR)/gui-click/$$set.log"; \
+	    bash tests/gui-click/xrun.sh $(PYTHON) -B "tests/gui-click/$$set.py" "$(BUILD_DIR)/gui-click/$$set" > "$$log" 2>&1 || status=1; \
+	    grep -v '^Openbox-Message' "$$log"; \
+	    if grep -qE '^ *(FAIL|ERROR) |^!!! ' "$$log"; then status=1; fi; \
+	done; \
+	exit $$status
+
 # Samostatné Xvfb pro vstup XKB i výměnu dat mezi procesy. Žádné události na ploše uživatele.
 .PHONY: test-gui-x11
 test-gui-x11: gui gui-probe ## @gui Test keyboard and clipboard under a separate Xvfb

@@ -1,5 +1,25 @@
 # Changelog
 
+## In development
+
+### Graphical interface TapeMZ!
+
+- A file opened from outside (another launch, Finder, Dock) brings its window to the front, even when another
+  program covers it. Under an open question the window with the question comes to the front and the file opens
+  after the question closes.
+- A click into another program window under an open question brings the window with the question back to the
+  front. On Linux the question of a detached window used to hide under the main window. Settings opens in the
+  window it was opened from.
+- Put MZF after dropping files into a window other than the active one, and the choice from a ZIP or WAV, open in
+  the window they belong to, and the keyboard stays there after the answer. Ctrl+S used to save another tape after
+  a program was inserted.
+- Put MZF can be finished with the keyboard: after the preview the focus stays on the main choice (Insert at,
+  Append).
+- Save As under the name of the tape file that another program deleted in the meantime creates the file again.
+  It used to end with the advice to use Save As.
+- A settings file damaged again no longer replaces the earlier `desktop.conf.bad`. Older ones are kept as
+  `desktop.conf.bad.2` to `desktop.conf.bad.10`.
+
 ## 2026-12-21
 
 ### Release 1.3.0

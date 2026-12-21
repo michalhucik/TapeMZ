@@ -149,6 +149,13 @@ All changes happen in memory, the file on disk changes only when you save. Ctrl+
 - A file open in another window is never replaced.
 - F5 reloads the file from disk and clears the undo history.
 
+The program first writes to a work file next to the target, for example `kazeta.tmz.tapemz-part`, and replaces the
+target only after the whole write. When a crash or a disconnected drive interrupts the write, the work file stays and
+may hold incomplete data. Saving again under the same name is refused and the message names the work file. Check it
+and delete it, or save under another name. On Linux and macOS, on volumes without hard links (FAT, exFAT), a new
+file first takes its name with an empty file. After an interruption at that moment an empty file may also remain
+under the target name.
+
 The program asks before closing an unsaved tape. On exit it lists all unsaved tapes together.
 
 ## 9. Export
@@ -218,12 +225,24 @@ Closing the main window quits the program.
 tapes open. Recent files and folders are remembered after exit, you can turn that off here.
 
 The settings are stored in `desktop.conf` in the folder shown in the dialog. On Windows it is usually
-`%APPDATA%\SharpMZ\TapeMZ`. Set the environment variable `TAPEMZ_CONFIG_DIR` to use another existing folder.
+`%APPDATA%\SharpMZ\TapeMZ`, on Linux `~/.local/share/SharpMZ/TapeMZ` (`$XDG_DATA_HOME/SharpMZ/TapeMZ` when
+`XDG_DATA_HOME` is set) and on macOS `~/Library/Application Support/SharpMZ/TapeMZ`. Set the environment variable
+`TAPEMZ_CONFIG_DIR` to use another existing folder.
+A damaged settings file is renamed to `desktop.conf.bad` and the program continues with default settings. Earlier
+such files are kept as `desktop.conf.bad.2` to `desktop.conf.bad.10`.
 
 ## 16. macOS
 
 On macOS use Cmd instead of Ctrl. `make portable-mac` builds the application `TapeMZ.app`. It is not signed with an Apple
 developer certificate, so the system blocks it after download. The enclosed `README-macOS.txt` explains how to allow it.
+
+Open TMZ, TZX, TAP, MZF, MZT, M12 files and WAV recordings from the Finder with **Open With** or by dropping them on
+the TapeMZ! icon in the Dock. TapeMZ! does not make itself the default application for these files, you can change
+that in the Finder **Get Info** window. A file opens in an empty window, otherwise in a new one, and the window comes
+to the front. When a question is open, the window with the question comes to the front and the file opens after
+the question closes.
+
+The settings are in `~/Library/Application Support/SharpMZ/TapeMZ` (see section 15).
 
 ## 17. Further Reading
 

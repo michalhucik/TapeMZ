@@ -97,6 +97,21 @@ void TapeManager::open(const std::string &path,uint64_t host,bool follow,std::st
     state.requests.push_back({Preferences::absolutePath(path),host,{},follow,std::move(previous)});
 }
 
+void TapeManager::receive(const std::string &path) {
+    uint64_t host=UINT64_MAX;
+    if (state.panes.count(state.focus) && indexFor(state.focus)==state.tapes.size()) host=state.focus;
+    else for (const auto &pane:state.panes) if (indexFor(pane.first)==state.tapes.size()) {
+        host=pane.first;
+        break;
+    }
+    const auto ext=path.find_last_of('.');
+    if (!path.empty() && ext!=std::string::npos && !SDL_strcasecmp(path.c_str()+ext,".tmzsession")) host=state.focus;
+    // Nové okno pro soubor vznikne až po přečtení (destination()), po chybě čtení tak nezůstane prázdné.
+    if (host!=UINT64_MAX) state.raise=state.focus=host;
+    else if (path.empty()) newPane();
+    if (!path.empty()) open(path,host,true);
+}
+
 void TapeManager::start(const std::string &path,bool follow,Batch::Location location) {
     auto suffix = path.find_last_of('.');
     if (suffix != std::string::npos && !SDL_strcasecmp(path.c_str()+suffix,".tmzsession")) {

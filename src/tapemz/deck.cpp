@@ -361,7 +361,7 @@ int Deck::controls() {
     // Chyba výstupu nesmí přepsat výsledek souběžného exportu ani zavřít jeho dialog.
     if (!error.empty()) {
         const auto title=_("Playback output");
-        if (!ui::IsPopupOpen(nullptr,ImGuiPopupFlags_AnyPopup)) ui::OpenPopup(title);
+        if (!ui::IsPopupOpen(nullptr,ImGuiPopupFlags_AnyPopup)) question::open(title);
         question::place();
         ui::SetNextWindowSize({std::min(ui::GetWindowViewport()->Size.x*.9f,tapeui::px(410)),0});
         if (ui::BeginPopupModal(title,nullptr,ImGuiWindowFlags_AlwaysAutoResize)) {

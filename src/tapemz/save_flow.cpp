@@ -247,9 +247,11 @@ void SaveFlow::write(PickedPath p) {
     writerHost=manager.state.focus;
     for (auto &item:manager.state.tapes) if (p.owner && item->identity==p.owner) {
         writerHost=item->host;
-        // Save As na vlastní soubor je obyčejné uložení, cizí změnu nesmí přepsat bez dotazu.
+        // Save As na vlastní soubor je obyčejné uložení, cizí změnu nesmí přepsat bez dotazu. Soubor, který mezitím
+        // zmizel, Save As založí znovu jako nový.
+        std::error_code missing;
         if (p.expected.empty() && !item->diskHash.empty() && saving::sameFile(item->path,p.path) &&
-            !p.discard) p.expected=item->diskHash;
+            !p.discard && std::filesystem::exists(std::filesystem::u8path(p.path),missing)) p.expected=item->diskHash;
     }
     operation=p.operation;
     if (!writer.start(p.path,std::move(p.output),{},std::move(p.expected),false,p.overwrite)) {

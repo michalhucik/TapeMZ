@@ -98,7 +98,7 @@ bool SessionPicker::draw(SDL_Window *window,Preferences &prefs,bool cancel) {
     bool done=(accepted || stopped) && !running && !browserActive();
     if (!ui::IsPopupOpen(title)) {
         if (done) return true;
-        ui::OpenPopup(title);
+        question::open(title);
     }
     auto size=ui::GetWindowViewport()->Size;
     question::place();

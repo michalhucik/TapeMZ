@@ -681,7 +681,22 @@ int main(int argc,char **argv) {
         fresh.style=1;
         CHECK(sync.exchange(settings,fresh,false) && sync.damaged);
         CHECK(again.read(settings) && again.zoom==110 && again.style==1 && fs::file_size(aside)==text.size());
-        CHECK(fs::remove(aside) && fs::remove(fs::u8path(settings)));
+        // Dřívější odložený soubor zůstal jako .bad.2.
+        CHECK(fs::file_size(fs::u8path(settings+".bad.2"))==text.size());
+        CHECK(fs::remove(aside) && fs::remove(fs::u8path(settings+".bad.2")) && fs::remove(fs::u8path(settings)));
+    }
+    // Opakované poškození starší odložené soubory nepřepíše: nejnovější je .bad, starší .bad.2 až .bad.10.
+    {
+        auto older=[&](int n) { return fs::u8path(settings+".bad."+std::to_string(n)); };
+        for (int n=1;n<=11;++n) {
+            replace(std::string(size_t(n),'\0'));
+            Preferences fresh;
+            PreferenceSync sync;
+            CHECK(sync.start(settings,fresh) && sync.damaged && fs::file_size(aside)==size_t(n));
+        }
+        CHECK(fs::file_size(older(2))==10 && fs::file_size(older(10))==2 && !fs::exists(older(11)));
+        CHECK(fs::remove(aside));
+        for (int n=2;n<=10;++n) CHECK(fs::remove(older(n)));
     }
     // Složka místo souboru není poškozený profil, nesmí se přejmenovat.
     {

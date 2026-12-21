@@ -138,7 +138,8 @@ public:
      * @return Výsledek. Změněný nebo zavřený náhled exportu cestu zahodí a ohlásí chybu, jinak jeho data zkopíruje. */
     PickedPath take();
     /** @brief Spustí zápis. @param picked Výsledek take() s cestou i daty. @pre Zápis neběží.
-     * @post Save As na vlastní soubor pásky porovná otisk, cizí změna se bez souhlasu nepřepíše. */
+     * @post Save As na vlastní soubor pásky porovná otisk, cizí změna se bez souhlasu nepřepíše. Vlastní soubor,
+     * který mezitím zmizel, Save As založí jako nový soubor (výhradně, existující soubor nepřepíše). */
     void write(PickedPath picked);
     /** @brief Převezme dokončený zápis, jinak nic.
      * @post Úspěch aktualizuje cestu, otisk a uloženou verzi pásky a případně ji zavře. Cizí změna na disku připraví

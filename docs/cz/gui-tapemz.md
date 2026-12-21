@@ -146,6 +146,12 @@ Všechny změny probíhají v paměti, soubor na disku se změní až uložením
 - Soubor otevřený v jiném okně se nikdy nepřepíše.
 - F5 načte soubor znovu z disku a vymaže historii změn.
 
+Program zapisuje nejdřív do pracovního souboru vedle cíle, například `kazeta.tmz.tapemz-part`, a cíl nahradí až po
+úplném zápisu. Když zápis přeruší pád programu nebo odpojení disku, pracovní soubor zůstane a může obsahovat neúplná
+data. Další uložení pod stejným jménem se odmítne a hláška pracovní soubor jmenuje. Zkontrolujte ho a smažte, nebo
+uložte pod jiným jménem. V Linuxu a macOS na svazcích bez pevných odkazů (FAT, exFAT) si nový soubor nejdřív
+zabere jméno prázdným souborem. Po přerušení v tu chvíli může pod cílovým jménem zůstat i prázdný soubor.
+
 Při zavření neuložené pásky se program zeptá. Při ukončení nabídne seznam všech neuložených pásek najednou.
 
 ## 9. Export
@@ -214,12 +220,23 @@ jména. Zavření hlavního okna ukončí program.
 Nedávné soubory a složky se pamatují i po ukončení, zde to jde vypnout.
 
 Nastavení je v souboru `desktop.conf` ve složce, kterou dialog ukazuje. Ve Windows je to obvykle
-`%APPDATA%\SharpMZ\TapeMZ`. Jinou existující složku zadáte proměnnou prostředí `TAPEMZ_CONFIG_DIR`.
+`%APPDATA%\SharpMZ\TapeMZ`, v Linuxu `~/.local/share/SharpMZ/TapeMZ` (s nastavenou proměnnou `XDG_DATA_HOME`
+`$XDG_DATA_HOME/SharpMZ/TapeMZ`) a na macOS `~/Library/Application Support/SharpMZ/TapeMZ`. Jinou existující
+složku zadáte proměnnou prostředí `TAPEMZ_CONFIG_DIR`.
+Poškozený soubor nastavení program přejmenuje na `desktop.conf.bad` a pokračuje s výchozím nastavením. Dřívější
+takové soubory ponechá jako `desktop.conf.bad.2` až `desktop.conf.bad.10`.
 
 ## 16. macOS
 
 Na macOS používejte místo Ctrl klávesu Cmd. Aplikaci `TapeMZ.app` sestaví `make portable-mac`. Není podepsaná certifikátem
 vývojáře Apple, proto ji systém po stažení zablokuje. Postup povolení je v přiloženém souboru `README-macOS.txt`.
+
+Soubory TMZ, TZX, TAP, MZF, MZT, M12 a nahrávky WAV otevřete z Finderu volbou **Otevřít v aplikaci** nebo puštěním
+na ikonu TapeMZ! v Docku. Výchozím programem pro tyto soubory se TapeMZ! sám nenastaví, to jde změnit v okně
+**Informace** ve Finderu. Soubor se otevře do prázdného okna, jinak do nového, a okno přijde do popředí. Když je
+otevřený dotaz, přijde do popředí okno s dotazem a soubor se otevře po jeho zavření.
+
+Nastavení je ve složce `~/Library/Application Support/SharpMZ/TapeMZ` (viz oddíl 15).
 
 ## 17. Kam dál
 

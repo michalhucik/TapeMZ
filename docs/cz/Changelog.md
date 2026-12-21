@@ -1,5 +1,21 @@
 # Changelog
 
+## Ve vývoji
+
+### Grafické rozhraní TapeMZ!
+
+- Soubor otevřený zvenku (další spuštění, Finder, Dock) přenese do popředí okno, do kterého patří, i když ho kryje
+  jiný program. Pod otevřeným dotazem přijde do popředí okno s dotazem a soubor se otevře po jeho zavření.
+- Klik do jiného okna programu pod otevřeným dotazem vrátí okno s dotazem do popředí. V Linuxu se dřív dotaz
+  odpojeného okna schoval pod hlavní okno. Nastavení se otevře v okně, ze kterého ho uživatel otevřel.
+- Okno Put MZF po puštění souborů do jiného než aktivního okna a výběr ze ZIPu nebo WAV se otevřou v okně, kterého
+  se týkají, a po odpovědi mu patří klávesnice. Dřív Ctrl+S po vložení programu uložilo jinou pásku.
+- Put MZF jde dokončit klávesnicí: po náhledu zůstane fokus na hlavní volbě (Insert at, Append).
+- Save As pod jménem souboru pásky, který mezitím smazal jiný program, soubor založí znovu. Dřív skončil radou
+  použít Save As.
+- Opakovaně poškozený soubor nastavení nepřepíše dříve odložený `desktop.conf.bad`. Starší se uchovají jako
+  `desktop.conf.bad.2` až `desktop.conf.bad.10`.
+
 ## 2026-12-21
 
 ### Vydání 1.3.0

@@ -28,7 +28,7 @@ void CodeView::draw(const tape::Revision &r,bool request,bool list,ImFont *mono)
         start=0;
         positions.clear();
         jump.reset();
-        ui::OpenPopup(title);
+        question::open(title);
     }
     const auto area=ui::GetWindowViewport()->WorkSize;
     question::place();

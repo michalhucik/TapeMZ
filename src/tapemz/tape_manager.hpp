@@ -87,6 +87,14 @@ public:
     /** @brief Zařadí soubor do fronty. @param path Cesta, uloží se absolutní. @param host Cíl, zaniklé okno požadavek zruší.
      * @param follow Relaci přiřadit předchozí pásce. @param previous Položka historie, kterou nová cesta nahradí. */
     void open(const std::string &path,uint64_t host,bool follow=false,std::string previous={});
+    /** @brief Zařadí požadavek zvenku (další spuštění, Finder, Dock) a ukáže okno, kam patří.
+     * @details Soubor jde do okna s fokusem, je-li prázdné, jinak do prvního prázdného, jinak do nového. Relace patří
+     * oknu s fokusem, k naposledy otevřenému zvuku. Okno se zvedne i tehdy, když už fokus má: program mohl být
+     * schovaný pod jiným programem.
+     * @param path Cesta UTF-8, prázdná žádá prázdné okno.
+     * @post Existující cílové okno je v state.raise a state.focus. Prázdné okno bez cesty je rezervované pro příští
+     * snímek, nové okno pro soubor vznikne a zvedne se až po přečtení. */
+    void receive(const std::string &path);
     /** @brief Převezme dokončené čtení a spustí další z fronty. @param wait Počkat na vyprázdnění fronty, jen ve skrytém běhu.
      * @post Už otevřený soubor se neotevře znovu, jen se aktivuje. Chyby jdou přes fail. */
     void pump(bool wait);

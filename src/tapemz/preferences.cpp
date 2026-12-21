@@ -475,10 +475,22 @@ struct ProfileLock {
     }
 };
 
-/** @brief Odloží poškozený profil jako .bad, dříve odložený nahradí.
- * @param path Cesta k profilu. @return True po přejmenování. @pre Volající drží zámek a soubor znovu přečetl. */
+/** @brief Počet odložených poškozených profilů, které se uchovají (.bad a .bad.2 až .bad.10). */
+constexpr int keptDamaged=10;
+
+/** @brief Odloží poškozený profil jako .bad, dříve odložené posune na .bad.2 až .bad.10.
+ * @details Nejnovější je vždy .bad, jak říká hláška ve stavovém řádku. Při plném počtu zanikne nejstarší.
+ * @param path Cesta k profilu. @return True po přejmenování profilu. Při chybě posunu staršího souboru profil
+ * nepřejmenuje a vrátí false, starší soubory zůstanou, některý může mít o číslo vyšší jméno.
+ * @pre Volající drží zámek a soubor znovu přečetl. */
 bool setAside(const std::string &path) {
-    return SDL_RenamePath(path.c_str(),(path+".bad").c_str());
+    auto name=[&](int n) { return path+".bad"+(n>1 ? "."+std::to_string(n) : std::string()); };
+    int free=1;
+    SDL_PathInfo info;
+    while (free<keptDamaged && SDL_GetPathInfo(name(free).c_str(),&info)) ++free;
+    for (int n=free;n>1;--n)
+        if (SDL_GetPathInfo(name(n-1).c_str(),&info) && !SDL_RenamePath(name(n-1).c_str(),name(n).c_str())) return false;
+    return SDL_RenamePath(path.c_str(),name(1).c_str());
 }
 }
 

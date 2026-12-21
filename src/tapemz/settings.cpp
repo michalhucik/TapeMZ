@@ -328,6 +328,17 @@ static void settingsSection(const char *label) {
     ui::PopFont();
 }
 
+/** @brief Zjistí okno, ze kterého uživatel právě otevřel dialog.
+ * @details Nabídka je popup a její okno systému může být vlastní, rozhoduje okno, ze kterého se otevřela.
+ * @pre Hlavní vlákno uvnitř snímku ImGui.
+ * @return ID viewportu okna s fokusem, bez fokusu hlavního viewportu. */
+static ImGuiID focusedViewport() {
+    const ImGuiWindow *window=GImGui->NavWindow;
+    while (window && (window->Flags&ImGuiWindowFlags_Popup) && window->ParentWindow) window=window->ParentWindow;
+    if (window) window=window->RootWindow;
+    return window && window->Viewport ? window->Viewport->ID : ui::GetMainViewport()->ID;
+}
+
 bool SettingsDialog::draw(bool open,Preferences &prefs,const std::string &path,bool workers,PreferenceSync &sync) {
     const std::string title=std::string(_("Settings"))+"###settings";
     if (open) {
@@ -335,9 +346,13 @@ bool SettingsDialog::draw(bool open,Preferences &prefs,const std::string &path,b
         holdDefault=reset=failed=false;
         previewAt=0;
         preview=prefs.zoom;
+        owner=focusedViewport();
         ui::OpenPopup(title.c_str());
     }
-    const auto viewport=ui::GetWindowViewport();
+    ImGuiViewport *viewport=ui::FindViewportByID(owner);
+    if (!viewport) viewport=ui::GetMainViewport();
+    // Okno systému vlastníka, jinak by ImGui dialog vložilo do okna, které ho po kliknutí jinam zakryje.
+    ui::SetNextWindowViewport(viewport->ID);
     const auto size=viewport->Size;
     const ImVec2 box{std::min(px(560),size.x-px(16)),std::min(px(472),size.y-px(16))};
     if (open || (preview && (box.x!=lastSize.x || box.y!=lastSize.y))) {

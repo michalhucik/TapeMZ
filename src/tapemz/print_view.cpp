@@ -28,7 +28,7 @@ void printSheet(SDL_Window *window,Tape &t,const std::vector<std::unique_ptr<Tap
     if (request) {
         if (!*t.sheetTitle) SDL_utf8strlcpy(t.sheetTitle,t.filename(),sizeof t.sheetTitle);
         t.sheetError.clear();
-        ui::OpenPopup(title);
+        question::open(title);
     }
     const auto area=ui::GetWindowViewport()->WorkSize;
     question::place();

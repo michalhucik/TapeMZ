@@ -38,6 +38,10 @@ unshare -rm bash -c 'mount -t tmpfs tmpfs /tmp/.X11-unix && chmod 1777 /tmp/.X11
 
 SDL z jiné než systémové složky se zadá přes `LD_LIBRARY_PATH`.
 
+`make test-gui-click` sestaví program a pustí sady `scen_core` a `scen_dialogs` (jiné vybere `GUI_CLICK_SETS`)
+postupně pod `xrun.sh`. Výsledky jsou v `build/gui-click/`, cíl skončí chybou při FAIL nebo ERROR. Pouští ho CI
+v úloze Linux.
+
 Každý běh má vlastní plochu, skripty jde pouštět souběžně. Víc než tři najednou v mzdisku dávaly falešné chyby časování.
 
 ## Spuštění ve Windows

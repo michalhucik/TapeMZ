@@ -132,7 +132,7 @@ static bool beginDialog(const char *title,bool *keep) {
 
 void showHelp(bool open,const char *topic) {
     auto title = _("TapeMZ! help");
-    if (open) ui::OpenPopup(title);
+    if (open) question::open(title);
     auto screen = ui::GetWindowViewport()->Size;
     auto u = ui::GetFontSize();
     question::place();
@@ -186,7 +186,7 @@ void showHelp(bool open,const char *topic) {
 
 void showShortcuts(bool open) {
     const auto title=std::string(_("Keyboard shortcuts"))+"###shortcuts";
-    if (open) ui::OpenPopup(title.c_str());
+    if (open) question::open(title.c_str());
     if (!ui::IsPopupOpen(title.c_str())) return;
     const auto screen=ui::GetWindowViewport()->Size;
     const float u=ui::GetFontSize();
@@ -265,7 +265,7 @@ void showAbout(bool open,bool trace) {
     static std::string status;
     if (open) {
         status.clear();
-        ui::OpenPopup(title.c_str());
+        question::open(title.c_str());
     }
     if (!ui::IsPopupOpen(title.c_str())) return;
     bool keep=true;

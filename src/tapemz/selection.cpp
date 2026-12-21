@@ -44,7 +44,7 @@ Selection::Action Selection::draw(bool exiting) {
         else finished=true;
     }
     const char *title=owner ? _("Put MZF") : _("Open multiple files");
-    if (!ui::IsPopupOpen(title)) ui::OpenPopup(title);
+    if (!ui::IsPopupOpen(title)) question::open(title);
     question::place();
     ui::SetNextWindowSize({ui::GetWindowViewport()->Size.x*.9f,ui::GetWindowViewport()->Size.y*.86f});
     Action next=Action::Wait;

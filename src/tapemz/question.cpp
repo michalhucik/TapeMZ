@@ -40,6 +40,11 @@ bool escape() {
     return !editing && top && top==ui::GetCurrentWindow()->RootWindow && ui::IsKeyPressed(ImGuiKey_Escape,false);
 }
 
+void open(const char *title) {
+    mzdisk_dlg_focus_host();
+    ui::OpenPopup(title);
+}
+
 void place(float width) {
     const auto owner=ui::GetCurrentWindow()->RootWindow;
     ui::SetNextWindowViewport(owner->ViewportId);
@@ -77,6 +82,11 @@ void beginBody(const char *accept) {
     ui::BeginChild("##body",{0,0},ImGuiChildFlags_AutoResizeY|ImGuiChildFlags_AlwaysAutoResize);
 }
 
+/** @brief Hlavní volba patičky podle okna v minulém snímku: klíčem je ID okna, hodnotou ID tlačítka.
+ * @details Okno se změnou popisku hlavní volby (Preview combined tape -> Insert at) dostane nové ID tlačítka.
+ * Fokus klávesnice by zůstal na ID, které už nikde není, a Tab ani Enter by nic neudělaly. */
+static ImGuiStorage acceptIds;
+
 Footer footer(const char *accept,bool enabled,const char *cancel,bool enter) {
     const bool close=!accept && cancel;
     const char *labels[]={cancel ? cancel : _("Cancel"),accept};
@@ -89,7 +99,12 @@ Footer footer(const char *accept,bool enabled,const char *cancel,bool enter) {
 #endif
     if (accept) {
         ui::BeginDisabled(!enabled);
+        auto *window=ui::GetCurrentWindow();
+        const ImGuiID id=window->GetID(accept),last=acceptIds.GetInt(window->ID,0);
         if (ui_dialog_footer_button_ex(accept,UI_BUTTON_PRIMARY,enter)) result=Footer::Accept;
+        // Fokus na hlavní volbě přejde na její nový popisek.
+        if (last && last!=id && GImGui->NavWindow==window && GImGui->NavId==last) ui::SetFocusID(id,window);
+        acceptIds.SetInt(window->ID,int(id));
         ui::EndDisabled();
     }
     ui_dialog_footer_end();

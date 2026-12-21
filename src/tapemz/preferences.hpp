@@ -194,12 +194,14 @@ struct Preferences {
  * Přístup k souboru mezi procesy chrání zámek vedle desktop.conf. */
 struct PreferenceSync {
     Preferences base; /**< Stav po načtení nebo poslední úspěšné výměně. */
-    bool damaged=false; /**< Poškozený soubor byl právě odložen jako .bad. Příznak maže volající po oznámení. */
+    bool damaged=false; /**< Poškozený soubor byl právě odložen jako .bad (dřívější jsou .bad.2 až .bad.10).
+                            Příznak maže volající po oznámení. */
     /** @brief Načte profil při spuštění a nastaví base.
      * @param path Cesta UTF-8 k souboru, prázdná znamená běh bez ukládání.
      * @param live Předvolby s výchozími hodnotami, převezmou obsah souboru.
      * @return True, když lze soubor dál používat. Nečitelný soubor se nemění a nemá se přepisovat.
-     * @post Poškozený soubor se pod zámkem přejmenuje na .bad, live zůstane výchozí a damaged je true. */
+     * @post Poškozený soubor se pod zámkem přejmenuje na .bad, dříve odložené se posunou na .bad.2 až .bad.10,
+     * live zůstane výchozí a damaged je true. */
     bool start(const std::string &path,Preferences &live);
     bool layoutReset=false; /**< Po potvrzeném resetu tato instance až do ukončení nepřepisuje rozložení na disku. */
     /** @brief Synchronizuje změněné volby, přitom nepřesouvá živá okna.
@@ -209,7 +211,7 @@ struct PreferenceSync {
      * @param reset Při výslovném uložení obnoví výchozí rozložení na disku. Živá okna nemění.
      * @return True po výměně. Při kolizi, chybě čtení nebo zápisu vrací false
      * a ponechá oba stavy beze změny. Chybějící soubor při pouhém čtení nevytváří.
-     * Poškozený soubor odloží jako .bad, nastaví damaged a zapíše místní stav, jen když je co zapsat.
+     * Poškozený soubor odloží jako .bad (dřívější posune), nastaví damaged a zapíše místní stav, jen když je co zapsat.
      * @pre base odpovídá původním hodnotám live. Uživatel právě neupravuje dialog.
      * @post U stejných položek má přednost poslední místní změna. Ostatní se převezmou.
      * Vynechání dříve známé pozice odstraní tento záznam při nejbližším zápisu.

@@ -754,23 +754,8 @@ int main(int argc, char **argv) {
         // Zavření přes SDL vyhodnotí až Begin příslušného viewportu. Pozdní výsledek převezmeme potom.
         if (exiting || (!paneCloseRequested && !popupActive && !closing && !recordPanel && !batchPanel && selection.files.empty() && !busy)) {
             std::string forwarded;
-            if (!exiting && !reader.busy() && !reader.choose && requests.empty() && inbox.take(forwarded)) {
-                // Bez cesty zvedneme prázdné okno. Relace patří k naposledy otevřenému zvuku.
-                uint64_t host=UINT64_MAX;
-                if (panes.count(focus) && manager.indexFor(focus)==tapes.size()) host=focus;
-                else for (const auto &pane:panes) if (manager.indexFor(pane.first)==tapes.size()) {
-                    host=pane.first;
-                    break;
-                }
-                if (forwarded.empty()) {
-                    if (host==UINT64_MAX) manager.newPane();
-                    else raise=focus=host;
-                } else {
-                    auto ext=forwarded.find_last_of('.');
-                    if (ext!=std::string::npos && !SDL_strcasecmp(forwarded.c_str()+ext,".tmzsession")) host=focus;
-                    manager.open(forwarded,host,true);
-                }
-            }
+            if (!exiting && !reader.busy() && !reader.choose && requests.empty() && inbox.take(forwarded))
+                manager.receive(forwarded);
             manager.pump(false);
         }
         if (exiting && recorder.job.valid()) recorder.stop = true;
@@ -1590,6 +1575,10 @@ int main(int argc, char **argv) {
         // Modální dialogy obsluhuje právě jednou kořen okna, ze kterého byly vyvolány.
         auto modalHost=titles.count(focus) ? focus : 0;
         if (linking && titles.count(linking->host)) modalHost=linking->host;
+        // Výběr puštěných souborů a výběr ze ZIPu nebo WAV patří oknu, do kterého se soubor otevírá,
+        // i když fokus má jiné okno.
+        if (!selection.files.empty() && titles.count(selectionHost)) modalHost=selectionHost;
+        else if (reader.choose && titles.count(readerHost)) modalHost=readerHost;
         applyScale(scales.at(modalHost));
         ui::PushFont(nullptr,UI_FONT_BASE);
         ui::Begin(titles.at(modalHost).c_str());
@@ -1705,7 +1694,7 @@ int main(int argc, char **argv) {
                 tapes[active]->tools.deck.pause();
             }
             batch.japanese=prefs.japanese;
-            ui::OpenPopup(_("Batch conversion"));
+            question::open(_("Batch conversion"));
         }
         question::place();
         ui::SetNextWindowSize({ui::GetWindowViewport()->Size.x*.9f,ui::GetWindowViewport()->Size.y*.91f},ImGuiCond_Always);
@@ -1728,7 +1717,7 @@ int main(int argc, char **argv) {
                 tapes[active]->tools.autoplay = false;
                 tapes[active]->tools.deck.pause();
             }
-            ui::OpenPopup(_("Record audio"));
+            question::open(_("Record audio"));
         }
         question::place();
         ui::SetNextWindowSize({std::min(ui::GetWindowViewport()->Size.x*.9f,ui::GetFontSize()*32),0},ImGuiCond_Always);
@@ -1836,7 +1825,7 @@ int main(int argc, char **argv) {
         textInput.sync(hexTextWanted());
         ui::End();
         ui::PopFont();
-        desktop::revealModal();
+        desktop::revealModal(inbox.arrived());
         applyScale(scale);
         ui::Render();
         int w,h;

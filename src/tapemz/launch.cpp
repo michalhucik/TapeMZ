@@ -67,6 +67,7 @@ bool LaunchInbox::receive(const void *data,size_t size,void *user) noexcept {
         in.batches.push_back(std::move(paths));
         in.pending+=in.batches.back().size();
         in.bytes+=size;
+        in.fresh=true;
         return true;
     } catch (...) {
         // Výjimka nesmí překročit rozhraní C ani proceduru okna.
@@ -108,6 +109,7 @@ bool LaunchInbox::add(const char *path) noexcept {
         batches.push_back(std::move(one));
         ++pending;
         bytes+=size;
+        fresh=true;
         return true;
     } catch (...) {
         return false;
