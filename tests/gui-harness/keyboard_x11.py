@@ -23,9 +23,23 @@ def wait_for(app, check, message):
     raise RuntimeError(message)
 
 
+def window_tree():
+    """Vrátí výpis stromu oken displeje.
+
+    Okno, které zanikne během průchodu stromem, ukončí xwininfo chybou BadWindow. Dotaz se proto
+    při chybě zopakuje, nejvýše pětkrát po 0,1 s. Trvalá chyba skončí výjimkou CalledProcessError.
+    """
+    for attempt in range(5):
+        tree = subprocess.run(["xwininfo", "-root", "-tree"], text=True, capture_output=True)
+        if not tree.returncode:
+            return tree.stdout
+        time.sleep(0.1)
+    raise subprocess.CalledProcessError(tree.returncode, tree.args, tree.stdout, tree.stderr)
+
+
 def tape_windows():
     """Vrátí dvojice ID oken a procesů TapeMZ! na soukromém displeji zkoušky."""
-    tree = subprocess.check_output(["xwininfo", "-root", "-tree"], text=True)
+    tree = window_tree()
     for window in re.findall(r'\b(0x[0-9a-f]+) "TapeMZ!', tree):
         prop = subprocess.run(["xprop", "-id", window, "_NET_WM_PID"], text=True, capture_output=True)
         match = re.search(r" = (\d+)$", prop.stdout.strip())
