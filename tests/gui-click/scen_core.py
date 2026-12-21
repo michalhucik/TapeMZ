@@ -373,6 +373,9 @@ def confirm_name(ctx, name):
     b = name_field(ctx)
     a.key("a", mods=("ctrl",))
     a.type_text(name)
+    # Pomalý stroj (CI bez grafické karty) zpracuje napsané znaky až po několika sekundách. OK až nad celým jménem,
+    # jinak scénář hledá soubor dřív, než program dostal klik.
+    a.wait(lambda s: s["io"]["input_text"] == name, 30, "the typed file name")
     a.click_text(regex=r"\sOK$", win=b, settle=0)
     time.sleep(0.6)
 
