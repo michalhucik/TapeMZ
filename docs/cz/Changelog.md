@@ -15,6 +15,8 @@
   použít Save As.
 - Opakovaně poškozený soubor nastavení nepřepíše dříve odložený `desktop.conf.bad`. Starší se uchovají jako
   `desktop.conf.bad.2` až `desktop.conf.bad.10`.
+- Balík pro Windows a `TapeMZ.app` pro macOS obsahují text LGPL ke knihovně libintl (gettext). Balík pro Windows
+  přebírá složky licencí přibalených knihoven celé, i s podsložkami (`gettext-runtime/intl/`, `libiconv/libcharset/`).
 
 ### Knihovny
 

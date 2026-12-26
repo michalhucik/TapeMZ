@@ -37,6 +37,11 @@ DOCUMENTS = (("tmz", "TapeMZ tape image"), ("tzx", "TZX tape image"), ("tap", "Z
 WAVE = "com.microsoft.waveform-audio"
 # Soubory s licencí v kořeni balíku Homebrew.
 NOTICES = re.compile(r"(?:LICEN[CS]E|COPYING|COPYRIGHT|NOTICE)(?:[._-].*)?", re.I)
+# Knihovny pod LGPL, k nimž Homebrew v kořeni balíku text LGPL nepřikládá: balík -> jméno souboru v licencích.
+# Kořen balíku gettext má jen COPYING s GPLv3, LGPL 2.1 pro libintl je ve zdrojích gettextu v intl/COPYING.LIB.
+# Doplní se text LGPL 2.1 ze scripts/notices/ (převzatý beze změny ze stejného souboru v MSYS2).
+LGPL = {"gettext": "intl/COPYING.LIB"}
+LGPL_TEXT = ROOT / "scripts" / "notices" / "LGPL-2.1.txt"
 
 README = """TapeMZ! {version} for macOS ({arch})
 
@@ -148,7 +153,8 @@ def bundle_libraries(program, frameworks):
 def library_notices(sources):
     """Najde licence přibalených knihoven v jejich balících Homebrew.
 
-    Vrátí slovník cesta v Resources -> soubor. Knihovna bez nalezené licence je chyba."""
+    Vrátí slovník cesta v Resources -> soubor. Knihovna bez nalezené licence je chyba (ValueError).
+    Přibalené knihovně ze seznamu LGPL, jejíž licence text LGPL neobsahují, se přidá LGPL_TEXT."""
     files = {}
     missing = []
     for source in sources:
@@ -164,6 +170,11 @@ def library_notices(sources):
             files[f"licenses/{keg.parent.name}/{notice.name}"] = notice
     if missing:
         raise ValueError("Missing library notices: " + ", ".join(missing))
+    for package, name in LGPL.items():
+        own = [source for target, source in files.items() if target.startswith(f"licenses/{package}/")]
+        if own and not any(b"GNU LESSER GENERAL PUBLIC LICENSE" in source.read_bytes() for source in own):
+            files[f"licenses/{package}/{name}"] = LGPL_TEXT
+            print(f"Added the LGPL text to licenses/{package}/{name}", flush=True)
     return files
 
 

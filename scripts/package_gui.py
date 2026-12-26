@@ -114,7 +114,9 @@ def collect():
 
     for package in sorted(packages):
         folder = prefix / "share" / "licenses" / package
-        notices = [p for p in folder.glob("*") if p.is_file()]
+        # Celá složka i s podsložkami: text LGPL pro libintl je v gettext-runtime/intl/COPYING.LIB
+        # a kořenový COPYING na něj jen odkazuje. Jména podsložek se zachovají, soubory se v nich opakují.
+        notices = sorted(p for p in folder.rglob("*") if p.is_file())
         if not notices and package in ("lame", "libvorbis"):
             # Některé sestavy MSYS2 mají oznámení pouze v hlavičkách knihoven.
             header = "lame/lame.h" if package == "lame" else "vorbis/codec.h"
@@ -123,7 +125,7 @@ def collect():
         if not notices:
             raise ValueError("Missing package notices: " + package)
         for notice in notices:
-            files[f"licenses/{package}/{notice.name}"] = notice
+            files[f"licenses/{package}/{notice.relative_to(folder).as_posix()}"] = notice
     return files
 
 

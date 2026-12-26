@@ -36,6 +36,29 @@ def check_msys_prefix():
     print("MSYS2 package prefix checks passed")
 
 
+def check_notices(files):
+    """Ověří, že balík nese celé složky licencí přibalených knihoven MSYS2 včetně podsložek.
+
+    Text LGPL pro libintl je ve složce gettext-runtime jen v podsložce intl/, kořenový COPYING na něj
+    pouze odkazuje. Proto se navíc vyžaduje, aby licence libintl obsahovaly text LGPL.
+    Chybějící soubor je chyba (ValueError)."""
+    tool, _ = package_gui.find_tools()
+    root = (tool.parent.parent / "share" / "licenses").resolve()
+    packages = {key.split("/")[1] for key, source in files.items()
+                if key.startswith("licenses/") and Path(source).resolve().is_relative_to(root)}
+    for package in sorted(packages):
+        folder = root / package
+        expected = {f"licenses/{package}/{p.relative_to(folder).as_posix()}" for p in folder.rglob("*") if p.is_file()}
+        missing = sorted(expected - set(files))
+        if missing:
+            raise ValueError("Missing library notices: " + ", ".join(missing))
+    if "libintl-8.dll" in files and not any(
+            key.startswith("licenses/gettext-runtime/") and b"GNU LESSER GENERAL PUBLIC LICENSE" in source.read_bytes()
+            for key, source in files.items()):
+        raise ValueError("Missing the LGPL text for libintl-8.dll")
+    print(f"Library notices of {len(packages)} MSYS2 packages verified", flush=True)
+
+
 def verify_archive(path, prefix, files, directory):
     """Ověří přesný seznam a bajty proti sestavení. Cílové cesty určuje jen seznam místních vstupů."""
     sums = []
@@ -108,6 +131,8 @@ def main():
     if os.name == "nt":
         check_msys_prefix()
     files = package_gui.collect()
+    if os.name == "nt":
+        check_notices(files)
     release = dict(files)
     docs = ROOT / "docs"
     for lang in ("cz", "en"):

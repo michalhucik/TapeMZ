@@ -19,6 +19,9 @@
   It used to end with the advice to use Save As.
 - A settings file damaged again no longer replaces the earlier `desktop.conf.bad`. Older ones are kept as
   `desktop.conf.bad.2` to `desktop.conf.bad.10`.
+- The Windows package and `TapeMZ.app` for macOS include the LGPL text for the libintl library (gettext). The
+  Windows package takes the license folders of bundled libraries whole, with subfolders (`gettext-runtime/intl/`,
+  `libiconv/libcharset/`).
 
 ### Libraries
 
