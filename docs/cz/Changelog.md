@@ -16,6 +16,17 @@
 - Opakovaně poškozený soubor nastavení nepřepíše dříve odložený `desktop.conf.bad`. Starší se uchovají jako
   `desktop.conf.bad.2` až `desktop.conf.bad.10`.
 
+### Knihovny
+
+Verze: cmt_stream v2.2.1, wav v2.1.2, wav_analyzer v1.16.2 (převzaté z emulátoru mz800emu).
+
+- `wav`: hlavička, ve které je velikost bloku menší než počet kanálů krát bajty vzorku, se odmítne jako poškozená.
+  Dřív prošla a analyzátor četl za koncem dat. Týká se wav2tmz i nahrávek otevřených v grafickém rozhraní.
+- `wav_analyzer`: při chybě v těle záznamu FM se uvolní už načtená hlavička (dřív únik paměti u každého
+  poškozeného záznamu).
+- `cmt_stream`: data pulzů rostou po mocninách dvou místo zvětšení po každém pulzu. Poškozená nahrávka
+  s miliony pulzů se otevře rychleji.
+
 ## 2026-12-21
 
 ### Vydání 1.3.0

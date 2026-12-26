@@ -20,6 +20,18 @@
 - A settings file damaged again no longer replaces the earlier `desktop.conf.bad`. Older ones are kept as
   `desktop.conf.bad.2` to `desktop.conf.bad.10`.
 
+### Libraries
+
+Versions: cmt_stream v2.2.1, wav v2.1.2, wav_analyzer v1.16.2 (taken over from the mz800emu emulator).
+
+- `wav`: a header whose block size is smaller than the number of channels times the bytes per sample is refused
+  as damaged. It used to pass and the analyzer read past the end of the data. This applies to wav2tmz and to
+  recordings opened in the graphical interface.
+- `wav_analyzer`: an error in the body of an FM record frees the header already read (it used to leak memory for
+  each damaged record).
+- `cmt_stream`: pulse data grows in powers of two instead of growing with each pulse. A damaged recording with
+  millions of pulses opens faster.
+
 ## 2026-12-21
 
 ### Release 1.3.0

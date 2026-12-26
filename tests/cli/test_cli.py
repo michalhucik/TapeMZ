@@ -545,6 +545,22 @@ check("Body CRC: N/A" in o, "header-only file reports Body CRC N/A", o)
 rc, o = run_tool("wav2tmz", w0, "--verbose")
 check("body CRC=N/A" in o and "body CRC=ERROR" not in o, "header-only file: --verbose also reports body CRC N/A", o)
 
+# --- wav2tmz: hlavička WAV s block_size menším než kanály * bity / 8 (knihovna wav 2.1.2)
+# Dřív prošla a analyzátor četl za koncem dat. Stejný soubor se správným block_size se zanalyzuje.
+def wav_stereo16(path, block_size):
+    data = bytes(4000)
+    fmt = struct.pack("<HHIIHH", 1, 2, 44100, 44100 * block_size, block_size, 16)
+    open(path, "wb").write(b"RIFF" + struct.pack("<I", 4 + 8 + len(fmt) + 8 + len(data)) + b"WAVE" +
+                           b"fmt " + struct.pack("<I", len(fmt)) + fmt + b"data" + struct.pack("<I", len(data)) + data)
+
+
+for bs, bad in ((3, True), (4, False)):
+    w = os.path.join(TMP, "block-size-%d.wav" % bs)
+    wav_stereo16(w, bs)
+    rc, o = run_tool("wav2tmz", w)
+    check(("inconsistent header" in o and "WAV Analysis Summary" not in o) if bad else "WAV Analysis Summary" in o,
+          "wav2tmz %s a WAV header with block size %d for 2 x 16 bits" % ("refuses" if bad else "accepts", bs), o)
+
 # --- wav2tmz: identifikace formátu a rychlosti (TMZ výstup)
 def ident(name, mzf_bytes, mzf2tmz_args, tmz2wav_args=()):
     """mzf2tmz + tmz2wav + wav2tmz --output-format tmz + tmzinfo.
