@@ -18,7 +18,7 @@ formátování a `i18n.h` je náš.
 
 `ImGuiFileDialog.cpp` a `.h`:
 
-- Alt+šipky, F5 a Ctrl+H: historie složek, nadřazená složka, obnovení, názvy s tečkou
+- Alt+šipky, F5 a Ctrl+H (na macOS Shift+Cmd+tečka): historie složek, nadřazená složka, obnovení, názvy s tečkou
   (`m_DrawNavigation()`, `FileManager::Refresh()`).
 - Ctrl+F vybere filtr a Ctrl+L pole se jménem.
 - Dlouhá cesta se sbalí do nabídky nadřazených složek, jednotlivá složka se zkrátí

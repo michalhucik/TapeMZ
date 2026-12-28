@@ -37,6 +37,7 @@ SOFTWARE.
 #endif
 #include "ImGuiFileDialog.h"
 #include "../../uikit/literal.hpp"
+#include "../../desktop_input.hpp"
 
 // Lokalizace — překlad UI stringů
 #include "i18n.h"
@@ -4218,9 +4219,9 @@ void IGFD::FileDialog::m_DrawNavigation() {
     const bool dots=!(flags & ImGuiFileDialogFlags_DontShowHiddenFiles);
     if (dots) ImGui::PushStyleColor(ImGuiCol_Button,ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
     const bool toggle=ImGui::Button(".*##dotfiles") ||
-        (focused && !ImGui::GetIO().WantTextInput && ImGui::Shortcut(ImGuiMod_Ctrl|ImGuiKey_H,ImGuiInputFlags_RouteGlobal));
+        (focused && !ImGui::GetIO().WantTextInput && ImGui::Shortcut(desktop::dotFilesChord(ImGui::GetIO().ConfigMacOSXBehaviors),ImGuiInputFlags_RouteGlobal));
     if (dots) ImGui::PopStyleColor();
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s",_("Show names starting with a dot (Ctrl+H)"));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s",desktop::shortcutText(_("Show names starting with a dot (Ctrl+H)")).c_str());
     ImGui::EndDisabled();
     if (ImGui::GetContentRegionAvail().x+ImGui::GetCursorScreenPos().x-ImGui::GetItemRectMax().x>
         ImGui::CalcTextSize(_(searchString)).x+ImGui::GetFontSize()*7) ImGui::SameLine();

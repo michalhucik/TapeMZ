@@ -233,7 +233,8 @@ takové soubory ponechá jako `desktop.conf.bad.2` až `desktop.conf.bad.10`.
 ## 16. macOS
 
 Na macOS používejte místo Ctrl klávesu Cmd. Nabídky, tipy tlačítek a okno Klávesové zkratky ji ukazují
-jako ⌘. Aplikaci `TapeMZ.app` sestaví `make portable-mac`. Není podepsaná certifikátem vývojáře Apple, proto ji
+jako ⌘. V souborovém dialogu zobrazí názvy začínající tečkou ⇧⌘. (tečka) jako ve Finderu, ⌘H tam skryje
+program. Aplikaci `TapeMZ.app` sestaví `make portable-mac`. Není podepsaná certifikátem vývojáře Apple, proto ji
 systém po stažení zablokuje. Postup povolení je v přiloženém souboru `README-macOS.txt`.
 
 Soubory TMZ, TZX, TAP, MZF, MZT, M12 a nahrávky WAV otevřete z Finderu volbou **Otevřít v aplikaci** nebo puštěním

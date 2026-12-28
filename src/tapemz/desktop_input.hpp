@@ -91,6 +91,7 @@ void revealModal(bool arrived=false);
  * s Cmd. Popisky v nabídkách, tipech a přehledu kláves proto místo "Ctrl+" ukazují "⌘+". Mění se každé "Ctrl+"
  * a německé "Strg+" (překlad tipů), před kterým není písmeno, takže "LCtrl+" ani samotné slovo "Ctrl" v souvislém
  * textu se nemění. Zdrojové texty a překlady zůstávají s "Ctrl".
+ * Jediná jiná klávesa je Ctrl+H, na macOS se ukáže jako "⌘+Shift+.", viz dotFilesChord().
  * @param text Text v UTF-8, například "Ctrl+Shift+S" nebo přeložený tip s více zkratkami.
  * @param mac Platí chování macOS.
  * @return Při @p mac upravená kopie, jinak kopie beze změny.
@@ -104,8 +105,10 @@ inline std::string shortcutText(std::string_view text,bool mac) {
         const bool word=i==0 || !((text[i-1]>='A' && text[i-1]<='Z') || (text[i-1]>='a' && text[i-1]<='z'));
         const auto rest=text.substr(i);
         if (mac && word && (rest.substr(0,5)=="Ctrl+" || rest.substr(0,5)=="Strg+")) {
-            out+="\u2318+";
-            i+=5;
+            const bool hide=rest.size()>5 && rest[5]=='H' &&
+                (rest.size()==6 || !((rest[6]>='A' && rest[6]<='Z') || (rest[6]>='a' && rest[6]<='z')));
+            out+=hide ? "\u2318+Shift+." : "\u2318+";
+            i+=hide ? 6 : 5;
         } else out+=text[i++];
     }
     return out;
@@ -121,6 +124,17 @@ inline std::string shortcutText(std::string_view text,bool mac) {
  */
 inline std::string shortcutText(std::string_view text) {
     return shortcutText(text,ImGui::GetIO().ConfigMacOSXBehaviors);
+}
+
+/**
+ * @brief Zkratka souborového dialogu pro názvy začínající tečkou.
+ * @details Na macOS Cmd+H skrývá program (položka Hide v nabídce SDL), proto tam platí Shift+Cmd+tečka jako
+ * ve Finderu. ImGuiMod_Ctrl tam znamená Cmd, viz shortcutText().
+ * @param mac Platí chování macOS (io.ConfigMacOSXBehaviors).
+ * @return Kombinace pro ImGui::Shortcut(). Bez vedlejších účinků.
+ */
+constexpr ImGuiKeyChord dotFilesChord(bool mac) {
+    return mac ? ImGuiMod_Ctrl|ImGuiMod_Shift|ImGuiKey_Period : ImGuiMod_Ctrl|ImGuiKey_H;
 }
 
 inline void present(SDL_Window *window) {

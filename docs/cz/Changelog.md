@@ -6,6 +6,8 @@
 
 - Na macOS zavře ⌘W jen pásku. Dřív stejnou zkratku zpracovala i systémová nabídka a zavírala celé okno,
   u hlavního okna tedy program.
+- Na macOS zobrazí v souborovém dialogu názvy začínající tečkou ⇧⌘. (tečka) jako ve Finderu. Dřívější ⌘H je
+  systémová zkratka pro skrytí programu. Jinde platí dál Ctrl+H.
 
 ## 2026-12-28
 

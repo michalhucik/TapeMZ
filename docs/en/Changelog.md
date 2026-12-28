@@ -6,6 +6,8 @@
 
 - On macOS, ⌘W closes only the tape. The system menu used to handle the same shortcut too and closed the whole
   window, which for the main window meant the program.
+- On macOS, ⇧⌘. (period) shows names starting with a dot in the file dialog, as in Finder. The previous ⌘H is
+  the system shortcut that hides the program. Ctrl+H still applies elsewhere.
 
 ## 2026-12-28
 

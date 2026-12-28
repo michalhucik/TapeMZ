@@ -50,6 +50,11 @@ int main() {
           "Write the changed bytes to the tape (\u2318+Enter).");
     CHECK(shortcutText("Strg+F, Ctrl+G",true)=="\u2318+F, \u2318+G");
     CHECK(shortcutText("Hold Ctrl to move",true)=="Hold Ctrl to move" && shortcutText("LCtrl+A",true)=="LCtrl+A");
+    // Cmd+H na macOS skrývá program, dialog tam má jinou klávesu. Delší slovo za Ctrl+ se nemění.
+    CHECK(shortcutText("Show (Ctrl+H)",true)=="Show (\u2318+Shift+.)" && shortcutText("Strg+H",true)=="\u2318+Shift+.");
+    CHECK(shortcutText("Show (Ctrl+H)",false)=="Show (Ctrl+H)" && shortcutText("Ctrl+Home",true)=="\u2318+Home");
+    CHECK(desktop::dotFilesChord(false)==(ImGuiMod_Ctrl|ImGuiKey_H));
+    CHECK(desktop::dotFilesChord(true)==(ImGuiMod_Ctrl|ImGuiMod_Shift|ImGuiKey_Period));
     CHECK(shortcutText("",true).empty() && shortcutText("Ctrl+",true)=="\u2318+");
     std::puts("Window layout: work areas, inner windows, lost display, video driver and shortcut text passed");
     return 0;

@@ -238,6 +238,7 @@ such files are kept as `desktop.conf.bad.2` to `desktop.conf.bad.10`.
 ## 16. macOS
 
 On macOS use Cmd instead of Ctrl. Menus, button tooltips and the Keyboard shortcuts list show it as ⌘.
+In the file dialog, ⇧⌘. (period) shows names starting with a dot, as in Finder, while ⌘H hides the program.
 `make portable-mac` builds the application `TapeMZ.app`. It is not signed with an Apple developer certificate, so the
 system blocks it after download. The enclosed `README-macOS.txt` explains how to allow it.
 

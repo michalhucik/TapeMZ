@@ -4511,3 +4511,6 @@ msgstr "De auteur geeft geen garantie en is niet aansprakelijk voor verlies of b
 #, c-format
 msgid "Checked at %s"
 msgstr "Gecontroleerd om %s"
+
+msgid "On macOS, press Cmd+Shift+. in file dialogs instead of Ctrl+H to show or hide names starting with a dot."
+msgstr "Druk op macOS in bestandsvensters op Cmd+Shift+. (punt) in plaats van Ctrl+H om namen die met een punt beginnen te tonen of te verbergen."

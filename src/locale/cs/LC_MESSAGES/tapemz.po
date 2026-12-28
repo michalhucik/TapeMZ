@@ -4496,3 +4496,6 @@ msgstr "Autor neposkytuje žádnou záruku a neodpovídá za ztrátu ani poškoz
 #, c-format
 msgid "Checked at %s"
 msgstr "Zkontrolováno v %s"
+
+msgid "On macOS, press Cmd+Shift+. in file dialogs instead of Ctrl+H to show or hide names starting with a dot."
+msgstr "Na macOS mačkejte v souborových dialozích místo Ctrl+H zkratku Cmd+Shift+. (tečka), zobrazí nebo skryje názvy začínající tečkou."

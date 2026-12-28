@@ -4511,3 +4511,6 @@ msgstr "作者は一切の保証を行わず、データの消失や破損につ
 #, c-format
 msgid "Checked at %s"
 msgstr "確認時刻 %s"
+
+msgid "On macOS, press Cmd+Shift+. in file dialogs instead of Ctrl+H to show or hide names starting with a dot."
+msgstr "macOS のファイルダイアログでは、Ctrl+H の代わりに Cmd+Shift+. (ピリオド) でドットで始まる名前の表示を切り替えます。"
