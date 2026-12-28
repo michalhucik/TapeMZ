@@ -1,6 +1,6 @@
 /**
  * @file test_window_layout.cpp
- * @brief Test rozmístění oken a volby ovladače obrazu bez SDL_Init a bez okna.
+ * @brief Test rozmístění oken, volby ovladače obrazu a textu zkratek bez SDL_Init a bez okna.
  */
 #include "tapemz/desktop_input.hpp"
 #include "tapemz/window_layout.hpp"
@@ -16,7 +16,8 @@ static std::string picked(const desktop::VideoChoice &v) {
     return name ? name : "default";
 }
 
-/** @brief Ověří plochy, vnitřní okna, odpojený monitor a pořadí pravidel pro ovladač. @return 0 při shodě, jinak 1. */
+/** @brief Ověří plochy, vnitřní okna, odpojený monitor, pořadí pravidel pro ovladač a text zkratek.
+ * @return 0 při shodě, jinak 1. */
 int main() {
     CHECK(belowTitle({0,0,1920,1080})==(WindowRect{0,40,1920,1040}));
     CHECK(belowTitle({-1280,100,1280,608})==(WindowRect{-1280,100,1280,608}));
@@ -41,6 +42,15 @@ int main() {
     CHECK(picked({"auto",nullptr,nullptr,":0"})=="x11,wayland");
     CHECK(picked({nullptr,"wayland","x11",":0"})=="default");
     CHECK(picked({nullptr,nullptr,"offscreen",":0"})=="offscreen");
-    std::puts("Window layout: work areas, inner windows, lost display and video driver passed");
+    // Na macOS ImGui hlásí Cmd jako Ctrl, popisky zkratek proto ukazují ⌘. Jinde se text nemění.
+    using desktop::shortcutText;
+    CHECK(shortcutText("Ctrl+Shift+S",true)=="\u2318+Shift+S" && shortcutText("Ctrl+Shift+S",false)=="Ctrl+Shift+S");
+    CHECK(shortcutText("Ctrl+Z / Y / Shift+Z",true)=="\u2318+Z / Y / Shift+Z");
+    CHECK(shortcutText("Write the changed bytes to the tape (Ctrl+Enter).",true)==
+          "Write the changed bytes to the tape (\u2318+Enter).");
+    CHECK(shortcutText("Strg+F, Ctrl+G",true)=="\u2318+F, \u2318+G");
+    CHECK(shortcutText("Hold Ctrl to move",true)=="Hold Ctrl to move" && shortcutText("LCtrl+A",true)=="LCtrl+A");
+    CHECK(shortcutText("",true).empty() && shortcutText("Ctrl+",true)=="\u2318+");
+    std::puts("Window layout: work areas, inner windows, lost display, video driver and shortcut text passed");
     return 0;
 }

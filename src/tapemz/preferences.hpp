@@ -111,6 +111,27 @@ struct Preferences {
      * @return Vlastní text v UTF-8, pro kořen celá cesta, mimo rozsah prázdný řetězec.
      * @pre Platné absolutní cesty. Nečte disk ani nemění historii. */
     std::string folderLabel(size_t index) const;
+    /** @brief Určí počáteční složku souborového dialogu.
+     * @details Bere první existující složku v pořadí: složka od volajícího, zapamatovaná složka stejného směru
+     * (saveDir pro zápis, openDir pro čtení), u zápisu ještě openDir, nakonec @p fallback.
+     * @param output Dialog vybírá cíl zápisu.
+     * @param requested Složka od volajícího, například složka otevřené pásky, nebo prázdný řetězec.
+     * @param fallback Náhradní složka, obvykle z fallbackFolder().
+     * @return Vybraná složka v UTF-8. Když žádná z předchozích neexistuje, @p fallback beze změny.
+     * @pre Hlavní vlákno. Zjišťuje jen existenci složek na disku, stav nemění.
+     * @throws std::bad_alloc Nedostatek paměti. */
+    std::string dialogFolder(bool output,const std::string &requested,const std::string &fallback) const;
+    /** @brief Náhradní počáteční složka dialogu, když si program žádnou nepamatuje.
+     * @details Pracovní adresář, pokud existuje a není kořenem disku. Program otevřený z Finderu na macOS má
+     * pracovní adresář "/", dialog pak začne v Dokumentech, případně v domovské složce.
+     * @param current Pracovní adresář (SDL_GetCurrentDirectory()), smí být prázdný.
+     * @param documents Složka Dokumenty (SDL_GetUserFolder()), smí být prázdná.
+     * @param home Domovská složka, smí být prázdná.
+     * @return Absolutní cesta první vyhovující existující složky bez koncového oddělovače. Když žádná nevyhoví,
+     * absolutní tvar @p current, při prázdném pracovního adresáře procesu.
+     * @pre Zjišťuje jen existenci složek na disku, stav nemění.
+     * @throws std::bad_alloc Nedostatek paměti. */
+    static std::string fallbackFolder(const std::string &current,const std::string &documents,const std::string &home);
     bool japanese=false; /**< Výchozí zobrazení názvů nově otevíraných dokumentů. */
     std::vector<std::string> recent; /**< Vlastní absolutní cesty pouze k dokumentům na disku. */
 

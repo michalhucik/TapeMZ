@@ -85,7 +85,7 @@
 {"section:emulator",_("Emulator")},
 {"",_("Use Emulator to test a separate copy. The emulator must be installed separately. An emulator test cannot confirm playback on physical hardware.")},
 {"section:keys",_("Keyboard shortcuts")},
-{"",_("On macOS, use Cmd wherever the menus and this guide show Ctrl, including Cmd+S and Cmd+click.")},
+{"",_("On macOS, menus, tooltips and the shortcut list show ⌘ (Cmd). Where other text says Ctrl, use Cmd too, for example Cmd+click.")},
 {"group:",_("File and Windows")},
 {"Ctrl+N",_("New Window")},
 {"Ctrl+Shift+N",_("Duplicate Process")},

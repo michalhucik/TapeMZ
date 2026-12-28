@@ -3576,8 +3576,8 @@ msgstr "ファイルブラウザーでは Ctrl+F でフィルター、Ctrl+L で
 msgid "In the file browser, double-click a folder, edit the path or search by name. Use + under Bookmarks to remember a folder. Ctrl and Shift select multiple files."
 msgstr "ファイルブラウザーでフォルダーをダブルクリックするか、パスを編集するか、名前で検索します。ブックマークの + でフォルダーを記憶します。Ctrl と Shift で複数選択できます。"
 
-msgid "On macOS, use Cmd wherever the menus and this guide show Ctrl, including Cmd+S and Cmd+click."
-msgstr "macOS では、メニューやこのガイドで Ctrl と表記されている場合は Cmd を使います。Cmd+S や Cmd+クリックも同様です。"
+msgid "On macOS, menus, tooltips and the shortcut list show ⌘ (Cmd). Where other text says Ctrl, use Cmd too, for example Cmd+click."
+msgstr "macOS では、メニュー、ツールチップ、ショートカット一覧に ⌘ (Cmd) と表示されます。その他の文章で Ctrl と書かれている場合も Cmd を使います (例: Cmd+クリック)。"
 
 msgid "Keyboard shortcuts"
 msgstr "キーボードショートカット"

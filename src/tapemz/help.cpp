@@ -4,6 +4,7 @@
  */
 #include "help.hpp"
 #include "controls.hpp"
+#include "desktop_input.hpp"
 #include "question.hpp"
 #include "local_uri.hpp"
 #ifdef TAPEMZ_UI_PROBE
@@ -130,6 +131,14 @@ static bool beginDialog(const char *title,bool *keep) {
     return shown;
 }
 
+/** @brief Popisek klávesy v tabulce zkratek příručky.
+ * @param kind Klávesa z guide.inc, například "Ctrl+S" nebo "Space". Vypůjčený řetězec.
+ * @return Přeložené "Space", jinak text klávesy, na macOS s ⌘ místo Ctrl (desktop::shortcutText()).
+ * @pre Aktuální kontext ImGui. @throws std::bad_alloc Nedostatek paměti. */
+static std::string keyLabel(const char *kind) {
+    return !SDL_strcmp(kind,"Space") ? std::string(_("Space")) : desktop::shortcutText(kind);
+}
+
 void showHelp(bool open,const char *topic) {
     auto title = _("TapeMZ! help");
     if (open) question::open(title);
@@ -171,7 +180,7 @@ void showHelp(bool open,const char *topic) {
                     ui::TableSetupColumn("##action",ImGuiTableColumnFlags_WidthStretch);
                 }
                 ui::TableNextRow();
-                ui::TableNextColumn(); ui::TextUnformatted(!SDL_strcmp(kind,"Space") ? _("Space") : kind);
+                ui::TableNextColumn(); ui::TextUnformatted(keyLabel(kind).c_str());
                 ui::TableNextColumn(); ui::TextWrapped("%s",text);
             }
         }
@@ -202,7 +211,7 @@ void showShortcuts(bool open) {
         bool inside=false,table=false;
         for (auto [kind,text]:lines) {
             if (!SDL_strncmp(kind,"section:",8)) inside=!SDL_strcmp(kind+8,"keys");
-            else if (inside && *kind) column=std::max(column,ui::CalcTextSize(!SDL_strcmp(kind,"Space") ? _("Space") : kind).x);
+            else if (inside && *kind) column=std::max(column,ui::CalcTextSize(keyLabel(kind).c_str()).x);
         }
         inside=false;
         for (auto [kind,text]:lines) {
@@ -223,7 +232,7 @@ void showShortcuts(bool open) {
                 ui::TableSetupColumn("##key",ImGuiTableColumnFlags_WidthFixed,column+u);
                 ui::TableSetupColumn("##action",ImGuiTableColumnFlags_WidthStretch);
             }
-            ui::TableNextColumn(); ui::TextUnformatted(!SDL_strcmp(kind,"Space") ? _("Space") : kind);
+            ui::TableNextColumn(); ui::TextUnformatted(keyLabel(kind).c_str());
             ui::TableNextColumn(); ui::TextWrapped("%s",text);
         }
         if (table) ui::EndTable();

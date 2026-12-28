@@ -5,6 +5,7 @@
 #include "records_view.hpp"
 #include "browser.hpp"
 #include "controls.hpp"
+#include "desktop_input.hpp"
 #include "imgui_internal.h"
 #include "libs/mzf/mzf.h"
 #include "libs/sharpmz_ascii/sharpmz_ascii.h"
@@ -415,12 +416,12 @@ void records(Tape &t) {
         entryTarget(t,i);
         if (editable && t.panel==Records && ui::BeginPopupContextItem("entryActions")) {
             if (!marked) t.mark(i,false,false);
-            if (ui::MenuItem(_("Select all visible"),"Ctrl+A")) t.markAll(t.selected);
+            if (ui::MenuItem(_("Select all visible"),desktop::shortcutText("Ctrl+A").c_str())) t.markAll(t.selected);
             if (ui::MenuItem(_("Clear selection"))) t.markNone();
             ui::Separator();
             if (t.doc->format==TAPE_MZF || t.doc->format==TAPE_TMZ) {
                 const bool group=t.marked.size()>1;
-                if (ui::MenuItem(group ? _("Extract each MZF") : _("Get MZF"),"Ctrl+E",false,group || tape_entry_mzf(&e,nullptr,0))) {
+                if (ui::MenuItem(group ? _("Extract each MZF") : _("Get MZF"),desktop::shortcutText("Ctrl+E").c_str(),false,group || tape_entry_mzf(&e,nullptr,0))) {
                     if (group) t.extractMarked=true;
                     else t.extractSelected=true;
                 }
@@ -431,33 +432,33 @@ void records(Tape &t) {
             ui::Separator();
             for (const auto &[panel,name]:{std::pair{Edit,_("Edit")},{Hex,_("Hexdump")},{Export,_("Export")}}) {
                 const auto key=std::find_if(std::begin(panelKeys),std::end(panelKeys),[p=panel](const auto &k) { return k.panel==p; });
-                if (ui::MenuItem(name,key->label)) t.show(panel);
+                if (ui::MenuItem(name,desktop::shortcutText(key->label).c_str())) t.show(panel);
             }
             ui::Separator();
-            if (ui::MenuItem(_("Copy selection"),"Ctrl+C")) copyGroup();
+            if (ui::MenuItem(_("Copy selection"),desktop::shortcutText("Ctrl+C").c_str())) copyGroup();
 #ifdef TAPEMZ_UI_PROBE
             probeItem("copyRows");
 #endif
-            if (ui::MenuItem(_("Paste after this row"),"Ctrl+V",false,Editor::hasEntries())) {
+            if (ui::MenuItem(_("Paste after this row"),desktop::shortcutText("Ctrl+V").c_str(),false,Editor::hasEntries())) {
                 t.select(i);
                 t.pasteRequested=tape::Action::Insert;
             }
 #ifdef TAPEMZ_UI_PROBE
             probeItem("insertRows");
 #endif
-            if (ui::MenuItem(_("Paste at end"),"Ctrl+Shift+V",false,Editor::hasEntries()))
+            if (ui::MenuItem(_("Paste at end"),desktop::shortcutText("Ctrl+Shift+V").c_str(),false,Editor::hasEntries()))
                 t.pasteRequested=tape::Action::Append;
 #ifdef TAPEMZ_UI_PROBE
             probeItem("appendRows");
 #endif
             ui::Separator();
-            if (ui::MenuItem(_("Copy to system clipboard"),"Ctrl+Shift+C")) publishGroup();
+            if (ui::MenuItem(_("Copy to system clipboard"),desktop::shortcutText("Ctrl+Shift+C").c_str())) publishGroup();
             if (ui::MenuItem(_("Insert from system clipboard"))) {
                 t.select(i);
                 t.systemPaste=true;
                 t.pasteRequested=tape::Action::Insert;
             }
-            if (ui::MenuItem(_("Append from system clipboard"),"Ctrl+Shift+Insert")) {
+            if (ui::MenuItem(_("Append from system clipboard"),desktop::shortcutText("Ctrl+Shift+Insert").c_str())) {
                 t.systemPaste=true;
                 t.pasteRequested=tape::Action::Append;
             }

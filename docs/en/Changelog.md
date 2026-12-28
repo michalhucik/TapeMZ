@@ -22,6 +22,11 @@
 - The Windows package and `TapeMZ.app` for macOS include the LGPL text for the libintl library (gettext). The
   Windows package takes the license folders of bundled libraries whole, with subfolders (`gettext-runtime/intl/`,
   `libiconv/libcharset/`).
+- On macOS, menus, the tooltips of toolbar and Hexdump buttons, the list context menu and the Keyboard shortcuts
+  window show ⌘ instead of Ctrl. Shortcuts there are pressed with Cmd, but the labels said Ctrl.
+- A file dialog without a remembered folder starts in the folder of the last open, otherwise in the working folder,
+  and when that is the root of a disk, in the Documents folder. On macOS after opening from Finder it started in
+  "/". Saving without its own folder used to ignore the folder of the last open.
 
 ### Libraries
 

@@ -539,8 +539,8 @@ msgstr "Otevřete Dávkový převod, přidejte soubory a před spuštěním zkon
 msgid "Use Emulator to test a separate copy. The emulator must be installed separately. An emulator test cannot confirm playback on physical hardware."
 msgstr "V panelu Emulátor vyzkoušejte samostatnou kopii. Emulátor je třeba nainstalovat zvlášť. Zkouška v emulátoru nezaručuje načtení na skutečném počítači."
 
-msgid "On macOS, use Cmd wherever the menus and this guide show Ctrl, including Cmd+S and Cmd+click."
-msgstr "Na macOS používejte místo Ctrl v nabídkách a v této příručce klávesu Cmd. Platí to i pro Cmd+S a Cmd+kliknutí."
+msgid "On macOS, menus, tooltips and the shortcut list show ⌘ (Cmd). Where other text says Ctrl, use Cmd too, for example Cmd+click."
+msgstr "Na macOS ukazují nabídky, tipy a přehled zkratek ⌘ (Cmd). Kde jiný text uvádí Ctrl, použijte také Cmd, například Cmd+kliknutí."
 
 msgid "Keyboard shortcuts"
 msgstr "Klávesové zkratky"

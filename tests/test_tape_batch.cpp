@@ -767,6 +767,29 @@ int main(int argc,char **argv) {
     prefs.rememberFolder(Preferences::absolutePath("A/Archiv"));
     prefs.rememberFolder(Preferences::absolutePath("B/Archiv"));
     CHECK(prefs.folderLabel(0)=="Archiv  (B)" && prefs.folderLabel(1)=="Archiv  (A)");
+    // Počáteční složka dialogu: z Finderu je pracovní adresář "/", dialog pak začne v Dokumentech.
+    {
+        const auto base=fs::current_path()/"dialog-start";
+        for (const char *name:{"work","docs","home","open","save"}) fs::create_directories(base/name);
+        const auto at=[&](const char *name) { return Preferences::absolutePath((base/name).u8string()); };
+        const auto root=fs::current_path().root_path().u8string(),missing=(base/"missing").u8string();
+        CHECK(Preferences::fallbackFolder(at("work"),at("docs"),at("home"))==at("work"));
+        CHECK(Preferences::fallbackFolder((base/"work/").u8string(),at("docs"),at("home"))==at("work"));
+        CHECK(Preferences::fallbackFolder(root,at("docs"),at("home"))==at("docs"));
+        CHECK(Preferences::fallbackFolder(root,missing,at("home"))==at("home"));
+        CHECK(Preferences::fallbackFolder(missing,"",at("home"))==at("home"));
+        CHECK(Preferences::fallbackFolder(root,"","")==Preferences::absolutePath(root));
+        Preferences start;
+        CHECK(start.dialogFolder(false,"","fallback")=="fallback" && start.dialogFolder(true,missing,"fallback")=="fallback");
+        start.openDir=at("open");
+        CHECK(start.dialogFolder(false,"","fallback")==at("open") && start.dialogFolder(true,"","fallback")==at("open"));
+        start.saveDir=missing;
+        CHECK(start.dialogFolder(true,"","fallback")==at("open"));
+        start.saveDir=at("save");
+        CHECK(start.dialogFolder(true,"","fallback")==at("save") && start.dialogFolder(false,"","fallback")==at("open"));
+        CHECK(start.dialogFolder(true,at("work"),"fallback")==at("work") && start.dialogFolder(false,missing,"x")==at("open"));
+        fs::remove_all(base);
+    }
     prefs.bookmarks.emplace_back("Pásky 1",prefs.openDir);
     prefs.placesWidth=234;
     prefs.placesOpen=5;

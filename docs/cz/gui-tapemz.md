@@ -29,6 +29,10 @@ tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [soubor ...]
 Další spuštění předá soubory už běžícímu programu se stejnou složkou nastavení. Samostatný program otevře
 **Soubor > Spustit další instanci**.
 
+Souborový dialog začne ve složce, kterou jste naposledy potvrdili, při ukládání ve složce posledního ukládání, jinak
+posledního otevření. Napoprvé začne v pracovní složce programu, a když je to kořen disku (na macOS po otevření z Finderu),
+ve složce Dokumenty.
+
 ### 1.1 Podporované soubory
 
 | Soubor | Co s ním jde dělat |
@@ -228,8 +232,9 @@ takové soubory ponechá jako `desktop.conf.bad.2` až `desktop.conf.bad.10`.
 
 ## 16. macOS
 
-Na macOS používejte místo Ctrl klávesu Cmd. Aplikaci `TapeMZ.app` sestaví `make portable-mac`. Není podepsaná certifikátem
-vývojáře Apple, proto ji systém po stažení zablokuje. Postup povolení je v přiloženém souboru `README-macOS.txt`.
+Na macOS používejte místo Ctrl klávesu Cmd. Nabídky, tipy tlačítek a okno Klávesové zkratky ji ukazují
+jako ⌘. Aplikaci `TapeMZ.app` sestaví `make portable-mac`. Není podepsaná certifikátem vývojáře Apple, proto ji
+systém po stažení zablokuje. Postup povolení je v přiloženém souboru `README-macOS.txt`.
 
 Soubory TMZ, TZX, TAP, MZF, MZT, M12 a nahrávky WAV otevřete z Finderu volbou **Otevřít v aplikaci** nebo puštěním
 na ikonu TapeMZ! v Docku. Výchozím programem pro tyto soubory se TapeMZ! sám nenastaví, to jde změnit v okně

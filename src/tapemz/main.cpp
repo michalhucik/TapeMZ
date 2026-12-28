@@ -1081,9 +1081,9 @@ int main(int argc, char **argv) {
             int toolbarHistory=0;
             if (ui::BeginMenuBar()) {
                 if (ui::BeginMenu(_("File"))) {
-                    wantWindow|=ui::MenuItem(_("New Window"),"Ctrl+N");
-                    wantNew|=ui::MenuItem(_("New Tape..."),"Ctrl+Shift+T");
-                    wantOpen|=ui::MenuItem(_("Open Tape..."),"Ctrl+O");
+                    wantWindow|=ui::MenuItem(_("New Window"),desktop::shortcutText("Ctrl+N").c_str());
+                    wantNew|=ui::MenuItem(_("New Tape..."),desktop::shortcutText("Ctrl+Shift+T").c_str());
+                    wantOpen|=ui::MenuItem(_("Open Tape..."),desktop::shortcutText("Ctrl+O").c_str());
                     if (ui::BeginMenu(_("Open Recent"))) {
                         std::string selected;
                         for (size_t i=0;i<prefs.recent.size();++i) {
@@ -1112,26 +1112,26 @@ int main(int argc, char **argv) {
                         ui::EndMenu();
                     }
                     wantReload|=ui::MenuItem(_("Reload from disk"),"F5",false,canReload);
-                    if (ui::MenuItem(_("Record audio..."),"Ctrl+R")) recordPanel=true;
+                    if (ui::MenuItem(_("Record audio..."),desktop::shortcutText("Ctrl+R").c_str())) recordPanel=true;
                     ui::Separator();
-                    wantSave|=ui::MenuItem(_("Save"),"Ctrl+S",false,saveEnabled);
-                    wantSaveAs|=ui::MenuItem(_("Save As..."),"Ctrl+Shift+S",false,canSave);
-                    wantCopy|=ui::MenuItem(_("Save Copy As..."),"Ctrl+LAlt+S",false,canSave);
+                    wantSave|=ui::MenuItem(_("Save"),desktop::shortcutText("Ctrl+S").c_str(),false,saveEnabled);
+                    wantSaveAs|=ui::MenuItem(_("Save As..."),desktop::shortcutText("Ctrl+Shift+S").c_str(),false,canSave);
+                    wantCopy|=ui::MenuItem(_("Save Copy As..."),desktop::shortcutText("Ctrl+LAlt+S").c_str(),false,canSave);
                     ui::Separator();
-                    if (ui::MenuItem(_("Export..."),"Ctrl+8",false,doc!=nullptr)) doc->show(Export);
-                    print|=ui::MenuItem(_("Cassette labels..."),"Ctrl+Shift+P",false,canPrint);
-                    if (ui::MenuItem(_("Batch conversion..."),"Ctrl+B")) batchPanel=true;
+                    if (ui::MenuItem(_("Export..."),desktop::shortcutText("Ctrl+8").c_str(),false,doc!=nullptr)) doc->show(Export);
+                    print|=ui::MenuItem(_("Cassette labels..."),desktop::shortcutText("Ctrl+Shift+P").c_str(),false,canPrint);
+                    if (ui::MenuItem(_("Batch conversion..."),desktop::shortcutText("Ctrl+B").c_str())) batchPanel=true;
                     ui::Separator();
-                    wantClose|=ui::MenuItem(_("Close Tape"),"Ctrl+W",false,doc!=nullptr);
+                    wantClose|=ui::MenuItem(_("Close Tape"),desktop::shortcutText("Ctrl+W").c_str(),false,doc!=nullptr);
                     ui::Separator();
-                    wantSettings|=ui::MenuItem(_("Settings..."),"Ctrl+,");
+                    wantSettings|=ui::MenuItem(_("Settings..."),desktop::shortcutText("Ctrl+,").c_str());
                     ui::Separator();
-                    duplicate|=ui::MenuItem(_("Duplicate Process"),"Ctrl+Shift+N");
-                    if (ui::MenuItem(_("Exit"),"Ctrl+Q")) exiting=true;
+                    duplicate|=ui::MenuItem(_("Duplicate Process"),desktop::shortcutText("Ctrl+Shift+N").c_str());
+                    if (ui::MenuItem(_("Exit"),desktop::shortcutText("Ctrl+Q").c_str())) exiting=true;
                     ui::EndMenu();
                 }
                 if (ui::BeginMenu(_("View"))) {
-                    wantSwitcher|=ui::MenuItem(_("Switch tape"),"Ctrl+P",false,!tapes.empty());
+                    wantSwitcher|=ui::MenuItem(_("Switch tape"),desktop::shortcutText("Ctrl+P").c_str(),false,!tapes.empty());
                     if (doc && ui::MenuItem(host ? _("Return to Main Window") : _("Move to New Window"))) {
                         doc->host=host ? 0 : manager.newPane();
                         if (host) {
@@ -1147,11 +1147,11 @@ int main(int argc, char **argv) {
                         for (const auto &[i,key,label]:panelKeys) {
                             const bool usable=!((i==Flow && f!=TAPE_TZX && f!=TAPE_TMZ) || (i==Machine && f==TAPE_RAW) ||
                                                 (i==Recovery && f!=TAPE_WAV) || (i==Edit && f==TAPE_WAV));
-                            if (ui::MenuItem(names[i],label,doc->panel==i,usable)) doc->show(i);
+                            if (ui::MenuItem(names[i],desktop::shortcutText(label).c_str(),doc->panel==i,usable)) doc->show(i);
                         }
                         ui::Separator();
-                        listBasic|=ui::MenuItem(_("BASIC listing (1Z-016)"),"Ctrl+Shift+L",false,canDisassemble);
-                        disassemble|=ui::MenuItem(_("Z80 disassembly"),"Ctrl+Shift+D",false,canDisassemble);
+                        listBasic|=ui::MenuItem(_("BASIC listing (1Z-016)"),desktop::shortcutText("Ctrl+Shift+L").c_str(),false,canDisassemble);
+                        disassemble|=ui::MenuItem(_("Z80 disassembly"),desktop::shortcutText("Ctrl+Shift+D").c_str(),false,canDisassemble);
                         if (paneWidth>=px(916) && ui::MenuItem(_("Inspector"),nullptr,&doc->showInspector))
                             prefs.inspector=doc->showInspector;
                         if (ui::MenuItem(_("Reset inspector widths on this display")))
@@ -1219,12 +1219,12 @@ int main(int argc, char **argv) {
             dl->AddRectFilled(bar,{bar.x+barWidth,bar.y+px(40)},UI_COL_CARD);
             dl->AddLine({bar.x,bar.y+px(39)},{bar.x+barWidth,bar.y+px(39)},UI_COL_BORDER);
             ui::SetCursorPos({px(12),barY+px(6)});
-            wantOpen|=tool("\uE247",_("Open"),true,mini,"Ctrl+O");
+            wantOpen|=tool("\uE247",_("Open"),true,mini,desktop::shortcutText("Ctrl+O").c_str());
 #ifdef TAPEMZ_UI_PROBE
             if (ui::IsItemFocused()) welcomeFocus|=1;
 #endif
             ui::SameLine();
-            wantSave|=tool("\uE14D",_("Save"),saveEnabled,mini,"Ctrl+S",canSave ? _("No unsaved changes.") : nullptr);
+            wantSave|=tool("\uE14D",_("Save"),saveEnabled,mini,desktop::shortcutText("Ctrl+S").c_str(),canSave ? _("No unsaved changes.") : nullptr);
             ui::SameLine();
             wantReload|=tool("\uE148",_("Reload from disk"),canReload,true,"F5");
 #ifdef TAPEMZ_UI_PROBE
@@ -1280,23 +1280,23 @@ int main(int argc, char **argv) {
                     flow.resumeExit(*doc);
             }
             ui::SameLine();
-            if (tool("\uE2A1",_("Undo"),canEdit && doc->canTravel(false),true,"Ctrl+Z",_("Nothing to undo."))) toolbarHistory=-1;
+            if (tool("\uE2A1",_("Undo"),canEdit && doc->canTravel(false),true,desktop::shortcutText("Ctrl+Z").c_str(),_("Nothing to undo."))) toolbarHistory=-1;
             if (!mini) {
                 ui::SameLine();
-                if (tool("\uE2A0",_("Redo"),canEdit && doc->canTravel(true),true,"Ctrl+Y",_("Nothing to redo."))) toolbarHistory=1;
+                if (tool("\uE2A0",_("Redo"),canEdit && doc->canTravel(true),true,desktop::shortcutText("Ctrl+Y").c_str(),_("Nothing to redo."))) toolbarHistory=1;
             }
             ui::SameLine(0,px(18));
             auto sep=ui::GetCursorScreenPos();
             dl->AddLine({sep.x-px(9),sep.y+px(3)},{sep.x-px(9),sep.y+px(25)},UI_COL_BORDER);
-            wantNew|=tool("\uE0C9",_("New Tape"),true,mini,"Ctrl+Shift+T");
+            wantNew|=tool("\uE0C9",_("New Tape"),true,mini,desktop::shortcutText("Ctrl+Shift+T").c_str());
             ui::SameLine();
-            if (tool("\uE118",_("Record audio"),true,true,"Ctrl+R")) recordPanel=true;
+            if (tool("\uE118",_("Record audio"),true,true,desktop::shortcutText("Ctrl+R").c_str())) recordPanel=true;
             if (!mini) {
                 ui::SameLine();
-                if (tool("\uE0CF",_("Batch conversion"),true,true,"Ctrl+B")) batchPanel=true;
+                if (tool("\uE0CF",_("Batch conversion"),true,true,desktop::shortcutText("Ctrl+B").c_str())) batchPanel=true;
             }
             ui::SameLine();
-            wantWindow|=tool("\uE426",_("New Window"),true,true,"Ctrl+N");
+            wantWindow|=tool("\uE426",_("New Window"),true,true,desktop::shortcutText("Ctrl+N").c_str());
             if (duplicate && !smoke && !duplicateProcess(driver)) fail(host,Operation::Window,SDL_GetError());
             if (wantWindow) manager.newPane();
             if (wantOpen || (smoke && !frame && SDL_getenv("TAPEMZ_BROWSER"))) browse(window,host);
@@ -1343,7 +1343,7 @@ int main(int argc, char **argv) {
             if (host && !doc && wantClose) manager.retirePane(host);
             if (shownIndex<tapes.size()) {
                 ui::SameLine();
-                wantClose|=tool("\uE1B2",_("Close"),true,true,"Ctrl+W");
+                wantClose|=tool("\uE1B2",_("Close"),true,true,desktop::shortcutText("Ctrl+W").c_str());
                 if (wantClose) {
                     toolbarHistory=0;
                     if (tapes[shownIndex]->unsaved()) {

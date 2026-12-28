@@ -17,6 +17,11 @@
   `desktop.conf.bad.2` až `desktop.conf.bad.10`.
 - Balík pro Windows a `TapeMZ.app` pro macOS obsahují text LGPL ke knihovně libintl (gettext). Balík pro Windows
   přebírá složky licencí přibalených knihoven celé, i s podsložkami (`gettext-runtime/intl/`, `libiconv/libcharset/`).
+- Na macOS ukazují nabídky, tipy tlačítek lišty a Hexdumpu, místní nabídka seznamu a okno Klávesové zkratky ⌘
+  místo Ctrl. Zkratky se tam mačkají s Cmd, popisky ale uváděly Ctrl.
+- Souborový dialog bez zapamatované složky začne ve složce posledního otevření, jinak v pracovní složce, a když je to
+  kořen disku, ve složce Dokumenty. Na macOS po otevření z Finderu začínal v "/". Ukládání bez vlastní složky
+  dřív nebralo složku posledního otevření.
 
 ### Knihovny
 

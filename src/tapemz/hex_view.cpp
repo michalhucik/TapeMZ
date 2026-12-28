@@ -5,6 +5,7 @@
 #include "hex_view.hpp"
 #include "browser.hpp"
 #include "controls.hpp"
+#include "desktop_input.hpp"
 #include "imgui_internal.h"
 #include "libs/mzf/mzf.h"
 #include "libs/tape_ops/codec.hpp"
@@ -301,12 +302,15 @@ void hexdump(Tape &t,HexDetails details) {
             if (offset>=start && offset+MZF_FNAME_FULL_LENGTH<=size_t(start)+length) name=offset;
         }
     }
-    HexTool pencil{ICON_LC_PENCIL,_("Edit"),editTip},find{ICON_LC_SEARCH,_("Find"),_("Find bytes or text (Ctrl+F)")},
+    // Tipy se zkratkou ukazují na macOS ⌘ místo Ctrl, texty musí žít do konce kreslení lišty.
+    const auto findTip=desktop::shortcutText(_("Find bytes or text (Ctrl+F)"));
+    const auto writeTip=desktop::shortcutText(_("Write the changed bytes to the tape (Ctrl+Enter)."));
+    HexTool pencil{ICON_LC_PENCIL,_("Edit"),editTip},find{ICON_LC_SEARCH,_("Find"),findTip.c_str()},
         tag{ICON_LC_TAG,_("Name bytes"),_("Name bytes")},copyHex{ICON_LC_COPY,_("Copy hex"),_("Copy hex")},
         go{ICON_LC_CORNER_DOWN_RIGHT,_("Go to offset"),_("Go to offset"),false},
         undo{ICON_LC_ROTATE_CCW,_("Revert"),edit.dirty() ? _("Discard the changed bytes.") : _("No changes.")},
         write{ICON_LC_CHECK,_("Write"),busy ? _("Wait for the current operation before editing.") :
-            edit.dirty() ? _("Write the changed bytes to the tape (Ctrl+Enter).") : _("No changes.")},
+            edit.dirty() ? writeTip.c_str() : _("No changes.")},
         side{ICON_LC_PANEL_RIGHT,_("Toggle inspector"),_("Toggle inspector"),false};
     const char *scopes[]={t.original.empty() ? _("Selection") : _("Working WAV"),
                           t.original.empty() ? _("Entire file") : _("Original container")};
@@ -380,7 +384,7 @@ void hexdump(Tape &t,HexDetails details) {
     ui::PopStyleVar();
     const bool leftAddress=ui::IsItemDeactivatedAfterEdit() && !ui::IsKeyPressed(ImGuiKey_Escape,false);
     if (ui::IsItemHovered(ImGuiHoveredFlags_ForTooltip) && !ui::IsItemActive())
-        ui_tooltip_show((std::string(_("Go to offset"))+" (Ctrl+G)").c_str());
+        ui_tooltip_show((std::string(_("Go to offset"))+" ("+desktop::shortcutText("Ctrl+G")+")").c_str());
     moveTo|=leftAddress;
     if (focusAddress) ui::SetScrollHereY(.25f);
     ui::SameLine(0,0);
@@ -550,7 +554,7 @@ void hexdump(Tape &t,HexDetails details) {
         // Řádek má stálou výšku, aby se bajty při psaní neposouvaly.
         const auto reason=length ? edit.lock(t,hexCaret(t,start,length)) : tape::ByteLock::Structure;
         const std::string note=!edit.error.empty() ? edit.error : reason!=tape::ByteLock::None ? tape::byteLockText(reason) :
-            _("Type hex digits, or characters after Tab. Ctrl+Enter writes the changes, Esc ends editing.");
+            desktop::shortcutText(_("Type hex digits, or characters after Tab. Ctrl+Enter writes the changes, Esc ends editing."));
         ui::PushFont(nullptr,UI_FONT_SMALL);
         const auto at=ui::GetCursorScreenPos();
         const bool cut=ui::CalcTextSize(note.c_str()).x>right-at.x;

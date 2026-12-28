@@ -6,6 +6,7 @@
 #include "browser.hpp"
 #include "compare_view.hpp"
 #include "controls.hpp"
+#include "desktop_input.hpp"
 #include "flow_ui.hpp"
 #include "hex_view.hpp"
 #include "imgui_internal.h"
@@ -297,7 +298,7 @@ void workspace(SDL_Window *window, Tape &t,const std::vector<std::unique_ptr<Tap
         if (mz) {
             const bool ready=!t.unmarked && !filtered && entry && !t.tools.future.valid() &&
                 (group || tape_entry_mzf(entry,nullptr,0));
-            if (tool("\uE0C8",getLabel,ready,shortGet,"Ctrl+E",t.tools.future.valid() ? waiting : _("Select a program first."))) {
+            if (tool("\uE0C8",getLabel,ready,shortGet,desktop::shortcutText("Ctrl+E").c_str(),t.tools.future.valid() ? waiting : _("Select a program first."))) {
                 if (group) t.extractMarked=true;
                 else extract(window,*entry,t.jp);
             }
@@ -325,11 +326,11 @@ void workspace(SDL_Window *window, Tape &t,const std::vector<std::unique_ptr<Tap
             if (tool("\uE1F9",_("Rename"),enabled,shortRename,"F2",t.tools.future.valid() ? waiting : _("Select one program first."))) t.renaming.ask=true;
             ui::SameLine();
         }
-        if (tool("\uE29A",_("Edit"),visible(Edit),shortEdit,"Ctrl+6",_("Not available for this tape format."))) t.show(Edit);
+        if (tool("\uE29A",_("Edit"),visible(Edit),shortEdit,desktop::shortcutText("Ctrl+6").c_str(),_("Not available for this tape format."))) t.show(Edit);
         ui::SameLine();
-        if (tool("\uE1F2",_("Hexdump"),entry!=nullptr,shortHex,"Ctrl+5",_("No matching entries."))) t.show(Hex);
+        if (tool("\uE1F2",_("Hexdump"),entry!=nullptr,shortHex,desktop::shortcutText("Ctrl+5").c_str(),_("No matching entries."))) t.show(Hex);
         ui::SameLine();
-        if (tool("\uE19E",_("Export"),true,shortExport,"Ctrl+8")) t.show(Export);
+        if (tool("\uE19E",_("Export"),true,shortExport,desktop::shortcutText("Ctrl+8").c_str())) t.show(Export);
         ui::SameLine();
         ui::PushStyleVar(ImGuiStyleVar_FramePadding,{px(8),px(6)});
         // Stejný seznam v široké i úzké liště, znaková sada a podoba jména se volí najednou.

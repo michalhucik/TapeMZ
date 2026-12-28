@@ -3576,8 +3576,8 @@ msgstr "In de bestandskiezer activeert Ctrl+F het filter en Ctrl+L de bestands- 
 msgid "In the file browser, double-click a folder, edit the path or search by name. Use + under Bookmarks to remember a folder. Ctrl and Shift select multiple files."
 msgstr "Dubbelklik in de bestandskiezer op een map, bewerk het pad of zoek op naam. Gebruik + onder Bladwijzers om een map te onthouden. Ctrl en Shift selecteren meerdere bestanden."
 
-msgid "On macOS, use Cmd wherever the menus and this guide show Ctrl, including Cmd+S and Cmd+click."
-msgstr "Gebruik op macOS Cmd waar de menu's en deze handleiding Ctrl aangeven, ook voor Cmd+S en Cmd+klik."
+msgid "On macOS, menus, tooltips and the shortcut list show ⌘ (Cmd). Where other text says Ctrl, use Cmd too, for example Cmd+click."
+msgstr "Op macOS tonen menu's, tooltips en de lijst met sneltoetsen ⌘ (Cmd). Waar andere tekst Ctrl noemt, gebruikt u ook Cmd, bijvoorbeeld Cmd+klik."
 
 msgid "Keyboard shortcuts"
 msgstr "Sneltoetsen"

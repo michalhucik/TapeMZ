@@ -112,6 +112,37 @@ std::string Preferences::absolutePath(const std::string &path) {
     } catch (const fs::filesystem_error &) { return path; }
 }
 
+/** @brief Zjistí, zda cesta vede na existující složku.
+ * @param path Cesta v UTF-8, prázdná znamená ne. @return True pro složku. Chybu souborového systému bere jako ne. */
+static bool isFolder(const std::string &path) {
+    std::error_code ec;
+    return !path.empty() && fs::is_directory(fs::u8path(path),ec);
+}
+
+/** @brief Absolutní tvar složky bez koncového oddělovače, kořen disku zůstává celý.
+ * @param path Cesta v UTF-8. @return Výsledek absolutePath() bez koncového oddělovače. */
+static std::string folderPath(const std::string &path) {
+    auto absolute=fs::u8path(Preferences::absolutePath(path));
+    if (!absolute.has_filename() && absolute.has_relative_path()) absolute=absolute.parent_path();
+    return absolute.u8string();
+}
+
+std::string Preferences::dialogFolder(bool output,const std::string &requested,const std::string &fallback) const {
+    for (const auto *dir:{&requested,output ? &saveDir : &openDir,&openDir})
+        if (isFolder(*dir)) return *dir;
+    return fallback;
+}
+
+std::string Preferences::fallbackFolder(const std::string &current,const std::string &documents,const std::string &home) {
+    if (isFolder(current)) {
+        const auto path=folderPath(current);
+        if (fs::u8path(path).has_relative_path()) return path;
+    }
+    for (const auto *dir:{&documents,&home})
+        if (isFolder(*dir)) return folderPath(*dir);
+    return folderPath(current.empty() ? "." : current);
+}
+
 /** @brief Zkrátí položku historie při zachování rozlišitelnosti shodných jmen.
  * @param recent Vypůjčené absolutní cesty v UTF-8 bez duplicit.
  * @param index Pozice od začátku seznamu.

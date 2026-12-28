@@ -85,6 +85,44 @@ inline void present(SDL_Window *window);
  */
 void revealModal(bool arrived=false);
 
+/**
+ * @brief Upraví text se zkratkami podle platformy.
+ * @details Na macOS ImGui prohazuje Cmd a Ctrl (io.ConfigMacOSXBehaviors), zkratky programu se tam tedy mačkají
+ * s Cmd. Popisky v nabídkách, tipech a přehledu kláves proto místo "Ctrl+" ukazují "⌘+". Mění se každé "Ctrl+"
+ * a německé "Strg+" (překlad tipů), před kterým není písmeno, takže "LCtrl+" ani samotné slovo "Ctrl" v souvislém
+ * textu se nemění. Zdrojové texty a překlady zůstávají s "Ctrl".
+ * @param text Text v UTF-8, například "Ctrl+Shift+S" nebo přeložený tip s více zkratkami.
+ * @param mac Platí chování macOS.
+ * @return Při @p mac upravená kopie, jinak kopie beze změny.
+ * @throws std::bad_alloc Nedostatek paměti.
+ * @note Bez vedlejších účinků, volat jde z kteréhokoli vlákna.
+ */
+inline std::string shortcutText(std::string_view text,bool mac) {
+    std::string out;
+    out.reserve(text.size()+8);
+    for (size_t i=0;i<text.size();) {
+        const bool word=i==0 || !((text[i-1]>='A' && text[i-1]<='Z') || (text[i-1]>='a' && text[i-1]<='z'));
+        const auto rest=text.substr(i);
+        if (mac && word && (rest.substr(0,5)=="Ctrl+" || rest.substr(0,5)=="Strg+")) {
+            out+="\u2318+";
+            i+=5;
+        } else out+=text[i++];
+    }
+    return out;
+}
+
+/**
+ * @brief Upraví text se zkratkami podle nastavení aktuálního kontextu ImGui.
+ * @param text Text v UTF-8 jako u shortcutText(std::string_view,bool).
+ * @return Výsledek shortcutText() s io.ConfigMacOSXBehaviors. Sonda ho při testech vypíná, popisky pak zůstanou
+ * s "Ctrl" na všech systémech.
+ * @pre Existuje aktuální kontext ImGui, hlavní vlákno.
+ * @throws std::bad_alloc Nedostatek paměti.
+ */
+inline std::string shortcutText(std::string_view text) {
+    return shortcutText(text,ImGui::GetIO().ConfigMacOSXBehaviors);
+}
+
 inline void present(SDL_Window *window) {
     if (!(SDL_GetWindowFlags(window)&SDL_WINDOW_MINIMIZED)) {
         SDL_GL_SwapWindow(window);

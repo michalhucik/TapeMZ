@@ -3577,8 +3577,8 @@ msgstr "W przeglądarce Ctrl+F aktywuje filtr, a Ctrl+L nazwę pliku lub folderu
 msgid "In the file browser, double-click a folder, edit the path or search by name. Use + under Bookmarks to remember a folder. Ctrl and Shift select multiple files."
 msgstr "W przeglądarce kliknij dwukrotnie folder, edytuj ścieżkę lub szukaj po nazwie. Użyj + w panelu Zakładki, aby zapamiętać folder. Ctrl i Shift zaznaczają wiele plików."
 
-msgid "On macOS, use Cmd wherever the menus and this guide show Ctrl, including Cmd+S and Cmd+click."
-msgstr "W systemie macOS używaj klawisza Cmd wszędzie tam, gdzie w menu i tym podręczniku widnieje Ctrl. Dotyczy to też Cmd+S i Cmd+kliknięcia."
+msgid "On macOS, menus, tooltips and the shortcut list show ⌘ (Cmd). Where other text says Ctrl, use Cmd too, for example Cmd+click."
+msgstr "W systemie macOS menu, podpowiedzi i lista skrótów pokazują ⌘ (Cmd). Tam, gdzie inny tekst podaje Ctrl, również używaj Cmd, na przykład Cmd+kliknięcie."
 
 msgid "Keyboard shortcuts"
 msgstr "Skróty klawiaturowe"

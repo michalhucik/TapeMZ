@@ -29,6 +29,10 @@ tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [file ...]
 Another start passes its files to the running program that uses the same settings folder. **File > Duplicate Process** opens
 a separate program.
 
+The file dialog starts in the folder you confirmed last, when saving in the folder of the last save, otherwise of the last
+open. The first time it starts in the working folder of the program, and when that is the root of a disk (on macOS after
+opening from Finder), in the Documents folder.
+
 ### 1.1 Supported Files
 
 | File | What you can do with it |
@@ -233,8 +237,9 @@ such files are kept as `desktop.conf.bad.2` to `desktop.conf.bad.10`.
 
 ## 16. macOS
 
-On macOS use Cmd instead of Ctrl. `make portable-mac` builds the application `TapeMZ.app`. It is not signed with an Apple
-developer certificate, so the system blocks it after download. The enclosed `README-macOS.txt` explains how to allow it.
+On macOS use Cmd instead of Ctrl. Menus, button tooltips and the Keyboard shortcuts list show it as ⌘.
+`make portable-mac` builds the application `TapeMZ.app`. It is not signed with an Apple developer certificate, so the
+system blocks it after download. The enclosed `README-macOS.txt` explains how to allow it.
 
 Open TMZ, TZX, TAP, MZF, MZT, M12 files and WAV recordings from the Finder with **Open With** or by dropping them on
 the TapeMZ! icon in the Dock. TapeMZ! does not make itself the default application for these files, you can change

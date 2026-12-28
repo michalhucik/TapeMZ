@@ -60,6 +60,19 @@ std::string refusal(const std::string &suggested,const std::string &path) {
     if (guard && guard(path)) return _("This file is open in a window of this program. Close it there first, or choose another name.");
     return {};
 }
+
+/** @brief Náhradní počáteční složka dialogu podle pracovního adresáře a složek uživatele z SDL.
+ * @return Výsledek Preferences::fallbackFolder(). Chybějící údaj SDL se předá jako prázdný řetězec.
+ * @pre Hlavní vlákno. @throws std::bad_alloc Nedostatek paměti. */
+std::string dialogFallback() {
+    std::string current;
+    if (char *dir=SDL_GetCurrentDirectory()) {
+        current=dir;
+        SDL_free(dir);
+    }
+    const char *documents=SDL_GetUserFolder(SDL_FOLDER_DOCUMENTS),*home=SDL_GetUserFolder(SDL_FOLDER_HOME);
+    return Preferences::fallbackFolder(current,documents ? documents : "",home ? home : "");
+}
 }
 
 void guardBrowser(std::function<bool(const std::string &)> opened) { guard=std::move(opened); }
@@ -131,10 +144,7 @@ void drawBrowser(Preferences &prefs,bool cancel) {
         d->SetPlacesPaneShown(!(prefs.placesOpen&8));
         d->SetPlacesPaneWidth(px(prefs.placesWidth));
         IGFD::FileDialogConfig config;
-        config.path=!request.folder.empty() ? request.folder : output ? prefs.saveDir : prefs.openDir;
-        std::error_code ec;
-        if (config.path.empty() || !fs::is_directory(fs::u8path(config.path),ec))
-            config.path=Preferences::absolutePath(".");
+        config.path=prefs.dialogFolder(output,request.folder,dialogFallback());
         config.fileName=request.name;
         config.countSelectionMax=request.many ? 0 : 1;
         config.flags=ImGuiFileDialogFlags_Modal|ImGuiFileDialogFlags_DontShowHiddenFiles|
