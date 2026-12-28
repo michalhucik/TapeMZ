@@ -1,5 +1,12 @@
 # Changelog
 
+## In development
+
+### Graphical interface TapeMZ!
+
+- On macOS, ⌘W closes only the tape. The system menu used to handle the same shortcut too and closed the whole
+  window, which for the main window meant the program.
+
 ## 2026-12-28
 
 ### Release 1.3.1

@@ -37,6 +37,7 @@
 #include "imgui_internal.h"
 #include "browser.hpp"
 #include "desktop_input.hpp"
+#include "mac_menu.hpp"
 #include "welcome.hpp"
 #include "window_layout.hpp"
 #include "feedback.hpp"
@@ -262,6 +263,7 @@ int main(int argc, char **argv) {
         SDL_Log("SDL --video-driver %s: %s",driver ? driver : "auto",SDL_GetError());
         return 1;
     }
+    desktop::releaseCloseShortcut(); // Cmd+W patří pásce, ne položce Close z nabídky SDL.
     bool smoke=firstOption && argc>1 && !SDL_strcmp(argv[1],"--smoke");
     if (const char *expected=SDL_getenv("TAPEMZ_EXPECT_VIDEO"); smoke && expected &&
         SDL_strcmp(SDL_GetCurrentVideoDriver(),expected)) {

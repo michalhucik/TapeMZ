@@ -10,7 +10,7 @@ import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PUBLIC = ["src", "tests", "scripts", "docs", "CMakeLists.txt", "CMakePresets.json", "Makefile", ".github"]
-GUI_EXT = (".cpp", ".hpp", ".inc", ".po", ".pot")
+GUI_EXT = (".cpp", ".mm", ".hpp", ".inc", ".po", ".pot")
 EXT = GUI_EXT + (".c", ".h", ".py", ".md", ".txt", ".asm", ".sh", ".json", ".cmake", ".yml", "Makefile")
 SKIP = {os.path.join("tests", "check_public_text.py"), os.path.join("tests", "cli", "test_check_public_text.py")}
 

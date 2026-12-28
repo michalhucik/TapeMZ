@@ -1,5 +1,12 @@
 # Changelog
 
+## Ve vývoji
+
+### Grafické rozhraní TapeMZ!
+
+- Na macOS zavře ⌘W jen pásku. Dřív stejnou zkratku zpracovala i systémová nabídka a zavírala celé okno,
+  u hlavního okna tedy program.
+
 ## 2026-12-28
 
 ### Vydání 1.3.1

@@ -103,6 +103,14 @@ jobs:
       - name: Test libraries and CLI, build GUI and probe
         run: make -k test locale-test gui gui-probe
 
+      - name: Test the macOS menu shortcuts
+        run: |
+          cmake --build build/desktop --target test_mac_menu
+          set -o pipefail
+          ./build/desktop/test_mac_menu 2>&1 | tee menu.log || {
+            while IFS= read -r line; do echo "::error::${line}"; done < menu.log; exit 1; }
+          while IFS= read -r line; do echo "::notice::${line}"; done < menu.log
+
       - name: Build TapeMZ.app
         # Konec výpisu při chybě jako anotace, log sám je jen pro přihlášené.
         run: |
