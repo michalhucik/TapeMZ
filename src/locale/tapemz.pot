@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: TapeMZ 0.1.0\n"
+"Project-Id-Version: TapeMZ 0.1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:40+0100\n"
+"POT-Creation-Date: 2026-12-28 18:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -226,7 +226,7 @@ msgstr ""
 msgid "All entries"
 msgstr ""
 
-#: src/tapemz/browser.cpp:99 src/tapemz/browser.cpp:108
+#: src/tapemz/browser.cpp:112 src/tapemz/browser.cpp:121
 #: src/tapemz/main.cpp:1312 src/tapemz/vendor/igfd/ImGuiFileDialog.cpp:1701
 msgid "All files"
 msgstr ""
@@ -369,7 +369,7 @@ msgstr ""
 msgid "Audacity labels"
 msgstr ""
 
-#: src/tapemz/browser.cpp:107 src/tapemz/session_picker.cpp:128
+#: src/tapemz/browser.cpp:120 src/tapemz/session_picker.cpp:128
 #: src/tapemz/workbench.cpp:245 src/tapemz/vendor/igfd/ImGuiFileDialog.cpp:1700
 msgid "Audio"
 msgstr ""
@@ -3417,7 +3417,7 @@ msgstr ""
 msgid "Only the rendered signal is included."
 msgstr ""
 
-#: src/tapemz/browser.cpp:153 src/tapemz/feedback.cpp:25
+#: src/tapemz/browser.cpp:163 src/tapemz/feedback.cpp:25
 #: src/tapemz/main.cpp:1222
 msgid "Open"
 msgstr ""
@@ -4070,7 +4070,7 @@ msgstr ""
 msgid "Recalculate the pilot, sync and data pulses at 3.5 MHz. Review the values before applying."
 msgstr ""
 
-#: src/tapemz/browser.cpp:119
+#: src/tapemz/browser.cpp:132
 msgid "Recent"
 msgstr ""
 
@@ -4551,7 +4551,7 @@ msgstr ""
 msgid "Save All"
 msgstr ""
 
-#: src/tapemz/browser.cpp:153
+#: src/tapemz/browser.cpp:163
 msgid "Save As"
 msgstr ""
 
@@ -4822,7 +4822,7 @@ msgstr ""
 msgid "Select entries first."
 msgstr ""
 
-#: src/tapemz/browser.cpp:153
+#: src/tapemz/browser.cpp:163
 msgid "Select folder"
 msgstr ""
 
@@ -5260,7 +5260,7 @@ msgstr ""
 msgid "Tape exceeds 128 MiB."
 msgstr ""
 
-#: src/tapemz/browser.cpp:106
+#: src/tapemz/browser.cpp:119
 msgid "Tape images"
 msgstr ""
 

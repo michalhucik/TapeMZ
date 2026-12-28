@@ -1,8 +1,22 @@
 # Changelog
 
-## Ve vývoji
+## 2026-12-28
 
-### Grafické rozhraní TapeMZ!
+### Vydání 1.3.1
+
+Archivy `tapemz-cli-1.3.1.zip` s nástroji a `tapemz-gui-0.1.1.zip` s grafickým rozhraním, oba pro Windows x64
+s dokumentací. Opravné vydání: grafické rozhraní TapeMZ! 0.1.1 s opravami práce s více okny, macOS a balíku,
+nástroje odmítnou WAV s nekonzistentní hlavičkou.
+
+### Nástroje
+
+- wav2tmz, extract_preloader a tmz2wav (při připojení k existujícímu WAV) odmítnou hlavičku WAV, ve které je
+  velikost bloku menší než počet kanálů krát bajty vzorku. Dřív ji přijaly a analyzátor četl za koncem dat.
+- Verze nástrojů: wav2tmz 2.14.1, tmz2wav 1.4.1, extract_preloader 1.1.1. Ostatní beze změny: mzf2tmz 1.13.0,
+  tmz2mzf 1.5.0, tap2tmz 1.1.0, tmz2tap 1.1.0, tmzconv 1.2.0, tmzedit 1.8.0, dat2bsd 1.2.0, bsd2dat 1.3.0,
+  tmzinfo 1.7.2.
+
+### Grafické rozhraní TapeMZ! 0.1.1
 
 - Soubor otevřený zvenku (další spuštění, Finder, Dock) přenese do popředí okno, do kterého patří, i když ho kryje
   jiný program. Pod otevřeným dotazem přijde do popředí okno s dotazem a soubor se otevře po jeho zavření.

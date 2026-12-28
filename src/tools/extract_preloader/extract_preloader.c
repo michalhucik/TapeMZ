@@ -1,6 +1,6 @@
 /**
  * @file   extract_preloader.c
- * @version 1.1.0
+ * @version 1.1.1
  * @brief  Extraktor TurboCopy TURBO preloader binarky z WAV nahravky.
  *
  * Pouziva nizkourovenove API wav_analyzeru (preprocessing, pulse extraction,

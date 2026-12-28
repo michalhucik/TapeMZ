@@ -387,7 +387,7 @@ Detailed documentation for each tool with examples is in separate **tools-*.md**
 
 ## 9. TapeMZ! GUI / mz800emu
 
-### 9.1 GUI Application TapeMZ! 0.1.0
+### 9.1 GUI Application TapeMZ! 0.1.1
 
 The first release. It opens TMZ, TZX, TAP, MZF, MZT and WAV recordings, each tape in its own window or in a shared one.
 

@@ -384,7 +384,7 @@ html-docs: docs-html-deps ## @docs Regenerate the versioned HTML documentation i
 #
 # Verze vydání celé sady nástrojů (tag vX.Y.Z ve veřejném repozitáři).
 # Nezávisí na verzi formátu TMZ ani na verzích jednotlivých nástrojů.
-RELEASE_VERSION := 1.3.0
+RELEASE_VERSION := 1.3.1
 
 # Nástroje, které jdou do balíku (ty, které mají uživatelský manuál).
 TOOLS := tmzinfo mzf2tmz tmz2mzf tmz2wav wav2tmz tap2tmz tmz2tap tmzconv tmzedit \
@@ -403,7 +403,7 @@ PORTABLE_ZIP  := portable/$(PORTABLE_NAME).zip
 # Binárky z MSYS2 UCRT64 závisejí jen na KERNEL32.dll a api-ms-win-crt-*.dll
 # (součást Windows 10/11), proto se k nim žádné DLL nepřibalují. Cíl to na
 # Windows kontroluje přes objdump a při jiné závislosti skončí chybou.
-GUI_VERSION := 0.1.0
+GUI_VERSION := 0.1.1
 GUI_NAME := tapemz-gui-$(GUI_VERSION)
 
 # Balíček GUI s přibalenými DLL je určen pro MSYS2 UCRT64.

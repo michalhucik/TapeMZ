@@ -1,8 +1,22 @@
 # Changelog
 
-## In development
+## 2026-12-28
 
-### Graphical interface TapeMZ!
+### Release 1.3.1
+
+Archives `tapemz-cli-1.3.1.zip` with the tools and `tapemz-gui-0.1.1.zip` with the graphical interface, both for
+Windows x64 with documentation. A bug-fix release: the graphical interface TapeMZ! 0.1.1 with fixes for multiple
+windows, macOS and the package, and the tools refuse WAV files with an inconsistent header.
+
+### Tools
+
+- wav2tmz, extract_preloader and tmz2wav (when appending to an existing WAV) refuse a WAV header whose block size
+  is smaller than the number of channels times the bytes per sample. They used to accept it and the analyzer read
+  past the end of the data.
+- Tool versions: wav2tmz 2.14.1, tmz2wav 1.4.1, extract_preloader 1.1.1. Unchanged: mzf2tmz 1.13.0, tmz2mzf 1.5.0,
+  tap2tmz 1.1.0, tmz2tap 1.1.0, tmzconv 1.2.0, tmzedit 1.8.0, dat2bsd 1.2.0, bsd2dat 1.3.0, tmzinfo 1.7.2.
+
+### Graphical interface TapeMZ! 0.1.1
 
 - A file opened from outside (another launch, Finder, Dock) brings its window to the front, even when another
   program covers it. Under an open question the window with the question comes to the front and the file opens
