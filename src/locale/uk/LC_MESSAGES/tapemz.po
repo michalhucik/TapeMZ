@@ -346,9 +346,6 @@ msgstr "Скинути налаштування"
 msgid "Reset window size and scale"
 msgstr "Відновити розмір і масштаб вікна"
 
-msgid "Restore defaults? Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
-msgstr "Відновити типові налаштування? Недавні файли, збережені теки й закладки залишаться. Збережіть зміни, щоб відновити розташування вікон під час наступного запуску."
-
 msgid "Return to Main Window"
 msgstr "Повернути до головного вікна"
 
@@ -476,7 +473,7 @@ msgid "Marker name"
 msgstr "Назва мітки"
 
 msgid "Monitor volume only"
-msgstr "Лише гучність прослуховування"
+msgstr "Лише гучність для Слухати"
 
 msgid "Next block"
 msgstr "Наступний блок"
@@ -570,9 +567,6 @@ msgstr "Вхід запису від'єднано."
 
 msgid "Recording input stopped supplying samples."
 msgstr "Вхід запису припинив передавати відліки."
-
-msgid "Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."
-msgstr "Запис почнеться після вибору нового файлу WAV. Прослуховування вимкнено. Запис зупиниться після досягнення граничного розміру."
 
 msgid "Recording write failed. Check free disk space."
 msgstr "Помилка запису. Перевірте вільне місце на диску."
@@ -3870,9 +3864,6 @@ msgstr "Перетягніть файли MZF, M12 або MZT на рядок у
 msgid "Use the arrow keys to move through rows. Hold Shift to extend the selection. Enter opens the bytes of the current row."
 msgstr "Переходьте між рядками за допомогою стрілок. Утримуйте Shift, щоб розширити вибір. Enter показує байти поточного рядка."
 
-msgid "A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."
-msgstr "Окремий вихід спочатку вимкнено. Виберіть короткий відрізок, налаштуйте рівень і ввімкніть звук для перевірки. Експортований звук не зміниться."
-
 msgid "Playback device disconnected. Choose an output before continuing."
 msgstr "Пристрій відтворення від'єднано. Виберіть вихід перед продовженням."
 
@@ -4515,3 +4506,127 @@ msgstr "Перевірено о %s"
 
 msgid "On macOS, press Cmd+Shift+. in file dialogs instead of Ctrl+H to show or hide names starting with a dot."
 msgstr "У macOS у вікнах файлів замість Ctrl+H натискайте Cmd+Shift+. (крапка), щоб показати або приховати назви, що починаються з крапки."
+
+msgid "(unavailable)"
+msgstr "(недоступно)"
+
+msgid "Applied to the saved WAV. Do not invert it again when decoding."
+msgstr "Застосовується до збереженого WAV. Під час декодування не інвертуйте повторно."
+
+msgid "Input from computer"
+msgstr "Вхід з комп'ютера"
+
+msgid "Invert input polarity"
+msgstr "Інвертувати полярність входу"
+
+msgid "Invert output polarity"
+msgstr "Інвертувати полярність виходу"
+
+msgid "Listen"
+msgstr "Слухати"
+
+msgid "Listening device"
+msgstr "Пристрій для прослуховування"
+
+msgid "Listening device is not available. Choose one in Settings."
+msgstr "Пристрій для прослуховування недоступний. Виберіть його в налаштуваннях."
+
+msgid "Monitor"
+msgstr "Прослуховування"
+
+msgid "Monitoring is delayed and not exact."
+msgstr "Прослуховування відбувається із затримкою й неточне."
+
+msgid "Monitoring is off."
+msgstr "Прослуховування вимкнено."
+
+msgid "Monitoring is on."
+msgstr "Прослуховування увімкнено."
+
+msgid "Monitoring needs a listening device other than the line to the computer."
+msgstr "Для прослуховування потрібен інший пристрій, ніж лінія до комп'ютера."
+
+msgid "Listening would play to the line to the computer. Choose a listening device in Settings."
+msgstr "Слухати відтворювало б на лінію до комп'ютера. Виберіть пристрій для прослуховування в налаштуваннях."
+
+msgid "Sending to the computer was interrupted."
+msgstr "Надсилання на комп'ютер перервано."
+
+msgid "The system default output is the line to the computer. Sounds of other programs will reach it."
+msgstr "Типовим виходом системи є лінія до комп'ютера. На неї потраплятимуть звуки інших програм."
+
+msgid "Monitoring is on, but nothing is playing."
+msgstr "Прослуховування увімкнено, але нічого не відтворюється."
+
+msgid "Monitoring volume"
+msgstr "Гучність прослуховування"
+
+msgid "Not set"
+msgstr "Не задано"
+
+msgid "Open Settings"
+msgstr "Відкрити налаштування"
+
+msgid "Output level"
+msgstr "Рівень виходу"
+
+msgid "Output to computer"
+msgstr "Вихід на комп'ютер"
+
+msgid "Output to the computer is not available."
+msgstr "Вихід на комп'ютер недоступний."
+
+msgid "Recording input is not available."
+msgstr "Вхід запису недоступний."
+
+msgid "Recording starts after you choose a new WAV file. Recording stops at the size limit."
+msgstr "Запис почнеться після вибору нового файлу WAV. Запис зупиниться після досягнення граничного розміру."
+
+msgid "Restore defaults? The audio devices will be reset too. Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
+msgstr "Відновити типові налаштування? Аудіопристрої також буде скинуто. Недавні файли, збережені теки й закладки залишаться. Збережіть зміни, щоб відновити розташування вікон під час наступного запуску."
+
+msgid "Send to computer"
+msgstr "Надіслати на комп'ютер"
+
+#, c-format
+msgid "Sending at %d %%"
+msgstr "Надсилання: %d %%"
+
+msgid "Set the output to the computer in Settings first."
+msgstr "Спочатку задайте в налаштуваннях вихід на комп'ютер."
+
+msgid "Test tone"
+msgstr "Тестовий тон"
+
+msgid "The line to the computer is already in use."
+msgstr "Лінія до комп'ютера вже використовується."
+
+msgid "The line to the computer is in use."
+msgstr "Лінія до комп'ютера використовується."
+
+msgid "The system default output should not be the line to the computer."
+msgstr "Типовим виходом системи не має бути лінія до комп'ютера."
+
+msgid "Line to the computer"
+msgstr "Лінія до комп'ютера"
+
+msgid "Connect the PC to a Sharp computer with two audio cables, one from an output of the PC and one into an input. Set both under File > Settings in the Audio section. A missing device is never replaced by another one. Devices with the same name get a number."
+msgstr "З'єднайте ПК з комп'ютером Sharp двома аудіокабелями: одним з виходу ПК, другим у вхід. Обидва задайте в меню Файл > Налаштування у розділі Звук. Відсутній пристрій ніколи не замінюється іншим. Пристрої з однаковою назвою мають номер."
+
+msgid "Output level and Invert output polarity apply to sending. Test tone plays a short 1 kHz tone to the chosen output. While Settings are open, the meter shows the chosen input."
+msgstr "Рівень виходу та Інвертувати полярність виходу діють під час надсилання. Тестовий тон відтворює короткий тон 1 кГц на вибраному виході. Доки налаштування відкриті, індикатор показує вибраний вхід."
+
+msgid "To send a tape, choose Send to computer under Playback output or in the bottom bar. Level and polarity are read from Settings when you press Play and stay the same until you pause or stop. Exported files never change."
+msgstr "Щоб надіслати стрічку, виберіть Надіслати на комп'ютер під написом Вихід відтворення або в нижній панелі. Рівень і полярність зчитуються з налаштувань під час натискання Відтворити й не змінюються до паузи чи зупинки. Експортовані файли ніколи не змінюються."
+
+msgid "Listen plays the tape on the listening device. The volume slider and Mute apply only to Listen."
+msgstr "Слухати відтворює стрічку на пристрої для прослуховування. Повзунок гучності та Вимкнути звук діють лише для Слухати."
+
+msgid "To record from the computer, press Ctrl+R. The dialog preselects the input of the line and shows its level before you choose a file. Invert polarity is written into the WAV, so do not invert it again when decoding. You cannot change it while recording."
+msgstr "Щоб записати з комп'ютера, натисніть Ctrl+R. Діалог заздалегідь вибирає вхід лінії та показує його рівень ще до вибору файлу. Інвертувати полярність записується у WAV, тому під час декодування не інвертуйте повторно. Під час запису змінити це не можна."
+
+msgid "Monitor plays to the listening device. In Settings and in the recording dialog you hear the input from the computer, in the player only the signal being sent while it plays. The slider beside the button sets the monitoring volume. Monitoring is off after start and delayed. The output to the computer cannot be the listening device."
+msgstr "Прослуховування відтворює на пристрої для прослуховування. У налаштуваннях і діалозі запису чути вхід із комп'ютера, у програвачі - лише сигнал, що надсилається, поки триває відтворення. Повзунок поруч із кнопкою задає гучність прослуховування. Після запуску прослуховування вимкнене й відбувається із затримкою. Вихід на комп'ютер не може бути пристроєм для прослуховування."
+
+msgid "Set the output of the PC as high as possible. If loading fails, try the other polarity. TapeMZ! cannot set the input level of the system. The result depends on the sound card, and other programs can still use the same devices."
+msgstr "Встановіть вихід ПК якомога гучніше. Якщо завантаження не вдається, спробуйте іншу полярність. TapeMZ! не може налаштувати рівень входу в системі. Результат залежить від звукової карти, а інші програми можуть і далі користуватися тими самими пристроями."

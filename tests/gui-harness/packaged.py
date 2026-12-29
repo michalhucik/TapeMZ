@@ -101,7 +101,7 @@ def smoke(root):
     config = root.parent / "profil"
     config.mkdir()
     env = {k: v for k, v in os.environ.items() if not k.startswith("TAPEMZ_")}
-    env.update(TAPEMZ_LANG="cs", TAPEMZ_CONFIG_DIR=str(config), TAPEMZ_ABOUT="1",
+    env.update(SDL_AUDIO_DRIVER="dummy", TAPEMZ_LANG="cs", TAPEMZ_CONFIG_DIR=str(config), TAPEMZ_ABOUT="1",
                TAPEMZ_SCALE="100", TAPEMZ_SCREENSHOT=str(image))
     startup = None
     if os.name == "nt":

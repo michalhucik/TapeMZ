@@ -495,7 +495,7 @@ void probeFrame(int frame) {
         tapButton(11,"language");
         tapButton(19,"choice");
         tapButton(28,"settingsEncoding");
-        tapButton(37,"encodingJapanese");
+        tapButton(37,"choiceSecond");
         tapButton(46,"inspector");
         tapButton(55,"settingsNewWindow");
         tapButton(64,"settingsPersist");
@@ -504,6 +504,23 @@ void probeFrame(int frame) {
             if (hint!=targets.end()) io.AddMousePosEvent(hint->second.x,hint->second.y);
         }
         tapButton(74,"save");
+        targets.clear();
+        return;
+    }
+    if (SDL_getenv("TAPEMZ_AUDIO_SETTINGS")) {
+        for (int tick:{3,76}) if (frame==tick || frame==tick+1) {
+            io.AddKeyEvent(ImGuiMod_Ctrl,frame==tick);
+            io.AddKeyEvent(ImGuiKey_Comma,frame==tick);
+        }
+        tapButton(12,"audioOut");
+        tapButton(21,"choiceSecond");
+        if (frame>=24 && frame<=29) reveal="audioNote";
+        tapButton(36,"audioIn");
+        tapButton(45,"choiceSecond");
+        if (frame>=48 && frame<=53) reveal="audioMeter";
+        tapButton(60,"audioTone");
+        tapButton(68,"save");
+        if (frame==86 || frame==87) io.AddKeyEvent(ImGuiKey_Escape,frame==86);
         targets.clear();
         return;
     }
@@ -722,14 +739,19 @@ void probeFrame(int frame) {
         tapButton(162,"viewBack");
         tapButton(170,"waveDrag");
         tapButton(176,"waveDrag");
-        tapButton(187,"outputCombo");
-        tapButton(196,"physicalOutput");
-        if (frame==208 || frame==209) io.AddKeyEvent(ImGuiKey_Escape,frame==208);
-        tapButton(218,"outputCombo");
-        tapButton(227,"defaultOutput");
-        for (int tick:{235,243}) if (frame==tick || frame==tick+1) {
+        tapButton(187,"barSend");
+        if (frame==197 || frame==198) io.AddKeyEvent(ImGuiKey_Escape,frame==197);
+        tapButton(209,"barSend");
+        tapButton(221,"monitorSend");
+        tapButton(231,"monitorSend");
+        // Klik na zvolený cíl jen vrátí liště fokus pro mezerník.
+        tapButton(243,"barSend");
+        if (frame==250 || frame==251) io.AddKeyEvent(ImGuiKey_Space,frame==250);
+        if (frame==263 || frame==264) io.AddKeyEvent(ImGuiKey_Escape,frame==263);
+        tapButton(274,"panelListen");
+        for (int tick:{282,290}) if (frame==tick || frame==tick+1) {
             io.AddKeyEvent(ImGuiMod_Ctrl,frame==tick);
-            io.AddKeyEvent(tick==235 ? ImGuiKey_Z : ImGuiKey_Y,frame==tick);
+            io.AddKeyEvent(tick==282 ? ImGuiKey_Z : ImGuiKey_Y,frame==tick);
         }
         targets.clear();
         return;
@@ -1080,6 +1102,7 @@ void probeFrame(int frame) {
         }
         const char *target=tick<12 || (tick>=17 && tick<24) ? "resetSettings" :
                            tick<29 ? "confirmDefaults" : frame<36 ? "cancel" : "save";
+        if (tick>=5 && tick<=7) reveal="resetSettings";
         auto it=targets.find(target);
         if (it!=targets.end()) {
             io.AddMousePosEvent(it->second.x,it->second.y);

@@ -26,5 +26,5 @@ def run(exe, mode):
 
 
 if __name__ == "__main__":
-    for scenario in ("stop", "unplug"):
+    for scenario in ("stop", "unplug", "inverted"):
         run(Path(sys.argv[1]).resolve(strict=True), scenario)

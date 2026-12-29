@@ -27,6 +27,7 @@ def peak_windows(process):
 def measure(label, args, **extra):
     """Spustí jednu úlohu bez profilu uživatele a změří ji včetně inicializace procesu."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("TAPEMZ_")}
+    env["SDL_AUDIO_DRIVER"] = "dummy"
     env.update(extra)
     with tempfile.TemporaryFile() as log:
         with subprocess.Popen(args, env=env, stdout=log, stderr=subprocess.STDOUT) as process:

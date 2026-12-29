@@ -1,9 +1,24 @@
 # Changelog
 
-## Ve vývoji
+## 2026-12-29
 
-### Grafické rozhraní TapeMZ!
+### Verze 1.4.0
 
+Sada 1.4.0 s grafickým rozhraním TapeMZ! 0.2.0, které přidává zvukovou linku k počítači Sharp.
+Nástroje se od verze 1.3.1 nezměnily a jejich čísla verzí zůstávají.
+
+### Grafické rozhraní TapeMZ! 0.2.0
+
+- Linka k počítači Sharp: v Nastavení přibyl oddíl Zvuk s výstupem do počítače, vstupem z počítače, úrovní a polaritou
+  každého směru, zařízením pro poslech, měřidlem vstupu a zkušebním tónem. Zařízení se pamatují podle názvu, chybějící
+  se nikdy nenahradí jiným.
+- Přehrávání má cíl Poslech, nebo Odeslat do počítače. Úroveň a polarita se berou z Nastavení, exportované soubory se
+  nemění. Dřívější výběr výstupu pro jednotlivou pásku nahradila tato volba.
+- Záznam předvolí vstup linky, ukazuje úroveň už před volbou souboru a umí obrátit polaritu ukládaného WAV.
+- Odesílaný úsek je ve frontě zvuku celý, přesouvání okna ho nepřeruší. Přerušené odesílání program oznámí.
+- Odposlech do zařízení pro poslech se zapíná tlačítkem a má vlastní hlasitost, po spuštění programu je vypnutý.
+  V Nastavení a při záznamu pouští vstup z počítače, v přehrávači odesílaný signál.
+- Když je linka výchozím výstupem systému, Nastavení na to upozorní a volba Poslech se na něm nespustí.
 - Panel Edit: tlačítka a pole se stejným názvem v různých oddílech (Insert block, Insert after, Append, Group name)
   mají vlastní identitu. Dřív se při najetí myší objevilo hlášení ImGui o duplicitním ID.
 - Na macOS zavře ⌘W jen pásku. Dřív stejnou zkratku zpracovala i systémová nabídka a zavírala celé okno,

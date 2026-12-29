@@ -1,8 +1,9 @@
 /**
  * @file deck.hpp
- * @brief Poslech připravené pásky a ovládání časového výběru.
+ * @brief Přehrávání připravené pásky do poslechu nebo na linku k počítači a ovládání časového výběru.
  */
 #pragma once
+#include "audio_line.hpp"
 #include "libs/tape_ops/session.hpp"
 #include <SDL3/SDL.h>
 #include <memory>
@@ -13,8 +14,23 @@
  * @brief Transport jedné pásky, obsluhovaný výhradně z hlavního vlákna.
  * @invariant 0 <= head <= queued <= signal.data.size(). Zařízení se zruší před
  * ukončením SDL. Výběr je polouzavřený, shodné meze znamenají celý signál.
+ * Při odesílání je přehrávač vlastníkem linky v relaci, vlastníka určuje jeho adresa. Nekopíruje se ani nepřesouvá.
  */
 struct Deck {
+    /** @brief Kam páska hraje. Volba patří otevřené pásce, neukládá se. */
+    enum class Target {
+        Listen, /**< Zařízení pro poslech s hlasitostí a ztlumením přehrávače. */
+        Send /**< Linka do počítače s úrovní a polaritou z nastavení. */
+    };
+    /** @brief Založí prázdný přehrávač s cílem Listen, zařízení neotevírá. */
+    Deck()=default;
+    /** @brief Zavře zařízení a uvolní linku. @pre Relace session, je-li nastavená, ještě žije. */
+    ~Deck();
+    Deck(const Deck &)=delete;
+    Deck &operator=(const Deck &)=delete;
+
+    audio::Session *session=nullptr; /**< Nevlastní, musí přehrávač přežít. NULL znamená jen poslech na výchozím zařízení. */
+
     /** @brief Jednotka pro popisky osy a hranic výřezu. Měření vychází z indexu vzorku. */
     enum class Unit {
         Auto, /**< Při velkém zvětšení vzorky, jinak minuty a sekundy. */
@@ -62,6 +78,15 @@ struct Deck {
     bool muted=false; /**< Při ztlumení ponechat gain, na proud SDL použít nulu. */
     float gain = 0.25f; /**< Hlasitost poslechu, nemá vliv na výstupní PCM. */
     std::string error; /**< Chyba zařízení, prázdná při úspěchu. */
+#ifdef TAPEMZ_RECORDER_TEST
+    /** @brief Jen testovací cíl: nejdelší fronta odesílání ve vzorcích místo celého úseku, 0 bez omezení. */
+    unsigned testAhead=0;
+#endif
+    bool settingsRequested=false; /**< Uživatel zvolil Open Settings u chyby linky. Hlavní okno požadavek převezme a smaže. */
+
+    /** @brief Zjistí, zda chybu v error vyřeší nastavení zvuku.
+     * @return True pro nenastavený a chybějící výstup linky a pro poslech, který by hrál na linku. */
+    bool offersSettings() const { return !error.empty() && error==settingsHint; }
 
     std::vector<tape::Cue> cues; /**< Body WAV nezávislé na právě poslouchaném kanálu. */
 
@@ -127,6 +152,13 @@ struct Deck {
      * @post Při chybě nebo bez dat zůstane zastaveno. Chyba zařízení je v error.
      * Každý Stop od aktuální pozice vyžaduje samostatné pokračování i na shodném vzorku.
      * Stop přesně na konci výběru je mimo výběr. Při poslechu celku platí i koncový Stop.
+     * @details Zařízení se pokaždé vyhledá v nastavení. Nenastavený poslech použije výchozí zařízení systému,
+     * chybějící zařízení se ničím nenahradí. Je-li tím výchozím zařízením linka, poslech se nespustí.
+     * Send zabere linku a podle session->monitorWanted spustí příposlech.
+     * Drží-li linku někdo jiný, nespustí se. Úroveň a polarita linky platí ve stavu při spuštění až do zastavení.
+     * Odmítnutý příposlech ohlásí v error, monitorWanted vypne a odesílání nezastaví.
+     * Opakování a skok za běhu zůstanou na otevřeném zařízení i se stejnou úrovní a polaritou, změněné
+     * nastavení platí až po zastavení a novém spuštění. Také příposlech při nich zůstane otevřený.
      */
     void play();
 
@@ -134,35 +166,42 @@ struct Deck {
      * @param level Lineární zesílení v intervalu 0 až 1, hodnoty mimo rozsah se omezí.
      * @param silence True pro ztlumený poslech se zachováním nové hodnoty level.
      * @pre Hlavní vlákno a konečná hodnota level.
-     * @post Platí i pro příští otevření zařízení. Při selhání SDL ukončí poslech a vyplní error. */
+     * @post Platí i pro příští otevření zařízení, na odesílání nemá vliv. Při selhání SDL ukončí poslech a vyplní error. */
     void monitor(float level,bool silence);
 
-    /** @brief Přečte účinnou hlasitost včetně ztlumení.
+    /** @brief Přečte účinnou hlasitost cíle: při poslechu včetně ztlumení, při odesílání úroveň linky.
      * @pre Hlavní vlákno.
      * @return Hlasitost živého proudu SDL nebo nastavení pro příští otevření. Při chybě SDL záporná hodnota. */
     float volume() const;
 
-    /** @brief Vybere výchozí poslech nebo konkrétní fyzický výstup této pásky.
-     * @param id Platné ID fyzického zařízení přehrávání SDL nebo SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK.
-     * @pre Hlavní vlákno, pro konkrétní výstup inicializovaný zvuk SDL.
-     * @return True po výběru. Při neplatném ID false, beze změny přehrávání.
-     * @post Změna cíle zastaví proud. Nový fyzický výstup je ztlumený, při návratu
-     * se obnoví hlasitost běžného poslechu. Žádné automatické přehrání ani zápis do předvoleb. */
-    bool selectOutput(SDL_AudioDeviceID id);
+    /** @brief Vrátí zvolený cíl. @return Volba uživatele, platí i po odpojení zařízení. */
+    Target target() const { return aim; }
 
-    /** @brief Vrátí cílové ID, i když byl výstup odpojen.
-     * @return Výchozí konstanta nebo ID vybraného fyzického zařízení pro tuto relaci SDL. */
-    SDL_AudioDeviceID output() const { return outputId; }
+    /** @brief Zastaví přehrávání a přepne cíl. Zařízení se otevře až při přehrávání, linka se zabere také až tehdy.
+     * @param next Nový cíl. Opakovaná volba téhož cíle nic nemění, jen po odpojení znovu vyhledá zařízení.
+     * @pre Hlavní vlákno.
+     * @return True po přepnutí. False a důvod v error, když Send nejde, protože linka není nastavená nebo její
+     * zařízení chybí. Cíl i přehrávání pak zůstanou beze změny. Chybějící zařízení pro poslech ohlásí až play().
+     * @throws std::bad_alloc Při nedostatku paměti. */
+    bool setTarget(Target next);
 
-    /** @brief Reaguje na zánik právě používaného výstupu, ostatní události vynechá.
+    /** @brief Zapne nebo vypne příposlech odesílaného signálu. Přepínač je společný všem páskám relace.
+     * @param wanted False příposlech zastaví vždy, i když linku drží někdo jiný. True ho při odesílání této pásky
+     * hned spustí, u volné linky si jen zapamatuje přání pro příští odesílání. Bez relace a při zapínání nad
+     * linkou, kterou drží někdo jiný, se nestane nic.
+     * @pre Hlavní vlákno.
+     * @post Když příposlech nejde spustit, je důvod v error a monitorWanted zůstane false, odesílání pokračuje. */
+    void setMonitoring(bool wanted);
+
+    /** @brief Reaguje na zánik výstupu, který má tato páska otevřený, ostatní události vynechá.
      * @param event Vypůjčená událost ze smyčky SDL.
      * @pre Hlavní vlákno před dalším update().
-     * @post Přeruší přenos, uvolní proud a zakáže přechod na náhradní zařízení.
-     * Po ztrátě konkrétního cíle je třeba znovu zvolit výstup. */
+     * @post Přeruší přenos, uvolní proud i linku a zakáže přechod na náhradní zařízení, cíl zůstane.
+     * Další play() zařízení znovu vyhledá podle uloženého názvu, po opětovném připojení tedy hraje dál. */
     void handleEvent(const SDL_Event &event);
 
     /**
-     * @brief Pozastaví zvuk a zahodí přednačtené vzorky. Nemění výběr.
+     * @brief Pozastaví zvuk, zahodí přednačtené vzorky, uvolní linku a zastaví její příposlech. Nemění výběr.
      * @post Hlava zůstane na poslední odebrané pozici. Při chybě zavře zařízení.
      */
     void pause();
@@ -184,9 +223,13 @@ struct Deck {
     void selectRange(unsigned first, unsigned last);
 
     /**
-     * @brief Doplní krátkou frontu do nejbližšího zastavení nebo konce výběru.
+     * @brief Doplní frontu do nejbližšího zastavení nebo konce výběru a předá zvuk příposlechu.
+     * @details Poslech má napřed 250 ms. Odesílání má ve frontě hned celý úsek, protože systém může hlavní smyčku
+     * zastavit na libovolnou dobu, například při tažení okna, a mezera v signálu by nahrávání v počítači zkazila.
+     * Příposlech dostává samostatně 250 ms napřed.
      * @pre Volat pravidelně z hlavního vlákna.
-     * @post Aktualizuje head, při chybě nastaví error a zastaví přehrávání.
+     * @post Aktualizuje head, při chybě nastaví error a zastaví přehrávání. Vyčerpanou frontu odesílání před koncem
+     * úseku nedoplní, odesílání zastaví a ohlásí. Je to pojistka, po zařazení celého úseku nastat nemá.
      */
     void update();
 
@@ -195,6 +238,8 @@ struct Deck {
      * @return Index položky pod hlavou po uživatelském skoku, jinak -1.
      * @details Předchozí a další přechází také na značky a oba okraje oblastí nahrávky.
      * @post Tlačítko reproduktoru přepíná ztlumení, hlasitost a poslech se mění pouze v této instanci.
+     * Přepínač cíle v úzké liště ukazuje jen ikony. U cíle Send je ztlumení nedostupné a místo hlasitosti je
+     * úroveň linky, přepínač příposlechu a při dostatku místa jeho hlasitost.
      * Chybu z error zobrazí po uzavření jiných dialogů a smaže až po potvrzení.
      */
     int controls();
@@ -217,7 +262,8 @@ struct Deck {
 
     /**
      * @brief Vykreslí zvuk, polohu, výběr a mapu bloků.
-     * @param compact Zobrazit zde opakování a hlasitost, pokud se nevejdou dolů do lišty.
+     * @param compact Zobrazit zde opakování a hlasitost nebo stav odesílání, pokud se nevejdou dolů do lišty.
+     * Hlasitost příposlechu je zde při odesílání vždy.
      * @param format Formát vstupu pro rozlišení zdroje a syntézy. Jen TZX a TAP nabízejí přepočet na takty ZX.
      * @return Index po kliknutí na čas nebo -1 bez změny či při prázdném signálu.
      * @pre Aktivní panel ImGui. Gesta upravují výběr, poslech a měřítko.
@@ -255,21 +301,68 @@ private:
      * @post Chyba proudu SDL zastaví poslech a nastaví error. */
     void volumeSlider();
 
-    SDL_AudioDeviceID outputId=SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK; /**< Při přímé volbě nikdy nepřesměruje na jiný výstup. */
+    Target aim=Target::Listen; /**< Viz target(). */
+    SDL_AudioDeviceID deviceId=SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK; /**< Naposledy vyhledané zařízení cíle. Konkrétní se nikdy nepřesměruje. */
     SDL_AudioDeviceID streamId=0; /**< Logické ID otevřeného proudu pro rozpoznání jeho odpojení. */
-    bool outputLost=false; /**< Konkrétní zařízení zmizelo. Nové otevření vyžaduje ruční volbu. */
-    bool savedMute=false; /**< Ztlumení výchozího poslechu před přepnutím na přímý výstup. */
-    float savedGain=.25f; /**< Hlasitost výchozího poslechu před přepnutím na přímý výstup. */
+    bool outputLost=false; /**< Otevřené konkrétní zařízení zmizelo a play() ho zatím znovu nenašlo. Přepínač cíle pak nemá volbu. */
+    bool inverted=false; /**< Obracet odesílané dávky, stav nastavení při spuštění, do zastavení se nemění. */
+    float sendGain=1; /**< Úroveň odesílání 0 až 1, stav nastavení při spuštění, do zastavení se nemění. */
+    std::vector<uint8_t> flipped; /**< Obrácená kopie poslední dávky, signal se nemění. */
 
-    /** @brief Nabídne cíle přehrávání podle aktuálního seznamu SDL a úroveň pro zkoušku výběru.
-     * @pre Aktivní panel signálu na vlákně GUI.
-     * @post Enumeruje pouze při otevření seznamu. Chybu SDL ukáže v seznamu.
-     * Volba mění pouze přehrávač otevřené pásky a může ukončit poslech. */
-    void outputControls();
+    /** @brief Připraví vzorky k odeslání se zvolenou polaritou.
+     * @param first První vzorek. @param count Počet vzorků uvnitř signálu.
+     * @return Vypůjčené vzorky platné do dalšího volání nebo změny signálu. @throws std::bad_alloc Při nedostatku paměti. */
+    const uint8_t *batch(unsigned first,unsigned count);
+
+    /** @brief Přesune hlavu bez zastavení a zneplatní frontu i dosažené příkazy Stop.
+     * @param sample Cílový vzorek, ořízne se na rozsah signálu. @pre Fronta SDL je prázdná a přehrávání stojí. */
+    void place(unsigned sample);
+
+    /** @brief Provede play(). @param resume True při pokračování běžícího přehrávání po skoku nebo opakování,
+     * zařízení, úroveň a polarita se pak z nastavení znovu nečtou. */
+    void launch(bool resume);
+
+    /** @brief Vrátí uložené zařízení cíle. @param next Cíl. @return Kopie z relace, bez ní nenastavené zařízení. */
+    audio::Endpoint destination(Target next) const;
+
+    /** @brief Vyhledá zařízení cíle v aktuálním seznamu SDL, stav přehrávače kromě error nemění.
+     * @param next Cíl. @param id Převezme identifikátor, u nenastaveného poslechu výchozí zařízení systému.
+     * @return True při nálezu, jinak false a důvod v error.
+     * @note Inicializuje zvukový subsystém SDL, není-li inicializovaný. */
+    bool find(Target next,SDL_AudioDeviceID &id);
+
+    /** @brief Pozastaví zvuk jako pause().
+     * @param keep True před bezprostředním launch(true): linka i příposlech zůstanou, jak jsou.
+     * @return False, když proud selhal a byl zavřen, linka je pak uvolněná vždy. */
+    bool halt(bool keep=false);
+
+    /** @brief Zavře proud a uvolní linku. Polohu ani volby nemění, smí se volat opakovaně. */
+    void close();
+
+    /** @brief Uvolní linku a zastaví její příposlech, pokud ji drží tento přehrávač. */
+    void releaseLine();
+
+    /** @brief Spustí příposlech odesílaného signálu, neúspěch popíše v error a zruší monitorWanted.
+     * @pre Přehrávač drží linku a deviceId je její výstup. */
+    void startMonitor();
+
+    /** @brief Nakreslí přepínač cíle. Po odpojení není zvolený žádný, dokud play() nebo nová volba zařízení nenajde.
+     * @param icons True pro ikony s nápovědou místo popisků.
+     * @pre Hlavní vlákno, v panelu nebo liště s vlastním rozsahem ID. */
+    void targetSwitch(bool icons);
+
+    /** @brief Nakreslí úroveň linky a na stejném řádku tlačítko příposlechu. Barva odlišuje probíhající odesílání.
+     * Zapnout příposlech nejde, dokud linku drží někdo jiný, vypnout ho jde vždy.
+     * @param compact True pro tlačítko příposlechu jen s ikonou.
+     * @pre Hlavní vlákno, zvolený cíl Send a nastavená relace. */
+    void sendingStatus(bool compact);
 
     char cueName[256]{}; /**< Rozpracovaný jednořádkový popisek v UTF-8. */
     std::unique_ptr<SDL_AudioStream, decltype(&SDL_DestroyAudioStream)> device{nullptr, SDL_DestroyAudioStream}; /**< Zvukový proud včetně zařízení SDL. */
+    std::string settingsHint; /**< Poslední chyba, kterou vyřeší nastavení linky, viz offersSettings(). */
     unsigned queued = 0; /**< Pozice za posledním vzorkem ve frontě. */
+    unsigned monitored = 0; /**< Pozice za posledním vzorkem předaným příposlechu při odesílání. */
+    bool primed = false; /**< Od spuštění už se něco zařadilo, prázdná fronta pak znamená přerušení. */
     unsigned boundary = 0; /**< Nejbližší pozice zastavení. */
     size_t stopAfter = 0; /**< Pořadí za nejbližším příkazem Stop, nula pro běžný konec rozsahu. */
     size_t nextOccurrence = 0; /**< První nezpracovaný výskyt po posledním dosaženém Stop, při skoku se vynuluje. */
@@ -292,7 +385,7 @@ private:
     char exactFirst[32]{}; /**< Rozepsané číslo prvního vzorku bez dopadu na výběr. */
     char exactEnd[32]{}; /**< Rozepsaná hranice za posledním vzorkem v dialogu přesného výběru. */
 
-    /** @brief Zavře vadný proud a uloží poslední chybu SDL. Nevyžaduje otevřený proud. */
+    /** @brief Zavře vadný proud, uvolní linku a uloží poslední chybu SDL. Nevyžaduje otevřený proud. */
     void failed();
     /** @brief Vrátí aktuální fyzické pořadí od nuly, mimo signál -1. Bez vedlejších účinků.
      * @return Při čekání index právě dosaženého Stop, jinak index aktuálního záznamu nebo -1. */

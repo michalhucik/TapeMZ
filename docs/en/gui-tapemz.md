@@ -1,6 +1,6 @@
 # TapeMZ! - Graphical Interface Manual
 
-Application version: 0.1.1. Part of the [TapeMZ](https://github.com/michalhucik/TapeMZ) project.
+Application version: 0.2.0. Part of the [TapeMZ](https://github.com/michalhucik/TapeMZ) project.
 
 > **Warning:** Always work with a copy of the tape file, never with the original. The author provides no warranty and is not
 > liable for lost or damaged data. The program is distributed under the GPLv3 license.
@@ -108,11 +108,100 @@ the beginning of each entry.
 - Drag to select a range, Ctrl + wheel zooms and Shift + wheel scrolls.
 - A double-click selects the interval between markers or entry boundaries.
 - Volume and mute affect only listening, not the export.
+- Instead of listening, you can send the tape to a Sharp computer, see section 5.
 - If the tape contains a stop, playback waits for **Resume**.
 
 A long tape is prepared in memory as a whole, up to 256 MiB of audio.
 
-## 5. Report
+## 5. Line to a Sharp Computer
+
+A PC and a Sharp MZ or ZX Spectrum computer can be connected with two audio cables: one from an output of the PC to the
+computer, the other from the computer to an input of the PC. TapeMZ! then sends a tape straight to the computer and records
+from it. Audio devices you do not use for anything else work best, so that the sound of other programs does not get onto
+the line.
+
+### Setup
+
+**File > Settings** (Ctrl+,), section **Audio**:
+
+| Item | Meaning |
+|------|---------|
+| Output to computer | The device with the cable to the computer. |
+| Output level | Level of the signal being sent, 100% by default. |
+| Invert output polarity | Inverts the polarity of the signal being sent. |
+| Test tone | Plays a one-second 1 kHz tone to the output with the chosen level and polarity. |
+| Input from computer | The device with the cable from the computer. |
+| Invert input polarity | The default polarity for recording. |
+| Listening device | Speakers or headphones for Listen and for monitoring. |
+
+- A meter of the input runs while Settings are open. It shows both channels and the number of samples at the limits of
+  the range.
+- The chosen values can be tried at once, **Save** stores them.
+- Devices with the same name are numbered in the list, for example `Line (2)`. If their number changes, choose the device
+  again.
+- A stored device that is missing stays in the list marked as unavailable. The program never replaces it with another one
+  and does not switch to the speakers when it is disconnected during playback. After connecting it, just press **Play**
+  again, there is no need to choose the target. **Refresh devices** updates the list in Settings.
+- The line should not be the default audio device of the system. If it is, Settings show a red warning that the sounds of
+  other programs will reach the line. Listen and monitoring then do not start on the default device and you need to choose
+  a specific listening device.
+
+### Sending a Tape to the Computer
+
+In the bottom bar or at the end of the Signal panel (**Playback output**) choose **Listen** or **Send to computer**.
+
+- Listen plays to the listening device, the volume slider and mute apply to it.
+- Send to computer plays to the line with the level and polarity from Settings. Both are read when playback starts and do
+  not change while sending, not even on repeat or seek. A change applies after you pause or stop.
+- Level and polarity never change exported files or the data of the tape.
+- The target belongs to the open tape, it is not saved and a new tape starts with Listen.
+- The whole part up to the nearest stop is queued for the audio device as soon as playback starts. Moving a window or
+  a short freeze of the program therefore does not interrupt sending. If the sound still ran out early, the program stops
+  sending and reports that it was interrupted.
+- In a narrow window the sending level, the Monitor button and its volume are in the Signal panel instead of the bottom
+  bar.
+- Only one tape sends to the line at a time. Recording and the test tone cannot start while sending.
+- If the line is not set or the device is missing, the program offers **Open Settings**.
+
+### Recording from the Computer
+
+**File > Record audio** (Ctrl+R). The dialog preselects the input of the line and its polarity and shows the level of the
+signal before you choose a file. Another source chosen in the dialog then applies to this recording only. Without a set line
+input the dialog offers the default recording device, and a source you choose stays selected for later recordings until the
+program ends.
+
+- **Invert polarity** is written into the WAV file. Do not invert the polarity again when decoding. The option cannot be
+  changed while recording.
+- The program asks the system for the input without audio processing (noise suppression, automatic level) if it runs with
+  the SDL library 3.4 or newer. With an older one it does not ask. Whether the driver honours it depends on the system and
+  the device.
+
+### Monitoring the Line
+
+The **Monitor** button plays to the listening device. What you hear depends on the place:
+
+- in Settings and in the recording dialog the input from the computer,
+- in the player (the bottom bar or the Signal panel with the Send to computer target) the signal being sent, only while it
+  plays. The input from the computer is not heard there.
+
+Monitoring is always off after the program starts.
+
+- The button is lit as long as you want monitoring and it can always be switched off. The text below it, in the player the
+  tooltip of the button, says whether it is actually playing.
+- The slider at the button sets the monitoring volume, 25% by default. It is not saved and does not change the sending level
+  or the recording. If the slider does not fit into the bar, find it in the Signal panel.
+- The sound is delayed and not exact.
+- You cannot monitor to the output of the line, the listening device must be a different one.
+
+### Tips
+
+- Set the output of the PC as high as possible, both in the system and in the program. If loading on the computer fails, try
+  the other polarity.
+- The program cannot set the input sensitivity, use the sound settings of the system.
+- Behaviour with real devices depends on the sound card and its driver. The program does not reserve the devices, other
+  programs can still use them.
+
+## 6. Report
 
 ![An issue in the Report](img/gui-report.png)
 
@@ -122,7 +211,7 @@ structure check does not guarantee that the tape will load on a real computer.
 
 The report can be saved to a file.
 
-## 6. Hexdump
+## 7. Hexdump
 
 ![Hexdump of the selected block](img/gui-hexdump.png)
 
@@ -134,7 +223,7 @@ Ctrl+F finds bytes or text and F3 continues to the next match. A question mark i
 structure and checksums are locked. Ctrl+Enter writes all changed bytes to the tape as one undo step. Saving the file writes
 them too.
 
-## 7. Editing a Tape
+## 8. Editing a Tape
 
 ![The Edit panel](img/gui-edit.png)
 
@@ -143,7 +232,7 @@ a tape into two sides and joins tapes. What can be changed depends on the format
 
 **New Tape** (Ctrl+Shift+T) creates an empty TMZ 1.1 or TZX 1.20, an MZF from a binary file or data for BASIC.
 
-## 8. Saving
+## 9. Saving
 
 All changes happen in memory, the file on disk changes only when you save. Ctrl+Z and Ctrl+Y undo and redo changes.
 
@@ -162,7 +251,7 @@ under the target name.
 
 The program asks before closing an unsaved tape. On exit it lists all unsaved tapes together.
 
-## 9. Export
+## 10. Export
 
 ![Export to audio with the result](img/gui-export.png)
 
@@ -172,11 +261,11 @@ The source file stays unchanged.
 
 The JSON export report records the hashes of the input and the output and the settings used.
 
-## 10. Recovery from a Recording
+## 11. Recovery from a Recording
 
 ![Result of analyzing a recording](img/gui-recovery.png)
 
-1. Open a WAV recording or make one with **File > Record audio** (Ctrl+R). Keep the original recording.
+1. Open a WAV recording or make one with **File > Record audio** (Ctrl+R, see section 5). Keep the original recording.
 2. In the Recovery panel press **Analyze all**. To use only a part, select it in the Signal panel first.
 3. Check the Header and Body columns. In the screenshot the first copy of the program has a gap in the signal and the program
    used the second copy, which Sharp MZ computers save on the tape.
@@ -188,13 +277,13 @@ always verify such a result.
 
 Markers and detection settings are kept in a session (`.tmzsession`) saved next to the recording.
 
-## 11. Compare
+## 12. Compare
 
 ![Comparing two tapes](img/gui-compare.png)
 
 Compare finds duplicates on one tape or compares two open tapes entry by entry. Choose the other tape in the list at the top.
 
-## 12. Batch Conversion
+## 13. Batch Conversion
 
 ![Batch conversion](img/gui-batch.png)
 
@@ -207,26 +296,27 @@ side of the cassette.
 
 **Index collection** builds a searchable list of the programs on all added tapes instead of converting them.
 
-## 13. Labels and Emulator
+## 14. Labels and Emulator
 
 **File > Cassette labels** (Ctrl+Shift+P) saves a label with the list of programs as HTML for printing. Print at 100%.
 
 The **Emulator** panel inserts a copy of the tape into the mz800emu emulator, which must be installed separately. Use only an
 emulator you trust. A successful test does not guarantee that the tape will load on a real computer.
 
-## 14. More Windows
+## 15. More Windows
 
 Ctrl+N opens another window. Commands in the View menu move tapes between windows and Ctrl+P finds an open tape by name.
 Closing the main window quits the program.
 
 **View > Reset layout** brings the windows back to the screen and restores their widths.
 
-## 15. Settings
+## 16. Settings
 
 ![Settings](img/gui-settings.png)
 
 **File > Settings** (Ctrl+,) selects the language, the size of the interface from 75 to 150%, the encoding of names and how
-tapes open. Recent files and folders are remembered after exit, you can turn that off here.
+tapes open. Recent files and folders are remembered after exit, you can turn that off here. The **Audio** section sets up the line
+to the computer (see section 5). **Restore defaults** resets the audio devices too.
 
 The settings are stored in `desktop.conf` in the folder shown in the dialog. On Windows it is usually
 `%APPDATA%\SharpMZ\TapeMZ`, on Linux `~/.local/share/SharpMZ/TapeMZ` (`$XDG_DATA_HOME/SharpMZ/TapeMZ` when
@@ -235,7 +325,7 @@ The settings are stored in `desktop.conf` in the folder shown in the dialog. On 
 A damaged settings file is renamed to `desktop.conf.bad` and the program continues with default settings. Earlier
 such files are kept as `desktop.conf.bad.2` to `desktop.conf.bad.10`.
 
-## 16. macOS
+## 17. macOS
 
 On macOS use Cmd instead of Ctrl. Menus, button tooltips and the Keyboard shortcuts list show it as ⌘.
 In the file dialog, ⇧⌘. (period) shows names starting with a dot, as in Finder, while ⌘H hides the program.
@@ -248,9 +338,9 @@ that in the Finder **Get Info** window. A file opens in an empty window, otherwi
 to the front. When a question is open, the window with the question comes to the front and the file opens after
 the question closes.
 
-The settings are in `~/Library/Application Support/SharpMZ/TapeMZ` (see section 15).
+The settings are in `~/Library/Application Support/SharpMZ/TapeMZ` (see section 16).
 
-## 17. Further Reading
+## 18. Further Reading
 
 - [Project overview](TapeMZ.md) - the TMZ format, libraries and tools.
 - Command-line conversions: [mzf2tmz](tools-mzf2tmz.md), [tmz2mzf](tools-tmz2mzf.md), [tmz2wav](tools-tmz2wav.md),

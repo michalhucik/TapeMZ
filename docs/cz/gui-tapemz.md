@@ -1,6 +1,6 @@
 # TapeMZ! - příručka grafického rozhraní
 
-Verze aplikace: 0.1.1. Součást projektu [TapeMZ](https://github.com/michalhucik/TapeMZ).
+Verze aplikace: 0.2.0. Součást projektu [TapeMZ](https://github.com/michalhucik/TapeMZ).
 
 > **Upozornění:** Pracujte vždy s kopií souboru pásky, nikdy s originálem. Autor neposkytuje žádnou záruku
 > a neodpovídá za ztrátu ani poškození dat. Program je šířen pod licencí GPLv3.
@@ -106,11 +106,93 @@ označují začátky položek.
 - Tažením vyberete úsek, Ctrl a kolečko mění přiblížení, Shift a kolečko posouvá.
 - Dvojklik vybere úsek mezi značkami nebo hranicemi položek.
 - Hlasitost a ztlumení mění jen poslech, ne export.
+- Pásku můžete místo poslechu odeslat do počítače Sharp, viz oddíl 5.
 - Když páska obsahuje zastavení, přehrávání čeká na **Pokračovat**.
 
 Dlouhá páska se celá připravuje v paměti, nejvýš 256 MiB zvuku.
 
-## 5. Zpráva o kontrole
+## 5. Linka k počítači Sharp
+
+PC a počítač Sharp MZ nebo ZX Spectrum můžete propojit dvěma zvukovými kabely: jedním z výstupu PC do počítače, druhým
+z počítače do vstupu PC. TapeMZ! pak pásku rovnou odešle do počítače a z počítače nahraje. Nejlépe k tomu poslouží
+zvuková zařízení, která jinak nepoužíváte, aby se zvuk ostatních programů nedostal na linku.
+
+### Nastavení
+
+**Soubor > Nastavení** (Ctrl+,), oddíl **Zvuk**:
+
+| Položka | Význam |
+|---------|--------|
+| Výstup do počítače | Zařízení, ze kterého vede kabel do počítače. |
+| Úroveň výstupu | Úroveň odesílaného signálu, výchozí 100 %. |
+| Obrátit polaritu výstupu | Obrátí polaritu odesílaného signálu. |
+| Zkušební tón | Pustí do výstupu sekundový tón 1 kHz se zvolenou úrovní a polaritou. |
+| Vstup z počítače | Zařízení, do kterého vede kabel z počítače. |
+| Obrátit polaritu vstupu | Výchozí volba polarity pro záznam. |
+| Zařízení pro poslech | Reproduktory nebo sluchátka pro volbu Poslech a pro odposlech. |
+
+- U vstupu běží měřidlo, dokud je Nastavení otevřené. Ukazuje oba kanály a počet vzorků na mezích rozsahu.
+- Hodnoty se vyzkoušejí hned, uloží se až tlačítkem **Uložit**.
+- Stejně pojmenovaná zařízení mají v seznamu číslo, například `Line (2)`. Když se jejich počet změní, vyberte zařízení
+  znovu.
+- Uložené zařízení, které právě chybí, zůstane v seznamu označené jako nedostupné. Program ho nikdy sám nenahradí
+  jiným a po odpojení při přehrávání nepřejde na reproduktory. Po připojení stačí znovu **Přehrát**, cíl vybírat
+  nemusíte. Seznam v Nastavení obnoví **Obnovit zařízení**.
+- Výchozím zařízením systému pro zvuk by linka být neměla. Když jím je, Nastavení ukáže červené upozornění, že se na
+  linku dostanou zvuky ostatních programů. Volba Poslech a odposlech se pak na výchozím zařízení nespustí a je třeba
+  zvolit konkrétní zařízení pro poslech.
+
+### Odeslání pásky do počítače
+
+Ve spodní liště nebo na konci panelu Signál (**Výstup přehrávání**) zvolte cíl **Poslech**, nebo **Odeslat do počítače**.
+
+- Poslech hraje do zařízení pro poslech, platí pro něj posuvník hlasitosti a ztlumení.
+- Odeslat do počítače hraje na linku s úrovní a polaritou z Nastavení. Obojí se čte při spuštění přehrávání a během
+  odesílání se nemění, ani při opakování nebo skoku. Změna se uplatní po pauze nebo zastavení.
+- Exportované soubory ani data pásky se úrovní a polaritou nikdy nemění.
+- Volba cíle patří otevřené pásce, neukládá se a nová páska začíná na Poslech.
+- Celý úsek do nejbližšího zastavení se do fronty zvuku předá hned při spuštění. Přesouvání okna ani krátké zaseknutí
+  programu proto odesílání nepřeruší. Kdyby zvuk přesto došel dřív, program odesílání zastaví a oznámí, že se přerušilo.
+- V úzkém okně jsou úroveň odesílání, tlačítko Odposlech a jeho hlasitost v panelu Signál místo spodní lišty.
+- Na linku odesílá vždy jen jedna páska. Během odesílání nejde spustit záznam ani zkušební tón.
+- Když linka není nastavená nebo zařízení chybí, program nabídne **Otevřít nastavení**.
+
+### Záznam z počítače
+
+**Soubor > Nahrát zvuk** (Ctrl+R). Dialog má předvolený vstup linky a jeho polaritu a ukazuje úroveň signálu už před
+volbou souboru. Jiný zdroj zvolený v dialogu pak platí jen pro tento záznam. Bez nastaveného vstupu linky dialog nabídne
+výchozí nahrávací zařízení a zdroj, který vyberete, zůstane zvolený i pro další záznamy do ukončení programu.
+
+- **Obrátit polaritu** se zapíše přímo do souboru WAV. Při dekódování proto polaritu znovu neobracejte. Během záznamu
+  volbu změnit nejde.
+- Program žádá systém o vstup bez úprav zvuku (potlačení šumu, automatická úroveň), pokud běží s knihovnou SDL 3.4 nebo
+  novější. Se starší o to nežádá. Zda to ovladač dodrží, záleží na systému a zařízení.
+
+### Odposlech linky
+
+Tlačítko **Odposlech** hraje do zařízení pro poslech. Co uslyšíte, záleží na místě:
+
+- v Nastavení a v dialogu záznamu vstup z počítače,
+- v přehrávači (spodní lišta nebo panel Signál při cíli Odeslat do počítače) odesílaný signál, a to jen po dobu
+  přehrávání. Vstup z počítače tam slyšet není.
+
+Po spuštění programu je odposlech vždy vypnutý.
+
+- Tlačítko svítí, dokud odposlech chcete, a vypnout jde vždy. Text pod ním, v přehrávači nápověda tlačítka, říká, zda
+  právě opravdu hraje.
+- Hlasitost odposlechu nastavuje posuvník u tlačítka, výchozí je 25 %. Neukládá se a úroveň odesílání ani nahrávku
+  nemění. Když se posuvník do lišty nevejde, najdete ho v panelu Signál.
+- Hraje se zpožděním a nepřesně.
+- Do výstupu linky odposlouchávat nejde, zařízení pro poslech musí být jiné.
+
+### Rady
+
+- Výstup PC nastavte v systému i v programu co nejvýš. Když se v počítači nahrání nezdaří, zkuste druhou polaritu.
+- Citlivost vstupu program nastavit neumí, použijte nastavení zvuku v systému.
+- Chování se skutečnými zařízeními závisí na zvukové kartě a ovladači. Program si zařízení nevyhrazuje, jiné programy
+  je mohou dál používat.
+
+## 6. Zpráva o kontrole
 
 ![Nález ve Zprávě](img/gui-report.png)
 
@@ -120,7 +202,7 @@ struktury nezaručuje, že páska půjde nahrát do skutečného počítače.
 
 Zprávu jde uložit do souboru.
 
-## 6. Hexdump
+## 7. Hexdump
 
 ![Hexdump vybraného bloku](img/gui-hexdump.png)
 
@@ -131,7 +213,7 @@ hledá bajty nebo text a F3 pokračuje na další shodu. Ve vzoru nahradí otazn
 a kontrolní součty jsou zamčené. Ctrl+Enter zapíše všechny změněné bajty na pásku jako jeden krok historie. Uložení souboru
 je zapíše také.
 
-## 7. Úpravy pásky
+## 8. Úpravy pásky
 
 ![Panel Editace](img/gui-edit.png)
 
@@ -140,7 +222,7 @@ strany a spojuje pásky. Co jde změnit, záleží na formátu a typu vybrané p
 
 Novou pásku založí **Nová páska** (Ctrl+Shift+T): prázdné TMZ 1.1 nebo TZX 1.20, MZF z binárního souboru nebo data pro BASIC.
 
-## 8. Ukládání
+## 9. Ukládání
 
 Všechny změny probíhají v paměti, soubor na disku se změní až uložením. Ctrl+Z a Ctrl+Y změny vrací a opakují.
 
@@ -158,7 +240,7 @@ zabere jméno prázdným souborem. Po přerušení v tu chvíli může pod cílo
 
 Při zavření neuložené pásky se program zeptá. Při ukončení nabídne seznam všech neuložených pásek najednou.
 
-## 9. Export
+## 10. Export
 
 ![Export do zvuku s výsledkem](img/gui-export.png)
 
@@ -168,11 +250,12 @@ Původní soubor se nemění.
 
 Zpráva o exportu ve formátu JSON zaznamená otisky vstupu a výstupu a použité nastavení.
 
-## 10. Obnova z nahrávky
+## 11. Obnova z nahrávky
 
 ![Výsledek analýzy nahrávky](img/gui-recovery.png)
 
-1. Otevřete nahrávku WAV, nebo ji pořiďte příkazem **Soubor > Nahrát zvuk** (Ctrl+R). Původní nahrávku si uschovejte.
+1. Otevřete nahrávku WAV, nebo ji pořiďte příkazem **Soubor > Nahrát zvuk** (Ctrl+R, viz oddíl 5). Původní nahrávku
+   si uschovejte.
 2. V panelu Obnova stiskněte **Analyzovat vše**. Chcete-li jen část, vyberte ji nejdřív v panelu Signál.
 3. Zkontrolujte sloupce Hlavička a Tělo. Na snímku má první kopie programu výpadek signálu a program použil druhou, kterou
    počítače Sharp MZ na pásku ukládají.
@@ -183,14 +266,14 @@ s hodnotou 0,25. Obnova umí uložit i neúplné programy a chybějící data do
 
 Značky a nastavení detekce uchová relace (`.tmzsession`), kterou uložíte vedle nahrávky.
 
-## 11. Porovnání
+## 12. Porovnání
 
 ![Porovnání dvou pásek](img/gui-compare.png)
 
 Panel Porovnat najde duplicity na jedné pásce, nebo porovná dvě otevřené pásky po položkách. Vyberte druhou pásku v seznamu
 nahoře.
 
-## 12. Dávkový převod
+## 13. Dávkový převod
 
 ![Dávkový převod](img/gui-batch.png)
 
@@ -202,26 +285,27 @@ Ve jménu výstupu znamená `{stem}` jméno zdroje bez přípony, `{index}` poř
 
 **Vytvořit katalog sbírky** místo převodu sestaví prohledávatelný seznam programů na všech přidaných páskách.
 
-## 13. Štítky a emulátor
+## 14. Štítky a emulátor
 
 **Soubor > Štítky kazety** (Ctrl+Shift+P) uloží štítek se seznamem programů jako HTML k vytištění. Tiskněte v měřítku 100 %.
 
 Panel **Emulátor** vloží kopii pásky do emulátoru mz800emu, který je potřeba nainstalovat zvlášť. Používejte jen emulátor,
 kterému důvěřujete. Úspěšná zkouška nezaručuje, že se páska načte i na skutečném počítači.
 
-## 14. Více oken
+## 15. Více oken
 
 Ctrl+N otevře další okno. Pásky jdou mezi okny přesouvat příkazy v nabídce Zobrazení a Ctrl+P najde otevřenou pásku podle
 jména. Zavření hlavního okna ukončí program.
 
 **Zobrazení > Obnovit rozvržení** vrátí okna na obrazovku a obnoví šířky.
 
-## 15. Nastavení
+## 16. Nastavení
 
 ![Nastavení](img/gui-settings.png)
 
 **Soubor > Nastavení** (Ctrl+,) volí jazyk, velikost rozhraní od 75 do 150 %, kódování názvů a chování při otevírání.
-Nedávné soubory a složky se pamatují i po ukončení, zde to jde vypnout.
+Nedávné soubory a složky se pamatují i po ukončení, zde to jde vypnout. Oddíl **Zvuk** nastavuje linku k počítači
+(viz oddíl 5). **Obnovit výchozí hodnoty** vrátí na výchozí i zvuková zařízení.
 
 Nastavení je v souboru `desktop.conf` ve složce, kterou dialog ukazuje. Ve Windows je to obvykle
 `%APPDATA%\SharpMZ\TapeMZ`, v Linuxu `~/.local/share/SharpMZ/TapeMZ` (s nastavenou proměnnou `XDG_DATA_HOME`
@@ -230,7 +314,7 @@ složku zadáte proměnnou prostředí `TAPEMZ_CONFIG_DIR`.
 Poškozený soubor nastavení program přejmenuje na `desktop.conf.bad` a pokračuje s výchozím nastavením. Dřívější
 takové soubory ponechá jako `desktop.conf.bad.2` až `desktop.conf.bad.10`.
 
-## 16. macOS
+## 17. macOS
 
 Na macOS používejte místo Ctrl klávesu Cmd. Nabídky, tipy tlačítek a okno Klávesové zkratky ji ukazují
 jako ⌘. V souborovém dialogu zobrazí názvy začínající tečkou ⇧⌘. (tečka) jako ve Finderu, ⌘H tam skryje
@@ -242,9 +326,9 @@ na ikonu TapeMZ! v Docku. Výchozím programem pro tyto soubory se TapeMZ! sám 
 **Informace** ve Finderu. Soubor se otevře do prázdného okna, jinak do nového, a okno přijde do popředí. Když je
 otevřený dotaz, přijde do popředí okno s dotazem a soubor se otevře po jeho zavření.
 
-Nastavení je ve složce `~/Library/Application Support/SharpMZ/TapeMZ` (viz oddíl 15).
+Nastavení je ve složce `~/Library/Application Support/SharpMZ/TapeMZ` (viz oddíl 16).
 
-## 17. Kam dál
+## 18. Kam dál
 
 - [Přehled projektu](TapeMZ.md) - formát TMZ, knihovny a nástroje.
 - Převody z příkazové řádky: [mzf2tmz](tools-mzf2tmz.md), [tmz2mzf](tools-tmz2mzf.md), [tmz2wav](tools-tmz2wav.md),

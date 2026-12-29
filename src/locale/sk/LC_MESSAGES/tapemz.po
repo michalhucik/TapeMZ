@@ -345,9 +345,6 @@ msgstr "Obnoviť nastavenia"
 msgid "Reset window size and scale"
 msgstr "Obnoviť veľkosť a mierku okna"
 
-msgid "Restore defaults? Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
-msgstr "Obnoviť predvolené nastavenia? Nedávne súbory, zapamätané priečinky a záložky zostanú zachované. Po uložení sa pri ďalšom spustení obnoví rozloženie okien."
-
 msgid "Return to Main Window"
 msgstr "Vrátiť do hlavného okna"
 
@@ -475,7 +472,7 @@ msgid "Marker name"
 msgstr "Názov značky"
 
 msgid "Monitor volume only"
-msgstr "Len hlasitosť odposluchu"
+msgstr "Len hlasitosť počúvania"
 
 msgid "Next block"
 msgstr "Nasledujúci blok"
@@ -569,9 +566,6 @@ msgstr "Vstup nahrávania bol odpojený."
 
 msgid "Recording input stopped supplying samples."
 msgstr "Vstup nahrávania prestal dodávať vzorky."
-
-msgid "Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."
-msgstr "Nahrávanie sa začne po výbere nového súboru WAV. Odposluch je vypnutý. Po dosiahnutí limitu veľkosti sa nahrávanie zastaví."
 
 msgid "Recording write failed. Check free disk space."
 msgstr "Zápis nahrávky zlyhal. Skontrolujte voľné miesto na disku."
@@ -3869,9 +3863,6 @@ msgstr "Presuňte súbory MZF, M12 alebo MZT na riadok zoznamu v poradí pásky 
 msgid "Use the arrow keys to move through rows. Hold Shift to extend the selection. Enter opens the bytes of the current row."
 msgstr "Šípkami sa pohybujete po riadkoch. Podržaním Shift rozšírite výber. Enter zobrazí bajty aktuálneho riadka."
 
-msgid "A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."
-msgstr "Samostatný výstup je spočiatku stlmený. Vyberte krátky úsek, nastavte úroveň a na skúšku zapnite zvuk. Exportovaný zvuk sa nezmení."
-
 msgid "Playback device disconnected. Choose an output before continuing."
 msgstr "Prehrávacie zariadenie bolo odpojené. Pred pokračovaním vyberte výstup."
 
@@ -4514,3 +4505,127 @@ msgstr "Skontrolované o %s"
 
 msgid "On macOS, press Cmd+Shift+. in file dialogs instead of Ctrl+H to show or hide names starting with a dot."
 msgstr "Na macOS stláčajte v súborových dialógoch namiesto Ctrl+H skratku Cmd+Shift+. (bodka), zobrazí alebo skryje názvy začínajúce bodkou."
+
+msgid "(unavailable)"
+msgstr "(nedostupné)"
+
+msgid "Applied to the saved WAV. Do not invert it again when decoding."
+msgstr "Uplatní sa na uložený WAV. Pri dekódovaní už polaritu neobracajte."
+
+msgid "Input from computer"
+msgstr "Vstup z počítača"
+
+msgid "Invert input polarity"
+msgstr "Obrátiť polaritu vstupu"
+
+msgid "Invert output polarity"
+msgstr "Obrátiť polaritu výstupu"
+
+msgid "Listen"
+msgstr "Počúvanie"
+
+msgid "Listening device"
+msgstr "Zariadenie na počúvanie"
+
+msgid "Listening device is not available. Choose one in Settings."
+msgstr "Zariadenie na počúvanie nie je dostupné. Vyberte ho v Nastaveniach."
+
+msgid "Monitor"
+msgstr "Odposluch"
+
+msgid "Monitoring is delayed and not exact."
+msgstr "Odposluch je oneskorený a nepresný."
+
+msgid "Monitoring is off."
+msgstr "Odposluch je vypnutý."
+
+msgid "Monitoring is on."
+msgstr "Odposluch je zapnutý."
+
+msgid "Monitoring needs a listening device other than the line to the computer."
+msgstr "Odposluch potrebuje iné zariadenie na počúvanie, než je linka k počítaču."
+
+msgid "Listening would play to the line to the computer. Choose a listening device in Settings."
+msgstr "Počúvanie by hralo na linku k počítaču. Vyberte zariadenie na počúvanie v Nastaveniach."
+
+msgid "Sending to the computer was interrupted."
+msgstr "Odosielanie do počítača sa prerušilo."
+
+msgid "The system default output is the line to the computer. Sounds of other programs will reach it."
+msgstr "Predvoleným výstupom systému je linka k počítaču. Dostanú sa na ňu zvuky ostatných programov."
+
+msgid "Monitoring is on, but nothing is playing."
+msgstr "Odposluch je zapnutý, ale nič nehrá."
+
+msgid "Monitoring volume"
+msgstr "Hlasitosť odposluchu"
+
+msgid "Not set"
+msgstr "Nenastavené"
+
+msgid "Open Settings"
+msgstr "Otvoriť nastavenia"
+
+msgid "Output level"
+msgstr "Úroveň výstupu"
+
+msgid "Output to computer"
+msgstr "Výstup do počítača"
+
+msgid "Output to the computer is not available."
+msgstr "Výstup do počítača nie je dostupný."
+
+msgid "Recording input is not available."
+msgstr "Vstup nahrávania nie je dostupný."
+
+msgid "Recording starts after you choose a new WAV file. Recording stops at the size limit."
+msgstr "Nahrávanie sa začne po výbere nového súboru WAV. Po dosiahnutí limitu veľkosti sa nahrávanie zastaví."
+
+msgid "Restore defaults? The audio devices will be reset too. Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
+msgstr "Obnoviť predvolené nastavenia? Obnovia sa aj zvukové zariadenia. Nedávne súbory, zapamätané priečinky a záložky zostanú zachované. Po uložení sa pri ďalšom spustení obnoví rozloženie okien."
+
+msgid "Send to computer"
+msgstr "Odoslať do počítača"
+
+#, c-format
+msgid "Sending at %d %%"
+msgstr "Odosielanie na %d %%"
+
+msgid "Set the output to the computer in Settings first."
+msgstr "Najprv v Nastaveniach zvoľte výstup do počítača."
+
+msgid "Test tone"
+msgstr "Skúšobný tón"
+
+msgid "The line to the computer is already in use."
+msgstr "Linka k počítaču sa už používa."
+
+msgid "The line to the computer is in use."
+msgstr "Linka k počítaču sa používa."
+
+msgid "The system default output should not be the line to the computer."
+msgstr "Predvoleným výstupom systému by nemala byť linka k počítaču."
+
+msgid "Line to the computer"
+msgstr "Linka k počítaču"
+
+msgid "Connect the PC to a Sharp computer with two audio cables, one from an output of the PC and one into an input. Set both under File > Settings in the Audio section. A missing device is never replaced by another one. Devices with the same name get a number."
+msgstr "Počítač Sharp pripojte k PC dvoma zvukovými káblami, jedným z výstupu PC a druhým do vstupu. Obe nastavíte v ponuke Súbor > Nastavenia v časti Zvuk. Chýbajúce zariadenie program nikdy nenahradí iným. Rovnako pomenované zariadenia majú číslo."
+
+msgid "Output level and Invert output polarity apply to sending. Test tone plays a short 1 kHz tone to the chosen output. While Settings are open, the meter shows the chosen input."
+msgstr "Úroveň výstupu a Obrátiť polaritu výstupu platia pre odosielanie. Skúšobný tón pustí do zvoleného výstupu krátky tón 1 kHz. Kým sú Nastavenia otvorené, merač ukazuje zvolený vstup."
+
+msgid "To send a tape, choose Send to computer under Playback output or in the bottom bar. Level and polarity are read from Settings when you press Play and stay the same until you pause or stop. Exported files never change."
+msgstr "Pásku odošlete voľbou Odoslať do počítača pod nápisom Výstup prehrávania alebo v dolnej lište. Úroveň a polarita sa z Nastavení čítajú pri stlačení Prehrať a platia až do pauzy alebo zastavenia. Exportované súbory sa nemenia."
+
+msgid "Listen plays the tape on the listening device. The volume slider and Mute apply only to Listen."
+msgstr "Voľba Počúvanie prehráva pásku do zariadenia na počúvanie. Posuvník hlasitosti a Stlmiť platia len pre Počúvanie."
+
+msgid "To record from the computer, press Ctrl+R. The dialog preselects the input of the line and shows its level before you choose a file. Invert polarity is written into the WAV, so do not invert it again when decoding. You cannot change it while recording."
+msgstr "Záznam z počítača spustíte klávesmi Ctrl+R. Dialóg predvolí vstup linky a ukazuje jeho úroveň ešte pred voľbou súboru. Obrátiť polaritu sa zapíše do WAV, pri dekódovaní ju preto znova neobracajte. Počas záznamu ju nemožno zmeniť."
+
+msgid "Monitor plays to the listening device. In Settings and in the recording dialog you hear the input from the computer, in the player only the signal being sent while it plays. The slider beside the button sets the monitoring volume. Monitoring is off after start and delayed. The output to the computer cannot be the listening device."
+msgstr "Odposluch hrá do zariadenia na počúvanie. V Nastaveniach a v dialógu záznamu počujete vstup z počítača, v prehrávači len odosielaný signál, a to počas prehrávania. Hlasitosť odposluchu nastavuje posuvník vedľa tlačidla. Po spustení programu je odposluch vypnutý a hrá s oneskorením. Výstup do počítača nemôže byť zariadením na počúvanie."
+
+msgid "Set the output of the PC as high as possible. If loading fails, try the other polarity. TapeMZ! cannot set the input level of the system. The result depends on the sound card, and other programs can still use the same devices."
+msgstr "Výstup PC nastavte čo najvyššie. Keď sa nahratie nepodarí, skúste druhú polaritu. TapeMZ! nevie nastaviť citlivosť vstupu v systéme. Výsledok závisí od zvukovej karty a iné programy môžu rovnaké zariadenia ďalej používať."

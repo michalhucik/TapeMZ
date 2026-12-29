@@ -162,7 +162,7 @@ jobs:
             { pgrep -lx tapemz; ls "$cfg"; tail -n 5 "$RUNNER_TEMP/app.log"; } 2>&1 | while IFS= read -r line; do echo "::warning::${line}"; done
             exit 1
           }
-          open --env TAPEMZ_CONFIG_DIR="$cfg" --stderr "$RUNNER_TEMP/app.log" -a "$app" tests/data/emutest.mzf
+          open --env TAPEMZ_CONFIG_DIR="$cfg" --env SDL_AUDIO_DRIVER=dummy --stderr "$RUNNER_TEMP/app.log" -a "$app" tests/data/emutest.mzf
           opened emutest.mzf
           first="$(pgrep -x tapemz)"
           open -a "$app" tests/data/rom-800-exact.tmz tests/data/speed_2x.mzt

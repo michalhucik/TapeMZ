@@ -53,6 +53,7 @@ struct ProbeContext {
     const std::string &settings; /**< Soubor předvoleb. */
     PreferenceSync &syncPrefs; /**< Slučování předvoleb s jinou instancí. */
     SettingsDialog &dialogSettings; /**< Dialog Nastavení. */
+    audio::Session &audioSession; /**< Zvuková linka, scénář ji nastaví přímo. */
     bool &popupActive; /**< V posledním snímku byl otevřený modál. */
     float &scale; /**< Měřítko hlavního okna. */
     float &appliedScale; /**< Měřítko naposledy použité pro styl. */

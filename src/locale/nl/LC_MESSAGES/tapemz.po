@@ -345,9 +345,6 @@ msgstr "Instellingen herstellen"
 msgid "Reset window size and scale"
 msgstr "Venstergrootte en schaal herstellen"
 
-msgid "Restore defaults? Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
-msgstr "Standaardwaarden herstellen? Recente bestanden, onthouden mappen en bladwijzers blijven behouden. Sla op om bij de volgende start de vensterindeling te herstellen."
-
 msgid "Return to Main Window"
 msgstr "Terug naar hoofdvenster"
 
@@ -475,7 +472,7 @@ msgid "Marker name"
 msgstr "Naam van markering"
 
 msgid "Monitor volume only"
-msgstr "Alleen afluistervolume"
+msgstr "Alleen volume van beluisteren"
 
 msgid "Next block"
 msgstr "Volgend blok"
@@ -569,9 +566,6 @@ msgstr "Opname-ingang losgekoppeld."
 
 msgid "Recording input stopped supplying samples."
 msgstr "De opname-ingang levert geen samples meer."
-
-msgid "Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."
-msgstr "De opname begint zodra u een nieuw WAV-bestand kiest. Meeluisteren staat uit. De opname stopt bij de maximale bestandsgrootte."
 
 msgid "Recording write failed. Check free disk space."
 msgstr "Schrijven van de opname mislukt. Controleer de vrije schijfruimte."
@@ -3869,9 +3863,6 @@ msgstr "Sleep MZF-, M12- of MZT-bestanden naar een rij in de ongefilterde bandvo
 msgid "Use the arrow keys to move through rows. Hold Shift to extend the selection. Enter opens the bytes of the current row."
 msgstr "Gebruik de pijltjestoetsen om van rij te wisselen. Houd Shift ingedrukt om de selectie uit te breiden. Enter toont de bytes van de huidige rij."
 
-msgid "A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."
-msgstr "Een aparte uitgang is aanvankelijk gedempt. Selecteer een kort fragment, stel het niveau in en schakel het geluid in om te testen. Het geëxporteerde geluid blijft ongewijzigd."
-
 msgid "Playback device disconnected. Choose an output before continuing."
 msgstr "Afspeelapparaat losgekoppeld. Kies een uitgang voordat u doorgaat."
 
@@ -4514,3 +4505,127 @@ msgstr "Gecontroleerd om %s"
 
 msgid "On macOS, press Cmd+Shift+. in file dialogs instead of Ctrl+H to show or hide names starting with a dot."
 msgstr "Druk op macOS in bestandsvensters op Cmd+Shift+. (punt) in plaats van Ctrl+H om namen die met een punt beginnen te tonen of te verbergen."
+
+msgid "(unavailable)"
+msgstr "(niet beschikbaar)"
+
+msgid "Applied to the saved WAV. Do not invert it again when decoding."
+msgstr "Wordt toegepast op de opgeslagen WAV. Keer de polariteit bij het decoderen niet opnieuw om."
+
+msgid "Input from computer"
+msgstr "Ingang van de computer"
+
+msgid "Invert input polarity"
+msgstr "Ingangspolariteit omkeren"
+
+msgid "Invert output polarity"
+msgstr "Uitgangspolariteit omkeren"
+
+msgid "Listen"
+msgstr "Beluisteren"
+
+msgid "Listening device"
+msgstr "Luisterapparaat"
+
+msgid "Listening device is not available. Choose one in Settings."
+msgstr "Het luisterapparaat is niet beschikbaar. Kies er een in Instellingen."
+
+msgid "Monitor"
+msgstr "Meeluisteren"
+
+msgid "Monitoring is delayed and not exact."
+msgstr "Meeluisteren is vertraagd en niet exact."
+
+msgid "Monitoring is off."
+msgstr "Meeluisteren staat uit."
+
+msgid "Monitoring is on."
+msgstr "Meeluisteren staat aan."
+
+msgid "Monitoring needs a listening device other than the line to the computer."
+msgstr "Meeluisteren vereist een ander luisterapparaat dan de lijn naar de computer."
+
+msgid "Listening would play to the line to the computer. Choose a listening device in Settings."
+msgstr "Beluisteren zou op de lijn naar de computer afspelen. Kies een luisterapparaat in Instellingen."
+
+msgid "Sending to the computer was interrupted."
+msgstr "Het verzenden naar de computer is onderbroken."
+
+msgid "The system default output is the line to the computer. Sounds of other programs will reach it."
+msgstr "De standaarduitgang van het systeem is de lijn naar de computer. Geluiden van andere programma's komen erop terecht."
+
+msgid "Monitoring is on, but nothing is playing."
+msgstr "Meeluisteren staat aan, maar er wordt niets afgespeeld."
+
+msgid "Monitoring volume"
+msgstr "Volume van meeluisteren"
+
+msgid "Not set"
+msgstr "Niet ingesteld"
+
+msgid "Open Settings"
+msgstr "Instellingen openen"
+
+msgid "Output level"
+msgstr "Uitgangsniveau"
+
+msgid "Output to computer"
+msgstr "Uitgang naar de computer"
+
+msgid "Output to the computer is not available."
+msgstr "De uitgang naar de computer is niet beschikbaar."
+
+msgid "Recording input is not available."
+msgstr "De opname-ingang is niet beschikbaar."
+
+msgid "Recording starts after you choose a new WAV file. Recording stops at the size limit."
+msgstr "De opname begint zodra u een nieuw WAV-bestand kiest. De opname stopt bij de maximale bestandsgrootte."
+
+msgid "Restore defaults? The audio devices will be reset too. Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
+msgstr "Standaardwaarden herstellen? Ook de audioapparaten worden teruggezet. Recente bestanden, onthouden mappen en bladwijzers blijven behouden. Sla op om bij de volgende start de vensterindeling te herstellen."
+
+msgid "Send to computer"
+msgstr "Naar computer sturen"
+
+#, c-format
+msgid "Sending at %d %%"
+msgstr "Verzenden op %d %%"
+
+msgid "Set the output to the computer in Settings first."
+msgstr "Stel eerst in Instellingen de uitgang naar de computer in."
+
+msgid "Test tone"
+msgstr "Testtoon"
+
+msgid "The line to the computer is already in use."
+msgstr "De lijn naar de computer is al in gebruik."
+
+msgid "The line to the computer is in use."
+msgstr "De lijn naar de computer is in gebruik."
+
+msgid "The system default output should not be the line to the computer."
+msgstr "De standaarduitgang van het systeem mag niet de lijn naar de computer zijn."
+
+msgid "Line to the computer"
+msgstr "Lijn naar de computer"
+
+msgid "Connect the PC to a Sharp computer with two audio cables, one from an output of the PC and one into an input. Set both under File > Settings in the Audio section. A missing device is never replaced by another one. Devices with the same name get a number."
+msgstr "Verbind de pc met een Sharp-computer met twee audiokabels, een vanaf een uitgang van de pc en een naar een ingang. Stel beide in via Bestand > Instellingen in het onderdeel Audio. Een ontbrekend apparaat wordt nooit door een ander vervangen. Apparaten met dezelfde naam krijgen een nummer."
+
+msgid "Output level and Invert output polarity apply to sending. Test tone plays a short 1 kHz tone to the chosen output. While Settings are open, the meter shows the chosen input."
+msgstr "Uitgangsniveau en Uitgangspolariteit omkeren gelden voor het verzenden. Testtoon speelt een korte toon van 1 kHz op de gekozen uitgang. Zolang Instellingen open is, toont de meter de gekozen ingang."
+
+msgid "To send a tape, choose Send to computer under Playback output or in the bottom bar. Level and polarity are read from Settings when you press Play and stay the same until you pause or stop. Exported files never change."
+msgstr "Om een band te verzenden kiest u Naar computer sturen onder Audio-uitgang of in de onderste balk. Niveau en polariteit worden bij Afspelen uit Instellingen gelezen en blijven gelijk tot u pauzeert of stopt. Geëxporteerde bestanden veranderen nooit."
+
+msgid "Listen plays the tape on the listening device. The volume slider and Mute apply only to Listen."
+msgstr "Beluisteren speelt de band af op het luisterapparaat. De volumeschuif en Dempen gelden alleen voor Beluisteren."
+
+msgid "To record from the computer, press Ctrl+R. The dialog preselects the input of the line and shows its level before you choose a file. Invert polarity is written into the WAV, so do not invert it again when decoding. You cannot change it while recording."
+msgstr "Druk op Ctrl+R om vanaf de computer op te nemen. Het venster kiest de ingang van de lijn alvast en toont het niveau voordat u een bestand kiest. Polariteit omkeren wordt in de WAV geschreven, keer de polariteit bij het decoderen dus niet opnieuw om. Tijdens de opname kunt u dit niet wijzigen."
+
+msgid "Monitor plays to the listening device. In Settings and in the recording dialog you hear the input from the computer, in the player only the signal being sent while it plays. The slider beside the button sets the monitoring volume. Monitoring is off after start and delayed. The output to the computer cannot be the listening device."
+msgstr "Meeluisteren speelt af op het luisterapparaat. In Instellingen en in het opnamevenster hoort u de ingang van de computer, in de speler alleen het verzonden signaal zolang het wordt afgespeeld. De schuif naast de knop regelt het volume van meeluisteren. Na het starten staat meeluisteren uit en het is vertraagd. De uitgang naar de computer kan niet het luisterapparaat zijn."
+
+msgid "Set the output of the PC as high as possible. If loading fails, try the other polarity. TapeMZ! cannot set the input level of the system. The result depends on the sound card, and other programs can still use the same devices."
+msgstr "Zet de uitgang van de pc zo hoog mogelijk. Mislukt het laden, probeer dan de andere polariteit. TapeMZ! kan het ingangsniveau van het systeem niet instellen. Het resultaat hangt af van de geluidskaart en andere programma's kunnen dezelfde apparaten blijven gebruiken."

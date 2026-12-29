@@ -1,9 +1,25 @@
 # Changelog
 
-## In development
+## 2026-12-29
 
-### Graphical interface TapeMZ!
+### Version 1.4.0
 
+Suite 1.4.0 with the graphical interface TapeMZ! 0.2.0, which adds the audio line to the Sharp computer.
+The tools have not changed since version 1.3.1 and keep their version numbers.
+
+### Graphical interface TapeMZ! 0.2.0
+
+- Line to a Sharp computer: Settings have a new Audio section with the output to the computer, the input from the computer,
+  the level and polarity of each direction, the listening device, an input meter and a test tone. Devices are remembered
+  by name, a missing one is never replaced by another.
+- Playback has the target Listen or Send to computer. Level and polarity are taken from Settings, exported files do not
+  change. This replaces the former output choice of each tape.
+- Recording preselects the input of the line, shows the level before you choose a file and can invert the polarity of the
+  saved WAV.
+- The whole part being sent is queued at once, moving a window does not interrupt it. Interrupted sending is reported.
+- A button turns on monitoring on the listening device with its own volume, it is off after the program starts. In Settings
+  and while recording it plays the input from the computer, in the player the signal being sent.
+- If the line is the default output of the system, Settings warn about it and Listen does not start on it.
 - Edit panel: buttons and fields with the same name in different sections (Insert block, Insert after, Append, Group
   name) have their own identity. Hovering them used to show an ImGui message about a conflicting ID.
 - On macOS, ⌘W closes only the tape. The system menu used to handle the same shortcut too and closed the whole

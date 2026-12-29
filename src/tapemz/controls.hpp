@@ -130,6 +130,15 @@ bool hex(const char *label,unsigned *value,int digits);
  * @return True po změně. @pre Hlavní vlákno uvnitř okna. */
 bool text(const char *label,char *buffer,size_t size,const char *placeholder=nullptr);
 
+/** @brief Řádek s měřidlem úrovně a značkou podržené špičky. Na mezi rozsahu je značka červená.
+ * @param label Přeložený název kanálu. @param peak Úroveň 0 až 1. @param hold Podržená špička 0 až 1.
+ * @pre Hlavní vlákno uvnitř okna. */
+void level(const char *label,float peak,float hold);
+
+/** @brief Nakreslí jen měřidlo z level(), do šířky nastavené pro další prvek.
+ * @param peak Úroveň 0 až 1. @param hold Podržená špička 0 až 1. @pre Hlavní vlákno uvnitř okna. */
+void levelBar(float peak,float hold);
+
 /** @brief Rozbalovací oddíl s linkou. Předem nastavený stav (SetNextItemOpen) a klávesy fungují jako u uzlu ImGui.
  * @param label Přeložený nadpis a identita. @param unfolded Výchozí stav.
  * @return True, když je oddíl otevřený. Poslední položkou je nadpis. @pre Hlavní vlákno uvnitř okna. */

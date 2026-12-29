@@ -23,6 +23,7 @@ bool lowWindow();
  * @param display Pořadí displeje od nuly, při neznámém displeji nula.
  * @param foot Výška v pixelech, která zůstane dole volná pro stavový řádek, nebo nula.
  * @param profile Složka profilu v UTF-8 pro kopie předané emulátoru, prázdná při běhu bez profilu.
+ * @param line Zvuková linka procesu, přehrávač pásky si na ni uloží ukazatel. Musí pásku přežít.
  * @post Změna jazyka nemění data. M v připravené nahrávce přidá bod
  * na hlavu a zvýší číslo verze, pokud zbývá kapacita značek.
  * @details Signálu předává typ dokumentu pro popisky osy a rozlišení zdroje od syntézy.
@@ -31,4 +32,4 @@ bool lowWindow();
  * Přednost mají Get MZF a Put MZF. Počet výsledků filtru se kreslí jen do volné části pole.
  */
 void workspace(SDL_Window *window, Tape &t,const std::vector<std::unique_ptr<Tape>> &tapes,
-               Preferences &prefs,unsigned display,float foot,const std::string &profile);
+               Preferences &prefs,unsigned display,float foot,const std::string &profile,audio::Session &line);

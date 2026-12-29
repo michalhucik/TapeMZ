@@ -1,6 +1,7 @@
 /**
  * @file test_dialogs_imgui.cpp
  * @brief Headless testy render vrstvy dialogů (dialogs_imgui.cpp): klávesy, poloha a fronta modálů.
+ * Oddíl Audio v nastavení (audio_settings.cpp) se zkouší nad ovladači SDL dummy a disk.
  *
  * Testy běží bez okna a bez rendereru (kontext ImGui v paměti, vzor
  * test_uikit.cpp). Každý snímek kreslí okno "caller" na (600, 200)
@@ -11,7 +12,15 @@
  */
 
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <string>
+#include <vector>
+
+#include <SDL3/SDL.h>
 
 #include "test_framework.h"
 
@@ -26,6 +35,8 @@
 #include "dialogs/dialogs.h"
 #include "dialogs/dialogs_imgui.h"
 #include "uikit/i18n.h"
+#include "uikit/IconsLucide.h"
+#include "audio_settings.hpp"
 
 #ifndef TAPEMZ_TEST_FONTS
 #error "TAPEMZ_TEST_FONTS musí určit adresář písem zakončený lomítkem"
@@ -1550,6 +1561,385 @@ static int test_dlg_file_changed_overwrite_delay ( void )
 }
 
 
+/** @brief Zvuk SDL s daným ovladačem po dobu testu, uklidí i po selhání assertu. */
+struct st_TEST_AUDIO {
+    /**
+     * @brief Zvolí ovladač a zkusmo ověří, že ho SDL opravdu použije. Zvuk pak inicializuje až oddíl Audio.
+     * @param driver Název ovladače SDL. S neexistujícím ovladačem musí inicializace selhat.
+     * @post Kdyby měl test běžet na jiném ovladači, ukončí celý program s chybou, aby neotevřel skutečné zařízení.
+     */
+    explicit st_TEST_AUDIO ( const char *driver )
+    {
+        const bool fresh = !SDL_WasInit ( SDL_INIT_AUDIO );
+        const bool chosen = SDL_SetHintWithPriority ( SDL_HINT_AUDIO_DRIVER, driver, SDL_HINT_OVERRIDE );
+        const bool ready = SDL_InitSubSystem ( SDL_INIT_AUDIO );
+        if ( !fresh || !chosen || ( ready && strcmp ( SDL_GetCurrentAudioDriver (), driver ) ) ) {
+            fprintf ( stderr, "SDL does not use the audio driver %s\n", driver );
+            exit ( 1 );
+        }
+        if ( ready ) SDL_QuitSubSystem ( SDL_INIT_AUDIO );
+    }
+    /** @brief Uklidí oddíl Audio a ukončí SDL. */
+    ~st_TEST_AUDIO ()
+    {
+        audio::leaveSettings ( session );
+        SDL_Quit ();
+    }
+    st_TEST_AUDIO ( const st_TEST_AUDIO & ) = delete;
+    st_TEST_AUDIO &operator= ( const st_TEST_AUDIO & ) = delete;
+
+    /**
+     * @brief První zařízení ovladače.
+     * @param recording true = vstup, false = výstup.
+     * @return Údaje k uložení, nenastavené při chybě.
+     */
+    static audio::Endpoint first ( bool recording )
+    {
+        if ( !SDL_InitSubSystem ( SDL_INIT_AUDIO ) ) return {};
+        const auto list = audio::devices ( recording );
+        return list.empty () ? audio::Endpoint {} : audio::endpoint ( list.front () );
+    }
+
+    /**
+     * @brief Nakreslí snímek oddílu Audio v dost vysokém okně.
+     * @param press Popisek tlačítka stisknutého v příštím snímku, NULL = žádné.
+     * @param icon  Ikona tlačítka lišty, když je press jeho vnitřní jméno.
+     * @return Návratová hodnota drawSettings().
+     */
+    bool frame ( const char *press = NULL, const char *icon = NULL )
+    {
+        bool changed = false;
+        run_frame_raw ( ImGuiKey_None, [&] () {
+            ImGui::SetNextWindowPos ( ImVec2 ( 0.0f, 0.0f ) );
+            ImGui::SetNextWindowSize ( ImVec2 ( 560.0f, 700.0f ) );
+            ImGui::Begin ( "settings", NULL, ImGuiWindowFlags_NoSavedSettings );
+            if ( press ) {
+                ImGui::PushID ( "audio" );
+                if ( icon ) ImGui::PushID ( icon );
+                ImGui::ActivateItemByID ( ImGui::GetID ( press ) );
+                if ( icon ) ImGui::PopID ();
+                ImGui::PopID ();
+            }
+            changed = audio::drawSettings ( draft, session );
+            ImGui::End ();
+        } );
+        return changed;
+    }
+
+    /** @brief Stiskne tlačítko a nakreslí snímky, ve kterých se stisk projeví. Parametry jako frame(). */
+    void press ( const char *label, const char *icon = NULL )
+    {
+        frame ( label, icon );
+        for ( int i = 0; i < 3; i++ ) frame ();
+    }
+
+    audio::Session session; /**< Relace linky. */
+    audio::Line draft;      /**< Koncept nastavení. */
+};
+
+
+/** @brief Výstup linky zvolený na zařízení poslechu vrátí poslech na výchozí zařízení systému. */
+static int test_audio_listen_excludes_line ( void )
+{
+    st_TEST_CTX ctx;
+    st_TEST_AUDIO t ( "dummy" );
+    const audio::Endpoint device = t.first ( false );
+    TEST_ASSERT ( device.set (), "the dummy driver has an output" );
+    t.draft.listen = device;
+    TEST_ASSERT ( !t.frame (), "nothing changes without a line" );
+    TEST_ASSERT ( t.draft.listen == device, "the listening device stays" );
+    t.draft.out = device;
+    TEST_ASSERT ( t.frame (), "the change is reported" );
+    TEST_ASSERT ( !t.draft.listen.set () && t.draft.out == device, "listening falls back to the system default" );
+    TEST_ASSERT ( !t.frame (), "the next frame changes nothing" );
+    return 0;
+}
+
+
+/** @brief Chybějící zařízení v konceptu zůstanou a nic se nad nimi nespustí. */
+static int test_audio_missing_kept ( void )
+{
+    st_TEST_CTX ctx;
+    st_TEST_AUDIO t ( "dummy" );
+    t.draft.out = { "No such output", 0, 1 };
+    t.draft.in = { "No such input", 0, 1 };
+    t.draft.listen = { "No such speaker", 0, 1 };
+    const audio::Line before = t.draft;
+    TEST_ASSERT ( !t.frame (), "nothing is replaced" );
+    t.press ( "Test tone" );
+    TEST_ASSERT ( t.draft == before, "the draft keeps the missing devices" );
+    TEST_ASSERT ( !t.session.owner () && !t.session.probe.active (), "nothing runs" );
+    return 0;
+}
+
+
+/** @brief Měřidlo drží linku nad konceptem, uvolní ji zrušení vstupu i zavření dialogu a uložené nastavení nemění. */
+static int test_audio_meter_holds_line ( void )
+{
+    st_TEST_CTX ctx;
+    st_TEST_AUDIO t ( "dummy" );
+    const audio::Endpoint input = t.first ( true );
+    t.frame ();
+    TEST_ASSERT ( !t.session.owner (), "no input, no claim" );
+    t.draft.in = input;
+    t.frame ();
+    TEST_ASSERT ( t.session.owner () && t.session.probe.active (), "the meter runs over the draft input" );
+    TEST_ASSERT ( t.session.line == audio::Line {}, "saved settings stay untouched" );
+    t.draft.in = {};
+    t.frame ();
+    TEST_ASSERT ( !t.session.owner () && !t.session.probe.active (), "no input releases the line" );
+    t.draft.in = input;
+    t.frame ();
+    audio::leaveSettings ( t.session );
+    TEST_ASSERT ( !t.session.owner () && !t.session.probe.active (), "closing the dialog releases the line" );
+    return 0;
+}
+
+
+/** @brief Linku přehrávače nebo rekordéru oddíl nechá být a převezme ji až po uvolnění. */
+static int test_audio_busy_line ( void )
+{
+    st_TEST_CTX ctx;
+    st_TEST_AUDIO t ( "dummy" );
+    const int other = 0;
+    t.draft.in = t.first ( true );
+    t.draft.out = t.first ( false );
+    TEST_ASSERT ( t.session.claim ( &other ), "another user holds the line" );
+    t.press ( "Test tone" );
+    TEST_ASSERT ( t.session.owner () == &other && !t.session.probe.active (), "the holder is not disturbed" );
+    audio::leaveSettings ( t.session );
+    TEST_ASSERT ( t.session.owner () == &other, "closing does not release a foreign line" );
+    t.frame ();
+    t.session.release ( &other );
+    t.frame ();
+    TEST_ASSERT ( t.session.owner () && t.session.probe.active (), "the meter starts when the line is free" );
+    return 0;
+}
+
+
+/** @brief Tón drží linku, dohraje sám a skončí i změnou výstupu a zavřením dialogu. */
+static int test_audio_tone_stops ( void )
+{
+    st_TEST_CTX ctx;
+    st_TEST_AUDIO t ( "dummy" );
+    const audio::Endpoint output = t.first ( false );
+    t.press ( "Test tone" );
+    TEST_ASSERT ( !t.session.owner (), "no output, no tone" );
+    t.draft.out = output;
+    t.press ( "Test tone" );
+    TEST_ASSERT ( t.session.owner (), "the tone holds the line" );
+    t.draft.out = {};
+    t.frame ();
+    TEST_ASSERT ( !t.session.owner (), "another output stops the tone" );
+    t.draft.out = output;
+    t.press ( "Test tone" );
+    TEST_ASSERT ( t.session.owner (), "the tone runs again" );
+    audio::leaveSettings ( t.session );
+    TEST_ASSERT ( !t.session.owner (), "closing the dialog stops the tone" );
+    t.press ( "Test tone" );
+    const Uint64 until = SDL_GetTicks () + 5000;
+    while ( t.session.owner () && SDL_GetTicks () < until ) {
+        SDL_Delay ( 10 );
+        t.frame ();
+    }
+    TEST_ASSERT ( !t.session.owner (), "the tone ends on its own" );
+    return 0;
+}
+
+
+/** @brief Odpojení výstupu ukončí tón hned a uvolní linku, cizí události ho nechají hrát. Běžící měřidlo linku drží dál. */
+static int test_audio_tone_unplugged ( void )
+{
+    st_TEST_CTX ctx;
+    st_TEST_AUDIO t ( "dummy" );
+    t.draft.out = t.first ( false );
+    const SDL_AudioDeviceID output = audio::resolve ( t.draft.out, false ).id;
+    TEST_ASSERT ( output, "the dummy driver has an output" );
+    const auto removed = [&] ( SDL_AudioDeviceID id, bool recording ) {
+        SDL_Event event {};
+        event.type = SDL_EVENT_AUDIO_DEVICE_REMOVED;
+        event.adevice.which = id;
+        event.adevice.recording = recording;
+        audio::handleSettingsEvent ( event, t.session );
+    };
+    removed ( output, false );
+    t.press ( "Test tone" );
+    TEST_ASSERT ( t.session.owner (), "the tone holds the line" );
+    removed ( output, true );
+    removed ( output + 1000, false );
+    removed ( 0, false );
+    TEST_ASSERT ( t.session.owner (), "other devices do not stop the tone" );
+    removed ( output, false );
+    TEST_ASSERT ( !t.session.owner (), "the line is free as soon as the output is gone" );
+    t.draft.in = t.first ( true );
+    t.press ( "Test tone" );
+    TEST_ASSERT ( t.session.probe.active (), "the meter runs with the tone" );
+    removed ( output, false );
+    TEST_ASSERT ( t.session.owner () && t.session.probe.active (), "the meter keeps the line" );
+    return 0;
+}
+
+
+/** @brief Příposlech jde zapnout jen nad vstupem, na zařízení linky se nepustí a zavření dialogu ho zastaví. */
+static int test_audio_monitoring ( void )
+{
+    st_TEST_CTX ctx;
+    st_TEST_AUDIO t ( "dummy" );
+    t.press ( "##action", ICON_LC_EAR );
+    TEST_ASSERT ( !t.session.monitorWanted, "nothing to monitor without an input" );
+    t.session.monitorWanted = true;
+    t.press ( "##action", ICON_LC_EAR );
+    TEST_ASSERT ( !t.session.monitorWanted, "a pending wish can be switched off without an input" );
+    t.draft.in = t.first ( true );
+    t.frame ();
+    t.press ( "##action", ICON_LC_EAR );
+    TEST_ASSERT ( t.session.monitorWanted && t.session.monitor.active (), "monitoring runs" );
+    t.draft.out = t.first ( false );
+    t.frame ();
+    TEST_ASSERT ( !t.session.monitorWanted && !t.session.monitor.active (), "the line itself is never monitored to" );
+    t.draft.out = {};
+    t.press ( "##action", ICON_LC_EAR );
+    TEST_ASSERT ( t.session.monitor.active (), "monitoring runs again" );
+    audio::leaveSettings ( t.session );
+    TEST_ASSERT ( !t.session.monitor.active () && !t.session.owner (), "closing the dialog stops monitoring" );
+    return 0;
+}
+
+
+/** @brief Bez zvuku SDL zůstane oddíl použitelný a koncept beze změny. */
+static int test_audio_unavailable ( void )
+{
+    st_TEST_CTX ctx;
+    st_TEST_AUDIO t ( "no-such-driver" );
+    t.draft.out = { "Output", 0, 1 };
+    t.draft.in = { "Input", 0, 1 };
+    const audio::Line before = t.draft;
+    TEST_ASSERT ( !t.frame (), "the section draws" );
+    t.press ( "Test tone" );
+    t.press ( "Refresh devices" );
+    TEST_ASSERT ( t.draft == before && !t.session.owner (), "nothing runs and nothing is lost" );
+    TEST_ASSERT ( !SDL_WasInit ( SDL_INIT_AUDIO ), "the driver really does not exist" );
+    return 0;
+}
+
+
+/**
+ * @brief Pustí zkušební tón přes ovladač SDL disk a přečte zapsaný levý kanál.
+ * @param file   Výstupní soubor ovladače v existující složce.
+ * @param invert Obrácená polarita konceptu.
+ * @param change Změna konceptu 300 ms po spuštění tónu, NULL bez změny.
+ * @return Vzorky S16 při 48 kHz bez okolního ticha, prázdné při chybě.
+ */
+static std::vector<int16_t> tone_on_wire ( const std::filesystem::path &file, bool invert, void ( *change ) ( audio::Line & ) = NULL )
+{
+    SDL_AudioSpec spec {};
+    {
+        st_TEST_CTX ctx;
+        st_TEST_AUDIO t ( "disk" );
+        SDL_SetHintWithPriority ( SDL_HINT_AUDIO_DISK_OUTPUT_FILE, file.u8string ().c_str (), SDL_HINT_OVERRIDE );
+        t.draft.out = t.first ( false );
+        t.draft.outLevel = 50;
+        t.draft.outInvert = invert;
+        const audio::Resolved out = audio::resolve ( t.draft.out, false );
+        t.press ( "Test tone" );
+        /* formát zařízení platí až po otevření */
+        if ( !t.session.owner () || !SDL_GetAudioDeviceFormat ( out.id, &spec, NULL ) ) return {};
+        const Uint64 until = SDL_GetTicks () + 5000;
+        const Uint64 middle = SDL_GetTicks () + 300;
+        while ( t.session.owner () && SDL_GetTicks () < until ) {
+            SDL_Delay ( 5 );
+            if ( change && SDL_GetTicks () >= middle ) {
+                change ( t.draft );
+                change = NULL;
+            }
+            t.frame ();
+        }
+    }
+    std::ifstream input ( file, std::ios::binary );
+    const std::vector<char> raw ( std::istreambuf_iterator<char> ( input ), {} );
+    const SDL_AudioSpec mono { SDL_AUDIO_S16, 1, 48000 };
+    const size_t whole = SDL_AUDIO_FRAMESIZE ( spec );
+    Uint8 *converted = NULL;
+    int size = 0;
+    if ( !SDL_ConvertAudioSamples ( &spec, (const Uint8 *) raw.data (), (int) ( raw.size () / whole * whole ), &mono, &converted, &size ) ) return {};
+    const int16_t *samples = (const int16_t *) converted;
+    int first = 0, last = size / 2;
+    /* ticho za tónem je u obrácené polarity i bez ní na středu rozsahu */
+    while ( first < last && abs ( samples[first] ) < 1000 ) first++;
+    while ( first < last && abs ( samples[last - 1] ) < 1000 ) last--;
+    std::vector<int16_t> result ( samples + first, samples + last );
+    SDL_free ( converted );
+    return result;
+}
+
+
+/** @brief Dočasná složka testu v pracovním adresáři. Po dobu života mlčí i výpis SDL. */
+struct st_TEST_FOLDER {
+    /** @brief Založí složku. Ovladač disk hlásí každé otevření jako kritickou zprávu, ve výpisu testu by vypadala jako chyba.
+     * @param prefix Začátek jména složky. */
+    explicit st_TEST_FOLDER ( const char *prefix )
+        : path ( std::filesystem::current_path () / ( prefix + std::to_string ( SDL_GetPerformanceCounter () ) ) )
+    {
+        ready = std::filesystem::create_directory ( path );
+        SDL_GetLogOutputFunction ( &log, &context );
+        SDL_SetLogOutputFunction ( [] ( void *, int, SDL_LogPriority, const char * ) {}, NULL );
+    }
+    /** @brief Vrátí výpis SDL a smaže složku s obsahem, chybu přejde. */
+    ~st_TEST_FOLDER ()
+    {
+        std::error_code ignored;
+        SDL_SetLogOutputFunction ( log, context );
+        std::filesystem::remove_all ( path, ignored );
+    }
+    st_TEST_FOLDER ( const st_TEST_FOLDER & ) = delete;
+    st_TEST_FOLDER &operator= ( const st_TEST_FOLDER & ) = delete;
+
+    std::filesystem::path path;          /**< Složka testu. */
+    bool ready;                          /**< Složka je nově založená. */
+    SDL_LogOutputFunction log = NULL;    /**< Původní výpis SDL. */
+    void *context = NULL;                /**< Údaj původního výpisu. */
+};
+
+
+/** @brief Tón je sekundový obdélník 1 kHz s úrovní a polaritou z konceptu. */
+static int test_audio_tone_on_wire ( void )
+{
+    st_TEST_FOLDER folder ( "tapemz-tone-" );
+    TEST_ASSERT ( folder.ready, "the test folder is new" );
+    const std::vector<int16_t> tone[2] = { tone_on_wire ( folder.path / "plain.raw", false ),
+                                           tone_on_wire ( folder.path / "inverted.raw", true ) };
+    for ( int inverted = 0; inverted < 2; inverted++ ) {
+        TEST_ASSERT_EQ_INT ( tone[inverted].size (), 48000 );
+        for ( int i = 0; i < 48000; i++ ) {
+            const int level = ( ( i / 24 ) % 2 == inverted ) ? 16384 : -16384;
+            TEST_ASSERT ( abs ( tone[inverted][i] - level ) < 200, "a full scale square at half the level" );
+        }
+    }
+    return 0;
+}
+
+
+/** @brief Změna úrovně platí hned pro hrající tón, změna polarity ho pustí znovu od začátku. */
+static int test_audio_tone_follows_draft ( void )
+{
+    st_TEST_FOLDER folder ( "tapemz-tone-change-" );
+    TEST_ASSERT ( folder.ready, "the test folder is new" );
+    const std::vector<int16_t> level = tone_on_wire ( folder.path / "level.raw", false, [] ( audio::Line &draft ) { draft.outLevel = 25; } );
+    const std::vector<int16_t> flipped = tone_on_wire ( folder.path / "polarity.raw", false, [] ( audio::Line &draft ) { draft.outInvert = true; } );
+    TEST_ASSERT_EQ_INT ( level.size (), 48000 );
+    TEST_ASSERT ( abs ( level.front () - 16384 ) < 200, "the tone starts at the original level" );
+    for ( int i = 47000; i < 48000; i++ ) {
+        TEST_ASSERT ( abs ( level[i] - ( ( i / 24 ) % 2 ? -8192 : 8192 ) ) < 200, "the end of the tone has the new level" );
+    }
+    /* zavření zařízení založí soubor ovladače znovu, zůstane v něm jen nový tón */
+    TEST_ASSERT_EQ_INT ( flipped.size (), 48000 );
+    for ( int i = 0; i < 48000; i++ ) {
+        TEST_ASSERT ( abs ( flipped[i] - ( ( i / 24 ) % 2 ? 16384 : -16384 ) ) < 200, "the restarted tone is inverted" );
+    }
+    return 0;
+}
+
+
 int main ( void )
 {
     RUN_TEST ( test_dlg_confirm_destructive_enter_cancels );
@@ -1582,5 +1972,15 @@ int main ( void )
     RUN_TEST ( test_dlg_unsaved_list_multiline_error );
     RUN_TEST ( test_dlg_chain_key_answers_one );
     RUN_TEST ( test_dlg_file_changed_overwrite_delay );
+    RUN_TEST ( test_audio_listen_excludes_line );
+    RUN_TEST ( test_audio_missing_kept );
+    RUN_TEST ( test_audio_meter_holds_line );
+    RUN_TEST ( test_audio_busy_line );
+    RUN_TEST ( test_audio_tone_stops );
+    RUN_TEST ( test_audio_tone_unplugged );
+    RUN_TEST ( test_audio_monitoring );
+    RUN_TEST ( test_audio_unavailable );
+    RUN_TEST ( test_audio_tone_on_wire );
+    RUN_TEST ( test_audio_tone_follows_draft );
     TEST_SUMMARY ();
 }

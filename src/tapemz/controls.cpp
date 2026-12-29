@@ -228,6 +228,21 @@ bool text(const char *label,char *buffer,size_t size,const char *placeholder) {
     return ui::InputTextWithHint((std::string("##")+label).c_str(),placeholder ? placeholder : "",buffer,size);
 }
 
+void level(const char *label,float peak,float hold) {
+    row(label);
+    levelBar(peak,hold);
+}
+
+void levelBar(float peak,float hold) {
+    ui::ProgressBar(peak,{0,0},"");
+    if (hold<=0) return;
+    const auto lo=ui::GetItemRectMin(),hi=ui::GetItemRectMax();
+    const float width=std::max(1.f,px(2)),x=lo.x+std::floor((hi.x-lo.x-width)*std::min(hold,1.f));
+    // Kladná mez S16 je 32767 z 32768.
+    const auto color=hold>=32767/32768.f ? UI_COL_RED : UI_COL_TEXT;
+    ui::GetWindowDrawList()->AddRectFilled({x,lo.y},{x+width,hi.y},ui::GetColorU32(ImU32(color)));
+}
+
 bool fold(const char *label,bool unfolded) {
     line();
     const float height=px(UI_CONTROL_H);

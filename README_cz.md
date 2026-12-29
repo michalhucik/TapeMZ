@@ -395,7 +395,7 @@ Pravidla pro přepsání cíle určuje konkrétní nástroj. Převod do vstupní
 
 ## 9. TapeMZ! GUI / mz800emu
 
-### 9.1 GUI aplikace TapeMZ! 0.1.1
+### 9.1 GUI aplikace TapeMZ! 0.2.0
 
 První vydání. Otevírá TMZ, TZX, TAP, MZF, MZT a nahrávky WAV, každou pásku v samostatném okně nebo ve společném.
 

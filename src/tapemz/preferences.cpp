@@ -275,6 +275,7 @@ bool applyLine(Preferences &next,const std::string &key,const std::string &value
         {"name_style",next.style,0,3},
         {"places_width",next.placesWidth,80,1200},
         {"places_open",next.placesOpen,0,15},
+        {"audio_out_level",next.audio.outLevel,0,100},
     };
     for (auto &item:numbers) if (key==item.key) { number(value,item.low,item.high,item.value); return true; }
     const struct { const char *key; bool &value; } flags[]={
@@ -283,11 +284,19 @@ bool applyLine(Preferences &next,const std::string &key,const std::string &value
         {"japanese_names",next.japanese},
         {"new_window",next.newWindow},
         {"remember_recent",next.persist},
+        {"audio_out_invert",next.audio.outInvert},
+        {"audio_in_invert",next.audio.inInvert},
     };
     for (auto &item:flags) if (key==item.key) {
         if (value=="0" || value=="1") item.value=value=="1";
         return true;
     }
+    const struct { const char *key; audio::Endpoint &value; } devices[]={
+        {"audio_out",next.audio.out},
+        {"audio_in",next.audio.in},
+        {"audio_listen",next.audio.listen},
+    };
+    for (auto &item:devices) if (key==item.key) { audio::decode(value,item.value); return true; }
     if (key=="language") {
         for (auto code:Preferences::languages) if (value==code) next.language=value;
         return true;
@@ -370,7 +379,7 @@ Preferences::Load Preferences::load(const std::string &path) {
 
 bool Preferences::write(const std::string &path) const {
     if (path.empty() || zoom<zoomMin || zoom>zoomMax || languageIndex()<0 || style<0 || style>3 ||
-        bookmarks.size()>bookmarkMax) return false;
+        bookmarks.size()>bookmarkMax || audio.outLevel<0 || audio.outLevel>100) return false;
     try {
         std::ostringstream s;
         s.imbue(std::locale::classic());
@@ -379,7 +388,10 @@ bool Preferences::write(const std::string &path) const {
          <<"\nwidth="<<width<<"\nheight="<<height<<"\nmaximized="<<maximized
          <<"\ninspector="<<inspector<<"\nname_style="<<style<<"\njapanese_names="<<japanese
          <<"\nnew_window="<<newWindow<<"\nplaces_width="<<placesWidth<<"\nplaces_open="<<placesOpen
-         <<"\nremember_recent="<<persist<<'\n';
+         <<"\nremember_recent="<<persist
+         <<"\naudio_out="<<audio::encode(audio.out)<<"\naudio_out_level="<<audio.outLevel
+         <<"\naudio_out_invert="<<audio.outInvert<<"\naudio_in="<<audio::encode(audio.in)
+         <<"\naudio_in_invert="<<audio.inInvert<<"\naudio_listen="<<audio::encode(audio.listen)<<'\n';
         for (auto &[slot,rect]:layout) {
             if (slot>32 || !rect.valid()) return false;
             s<<"window."<<slot<<'='<<rect.x<<' '<<rect.y<<' '<<rect.w<<' '<<rect.h<<'\n';
@@ -565,7 +577,7 @@ bool PreferenceSync::exchange(const std::string &path,Preferences &live,bool sav
             live.japanese!=base.japanese || live.style!=base.style ||
             live.inspector!=base.inspector || live.persist!=base.persist ||
             live.bookmarks!=base.bookmarks || live.placesOpen!=base.placesOpen ||
-            live.newWindow!=base.newWindow || live.placesWidth!=base.placesWidth ||
+            live.newWindow!=base.newWindow || live.placesWidth!=base.placesWidth || !(live.audio==base.audio) ||
             (live.persist && (live.recent!=base.recent || live.folders!=base.folders || live.openDir!=base.openDir || live.saveDir!=base.saveDir));
         const auto target=fs::u8path(path);
         if (!save && !changed && !fs::exists(target)) return true;
@@ -600,6 +612,15 @@ bool PreferenceSync::exchange(const std::string &path,Preferences &live,bool sav
         if (live.inspector!=base.inspector) next.inspector=live.inspector;
         if (live.japanese!=base.japanese) next.japanese=live.japanese;
         if (live.style!=base.style) next.style=live.style;
+        auto pick=[&](auto member) {
+            if (!(live.audio.*member==base.audio.*member)) next.audio.*member=live.audio.*member;
+        };
+        pick(&audio::Line::out);
+        pick(&audio::Line::outLevel);
+        pick(&audio::Line::outInvert);
+        pick(&audio::Line::in);
+        pick(&audio::Line::inInvert);
+        pick(&audio::Line::listen);
         if (live.persist!=base.persist) next.persist=live.persist;
         // Při vzdáleném zapnutí nesmí být zveřejněna dřívější soukromá historie.
         if (!next.persist || !base.persist) {

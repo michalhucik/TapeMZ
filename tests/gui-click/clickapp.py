@@ -134,6 +134,7 @@ class App:
         env["TAPEMZ_CONFIG_DIR"] = self.cfg_dir
         env["TAPEMZ_CLICK_PROBE_FILE"] = self.probe_file
         env["GUI_ID_LOG"] = os.path.join(self.work, "ids.log")  # duplicitní ID prvků, vyhodnotí runner.py
+        env["SDL_AUDIO_DRIVER"] = "dummy"  # skutečná zvuková zařízení nikdy, jiný ovladač jen výslovně v extra_env
         env.update(self.extra_env)
         self.state = None
         self.killed = False

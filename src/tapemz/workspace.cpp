@@ -152,17 +152,19 @@ static void inspectorDivider(Preferences &prefs,unsigned key,int current,int max
 bool lowWindow() { return ui::GetContentRegionAvail().y<px(310); }
 
 void workspace(SDL_Window *window, Tape &t,const std::vector<std::unique_ptr<Tape>> &tapes,
-               Preferences &prefs,unsigned display,float foot,const std::string &profile) {
+               Preferences &prefs,unsigned display,float foot,const std::string &profile,audio::Session &line) {
     auto &tools = t.tools;
     const auto &d = *t.doc;
     const bool blocks = d.format == TAPE_TMZ || d.format == TAPE_TZX;
     const char *formats[] = { _("Raw"), "MZF / MZT", "ZX TAP", "TMZ", "TZX", "WAV" };
     auto &deck = tools.deck;
+    deck.session = &line;
     const char *panels[] = { _("Info"), blocks ? _("Blocks") : _("Records"), _("Hexdump"), _("Report"),
                              _("Signal"), _("Export"), _("Recovery"), _("Edit"), _("Emulator"), _("Compare"), _("Control flow") };
     const float u = ui::GetFontSize();
     const bool compact = ui::GetContentRegionAvail().x < 65*u;
-    const bool smallTransport = ui::GetContentRegionAvail().x < 49*u;
+    // Šířka spodní lišty bez okrajů, stejná mez jako v Deck::controls(). Jinak by hlasitost nebyla nikde.
+    const bool smallTransport = ui::GetContentRegionAvail().x-px(20) < 49*u;
     const bool folded=ui::GetContentRegionAvail().x<px(600);
     const bool popupDetails=ui::GetContentRegionAvail().x<px(916);
     const bool low=lowWindow();

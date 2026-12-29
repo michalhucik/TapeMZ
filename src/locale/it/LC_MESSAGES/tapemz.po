@@ -345,9 +345,6 @@ msgstr "Ripristina impostazioni"
 msgid "Reset window size and scale"
 msgstr "Ripristina dimensioni e scala della finestra"
 
-msgid "Restore defaults? Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
-msgstr "Ripristinare le impostazioni predefinite? I file recenti, le cartelle memorizzate e i segnalibri saranno conservati. Salva per ripristinare la disposizione delle finestre al prossimo avvio."
-
 msgid "Return to Main Window"
 msgstr "Torna alla finestra principale"
 
@@ -569,9 +566,6 @@ msgstr "Ingresso di registrazione scollegato."
 
 msgid "Recording input stopped supplying samples."
 msgstr "L'ingresso non fornisce più campioni."
-
-msgid "Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."
-msgstr "La registrazione inizia dopo la scelta di un nuovo file WAV. Il monitoraggio è disattivato. La registrazione si arresta al limite di dimensione."
 
 msgid "Recording write failed. Check free disk space."
 msgstr "Errore di scrittura. Verifica lo spazio libero sul disco."
@@ -3869,9 +3863,6 @@ msgstr "Trascinare i file MZF, M12 o MZT su una riga nell'ordine del nastro senz
 msgid "Use the arrow keys to move through rows. Hold Shift to extend the selection. Enter opens the bytes of the current row."
 msgstr "Usare le frecce per cambiare riga. Tenere premuto Maiusc per estendere la selezione. Invio mostra i byte della riga corrente."
 
-msgid "A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."
-msgstr "L'audio di un'uscita separata è inizialmente disattivato. Selezionare un breve intervallo, regolare il livello e riattivare l'audio per la prova. L'audio esportato non cambia."
-
 msgid "Playback device disconnected. Choose an output before continuing."
 msgstr "Dispositivo di riproduzione scollegato. Scegliere un'uscita prima di continuare."
 
@@ -4514,3 +4505,127 @@ msgstr "Controllato alle %s"
 
 msgid "On macOS, press Cmd+Shift+. in file dialogs instead of Ctrl+H to show or hide names starting with a dot."
 msgstr "Su macOS, nelle finestre dei file premere Cmd+Shift+. (punto) invece di Ctrl+H per mostrare o nascondere i nomi che iniziano con un punto."
+
+msgid "(unavailable)"
+msgstr "(non disponibile)"
+
+msgid "Applied to the saved WAV. Do not invert it again when decoding."
+msgstr "Viene applicata al WAV salvato. Non invertirla di nuovo in decodifica."
+
+msgid "Input from computer"
+msgstr "Ingresso dal computer"
+
+msgid "Invert input polarity"
+msgstr "Inverti polarità in ingresso"
+
+msgid "Invert output polarity"
+msgstr "Inverti polarità in uscita"
+
+msgid "Listen"
+msgstr "Ascolta"
+
+msgid "Listening device"
+msgstr "Dispositivo di ascolto"
+
+msgid "Listening device is not available. Choose one in Settings."
+msgstr "Il dispositivo di ascolto non è disponibile. Sceglierne uno nelle Impostazioni."
+
+msgid "Monitor"
+msgstr "Monitoraggio"
+
+msgid "Monitoring is delayed and not exact."
+msgstr "Il monitoraggio è in ritardo e non è esatto."
+
+msgid "Monitoring is off."
+msgstr "Il monitoraggio è disattivato."
+
+msgid "Monitoring is on."
+msgstr "Il monitoraggio è attivo."
+
+msgid "Monitoring needs a listening device other than the line to the computer."
+msgstr "Il monitoraggio richiede un dispositivo di ascolto diverso dalla linea verso il computer."
+
+msgid "Listening would play to the line to the computer. Choose a listening device in Settings."
+msgstr "Ascolta riprodurrebbe sulla linea verso il computer. Scegliere un dispositivo di ascolto nelle Impostazioni."
+
+msgid "Sending to the computer was interrupted."
+msgstr "L'invio al computer è stato interrotto."
+
+msgid "The system default output is the line to the computer. Sounds of other programs will reach it."
+msgstr "L'uscita predefinita del sistema è la linea verso il computer. Vi arriveranno i suoni degli altri programmi."
+
+msgid "Monitoring is on, but nothing is playing."
+msgstr "Il monitoraggio è attivo, ma non viene riprodotto nulla."
+
+msgid "Monitoring volume"
+msgstr "Volume del monitoraggio"
+
+msgid "Not set"
+msgstr "Non impostato"
+
+msgid "Open Settings"
+msgstr "Apri Impostazioni"
+
+msgid "Output level"
+msgstr "Livello di uscita"
+
+msgid "Output to computer"
+msgstr "Uscita verso il computer"
+
+msgid "Output to the computer is not available."
+msgstr "L'uscita verso il computer non è disponibile."
+
+msgid "Recording input is not available."
+msgstr "L'ingresso di registrazione non è disponibile."
+
+msgid "Recording starts after you choose a new WAV file. Recording stops at the size limit."
+msgstr "La registrazione inizia dopo la scelta di un nuovo file WAV. La registrazione si arresta al limite di dimensione."
+
+msgid "Restore defaults? The audio devices will be reset too. Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
+msgstr "Ripristinare le impostazioni predefinite? Verranno reimpostati anche i dispositivi audio. I file recenti, le cartelle memorizzate e i segnalibri saranno conservati. Salva per ripristinare la disposizione delle finestre al prossimo avvio."
+
+msgid "Send to computer"
+msgstr "Invia al computer"
+
+#, c-format
+msgid "Sending at %d %%"
+msgstr "Invio al %d %%"
+
+msgid "Set the output to the computer in Settings first."
+msgstr "Prima impostare l'uscita verso il computer nelle Impostazioni."
+
+msgid "Test tone"
+msgstr "Tono di prova"
+
+msgid "The line to the computer is already in use."
+msgstr "La linea verso il computer è già in uso."
+
+msgid "The line to the computer is in use."
+msgstr "La linea verso il computer è in uso."
+
+msgid "The system default output should not be the line to the computer."
+msgstr "L'uscita predefinita del sistema non dovrebbe essere la linea verso il computer."
+
+msgid "Line to the computer"
+msgstr "Linea verso il computer"
+
+msgid "Connect the PC to a Sharp computer with two audio cables, one from an output of the PC and one into an input. Set both under File > Settings in the Audio section. A missing device is never replaced by another one. Devices with the same name get a number."
+msgstr "Collega il PC a un computer Sharp con due cavi audio, uno da un'uscita del PC e uno a un ingresso. Imposta entrambi in File > Impostazioni, nella sezione Audio. Un dispositivo mancante non viene mai sostituito con un altro. I dispositivi con lo stesso nome hanno un numero."
+
+msgid "Output level and Invert output polarity apply to sending. Test tone plays a short 1 kHz tone to the chosen output. While Settings are open, the meter shows the chosen input."
+msgstr "Livello di uscita e Inverti polarità in uscita valgono per l'invio. Tono di prova riproduce un breve tono di 1 kHz sull'uscita scelta. Finché le Impostazioni sono aperte, l'indicatore mostra l'ingresso scelto."
+
+msgid "To send a tape, choose Send to computer under Playback output or in the bottom bar. Level and polarity are read from Settings when you press Play and stay the same until you pause or stop. Exported files never change."
+msgstr "Per inviare un nastro, scegli Invia al computer sotto Uscita audio o nella barra inferiore. Livello e polarità vengono letti dalle Impostazioni quando premi Riproduci e restano invariati fino alla pausa o all'arresto. I file esportati non cambiano mai."
+
+msgid "Listen plays the tape on the listening device. The volume slider and Mute apply only to Listen."
+msgstr "Ascolta riproduce il nastro sul dispositivo di ascolto. Il cursore del volume e Disattiva audio valgono solo per Ascolta."
+
+msgid "To record from the computer, press Ctrl+R. The dialog preselects the input of the line and shows its level before you choose a file. Invert polarity is written into the WAV, so do not invert it again when decoding. You cannot change it while recording."
+msgstr "Per registrare dal computer premi Ctrl+R. La finestra preseleziona l'ingresso della linea e ne mostra il livello prima che tu scelga il file. Inverti polarità viene scritta nel WAV, quindi non invertirla di nuovo in decodifica. Non si può cambiare durante la registrazione."
+
+msgid "Monitor plays to the listening device. In Settings and in the recording dialog you hear the input from the computer, in the player only the signal being sent while it plays. The slider beside the button sets the monitoring volume. Monitoring is off after start and delayed. The output to the computer cannot be the listening device."
+msgstr "Monitoraggio riproduce sul dispositivo di ascolto. Nelle Impostazioni e nella finestra di registrazione si sente l'ingresso dal computer, nel lettore solo il segnale inviato durante la riproduzione. Il cursore accanto al pulsante regola il volume del monitoraggio. All'avvio il monitoraggio è disattivato e ha un ritardo. L'uscita verso il computer non può essere il dispositivo di ascolto."
+
+msgid "Set the output of the PC as high as possible. If loading fails, try the other polarity. TapeMZ! cannot set the input level of the system. The result depends on the sound card, and other programs can still use the same devices."
+msgstr "Imposta l'uscita del PC più alta possibile. Se il caricamento fallisce, prova l'altra polarità. TapeMZ! non può regolare il livello di ingresso del sistema. Il risultato dipende dalla scheda audio e altri programmi possono continuare a usare gli stessi dispositivi."

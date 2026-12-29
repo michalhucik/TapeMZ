@@ -148,6 +148,9 @@ struct Scenarios : ProbeContext {
     void clock();
     /** @brief TAPEMZ_SETTINGS_DPI kontroluje jazyk, přepínače, obě nápovědy a uložený profil. */
     void settingsDpi();
+    /** @brief TAPEMZ_AUDIO_SETTINGS ověří oddíl Audio nad ovladačem SDL dummy: poznámku o výchozím výstupu, měřidlo a tón
+     * nad konceptem, uvolnění linky po Save i Escape, uložený profil a shodné hodnoty po novém otevření. */
+    void audioSettings();
     /** @brief TAPEMZ_GRAPH ověří viditelnou výšku, obousměrnou navigaci a izolaci chybného skoku ve schématu. */
     void graph();
     /** @brief TAPEMZ_HARDWARE ověří opravu ID 33h včetně historie a zachování neznámého kódu. */
@@ -171,7 +174,8 @@ struct Scenarios : ProbeContext {
     void waveTail();
     /** @brief TAPEMZ_WAVE_SCAN ověří přehled sterea, výběr myší, zvětšení a otevření výřezu. */
     void waveScan();
-    /** @brief TAPEMZ_HANDLES vybírá výstup SDL dummy a kontroluje samostatné ohlášení ztráty zařízení bez chyby převodu.
+    /** @brief TAPEMZ_HANDLES přepíná cíl přehrávání na linku nad výstupem SDL dummy: odmítnutí bez nastavené linky,
+     * úroveň, příposlech, vlastnictví linky a samostatné ohlášení ztráty zařízení bez chyby převodu.
      * TAPEMZ_HANDLES ověří značku, tažení okraje výběru, Escape, meze vzorků, historii výřezu, jednotky, ztlumení, přechody mezi značkami a historii značek. */
     void handles();
     /** @brief TAPEMZ_REMOVE ověří zrušení, potvrzení odebrání výběru a oba směry historie. */
@@ -247,6 +251,7 @@ static const Scenario table[]={
     {"TAPEMZ_INSERT_CLOCK",&Scenarios::insertClock},
     {"TAPEMZ_CLOCK",&Scenarios::clock},
     {"TAPEMZ_SETTINGS_DPI",&Scenarios::settingsDpi},
+    {"TAPEMZ_AUDIO_SETTINGS",&Scenarios::audioSettings},
     {"TAPEMZ_GRAPH",&Scenarios::graph},
     {"TAPEMZ_HARDWARE",&Scenarios::hardware},
     {"TAPEMZ_BRANCH",&Scenarios::branch},
@@ -1268,6 +1273,29 @@ void Scenarios::settingsDpi() {
     }
 }
 
+void Scenarios::audioSettings() {
+    ++frame;
+    const auto &draft=dialogSettings.draft.audio;
+    const bool released=!audioSession.owner() && !audioSession.probe.active() && !audioSession.monitor.active();
+    if (frame==10 && (!popupActive || draft.out.set() || !released)) error="GUI probe: Settings did not start without a line";
+    if (frame==30 && (!draft.out.set() || prefs.audio.out.set() || !probeVisible("audioNote")))
+        error="GUI probe: no note about the system default output";
+    if (frame==54 && (!draft.in.set() || !audioSession.probe.active() || !audioSession.owner() ||
+        !probeVisible("audioMeter") || audioSession.line.in.set())) error="GUI probe: the input meter does not run over the draft";
+    if (frame==74) {
+        Preferences restored;
+        if (popupActive || !released || !prefs.audio.out.set() || !prefs.audio.in.set() || !(audioSession.line==prefs.audio) ||
+            !restored.read(settings) || !(restored.audio==prefs.audio)) error="GUI probe: audio settings were not saved or applied";
+    }
+    if (frame==84 && (!popupActive || !(draft==prefs.audio) || !audioSession.probe.active()))
+        error="GUI probe: reopened Settings differ";
+    if (frame==92) {
+        if (popupActive || !released) error="GUI probe: Escape left the line open";
+        running=false;
+    }
+    if (!error.empty()) running=false;
+}
+
 void Scenarios::graph() {
     ++frame;
     if (frame==29 || frame==40 || frame==61) {
@@ -1479,6 +1507,7 @@ void Scenarios::waveScan() {
 
 void Scenarios::handles() {
     static unsigned before=0,after=0;
+    static bool sent=false;
     if (tapes.size()!=1) error="GUI probe: no signal input";
     else {
         const auto &t=*tapes.front();
@@ -1512,28 +1541,44 @@ void Scenarios::handles() {
         if (frame==152 && deck.head) error="GUI probe: transport missed start";
         if (frame==180 && (deck.left!=deck.cues.front().first || deck.right!=48000 || deck.head!=deck.left))
             error="GUI probe: wrong interval after double click "+std::to_string(deck.left)+".."+std::to_string(deck.right);
-        if (frame==201 && (deck.output()==SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK || !deck.muted ||
-            deck.volume()!=0.f || deck.playing)) error="GUI probe: no muted output";
-        if (frame==201 && error.empty()) {
+        if (frame==195 && (!popupActive || deck.error.empty() || deck.target()!=Deck::Target::Listen))
+            error="GUI probe: sending without a line was not refused";
+        if (frame==203) {
+            if (popupActive || !deck.error.empty()) error="GUI probe: stale message about the missing line";
+            const auto outputs=audio::devices(false);
+            if (outputs.empty()) error="GUI probe: no virtual output";
+            else audioSession.line.out=audio::endpoint(outputs.front());
+            audioSession.line.outLevel=40;
+        }
+        if (frame==215 && (deck.target()!=Deck::Target::Send || deck.muted || deck.gain!=.25f ||
+            deck.volume()!=.4f || deck.playing || audioSession.owner())) error="GUI probe: the tape was not switched to the line";
+        if ((frame==227 || frame==237) && (audioSession.monitorWanted!=(frame==227) || audioSession.monitor.active()))
+            error="GUI probe: the Monitor button did not switch";
+        // Úsek je krátký, na pomalém počítači může do kontroly dohrát.
+        if (frame>245 && frame<=255 && deck.playing) sent=audioSession.owner()==&deck && deck.volume()==.4f;
+        if (frame==255 && !sent) error="GUI probe: the tape was not sent to the line";
+        if (frame==255 && error.empty()) {
+            const auto line=audio::resolve(audioSession.line.out,false);
             SDL_Event event{};
             event.type=SDL_EVENT_AUDIO_DEVICE_REMOVED;
-            event.adevice.which=deck.output();
+            event.adevice.which=line.id;
             if (!SDL_PushEvent(&event)) error=SDL_GetError();
         }
-        if (frame==205 && (!popupActive || deck.error.empty() || !t.tools.result.error.empty() ||
-            deck.output()==SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK || deck.playing))
+        if (frame==260 && (!popupActive || deck.error.empty() || !t.tools.result.error.empty() ||
+            deck.target()!=Deck::Target::Send || deck.playing || audioSession.owner()))
             error="GUI probe: no separate playback device error";
-        if (frame==213 && (popupActive || !deck.error.empty() || t.panel!=Signal))
+        if (frame==269 && (popupActive || !deck.error.empty() || t.panel!=Signal))
             error="GUI probe: stale playback device error";
-        if (frame==232 && (deck.output()!=SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK || deck.muted ||
+        if (frame==279 && (deck.target()!=Deck::Target::Listen || deck.muted ||
             deck.volume()!=.25f || deck.playing)) error="GUI probe: monitor settings were not restored";
-        if (frame==240 && (t.dirty() || !deck.cues.empty() || !t.canTravel(true) || t.canTravel(false)))
+        if (frame==287 && (t.dirty() || !deck.cues.empty() || !t.canTravel(true) || t.canTravel(false)))
             error="GUI probe: marker undo did not restore clean recording";
-        if (frame==248 && (!t.dirty() || deck.cues.size()!=1 || t.canTravel(true) ||
-            !t.canTravel(false) || deck.cues.front().first!=deck.left || deck.head!=deck.left))
+        if (frame==287) after=deck.head; // Po přehrávání už hlava nestojí na začátku výběru.
+        if (frame==295 && (!t.dirty() || deck.cues.size()!=1 || t.canTravel(true) ||
+            !t.canTravel(false) || deck.cues.front().first!=deck.left || deck.head!=after))
             error="GUI probe: marker redo changed the selection or head";
     }
-    if (!error.empty() || frame==248) running=false;
+    if (!error.empty() || frame==295) running=false;
 }
 
 void Scenarios::remove() {

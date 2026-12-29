@@ -430,6 +430,7 @@ def _forward(ctx, a, *files):
     env = dict(os.environ)
     env["PATH"] = system.env_path(env)
     env["TAPEMZ_CONFIG_DIR"] = a.cfg_dir
+    env["SDL_AUDIO_DRIVER"] = "dummy"
     env.pop("TAPEMZ_CLICK_PROBE_FILE", None)
     p = subprocess.Popen([a.exe] + [os.path.abspath(f) for f in files], cwd=a.cwd, env=env,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -33,7 +33,8 @@ bool probeVisible(const char *name);
  * TAPEMZ_WAVE_TAIL ověří oba stavy souhlasu s obnovou konce PCM16 a otevření poslední minuty.
  * TAPEMZ_WAVE_SCAN přetáhne výběr přes špičku uprostřed dlouhého WAV a zvětší výřez.
  * TAPEMZ_HANDLES kontroluje i historii výřezu, mikrosekundy a přepnutí ztlumení.
- * TAPEMZ_HANDLES vybere výstup ovladače dummy, potvrdí odpojení a obnoví hlasitost výchozího poslechu.
+ * TAPEMZ_HANDLES zkusí odesílání bez linky, potom ho s výstupem ovladače dummy zvolí v liště, přepne příposlech,
+ * spustí přehrávání, potvrdí odpojení a v panelu vrátí poslech.
  * TAPEMZ_HANDLES projde značku v obou směrech a dvojklikem vybere zbytek nahrávky.
  * TAPEMZ_HANDLES vybere rozsah u značky, posune pravý úchyt, zruší levý a zadá čísla vzorků.
  * TAPEMZ_REMOVE nejprve zruší Delete a poté potvrdí odebrání přes lištu.
@@ -65,6 +66,7 @@ bool probeVisible(const char *name);
  * TAPEMZ_BATCH_DETAIL otevře detail a přejde na zdroj nebo zapsaný výstup.
  * TAPEMZ_BATCH_SIDE zobrazí seznam, otevře volbu strany a vybere B pro šablonu názvu.
  * TAPEMZ_SETTINGS_DPI zvolí jazyk systému a přepne všechny čtyři volby Nastavení.
+ * TAPEMZ_AUDIO_SETTINGS vybere v Nastavení výstup i vstup linky, pustí zkušební tón, uloží a dialog znovu otevře.
  * TAPEMZ_GRAPH přejde ve schématu na cíl i zdroj a zapne filtr varování v nabídce.
  * TAPEMZ_HARDWARE upraví ID v 33h, zkontroluje neznámou položku i historii.
  * TAPEMZ_BRANCH v režimu Edit upraví první popisek původního 28h a ověří historii.

@@ -3,6 +3,7 @@
  * @brief Uživatelské nastavení okna a omezená historie souborů.
  */
 #pragma once
+#include "audio_config.hpp"
 #include <map>
 #include <string>
 #include <vector>
@@ -133,6 +134,7 @@ struct Preferences {
      * @throws std::bad_alloc Nedostatek paměti. */
     static std::string fallbackFolder(const std::string &current,const std::string &documents,const std::string &home);
     bool japanese=false; /**< Výchozí zobrazení názvů nově otevíraných dokumentů. */
+    audio::Line audio; /**< Zvuková linka mezi PC a počítačem. */
     std::vector<std::string> recent; /**< Vlastní absolutní cesty pouze k dokumentům na disku. */
 
     /**
@@ -205,7 +207,8 @@ struct Preferences {
      * @param path Umístění souboru ve složce aplikace, existující nastavení se nahradí.
      * @return true po úspěšném zápisu, false při chybě souborového systému nebo dat.
      * @pre Platné hodnoty, výhradní přístup k instanci.
-     * @post Neplatná cesta v historii se vynechá, neplatná záložka nebo rozměr zápis odmítne.
+     * @post Neplatná cesta v historii se vynechá, neplatná záložka, rozměr nebo úroveň linky zápis odmítne.
+     * Zařízení linky, které nejde uložit (viz audio::encode()), se zapíše jako nenastavené.
      */
     bool write(const std::string &path) const;
 };
@@ -235,6 +238,7 @@ struct PreferenceSync {
      * Poškozený soubor odloží jako .bad (dřívější posune), nastaví damaged a zapíše místní stav, jen když je co zapsat.
      * @pre base odpovídá původním hodnotám live. Uživatel právě neupravuje dialog.
      * @post U stejných položek má přednost poslední místní změna. Ostatní se převezmou.
+     * Položky zvukové linky se slučují každá zvlášť, zařízení jako jeden celek.
      * Vynechání dříve známé pozice odstraní tento záznam při nejbližším zápisu.
      * Šířky inspektoru se slučují zvlášť pro každý panel a displej. Obnovení je zruší.
      * Záložky se slučují podle uložených cest. Souběžné různé názvy nové cesty

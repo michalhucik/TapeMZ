@@ -1,6 +1,7 @@
 /** @file settings.hpp
  * @brief Transakční dialog nastavení a jazyk desktopového rozhraní. */
 #pragma once
+#include "audio_line.hpp"
 #include "preferences.hpp"
 #include <imgui.h>
 
@@ -41,7 +42,10 @@ struct SettingsDialog {
      * @param path Platný soubor nastavení nebo prázdná cesta pro režim čtení.
      * @param workers Odložit sloučení předvoleb během úloh využívajících překlady.
      * @param sync Stav sloučení s jinými instancemi, vlastněný hlavním oknem.
+     * @param session Zvuková linka. Oddíl Audio s ní zkouší neuložené zařízení, při zavření dialogu ji uvolní.
+     * Uložené nastavení do ní převede volající.
      * @return True po uložení. Chybu zobrazuje v dialogu, zrušení zahodí změny.
      * @pre Aktivní hlavní okno ImGui, argumenty vlastní volající. */
-    bool draw(bool open,Preferences &prefs,const std::string &path,bool workers,PreferenceSync &sync);
+    bool draw(bool open,Preferences &prefs,const std::string &path,bool workers,PreferenceSync &sync,
+              audio::Session &session);
 };

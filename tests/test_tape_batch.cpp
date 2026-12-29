@@ -385,6 +385,77 @@ static int compareBatchFormats() {
 }
 
 /**
+ * @brief Ověří uložený tvar zařízení zvukové linky včetně zvláštních znaků a odmítnutí chybného zápisu.
+ * @return Nula při úspěchu, jedna při první neshodě. Bez souborů a zvukových zařízení.
+ */
+static int endpoint_roundtrip_special() {
+    const audio::Endpoint device{"USB = Audio #2: ČŘ",1,2};
+    CHECK(device.set() && audio::encode(device)=="1/2/USB = Audio #2: ČŘ");
+    audio::Endpoint read;
+    CHECK(audio::decode(audio::encode(device),read) && read==device);
+    CHECK(audio::decode("0/1/a/b",read) && read.name=="a/b");
+    // Prázdný text znamená nenastaveno.
+    read=device;
+    CHECK(audio::encode({}).empty() && audio::decode("",read) && !read.set() && read==audio::Endpoint{});
+    for (const char *bad:{"5/2/x","2/2/x","a/1/x","0/a/x","0/0/x","-1/1/x","0/1/","0/1","x","/1/x","0//x",
+                          " 0/1/x","0/1/a\nb","0/1/a\tb","0/99999999999/x"}) {
+        read=device;
+        CHECK(!audio::decode(bad,read) && read==device);
+    }
+    // Co by nešlo načíst zpět, se nezapíše.
+    CHECK(audio::encode({"a\nb",0,1}).empty() && audio::encode({"x",2,2}).empty());
+    return 0;
+}
+
+/**
+ * @brief Zapíše a znovu načte nastavení linky a sloučí souběžné změny dvou instancí.
+ * @param dir Existující testovací adresář.
+ * @return Nula při úspěchu, jedna při první neshodě.
+ * @post Po úspěchu odstraní vlastní soubory.
+ */
+static int audio_prefs_roundtrip(const std::filesystem::path &dir) {
+    namespace fs = std::filesystem;
+    const auto settings=(dir/"audio.conf").u8string();
+    Preferences source;
+    source.audio.out={"USB = Audio #2: ČŘ",1,2};
+    source.audio.outLevel=35;
+    source.audio.outInvert=true;
+    source.audio.in={"Line In",0,1};
+    source.audio.inInvert=true;
+    source.audio.listen={"Speakers",0,1};
+    Preferences read;
+    CHECK(source.write(settings) && read.read(settings) && read.audio==source.audio);
+    for (const char *bad:{"audio_out_level=150","audio_out_level=-1","audio_out_level=","audio_out_invert=2",
+                          "audio_in_invert=yes","audio_out=5/2/x","audio_in=x","audio_listen=0/0/x"}) {
+        std::ofstream(fs::u8path(settings),std::ios::binary)<<bad<<'\n';
+        Preferences fresh;
+        CHECK(fresh.read(settings) && fresh.audio==audio::Line{} && fresh.audio.outLevel==100);
+    }
+    source.audio.outLevel=101;
+    CHECK(!source.write(settings));
+    CHECK(fs::remove(fs::u8path(settings)));
+    // Každá položka linky se slučuje zvlášť.
+    Preferences one,two;
+    PreferenceSync syncOne,syncTwo;
+    CHECK(syncOne.exchange(settings,one,true));
+    one.audio.out={"Out",0,1};
+    one.audio.outLevel=40;
+    one.audio.outInvert=true;
+    CHECK(syncOne.exchange(settings,one,false));
+    two.audio.in={"In",0,1};
+    two.audio.inInvert=true;
+    two.audio.listen={"Speakers",0,1};
+    CHECK(syncTwo.exchange(settings,two,false));
+    CHECK(two.audio.out==one.audio.out && two.audio.outLevel==40 && two.audio.outInvert);
+    CHECK(syncOne.exchange(settings,one,false) && one.audio==two.audio);
+    // Zrušení výběru je také změna.
+    one.audio.in={};
+    CHECK(syncOne.exchange(settings,one,false) && syncTwo.exchange(settings,two,false) && !two.audio.in.set());
+    CHECK(fs::remove(fs::u8path(settings)) && fs::remove(fs::u8path(settings+".lock")));
+    return 0;
+}
+
+/**
  * @brief Ověří rozpoznaný formát, použitý profil, kolize, průchod složkou, porovná dávkový a přímý převod, pořadí a strany vstupů i po chybě, plány, původ po spojení, historii a hromadnou extrakci.
  * @details Při vložení do TMZ ověří i správné přidělení původu po vynechání CMTSPEED
  * a odstranění částečného výsledku po chybě následujícího vstupu.
@@ -563,6 +634,7 @@ int main(int argc,char **argv) {
         CHECK(fs::remove(nested) && fs::remove(root));
     }
     CHECK(interruptedBatch(dir)==0);
+    CHECK(endpoint_roundtrip_special()==0 && audio_prefs_roundtrip(dir)==0);
     auto path = dir/fs::u8path("Páska.mzf");
     auto settings=(dir/"desktop.conf").u8string();
     {

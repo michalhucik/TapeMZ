@@ -199,6 +199,25 @@ def check_settings_dpi(exe, lang, scale, compact):
         subprocess.run([exe, "--smoke"], env=env, check=True, timeout=30)
 
 
+def check_audio_settings(exe, lang, scale, compact):
+    """Vybere v Nastavení výstup a vstup linky, uloží je a oddíl vyfotí. Zvuk zajišťuje ovladač SDL dummy."""
+    print(f"Testing audio settings ({lang}, {scale}%, compact={compact})", flush=True)
+    with tempfile.TemporaryDirectory(prefix="tapemz-") as tmp:
+        shot = Path(tmp) / "audio.bmp"
+        env = {k: v for k, v in os.environ.items() if not k.startswith("TAPEMZ_")}
+        env.update(TAPEMZ_CONFIG_DIR=tmp, TAPEMZ_PROBE="1", TAPEMZ_SCALE=scale, TAPEMZ_LANG=lang,
+                   TAPEMZ_AUDIO_SETTINGS="1", TAPEMZ_FRAME="54", TAPEMZ_SCREENSHOT=str(shot),
+                   SDL_AUDIO_DRIVER="dummy")
+        if compact:
+            env["TAPEMZ_COMPACT"] = "1"
+        subprocess.run([exe, "--smoke"], env=env, check=True, timeout=30)
+        saved = read_profile(Path(tmp) / "desktop.conf")
+        if any(not saved.get(key, [""])[0].startswith("0/1/") for key in ("audio_out", "audio_in")):
+            raise ValueError(f"The audio line was not saved: {saved}")
+        if not shot.is_file() or shot.read_bytes()[:2] != b"BM":
+            raise ValueError("No picture of the audio settings")
+
+
 def check_system_language(exe):
     """Uloží volbu systému a ověří nový výběr katalogu i F1 po restartu."""
     print("Testing system language order, fallback and localized manual", flush=True)
@@ -1443,7 +1462,8 @@ def check_base(exe):
         subprocess.run([exe, "--smoke"], env=env, check=True, timeout=30)
         kept["recent_folder"] = folder.replace("/", chr(92)) if sys.platform == "win32" else folder
         defaults = dict(language="en", zoom=100, width=1280, height=800, maximized=0, inspector=1, name_style=2,
-                        japanese_names=0, new_window=0, places_width=210, places_open=7, remember_recent=1)
+                        japanese_names=0, new_window=0, places_width=210, places_open=7, remember_recent=1,
+                        audio_out="", audio_out_level=100, audio_out_invert=0, audio_in="", audio_in_invert=0, audio_listen="")
         if read_profile(path) != {key: [str(value)] for key, value in (defaults | kept).items()}:
             raise ValueError(f"Reset changed recent paths or failed to reset the layout: {read_profile(path)}")
 
@@ -1691,6 +1711,8 @@ def main():
         (check_system_language, exe),
         (check_accented_folder, exe),
         (check_settings_dpi, exe, "cs", "200", True),
+        (check_audio_settings, exe, "en", "100", False),
+        (check_audio_settings, exe, "de", "200", True),
         (check_windows, exe),
     ]
     if len(sys.argv) == 4 and sys.argv[2] == "--step":
@@ -1713,6 +1735,7 @@ def check_ids():
     Kolize zapisuje sonda (src/tapemz/click_probe.cpp) do souboru GUI_ID_LOG. Kroky spuštěné přes --step ho zdědí
     a vyhodnocuje ho jen první proces.
     """
+    os.environ["SDL_AUDIO_DRIVER"] = "dummy"  # platí pro všechna spuštění programu, skutečná zařízení nikdy
     if os.environ.get("GUI_ID_LOG"):
         main()
         return

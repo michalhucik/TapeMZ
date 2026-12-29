@@ -1,13 +1,16 @@
 """Pracovní panely ze společných prvků: formulář Exportu, jeho náhled a čitelnost v úzkém okně."""
 import os
+import struct
 import sys
 import time
 
 import runner
 import tapes
-from scen_core import start
+from scen_core import confirm_name, start
 from steps import *
 
+RECORD = "Record audio"
+SETTINGS = "###settings"
 VIEW = "/view"  # okno panelu; stejné popisky má i navigace vlevo
 
 
@@ -115,6 +118,242 @@ def scen_report_fix(ctx):
     a.key("s", mods=("ctrl",), settle=10)
     data = open(path, "rb").read()
     ctx.check(data == bytes([3, 0, 0xFF, 1, 0xFE, 3, 0, 0xFF, 1, 0xFE]), "only the checksum changed (%s)" % data.hex())
+
+
+def _player(ctx, conf):
+    """Otevře nahrávku v panelu Signal s ovladačem zvuku dummy a daným nastavením linky, vrátí aplikaci."""
+    wav = tapes.recording(os.path.join(ctx.work, "nahravka.wav"), seconds=20)
+    a = ctx.start(wav, conf=conf, extra_env={"SDL_AUDIO_DRIVER": "dummy"})
+    a.key("3", mods=("ctrl",), settle=10)
+    a.wait(lambda s: a.texts("Send to computer", win=MAIN, s=s), what="the target switch in the bar")
+    return a
+
+
+def scen_send_refused(ctx):
+    """Bez linky a s chybějícím zařízením odesílání nejde zvolit, důvod je v dotazu a poslech zůstane."""
+    for conf, reason in (("", "Set the output to the computer in Settings first."),
+                         ("audio_out=0/1/No such output\n", "Output to the computer is not available.")):
+        a = _player(ctx, conf)
+        a.click_text("Send to computer", win=MAIN, settle=10)
+        m, _ = wait_modal(ctx, "Playback output")
+        ctx.check(m is not None and a.has_text(reason), "the refusal says: %s" % reason)
+        a.key("esc", settle=8)
+        ctx.check(not a.has_text(regex="^Sending at"), "the tape stays on Listen")
+        a.click_text("Send to computer", win=MAIN, settle=10)
+        wait_modal(ctx, "Playback output")
+        press(ctx, "Open Settings", "Playback output", settle=10)
+        m, _ = wait_modal(ctx, SETTINGS)
+        ctx.check(m is not None and len(modals(a)) == 1, "Open Settings leads to the Settings dialog")
+        a.key("esc", settle=8)
+        ctx.check(not modals(a), "Esc closes Settings and the refusal does not return")
+        a.kill()
+
+
+def scen_send_to_computer(ctx):
+    """Cíl v panelu i v liště je týž. Odesílání ukáže úroveň linky, přepnutí zpět na poslech ho zastaví."""
+    a = _player(ctx, "audio_out=0/1/System audio playback device\naudio_out_level=40\n")
+    a.click_text("Send to computer", win=MAIN, settle=10)
+    ctx.check(a.has_text("Sending at 40 %", win=MAIN) and enabled(a, "Monitor", MAIN), "the bar shows the level and Monitor")
+    press(ctx, "Play", MAIN, settle=10)
+    ctx.check(enabled(a, "Pause", MAIN), "the tape plays to the line")
+    ctx.check(a.has_text("25 %", win=MAIN), "the bar has the monitoring volume")
+    a.shot("sending")
+    a.click_text("Monitor", win=MAIN, settle=10)
+    m, _ = wait_modal(ctx, "Playback output")
+    ctx.check(m is not None and a.has_text("Monitoring needs a listening device other than the line to the computer."),
+              "monitoring to the line itself is refused")
+    a.key("esc", settle=8)
+    ctx.check(enabled(a, "Pause", MAIN), "the refusal does not stop sending")
+    # Přepínač v panelu je pod průběhem signálu, dojde se k němu kolečkem.
+    x, y = a.center_text(a.find_text(regex="^Selected:|^Click to seek", win=VIEW))
+    a.wheel(x, y, -20)
+    a.settle(10)
+    ctx.check(a.has_text("Playback output", win=VIEW), "the panel has the same switch")
+    ctx.check(a.has_text("Monitoring volume", win=VIEW), "the panel has the monitoring volume")
+    a.shot("sending-panel")
+    a.click_text("Listen", win=VIEW, settle=10)
+    ctx.check(enabled(a, "Play", MAIN) and not a.has_text(regex="^Sending at"), "Listen stops sending")
+    press(ctx, "Play", MAIN, settle=10)
+    m, _ = wait_modal(ctx, "Playback output")
+    ctx.check(m is not None and a.has_text("Listening would play to the line to the computer. "
+                                           "Choose a listening device in Settings."), "listening on the line is refused")
+    press(ctx, "Open Settings", "Playback output", settle=10)
+    m, _ = wait_modal(ctx, SETTINGS)
+    ctx.check(m is not None, "the refusal leads to Settings")
+
+
+def _pick(ctx, current, wanted):
+    """Zvolí položku ve výběru oddílu Audio, který teď ukazuje `current`."""
+    ctx.app.click_text(current, win=SETTINGS, settle=6)
+    ctx.app.click_text(wanted, win="##Combo", settle=8)
+
+
+def scen_settings_audio(ctx):
+    """Oddíl Audio: zařízení linky, měřidlo, tón a příposlech nad konceptem, Cancel nic neuloží, Save ano."""
+    out, inp = "System audio playback device", "System audio recording device"
+    note = "The system default output is the line to the computer. Sounds of other programs will reach it."
+    a = start(ctx, extra_env={"SDL_AUDIO_DRIVER": "dummy"})
+    conf = os.path.join(a.cfg_dir, "desktop.conf")
+
+    def saved(key):
+        with open(conf, encoding="utf-8") as f:
+            return next((line.rstrip("\n").split("=", 1)[1] for line in f if line.startswith(key + "=")), None)
+
+    def opened():
+        menu(ctx, MAIN, "File", "Settings...")
+        m, _ = wait_modal(ctx, SETTINGS)
+        ctx.check(m is not None, "File > Settings opens the dialog")
+        x, y = a.center_text(a.find_text("Inspector", win=SETTINGS))
+        a.wheel(x, y, -3)
+        a.settle(10)
+
+    def bottom():
+        w = next(w for w in a.read()["windows"] if "##options" in w["name"])
+        a.wheel(w["pos"][0] + w["size"][0] / 2, w["pos"][1] + w["size"][1] / 2, -3)
+        a.settle(10)
+
+    opened()
+    ctx.check(not a.has_text(note, win=SETTINGS), "no warning without a line")
+    ctx.check(not enabled(a, "Test tone", SETTINGS), "no test tone without an output")
+    _pick(ctx, "Not set", out)
+    ctx.check(enabled(a, "Test tone", SETTINGS), "the output allows the test tone")
+    press(ctx, "Test tone", SETTINGS)
+    _pick(ctx, "Not set", inp)
+    bottom()
+    ctx.check(a.has_text(note, win=SETTINGS), "the warning about the system default output is shown")
+    ctx.check(a.has_text(regex="^Samples at limits", win=SETTINGS) and enabled(a, "Monitor", SETTINGS), "the input meter runs")
+    a.shot("settings-audio")
+    press(ctx, "Monitor", SETTINGS)
+    ctx.check(a.has_text("Monitoring needs a listening device other than the line to the computer.", win=SETTINGS) and
+              a.has_text("Monitoring is off.", win=SETTINGS), "the line itself is not used for listening")
+    a.key("esc", settle=10)
+    ctx.check(not modals(a) and not (os.path.exists(conf) and saved("audio_out")), "Esc saves nothing")
+    opened()
+    _pick(ctx, "Not set", out)
+    _pick(ctx, "Not set", inp)
+    press(ctx, "Save", SETTINGS, settle=10)
+    ctx.check(not modals(a) and saved("audio_out") == "0/1/" + out and saved("audio_in") == "0/1/" + inp,
+              "Save stores both devices (%s, %s)" % (saved("audio_out"), saved("audio_in")))
+    opened()
+    ctx.check(a.has_text(out, win=SETTINGS) and a.has_text(inp, win=SETTINGS), "the saved devices are shown again")
+    a.key("esc", settle=8)
+    a.key("r", mods=("ctrl",), settle=10)
+    wait_modal(ctx, RECORD)
+    ctx.check(a.has_text(inp, win=RECORD) and a.has_text("Left", win=RECORD),
+              "the recorder uses the new line without a restart")
+
+
+def scen_settings_audio_missing(ctx):
+    """Chybějící zařízení zůstane vybrané a dialog funguje dál.
+
+    Sestavení pro proklikávání si samo vynutí ovladač dummy, i když mu prostředí řekne o jiný. Neexistující ovladač
+    to ukáže bezpečně: bez pojistky by nebyla žádná zařízení, skutečné se neotevře v žádném případě."""
+    conf = "audio_out=0/1/No such output\naudio_in=0/1/No such input\n"
+    for driver in ("dummy", "missing-driver"):
+        a = start(ctx, conf=conf, extra_env={"SDL_AUDIO_DRIVER": driver})
+        menu(ctx, MAIN, "File", "Settings...")
+        wait_modal(ctx, SETTINGS)
+        x, y = a.center_text(a.find_text("Inspector", win=SETTINGS))
+        a.wheel(x, y, -3)
+        a.settle(10)
+        ctx.check(a.has_text("No such output (unavailable)", win=SETTINGS) and a.has_text("No such input (unavailable)", win=SETTINGS),
+                  "%s: missing devices stay selected" % driver)
+        ctx.check(not enabled(a, "Test tone", SETTINGS), "%s: no test tone" % driver)
+        a.shot("missing-" + driver)
+        a.click_text("No such output (unavailable)", win=SETTINGS, settle=6)
+        ctx.check(a.has_text("System audio playback device", win="##Combo"), "%s: only virtual devices are offered" % driver)
+        a.key("esc", settle=6)
+        a.key("esc", settle=8)
+        ctx.check(not modals(a), "%s: Esc closes Settings" % driver)
+        a.kill()
+
+
+def _record(ctx, conf):
+    """Otevře dialog záznamu s ovladačem zvuku dummy a daným nastavením linky, vrátí aplikaci."""
+    a = start(ctx, conf=conf, extra_env={"SDL_AUDIO_DRIVER": "dummy"})
+    a.key("r", mods=("ctrl",), settle=10)
+    m, _ = wait_modal(ctx, RECORD)
+    ctx.check(m is not None, "Ctrl+R opens the recorder")
+    return a
+
+
+def scen_record_line(ctx):
+    """Dialog záznamu předvolí linku, měří a nabízí polaritu i příposlech už před záznamem a za záznamu."""
+    a = _record(ctx, "audio_in=0/1/System audio recording device\naudio_in_invert=1\n")
+    ctx.check(a.has_text("System audio recording device", win=RECORD), "the line input is preselected")
+    ctx.check(all(a.has_text(t, win=RECORD) for t in ("Left", "Right", "Samples at limits: 0")),
+              "the level meter runs before recording")
+    ctx.check(enabled(a, "Invert polarity", RECORD) and enabled(a, "Monitor", RECORD), "polarity and Monitor are available")
+    ctx.check(a.has_text("Monitoring is off.", win=RECORD) and a.has_text("Monitoring is delayed and not exact.", win=RECORD),
+              "monitoring starts switched off")
+    press(ctx, "Monitor", RECORD)
+    ctx.check(a.has_text("Monitoring is on.", win=RECORD), "Monitor switches monitoring on")
+    ctx.check(a.has_text("25 %", win=RECORD), "the monitoring volume starts at 25 %")
+    x, y = a.center_text(a.find_text("25 %", win=RECORD))
+    a.click_xy(x - 60, y)  # drážka posuvníku vlevo od hodnoty
+    a.settle(6)
+    ctx.check(not a.has_text("25 %", win=RECORD) and a.has_text(regex="^[1-9][0-9] %$", win=RECORD),
+              "the slider changes the monitoring volume")
+    a.shot("record-ready")
+    press(ctx, "Choose file and record...", RECORD, settle=10)
+    path = os.path.join(ctx.work, "zaznam.wav")
+    confirm_name(ctx, path)
+    a.find_text("Stop and open WAV", win=RECORD)
+    ctx.check(a.has_text("Mono", win=RECORD) and a.has_text(regex="^Samples at limits", win=RECORD), "the meter runs while recording")
+    ctx.check(not enabled(a, "Invert polarity", RECORD) and a.has_text("Invert polarity", win=RECORD),
+              "the polarity of a running recording is fixed")
+    ctx.check(a.has_text("Monitoring is on.", win=RECORD), "monitoring continues while recording")
+    press(ctx, "Monitor", RECORD)
+    ctx.check(a.has_text("Monitoring is off.", win=RECORD), "Monitor switches monitoring off while recording")
+    a.shot("recording")
+    press(ctx, "Stop and open WAV", RECORD, settle=10)
+    ctx.check(wait_gone(ctx, RECORD) and os.path.getsize(path) > 44, "the recording is saved and the dialog closes")
+
+
+def scen_record_meter(ctx):
+    """Signál na vstupu je na měřidle a v počtu vzorků na mezi vidět ještě před záznamem."""
+    raw = os.path.join(ctx.work, "vstup.raw")
+    with open(raw, "wb") as out:  # S16LE stereo 48 kHz, 60 s: vlevo obdélník na mezi rozsahu, vpravo ticho
+        out.write((struct.pack("<hh", 32767, 0) * 24 + struct.pack("<hh", -32768, 0) * 24) * 60000)
+    a = start(ctx, extra_env={"SDL_AUDIO_DRIVER": "disk", "SDL_AUDIO_DISK_INPUT_FILE": raw,
+                              "SDL_AUDIO_DISK_OUTPUT_FILE": os.path.join(ctx.work, "vystup.raw")})
+    a.key("r", mods=("ctrl",), settle=10)
+    wait_modal(ctx, RECORD)
+    ctx.check(a.wait(lambda s: a.has_text(regex="^Samples at limits: [1-9]", win=RECORD, s=s), 8, "samples at limits")
+              is not None, "samples at limits are counted before recording")
+    a.shot("record-meter")
+    a.key("esc", settle=8)
+    os.remove(raw)
+
+
+def scen_record_missing(ctx):
+    """Chybějící vstup linky zůstane vybraný a nejde nahrávat, dokud uživatel nezvolí jiný. Esc dialog zavře."""
+    a = _record(ctx, "audio_in=0/1/No such input\n")
+    ctx.check(a.has_text("No such input (unavailable)", win=RECORD), "the missing input stays selected")
+    ctx.check(not enabled(a, "Choose file and record...", RECORD), "recording is disabled")
+    ctx.check(not a.has_text("Left", win=RECORD) and not enabled(a, "Monitor", RECORD), "nothing is measured or monitored")
+    a.click_text("No such input (unavailable)", win=RECORD, settle=6)
+    a.click_text("Default recording device", win="##Combo", settle=8)
+    ctx.check(enabled(a, "Choose file and record...", RECORD), "another source allows recording")
+    ctx.check(a.has_text("Left", win=RECORD) and enabled(a, "Monitor", RECORD), "the meter runs on the other source")
+    a.key("esc", settle=8)
+    ctx.check(not modals(a), "Esc closes the recorder")
+    a.key("r", mods=("ctrl",), settle=10)
+    ctx.check(a.has_text("No such input (unavailable)", win=RECORD), "the other source was valid for one recording only")
+
+
+def scen_record_narrow(ctx):
+    """V nejmenším německém okně zůstane patička dialogu záznamu vidět."""
+    a = start(ctx, conf="language=de\n", extra_env={"SDL_AUDIO_DRIVER": "dummy"})
+    a.place_main(40, 40, 800, 560)
+    a.key("r", mods=("ctrl",), settle=12)
+    s = a.read()
+    w = next((w for w in s["windows"] if w["modal"]), None)
+    vp = next(v for v in s["viewports"] if w and v["id"] == w["viewport"])
+    ctx.check(w["pos"][1] >= vp["pos"][1] and w["pos"][1] + w["size"][1] <= vp["pos"][1] + vp["size"][1],
+              "the dialog fits the window (%s, %s)" % (w["size"], vp["size"]))
+    ctx.check(enabled(a, "Abbrechen", w["name"]), "Cancel is visible")
+    a.shot("record-narrow")
 
 
 if __name__ == "__main__":

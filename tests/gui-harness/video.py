@@ -14,6 +14,7 @@ def video_cases(exe, dual=False):
     original = tape.read_bytes()
     base = {k: v for k, v in os.environ.items() if not k.startswith("TAPEMZ_")
             and k not in ("SDL_VIDEO_DRIVER", "SDL_VIDEODRIVER")}
+    base["SDL_AUDIO_DRIVER"] = "dummy"
     driver = "windows" if os.name == "nt" else os.environ.get("SDL_VIDEO_DRIVER")
     if dual:
         if not base.get("DISPLAY") or not base.get("WAYLAND_DISPLAY"):

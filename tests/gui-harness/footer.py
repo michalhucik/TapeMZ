@@ -38,6 +38,7 @@ def run(exe):
     exe = Path(exe).resolve(strict=True)
     tape = Path(__file__).resolve().parents[2] / "tests/data/speed_2x.mzt"
     env = {k: v for k, v in os.environ.items() if not k.startswith("TAPEMZ_")}
+    env["SDL_AUDIO_DRIVER"] = "dummy"
     count = 0
     with tempfile.TemporaryDirectory(prefix="tapemz-footer-") as tmp:
         path = Path(tmp) / "dialog.bmp"

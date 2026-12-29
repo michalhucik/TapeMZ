@@ -113,7 +113,7 @@ MO_DIST := $(patsubst src/locale/%,locale/%,$(PO_FILES:.po=.mo))
 locale: $(MO_DIST) ## @build Compile the GUI translations into locale/
 
 # Popisy typů bloků se překládají až v rozhraní. Knihovny vracejí stabilní klíče.
-GUI_MESSAGES := src/tapemz/*.cpp src/tapemz/uikit/*.cpp src/tapemz/dialogs/dialogs.c src/tapemz/dialogs/dialogs_imgui.cpp src/tapemz/vendor/igfd/ImGuiFileDialogConfig.h \
+GUI_MESSAGES := src/tapemz/*.cpp src/tapemz/*.hpp src/tapemz/uikit/*.cpp src/tapemz/dialogs/dialogs.c src/tapemz/dialogs/dialogs_imgui.cpp src/tapemz/vendor/igfd/ImGuiFileDialogConfig.h \
     src/tapemz/vendor/igfd/ImGuiFileDialog.cpp src/tapemz/guide.inc src/libs/tape_ops/*.cpp \
     src/libs/wav_analyzer/wav_analyzer_types.c src/libs/tzx/tzx.c src/libs/tmz/tmz.c \
     src/libs/tape_document/tape_document.c
@@ -283,12 +283,13 @@ test-gui-video: gui ## @gui Check the video driver order on a desktop with Wayla
 
 gui-test: gui ## @gui Build the GUI, run its unit tests and smoke runs
 	$(PYTHON) -B tests/gui-harness/video.py "$(BUILD_DIR)/desktop/tapemz$(EXE_SUFFIX)"
-	cmake --build $(BUILD_DIR)/desktop --target test_tape_document test_tape_export test_tape_ops test_tape_deck test_tape_revision test_tape_session test_tape_batch test_records_model test_tape_manager test_emulator_cancel test_panels_imgui test_save_flow test_window_layout test_hex_edit test_feedback test_dialogs_imgui -j$(JOBS)
+	cmake --build $(BUILD_DIR)/desktop --target test_tape_document test_tape_export test_tape_ops test_tape_deck test_tape_revision test_tape_session test_tape_batch test_records_model test_tape_manager test_emulator_cancel test_panels_imgui test_save_flow test_window_layout test_hex_edit test_feedback test_dialogs_imgui test_audio_line -j$(JOBS)
 	$(BUILD_DIR)/desktop/test_tape_document$(EXE_SUFFIX)
 	$(BUILD_DIR)/desktop/test_tape_export$(EXE_SUFFIX)
 	$(PYTHON) tests/tape/concurrent.py $(BUILD_DIR)/desktop/test_tape_export$(EXE_SUFFIX)
 	$(BUILD_DIR)/desktop/test_tape_ops$(EXE_SUFFIX)
 	$(BUILD_DIR)/desktop/test_tape_revision$(EXE_SUFFIX)
+	$(BUILD_DIR)/desktop/test_audio_line$(EXE_SUFFIX)
 	$(BUILD_DIR)/desktop/test_tape_batch$(EXE_SUFFIX)
 	$(PYTHON) -B tests/tape/batch_matrix.py $(BUILD_DIR)/desktop/test_tape_batch$(EXE_SUFFIX)
 	$(PYTHON) tests/tape/interrupted.py $(BUILD_DIR)/desktop/test_tape_batch$(EXE_SUFFIX)
@@ -384,7 +385,7 @@ html-docs: docs-html-deps ## @docs Regenerate the versioned HTML documentation i
 #
 # Verze vydání celé sady nástrojů (tag vX.Y.Z ve veřejném repozitáři).
 # Nezávisí na verzi formátu TMZ ani na verzích jednotlivých nástrojů.
-RELEASE_VERSION := 1.3.1
+RELEASE_VERSION := 1.4.0
 
 # Nástroje, které jdou do balíku (ty, které mají uživatelský manuál).
 TOOLS := tmzinfo mzf2tmz tmz2mzf tmz2wav wav2tmz tap2tmz tmz2tap tmzconv tmzedit \
@@ -403,7 +404,7 @@ PORTABLE_ZIP  := portable/$(PORTABLE_NAME).zip
 # Binárky z MSYS2 UCRT64 závisejí jen na KERNEL32.dll a api-ms-win-crt-*.dll
 # (součást Windows 10/11), proto se k nim žádné DLL nepřibalují. Cíl to na
 # Windows kontroluje přes objdump a při jiné závislosti skončí chybou.
-GUI_VERSION := 0.1.1
+GUI_VERSION := 0.2.0
 GUI_NAME := tapemz-gui-$(GUI_VERSION)
 
 # Balíček GUI s přibalenými DLL je určen pro MSYS2 UCRT64.

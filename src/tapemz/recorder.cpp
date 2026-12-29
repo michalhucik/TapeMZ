@@ -3,6 +3,7 @@
  * @brief Proudový záznam PCM16 až do 2000 MiB se záhlavím aktualizovaným po sekundách.
  */
 #include "controls.hpp"
+#include "monitor_button.hpp"
 #include "uikit/ui_widgets.h"
 #include "worker.hpp"
 #include "recorder.hpp"
@@ -110,6 +111,83 @@ unsigned Recorder::recover(const std::vector<uint8_t> &data,std::vector<uint8_t>
 Recorder::~Recorder() {
     stop = true;
     if (job.valid()) job.wait();
+    releaseLine();
+}
+
+void Recorder::releaseLine() {
+    if (!session || session->owner()!=this) return;
+    session->probe.close();
+    session->monitor.stop();
+    session->meter.reset();
+    session->release(this);
+}
+
+void Recorder::closeDialog() {
+    if (job.valid()) return;
+    releaseLine();
+    shown=watched=refused=false;
+    notice.clear();
+    error.clear();
+}
+
+void Recorder::startMonitor(bool recording) {
+    const auto format=recording ? SDL_AudioSpec{SDL_AUDIO_S16,(int)channels,(int)rate} : audio::Probe::format();
+    notice=session->monitor.start(audio::resolve(session->line.listen,false),audio::resolve(session->line.out,false).id,
+                                  format,session->monitorGain);
+    if (!notice.empty()) session->monitorWanted=false;
+}
+
+void Recorder::setMonitoring(bool wanted) {
+    if (!session || (wanted && !session->mayMonitor(this))) return;
+    notice.clear();
+    // Bez vstupu by hrálo ticho, příposlech pak spustí až otevření sondy.
+    if (session->setMonitoring(this,wanted) && (job.valid() || session->probe.active())) startMonitor(job.valid());
+}
+
+void Recorder::refresh() {
+    inputs.assign(1,{SDL_AUDIO_DEVICE_DEFAULT_RECORDING,_("Default recording device"),0,1});
+    watched=refused=false;
+    error.clear();
+    std::vector<audio::Device> found;
+    if (!SDL_WasInit(SDL_INIT_AUDIO) && !SDL_InitSubSystem(SDL_INIT_AUDIO)) error=SDL_GetError();
+    else found=audio::devices(true,&error);
+    const auto chosen=audio::pick(found,source);
+    device=chosen.state==audio::State::Unset ? SDL_AUDIO_DEVICE_DEFAULT_RECORDING : chosen.id;
+    inputs.insert(inputs.end(),found.begin(),found.end());
+}
+
+void Recorder::watch() {
+    if (!device) {
+        releaseLine();
+        watched=false;
+        return;
+    }
+    if (!session->claim(this)) {
+        watched=false;
+        return;
+    }
+    if (refused) {
+        refused=false;
+        error.clear();
+    }
+    if (!watched || watchedDevice!=device || watchedInvert!=invert) {
+        watched=true;
+        watchedDevice=device;
+        watchedInvert=invert;
+        session->meter.reset();
+        notice=session->probe.open(device,invert);
+        if (notice.empty() && session->monitorWanted && !session->monitor.active()) startMonitor(false);
+    }
+    session->probe.poll(session->meter,&session->monitor);
+    if (session->probe.lost()) {
+        // Znovu ho otevře až volba uživatele nebo Refresh devices.
+        session->probe.close();
+        session->monitor.stop();
+        session->meter.reset();
+        refresh();
+        watched=true;
+        notice=_("Recording input disconnected.");
+    }
 }
 
 void Recorder::handleEvent(const SDL_Event &event) {
@@ -123,18 +201,36 @@ void Recorder::begin(const std::string &filename) {
     if (job.valid()) return;
     path = filename;
     error.clear();
-    frames = clipped = peak[0] = peak[1] = actualRate = actualChannels = 0;
+    frames = actualRate = actualChannels = 0;
     logical = 0;
     available = 0;
     stop = disconnected = false;
+    refused = false;
     if (path.empty() || !channels || channels > 2 || rate < 8000 || rate > 192000) {
         error = _("Invalid output path or PCM format.");
         return;
+    }
+    if (!device) {
+        error = _("Recording input is not available.");
+        return;
+    }
+    if (session) {
+        if (!session->claim(this)) {
+            error = _("The line to the computer is already in use.");
+            refused = true;
+            return;
+        }
+        session->probe.close();
+        watched = false;
+        notice.clear();
+        session->meter.reset();
+        if (session->monitorWanted) startMonitor(true);
     }
     try {
         job = launchWorker(&Recorder::capture,this);
     } catch (const std::exception &e) {
         error = e.what();
+        releaseLine();
     }
 }
 
@@ -146,6 +242,9 @@ bool Recorder::poll() {
         error = e.what();
     }
     logical = 0;
+    releaseLine();
+    shown = watched = false;
+    notice.clear();
     return true;
 }
 
@@ -164,9 +263,8 @@ std::string Recorder::capture() {
         available = ec ? 0 : space.available;
     };
     freeSpace();
-    SDL_AudioSpec desired{SDL_AUDIO_S16LE,(int)channels,(int)rate}, hardware{};
-    std::unique_ptr<SDL_AudioStream,decltype(&SDL_DestroyAudioStream)> input(
-        SDL_OpenAudioDeviceStream(device,&desired,nullptr,nullptr),SDL_DestroyAudioStream);
+    SDL_AudioSpec desired{SDL_AUDIO_S16,(int)channels,(int)rate}, hardware{};
+    audio::Stream input(audio::openInput(device,desired));
     if (!input) return SDL_GetError();
     logical = SDL_GetAudioStreamDevice(input.get());
     if (!SDL_GetAudioDeviceFormat(logical,&hardware,nullptr)) return SDL_GetError();
@@ -181,7 +279,7 @@ std::string Recorder::capture() {
     std::unique_ptr<FILE,int (*)(FILE *)> file(f,std::fclose);
     if (!checkpoint(f,rate,channels,0)) return _("Cannot write the WAV header.");
     if (!SDL_ResumeAudioStreamDevice(input.get())) return SDL_GetError();
-    uint8_t buffer[32768];
+    int16_t buffer[16384];
     const unsigned align = channels*2;
     const unsigned capacity = (maxBytes-44)/align;
     unsigned done = 0, committed = 0;
@@ -218,20 +316,18 @@ std::string Recorder::capture() {
         last = SDL_GetTicks();
         if (n%align) { problem = _("Incomplete audio frame."); break; }
         auto count = (unsigned)n/align;
+        const size_t samples = size_t(count)*channels;
+        if (invert) audio::invert(buffer,samples);
+        if (session) {
+            session->meter.feed(buffer,count,channels);
+            session->monitor.feed(buffer,n);
+        }
+        // WAV je vždy little-endian, měřidlo a příposlech berou pořadí bajtů počítače.
+        for (size_t i=0; i<samples; ++i) buffer[i] = (int16_t)SDL_Swap16LE((uint16_t)buffer[i]);
         unsigned written = (unsigned)writeFrames(buffer,align,count,f);
         done += written;
         frames = done;
         if (written != count) { problem = _("Recording write failed. Check free disk space."); break; }
-        unsigned hi[2]{}, limits = 0;
-        for (unsigned i=0; i<count*channels; ++i) {
-            int v = (int16_t)(buffer[i*2]+256u*buffer[i*2+1]);
-            auto &top = hi[i%channels];
-            top = std::max(top,(unsigned)std::abs(v));
-            if (v == 32767 || v == -32768) ++limits;
-        }
-        peak[0] = hi[0];
-        peak[1] = hi[1];
-        clipped += limits;
         if (done-committed >= rate) {
             if (!checkpoint(f,rate,channels,done)) { problem = _("Cannot update the recording on disk."); break; }
             committed = done;
@@ -253,42 +349,71 @@ std::string Recorder::capture() {
     return {};
 }
 
+void Recorder::levels(unsigned count) {
+    const auto &meter=session->meter;
+    for (unsigned i=0; i<count; ++i)
+        controls::level(i ? _("Right") : count == 1 ? _("Mono") : _("Left"),meter.peak[i]/32768.f,meter.hold[i]/32768.f);
+    controls::line();
+    ui::Text(_("Samples at limits: %u"),meter.clipped.load());
+}
+
+void Recorder::lineOptions(bool recording) {
+    ui::BeginDisabled(recording);
+    controls::option(_("Invert polarity"),&invert);
+    ui::EndDisabled();
+    controls::hint(_("Applied to the saved WAV. Do not invert it again when decoding."));
+    const bool input=recording || session->probe.active() || !session->mayMonitor(this);
+    controls::line();
+    const bool toggle=audio::monitorButton(*session,this,false,input ? nullptr : _("Recording input is not available."));
+    ui::SameLine();
+    audio::monitorVolume(*session,tapeui::px(160));
+    controls::line();
+    controls::secondary("%s",audio::monitorStatus(*session));
+    controls::note(_("Monitoring is delayed and not exact."));
+    if (toggle) setMonitoring(!session->monitorOn());
+    if (!notice.empty()) controls::problem(notice.c_str());
+}
+
 bool Recorder::draw() {
+    const controls::Scope scope("recorder");
     if (job.valid()) {
         ui::TextWrapped("%s",path.c_str());
         ui::Text(_("Device: %u Hz, %u channel(s)"),actualRate.load(),actualChannels.load());
         unsigned n = frames.load();
         ui::Text(_("PCM16: %u Hz, %u channel(s), %.2f s"),rate,channels,double(n)/rate);
-        for (unsigned i=0; i<channels; ++i)
-            ui::ProgressBar(peak[i].load()/32768.f,{-1,0},i ? _("Right") : channels == 1 ? _("Mono") : _("Left"));
-        ui::Text(_("Samples at limits: %u"),clipped.load());
+        if (session) levels(channels);
         if (auto free = available.load()) ui::Text(_("Disk space available: %.1f MiB"),free/1048576.);
         ui::Text(_("Time to size limit: %.1f min"),((maxBytes-44)/(2*channels)-n)/(60.*rate));
+        if (session) lineOptions(true);
         if (stop) ui::TextUnformatted(_("Finalizing recording..."));
         else if (controls::action(_("Stop and open WAV"))) stop = true;
         return false;
     }
-    auto refresh = [&] {
-        inputs.clear();
-        inputs.push_back({SDL_AUDIO_DEVICE_DEFAULT_RECORDING,_("Default recording device")});
-        if (!SDL_WasInit(SDL_INIT_AUDIO) && !SDL_InitSubSystem(SDL_INIT_AUDIO)) { error = SDL_GetError(); return; }
-        int count = 0;
-        auto list = SDL_GetAudioRecordingDevices(&count);
-        if (!list) { error = SDL_GetError(); return; }
-        for (int i=0; i<count; ++i)
-            if (auto name = SDL_GetAudioDeviceName(list[i])) inputs.push_back({list[i],name});
-        SDL_free(list);
-        device = inputs.front().id;
-    };
-    if (inputs.empty()) refresh();
-    const controls::Form form("recorder",{_("Source"),_("Sample rate")});
-    const char *selected = inputs.front().name.c_str();
-    for (auto &item : inputs) if (device == item.id) selected = item.name.c_str();
+    if (!shown) {
+        shown = true;
+        if (session) {
+            // Bez linky zůstává poslední zdroj, volba z dob nastavené linky ale ne.
+            if (session->line.in.set() || lineSource) source = session->line.in;
+            lineSource = session->line.in.set();
+            invert = session->line.inInvert;
+            if (session->mayMonitor(this)) session->meter.reset();
+        }
+        refresh();
+    }
+    if (session) watch();
+    const controls::Form form("form",{_("Source"),_("Sample rate")});
+    std::string selected = source.set() ? audio::label(source) : inputs.front().name;
+    if (!device) selected += std::string(" ")+_("(unavailable)");
     controls::row(_("Source"));
-    if (ui_combo_begin("##input",selected)) {
-        for (auto &item : inputs) {
-            ui::PushID(&item);
-            if (ui::Selectable(item.name.c_str(),device == item.id)) device = item.id;
+    if (ui_combo_begin("##input",selected.c_str())) {
+        for (size_t i=0; i<inputs.size(); ++i) {
+            ui::PushID((int)i);
+            if (ui::Selectable(audio::label(inputs[i]).c_str(),device == inputs[i].id)) {
+                device = inputs[i].id;
+                source = i ? audio::endpoint(inputs[i]) : audio::Endpoint{};
+                watched = refused = false;
+                error.clear();
+            }
             ui::PopID();
         }
         ui_combo_end();
@@ -308,8 +433,17 @@ bool Recorder::draw() {
     if (controls::option(_("Stereo"),&stereo)) channels = stereo ? 2 : 1;
     controls::line();
     ui::TextWrapped(_("PCM16, up to %.1f min per file (2000 MiB)"),(maxBytes-44)/(120.*channels*rate));
-    controls::note(_("Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."));
+    const bool busy = session && session->owner() && session->owner()!=this;
+    if (session) {
+        if (busy) controls::problem(_("The line to the computer is already in use."));
+        else if (session->probe.active()) levels(2);
+        lineOptions(false);
+    }
+    controls::note(_("Recording starts after you choose a new WAV file. Recording stops at the size limit."));
     if (!error.empty()) controls::problem(error.c_str());
     controls::commands();
-    return controls::action(_("Choose file and record..."),UI_BUTTON_PRIMARY);
+    ui::BeginDisabled(!device || busy);
+    const bool record = controls::action(_("Choose file and record..."),UI_BUTTON_PRIMARY);
+    ui::EndDisabled();
+    return record;
 }

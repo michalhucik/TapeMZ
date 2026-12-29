@@ -15,6 +15,7 @@
 #include "basic_import.hpp"
 #include "batch.hpp"
 #include "selection.hpp"
+#include "audio_settings.hpp"
 #include "settings.hpp"
 #ifdef TAPEMZ_UI_PROBE
 #include "probe.hpp"
@@ -183,7 +184,7 @@ static bool duplicateProcess(const char *driver) {
  * @param argc Počet argumentů včetně názvu programu.
  * @param argv Měnitelné pole ukazatelů na argumenty UTF-8 platné po dobu běhu.
  * Volba --video-driver s hodnotou určuje přednost ovladačů SDL, -- ukončí zpracování voleb.
- * Přepínače --help a --version vypisují informace. --smoke spustí skrytý test.
+ * Přepínače --help a --version vypisují informace. --smoke spustí skrytý test, zvuk v něm jde vždy jen do ovladače SDL dummy.
  * @post Pole argv obsahuje od druhé pozice pouze zbývající argumenty, ukazatele na text neuvolňuje.
  * TAPEMZ_EXPECT_VIDEO v režimu --smoke vyžaduje konkrétní skutečný ovladač SDL.
  * @par Vedlejší účinky
@@ -265,6 +266,17 @@ int main(int argc, char **argv) {
     }
     desktop::releaseCloseShortcut(); // Cmd+W patří pásce, ne položce Close z nabídky SDL.
     bool smoke=firstOption && argc>1 && !SDL_strcmp(argv[1],"--smoke");
+    // Skrytý běh a proklikávání nesmí otevřít skutečná zvuková zařízení. Ověření tady platí pro všechny scénáře.
+    bool automated=smoke;
+#ifdef TAPEMZ_CLICK_PROBE
+    const char *clicked=SDL_getenv("TAPEMZ_CLICK_PROBE_FILE");
+    automated|=clicked && *clicked;
+#endif
+    if (automated && !audio::useVirtualDriver()) {
+        SDL_Log("Automated run: no virtual audio driver");
+        SDL_Quit();
+        return 1;
+    }
     if (const char *expected=SDL_getenv("TAPEMZ_EXPECT_VIDEO"); smoke && expected &&
         SDL_strcmp(SDL_GetCurrentVideoDriver(),expected)) {
         SDL_Log("SDL video driver: %s, expected %s",SDL_GetCurrentVideoDriver(),expected);
@@ -272,13 +284,6 @@ int main(int argc, char **argv) {
         return 1;
     }
 #ifdef TAPEMZ_UI_PROBE
-    if (smoke && SDL_getenv("TAPEMZ_HANDLES") &&
-        (!SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE) || !SDL_InitSubSystem(SDL_INIT_AUDIO) ||
-         SDL_strcmp(SDL_GetCurrentAudioDriver(),"dummy"))) {
-        SDL_Log("GUI probe: no virtual audio driver");
-        SDL_Quit();
-        return 1;
-    }
     if (smoke && SDL_getenv("TAPEMZ_ISOLATED_CLIPBOARD") && argc==4) {
         int result=probeClipboard(argv[2],argv[3]);
         SDL_Quit();
@@ -406,6 +411,8 @@ int main(int argc, char **argv) {
         capture=std::clamp(SDL_atoi(SDL_getenv("TAPEMZ_FRAME")),0,(testing || switchTest || pickTest || dragTest || closeReadTest || SDL_getenv("TAPEMZ_FOLDER")) ? 10000 : 17);
     if (!ImGui_ImplSDL3_InitForOpenGL(window, gl) || !ImGui_ImplOpenGL3_Init("#version 330")) return 1;
     Feedback feedback;
+    audio::Session audioSession; // Přehrávače pásek na ni ukazují, musí je přežít.
+    audioSession.apply(prefs.audio);
     TapeManager manager(prefs,feedback,SDL_GetWindowID(window));
     // Zbytek smyčky pracuje se stavem správce přímo.
     auto &tapes=manager.state.tapes;
@@ -470,6 +477,7 @@ int main(int argc, char **argv) {
     const bool rangeBenchmark=benchmark && reader.choose;
     std::vector<double> timings;
     Recorder recorder;
+    recorder.session=&audioSession;
     Batch batch;
     std::unique_ptr<Batch> markedBatch;
 #ifdef TAPEMZ_UI_PROBE
@@ -576,7 +584,7 @@ int main(int argc, char **argv) {
 #endif
 #ifdef TAPEMZ_UI_PROBE
     const ProbeContext probe{window, tapes, active, panes, focus, requests, reader, writer, readerHost, linking, selection,
-        basicImport, batch, markedBatch, batchPanel, switcher, prefs, settings, syncPrefs, dialogSettings,
+        basicImport, batch, markedBatch, batchPanel, switcher, prefs, settings, syncPrefs, dialogSettings, audioSession,
         popupActive, scale, appliedScale, frame, running, error,
         [&](const std::string &path,uint64_t host) { manager.open(path,host); }, [&] { return manager.newPane(); },
         [&](uint64_t host) { return manager.indexFor(host); }, [&](bool wait) { manager.pump(wait); },
@@ -605,6 +613,7 @@ int main(int argc, char **argv) {
             break;
         }
 #endif
+        audioSession.monitor.checkDefault(); // Změnu výchozího výstupu systému SDL událostí nehlásí.
         while (SDL_PollEvent(&event)) {
 #ifdef TAPEMZ_UI_PROBE
             // Neaktivní plocha Win32 nemá okno v popředí. Test míří jen do hlavního okna.
@@ -636,6 +645,9 @@ int main(int argc, char **argv) {
             if (event.type==SDL_EVENT_WINDOW_CLOSE_REQUESTED && event.window.windowID!=SDL_GetWindowID(window))
                 paneCloseRequested=true;
             recorder.handleEvent(event);
+            audioSession.probe.handleEvent(event);
+            audioSession.monitor.handleEvent(event);
+            audio::handleSettingsEvent(event,audioSession);
             if (event.type==SDL_EVENT_AUDIO_DEVICE_REMOVED && !event.adevice.recording)
                 for (auto &t:tapes) t->tools.deck.handleEvent(event);
             // Puštění bez okna posílá macOS pro soubory na ikoně, každý s vlastním začátkem a koncem.
@@ -777,6 +789,7 @@ int main(int argc, char **argv) {
         if (exiting && !reader.busy() && selection.files.empty() && !busy && !closing && !recorder.job.valid() && !batchBusy) {
             batchPanel = false;
             recordPanel = false;
+            recorder.closeDialog();
             const auto step=flow.leave(window);
             if (step==SaveFlow::Leave::Quit) {
                 if (savePrefs()) break;
@@ -1409,7 +1422,8 @@ int main(int argc, char **argv) {
                 auto &shown=*tapes[shownIndex];
                 const bool oldJP=shown.jp,oldInspector=shown.showInspector;
                 const int oldStyle=shown.nameStyle;
-                workspace(window,shown,tapes,prefs,displaySlot,foot,profile);
+                workspace(window,shown,tapes,prefs,displaySlot,foot,profile,audioSession);
+                wantSettings|=std::exchange(shown.tools.deck.settingsRequested,false);
                 if (shown.jp!=oldJP || shown.nameStyle!=oldStyle) {
                     prefs.japanese=shown.jp;
                     prefs.style=shown.nameStyle;
@@ -1653,7 +1667,7 @@ int main(int argc, char **argv) {
         const int previousStyle=prefs.style;
         const bool workers=linking || basicImport.read.valid() || reader.busy() || writer.busy() || batchBusy || recorder.job.valid() ||
             std::any_of(tapes.begin(),tapes.end(),[](const auto &item){ return item->tools.future.valid(); });
-        bool updated=dialogSettings.draw(wantSettings,prefs,settingsValid ? settings : "",workers,syncPrefs);
+        bool updated=dialogSettings.draw(wantSettings,prefs,settingsValid ? settings : "",workers,syncPrefs,audioSession);
 #ifdef TAPEMZ_UI_PROBE
         if (SDL_getenv("TAPEMZ_PRIVATE_KEY") && settingsValid) {
             const bool visible=dialogSettings.preview>0;
@@ -1675,6 +1689,7 @@ int main(int argc, char **argv) {
             feedback.note(0,Tone::Failed,_("Damaged settings file renamed to desktop.conf.bad, a new one will be used."));
         }
         if (updated) {
+            audioSession.apply(prefs.audio);
             if (previousLanguage!=prefs.language) catalog=applyLanguage(prefs);
             for (auto &item : tapes) {
                 if (previousInspector!=prefs.inspector) item->showInspector=prefs.inspector;
@@ -1727,9 +1742,13 @@ int main(int argc, char **argv) {
             if (!recordPanel) ui::CloseCurrentPopup();
             else {
                 ui::BeginDisabled(busy);
-                if (recorder.draw()) recording_path(window);
+                question::beginBody(nullptr);
+                const bool record=recorder.draw();
+                ui::EndChild();
+                if (record) recording_path(window);
                 if (!recorder.job.valid() && question::footer(nullptr)==question::Footer::Cancel && !busy) {
                     recordPanel = false;
+                    recorder.closeDialog();
                     ui::CloseCurrentPopup();
                 }
                 ui::EndDisabled();
@@ -1941,6 +1960,9 @@ int main(int argc, char **argv) {
     if (windowsTest && frame<22) error="Main window closed prematurely";
     if (basicImport.read.valid()) basicImport.read.wait();
     tapes.clear();
+    audio::leaveSettings(audioSession);
+    audioSession.probe.close();
+    audioSession.monitor.stop();
     ui::DestroyPlatformWindows();
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplSDL3_Shutdown();

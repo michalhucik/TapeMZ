@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: TapeMZ 0.1.1\n"
+"Project-Id-Version: TapeMZ 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:35+0100\n"
+"POT-Creation-Date: 2026-12-29 21:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,8 +51,8 @@ msgstr ""
 msgid "%u Hz, %u channels, %u frames"
 msgstr ""
 
-#: src/tapemz/feedback.cpp:108 src/tapemz/workspace.cpp:426
-#: src/tapemz/workspace.cpp:489
+#: src/tapemz/feedback.cpp:108 src/tapemz/workspace.cpp:428
+#: src/tapemz/workspace.cpp:491
 #, c-format
 msgid "%u entries"
 msgstr ""
@@ -62,7 +62,7 @@ msgstr ""
 msgid "%u frames, %.3f s. Times in this copy start at zero."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:491 src/tapemz/workspace.cpp:665
+#: src/tapemz/workspace.cpp:493 src/tapemz/workspace.cpp:667
 #, c-format
 msgid "%u issues"
 msgstr ""
@@ -72,20 +72,24 @@ msgstr ""
 msgid "%u of %u"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:658
+#: src/tapemz/workspace.cpp:660
 #, c-format
 msgid "%zu / %u entries"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1001
+#: src/tapemz/editor.cpp:1005
 #, c-format
 msgid "%zu / 16 B + 0D terminator"
 msgstr ""
 
 #: src/tapemz/batch_ui.cpp:272 src/tapemz/records_view.cpp:402
-#: src/tapemz/workspace.cpp:661
+#: src/tapemz/workspace.cpp:663
 #, c-format
 msgid "%zu selected"
+msgstr ""
+
+#: src/tapemz/audio_settings.cpp:165 src/tapemz/recorder.cpp:406
+msgid "(unavailable)"
 msgstr ""
 
 #: src/tapemz/guide.inc:45
@@ -116,19 +120,15 @@ msgstr ""
 msgid "A jump, call or selection would lose its target."
 msgstr ""
 
-#: src/tapemz/deck.cpp:127
-msgid "A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."
-msgstr ""
-
-#: src/tapemz/main.cpp:443 src/tapemz/tape_manager.cpp:123
+#: src/tapemz/main.cpp:450 src/tapemz/tape_manager.cpp:123
 msgid "A session is already waiting for this recording."
 msgstr ""
 
-#: src/tapemz/editor.cpp:974
+#: src/tapemz/editor.cpp:978
 msgid "A single MZF program can hold at most 65535 bytes."
 msgstr ""
 
-#: src/tapemz/editor.cpp:551
+#: src/tapemz/editor.cpp:552
 #, c-format
 msgid "A: %u entries    B: %u entries"
 msgstr ""
@@ -137,7 +137,7 @@ msgstr ""
 msgid "About TapeMZ!"
 msgstr ""
 
-#: src/tapemz/main.cpp:1197
+#: src/tapemz/main.cpp:1210
 msgid "About TapeMZ!..."
 msgstr ""
 
@@ -157,24 +157,24 @@ msgstr ""
 msgid "Actual"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:558
+#: src/tapemz/block_ui.cpp:561
 msgid "Add 1 to 255 entries. Type and ID must be hexadecimal bytes (00-FF)."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:823
+#: src/tapemz/block_ui.cpp:831
 msgid "Add 1 to 255 valid archive fields."
 msgstr ""
 
-#: src/tapemz/guide.inc:138
+#: src/tapemz/guide.inc:146
 msgid "Add a marker at the current position in a recording"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1022
+#: src/tapemz/editor.cpp:1026
 msgid "Add comment"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:494 src/tapemz/block_ui.cpp:527
-#: src/tapemz/block_ui.cpp:778
+#: src/tapemz/block_ui.cpp:497 src/tapemz/block_ui.cpp:530
+#: src/tapemz/block_ui.cpp:786
 msgid "Add field"
 msgstr ""
 
@@ -186,15 +186,15 @@ msgstr ""
 msgid "Add folder..."
 msgstr ""
 
-#: src/tapemz/deck.cpp:408 src/tapemz/deck.cpp:410
+#: src/tapemz/deck.cpp:538 src/tapemz/deck.cpp:540
 msgid "Add marker"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:819
+#: src/tapemz/block_ui.cpp:827
 msgid "Add or update the field before saving the block."
 msgstr ""
 
-#: src/tapemz/deck.cpp:408 src/tapemz/deck.cpp:410
+#: src/tapemz/deck.cpp:538 src/tapemz/deck.cpp:540
 msgid "Add region"
 msgstr ""
 
@@ -218,7 +218,7 @@ msgstr ""
 msgid "After preparing the signal, the inspector shows the first playback time and number of visits. Click a column heading to sort, reverse and return to tape order."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:798
+#: src/tapemz/block_ui.cpp:806
 msgid "After selection"
 msgstr ""
 
@@ -227,11 +227,11 @@ msgid "All entries"
 msgstr ""
 
 #: src/tapemz/browser.cpp:112 src/tapemz/browser.cpp:121
-#: src/tapemz/main.cpp:1314 src/tapemz/vendor/igfd/ImGuiFileDialog.cpp:1702
+#: src/tapemz/main.cpp:1327 src/tapemz/vendor/igfd/ImGuiFileDialog.cpp:1702
 msgid "All files"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:322
+#: src/tapemz/block_ui.cpp:324
 msgid "All four lengths are required. The speed byte will be set to zero."
 msgstr ""
 
@@ -251,7 +251,7 @@ msgstr ""
 msgid "Always work on a copy of your tape file, never on the original."
 msgstr ""
 
-#: src/tapemz/editor.cpp:591
+#: src/tapemz/editor.cpp:592
 msgid "An extra Machine Info block will restore the clock at the start of B."
 msgstr ""
 
@@ -271,7 +271,7 @@ msgstr ""
 msgid "Analyze all"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:573
+#: src/tapemz/workspace.cpp:575
 msgid "Analyze and recover..."
 msgstr ""
 
@@ -287,8 +287,8 @@ msgstr ""
 msgid "Another program changed the original file. Use Save As to keep your changes."
 msgstr ""
 
-#: src/tapemz/editor.cpp:722 src/tapemz/editor.cpp:723
-#: src/tapemz/editor.cpp:940 src/tapemz/editor.cpp:941
+#: src/tapemz/editor.cpp:724 src/tapemz/editor.cpp:725
+#: src/tapemz/editor.cpp:943 src/tapemz/editor.cpp:944
 #: src/tapemz/selection.cpp:60 src/tapemz/selection.cpp:71
 msgid "Append"
 msgstr ""
@@ -297,27 +297,31 @@ msgstr ""
 msgid "Append control blocks as a complete tape."
 msgstr ""
 
-#: src/tapemz/records_view.cpp:461 src/tapemz/guide.inc:118
+#: src/tapemz/records_view.cpp:461 src/tapemz/guide.inc:126
 msgid "Append from system clipboard"
+msgstr ""
+
+#: src/tapemz/recorder.cpp:364
+msgid "Applied to the saved WAV. Do not invert it again when decoding."
 msgstr ""
 
 #: src/tapemz/question.cpp:249
 msgid "Apply"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:726
+#: src/tapemz/block_ui.cpp:733
 msgid "Apply block timing"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1093
+#: src/tapemz/editor.cpp:1098
 msgid "Apply byte"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1039
+#: src/tapemz/editor.cpp:1043
 msgid "Apply header and body"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:502
+#: src/tapemz/block_ui.cpp:505
 msgid "Apply menu changes"
 msgstr ""
 
@@ -325,11 +329,11 @@ msgstr ""
 msgid "Apply or discard the values entered in Edit first."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:270
+#: src/tapemz/block_ui.cpp:271
 msgid "Apply part changes"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:342
+#: src/tapemz/block_ui.cpp:344
 msgid "Apply recording format"
 msgstr ""
 
@@ -341,7 +345,7 @@ msgstr ""
 msgid "Apply to all remaining files"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:594 src/tapemz/block_ui.cpp:719
+#: src/tapemz/block_ui.cpp:598 src/tapemz/block_ui.cpp:726
 msgid "Apply to this clock region"
 msgstr ""
 
@@ -349,7 +353,7 @@ msgstr ""
 msgid "Archive Info"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:737
+#: src/tapemz/block_ui.cpp:744
 msgid "Archive info"
 msgstr ""
 
@@ -357,7 +361,7 @@ msgstr ""
 msgid "Are you sure you want to overwrite it?"
 msgstr ""
 
-#: src/tapemz/main.cpp:1163
+#: src/tapemz/main.cpp:1176
 msgid "Arrange windows on this display"
 msgstr ""
 
@@ -369,8 +373,9 @@ msgstr ""
 msgid "Audacity labels"
 msgstr ""
 
-#: src/tapemz/browser.cpp:120 src/tapemz/session_picker.cpp:128
-#: src/tapemz/workbench.cpp:245 src/tapemz/vendor/igfd/ImGuiFileDialog.cpp:1701
+#: src/tapemz/audio_settings.cpp:243 src/tapemz/browser.cpp:120
+#: src/tapemz/session_picker.cpp:128 src/tapemz/workbench.cpp:245
+#: src/tapemz/vendor/igfd/ImGuiFileDialog.cpp:1701
 msgid "Audio"
 msgstr ""
 
@@ -407,11 +412,11 @@ msgstr ""
 msgid "Audio verification incomplete: %s"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:751
+#: src/tapemz/block_ui.cpp:759
 msgid "Author"
 msgstr ""
 
-#: src/tapemz/deck.cpp:545 src/tapemz/profile_ui.cpp:19
+#: src/tapemz/deck.cpp:675 src/tapemz/profile_ui.cpp:19
 #: src/tapemz/profile_ui.cpp:20
 msgid "Automatic"
 msgstr ""
@@ -440,12 +445,12 @@ msgstr ""
 msgid "BASIC data from file"
 msgstr ""
 
-#: src/tapemz/main.cpp:1313
+#: src/tapemz/main.cpp:1326
 msgid "BASIC data from file..."
 msgstr ""
 
-#: src/tapemz/code_view.cpp:21 src/tapemz/main.cpp:1155
-#: src/tapemz/guide.inc:110
+#: src/tapemz/code_view.cpp:21 src/tapemz/main.cpp:1168
+#: src/tapemz/guide.inc:118
 msgid "BASIC listing (1Z-016)"
 msgstr ""
 
@@ -467,7 +472,7 @@ msgstr ""
 msgid "BYTES"
 msgstr ""
 
-#: src/tapemz/batch_ui.cpp:223 src/tapemz/deck.cpp:521
+#: src/tapemz/batch_ui.cpp:223 src/tapemz/deck.cpp:651
 msgid "Back"
 msgstr ""
 
@@ -487,16 +492,16 @@ msgstr ""
 msgid "Base (hex)"
 msgstr ""
 
-#: src/tapemz/main.cpp:1298 src/tapemz/main.cpp:1693 src/tapemz/main.cpp:1699
-#: src/tapemz/main.cpp:1703
+#: src/tapemz/main.cpp:1311 src/tapemz/main.cpp:1708 src/tapemz/main.cpp:1714
+#: src/tapemz/main.cpp:1718
 msgid "Batch conversion"
 msgstr ""
 
-#: src/tapemz/guide.inc:78
+#: src/tapemz/guide.inc:86
 msgid "Batch conversion and emulation"
 msgstr ""
 
-#: src/tapemz/main.cpp:1125
+#: src/tapemz/main.cpp:1138
 msgid "Batch conversion..."
 msgstr ""
 
@@ -513,23 +518,23 @@ msgstr ""
 msgid "Between separate instances, Ctrl+Shift+C replaces the system clipboard. Keep the source open. In Records, right-click the destination row to insert or use Ctrl+Shift+Insert to append. The limit is 64 MiB."
 msgstr ""
 
-#: src/tapemz/editor.cpp:845 src/tapemz/hex_view.cpp:196
+#: src/tapemz/editor.cpp:847 src/tapemz/hex_view.cpp:196
 msgid "Binary"
 msgstr ""
 
-#: src/tapemz/editor.cpp:681 src/tapemz/main.cpp:1314
+#: src/tapemz/editor.cpp:683 src/tapemz/main.cpp:1327
 msgid "Binary data"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:448
+#: src/tapemz/workspace.cpp:450
 msgid "Bit depth"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:227
+#: src/tapemz/block_ui.cpp:228
 msgid "Block"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1068
+#: src/tapemz/editor.cpp:1073
 msgid "Block 10h may contain non-ZX data. The first and last bytes are excluded."
 msgstr ""
 
@@ -537,20 +542,20 @@ msgstr ""
 msgid "Block data exceeds the memory limit."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:359 src/tapemz/block_ui.cpp:447
-#: src/tapemz/editor.cpp:820
+#: src/tapemz/block_ui.cpp:361 src/tapemz/block_ui.cpp:450
+#: src/tapemz/editor.cpp:822
 msgid "Block index"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:680
+#: src/tapemz/block_ui.cpp:687
 msgid "Block timing"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:739 src/tapemz/editor.cpp:819
+#: src/tapemz/block_ui.cpp:747 src/tapemz/editor.cpp:821
 msgid "Block type"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:161
+#: src/tapemz/workspace.cpp:162
 msgid "Blocks"
 msgstr ""
 
@@ -579,7 +584,7 @@ msgstr ""
 msgid "Body: %u B, copy 2: %u B, zero fill: %u B"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1037 src/tapemz/editor.cpp:1061
+#: src/tapemz/editor.cpp:1041 src/tapemz/editor.cpp:1066
 #, c-format
 msgid "Body: %zu bytes"
 msgstr ""
@@ -608,12 +613,12 @@ msgstr ""
 msgid "Byte"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1089
+#: src/tapemz/editor.cpp:1094
 #, c-format
 msgid "Byte at %08Xh: %02Xh -> %02Xh"
 msgstr ""
 
-#: src/tapemz/main.cpp:107
+#: src/tapemz/main.cpp:108
 msgid "Bytes changed in Hexdump were not written yet. Saving writes them first."
 msgstr ""
 
@@ -621,7 +626,7 @@ msgstr ""
 msgid "CMTSPEED requires timing controls."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:581 src/tapemz/editor.cpp:820
+#: src/tapemz/block_ui.cpp:585 src/tapemz/editor.cpp:822
 #: src/libs/tape_ops/blocks.cpp:363
 msgid "CPU clock (Hz)"
 msgstr ""
@@ -642,12 +647,12 @@ msgstr ""
 msgid "Call Sequence"
 msgstr ""
 
-#: src/tapemz/batch_ui.cpp:100 src/tapemz/deck.cpp:766 src/tapemz/deck.cpp:767
-#: src/tapemz/editor.cpp:554 src/tapemz/flow_ui.cpp:208
+#: src/tapemz/batch_ui.cpp:100 src/tapemz/deck.cpp:896 src/tapemz/deck.cpp:897
+#: src/tapemz/editor.cpp:555 src/tapemz/flow_ui.cpp:208
 #: src/tapemz/question.cpp:67 src/tapemz/question.cpp:92
-#: src/tapemz/settings.cpp:449 src/tapemz/settings.cpp:477
-#: src/tapemz/settings.cpp:479 src/tapemz/workbench.cpp:122
-#: src/tapemz/workspace.cpp:693 src/tapemz/dialogs/dialogs_imgui.cpp:807
+#: src/tapemz/settings.cpp:282 src/tapemz/settings.cpp:310
+#: src/tapemz/settings.cpp:312 src/tapemz/workbench.cpp:122
+#: src/tapemz/workspace.cpp:695 src/tapemz/dialogs/dialogs_imgui.cpp:807
 #: src/tapemz/dialogs/dialogs_imgui.cpp:871
 #: src/tapemz/dialogs/dialogs_imgui.cpp:911
 #: src/tapemz/dialogs/dialogs_imgui.cpp:977
@@ -661,19 +666,19 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:541
+#: src/tapemz/workspace.cpp:543
 msgid "Cancel import"
 msgstr ""
 
-#: src/tapemz/main.cpp:1032
+#: src/tapemz/main.cpp:1045
 msgid "Cancel opening"
 msgstr ""
 
-#: src/tapemz/main.cpp:1032
+#: src/tapemz/main.cpp:1045
 msgid "Cancel save"
 msgstr ""
 
-#: src/tapemz/editor.cpp:665 src/tapemz/editor.cpp:666
+#: src/tapemz/editor.cpp:666 src/tapemz/editor.cpp:667
 msgid "Cancel split"
 msgstr ""
 
@@ -713,7 +718,7 @@ msgstr ""
 msgid "Cannot compute the collection fingerprint."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:180
+#: src/tapemz/recorder.cpp:278
 msgid "Cannot create a new recording at this path."
 msgstr ""
 
@@ -746,7 +751,7 @@ msgstr ""
 msgid "Cannot finalize audio output."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:250
+#: src/tapemz/recorder.cpp:346
 msgid "Cannot finalize the WAV. Keep the file for recovery."
 msgstr ""
 
@@ -791,12 +796,12 @@ msgid "Cannot open a new window"
 msgstr ""
 
 #: src/tapemz/batch.cpp:277 src/tapemz/batch.cpp:307
-#: src/tapemz/settings.cpp:434
+#: src/tapemz/settings.cpp:267
 msgid "Cannot open folder."
 msgstr ""
 
 #: src/tapemz/basic_import.cpp:28 src/tapemz/basic_import.cpp:33
-#: src/tapemz/main.cpp:645
+#: src/tapemz/main.cpp:657
 msgid "Cannot open the data file."
 msgstr ""
 
@@ -812,7 +817,7 @@ msgstr ""
 msgid "Cannot read audio format, channels or sample rate."
 msgstr ""
 
-#: src/tapemz/main.cpp:435
+#: src/tapemz/main.cpp:442
 msgid "Cannot read desktop settings. This session will not overwrite them."
 msgstr ""
 
@@ -856,7 +861,7 @@ msgstr ""
 msgid "Cannot save a working copy."
 msgstr ""
 
-#: src/tapemz/main.cpp:549
+#: src/tapemz/main.cpp:557
 msgid "Cannot save desktop settings."
 msgstr ""
 
@@ -872,7 +877,7 @@ msgstr ""
 msgid "Cannot save this session. Check the recording and marker names."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:236
+#: src/tapemz/recorder.cpp:332
 msgid "Cannot update the recording on disk."
 msgstr ""
 
@@ -884,15 +889,15 @@ msgstr ""
 msgid "Cannot verify the corrected MZF."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:182 src/tapemz/recorder.cpp:193
+#: src/tapemz/recorder.cpp:280 src/tapemz/recorder.cpp:291
 msgid "Cannot write the WAV header."
 msgstr ""
 
-#: src/tapemz/print_view.cpp:27 src/tapemz/guide.inc:100
+#: src/tapemz/print_view.cpp:27 src/tapemz/guide.inc:108
 msgid "Cassette labels"
 msgstr ""
 
-#: src/tapemz/main.cpp:1124
+#: src/tapemz/main.cpp:1137
 msgid "Cassette labels..."
 msgstr ""
 
@@ -913,11 +918,11 @@ msgstr ""
 msgid "Change target from index %u. Current target: %d. This changes the recording."
 msgstr ""
 
-#: src/tapemz/editor.cpp:953
+#: src/tapemz/editor.cpp:956
 msgid "Changing the checksum cannot repair lost data. Only use this for a ZX block after checking its contents."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:335
+#: src/tapemz/block_ui.cpp:337
 msgid "Changing the recording does not install a loader. Apply any pending timing edits first."
 msgstr ""
 
@@ -926,7 +931,7 @@ msgstr ""
 msgid "Channel"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:447
+#: src/tapemz/workspace.cpp:449
 msgid "Channels"
 msgstr ""
 
@@ -959,7 +964,7 @@ msgstr ""
 msgid "Check import"
 msgstr ""
 
-#: src/tapemz/editor.cpp:578 src/tapemz/editor.cpp:580
+#: src/tapemz/editor.cpp:579 src/tapemz/editor.cpp:581
 msgid "Check split"
 msgstr ""
 
@@ -967,7 +972,7 @@ msgstr ""
 msgid "Check the ZX checksum option."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:483 src/tapemz/block_ui.cpp:814
+#: src/tapemz/block_ui.cpp:486 src/tapemz/block_ui.cpp:822
 #: src/libs/tape_ops/revision.cpp:753 src/libs/tape_ops/revision.cpp:817
 #: src/libs/tape_ops/revision.cpp:939
 msgid "Check the duration, count and ASCII text."
@@ -977,11 +982,11 @@ msgstr ""
 msgid "Check the emulator folder and tape format."
 msgstr ""
 
-#: src/tapemz/editor.cpp:1046
+#: src/tapemz/editor.cpp:1050
 msgid "Check the field ranges and address space."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:494
+#: src/tapemz/workspace.cpp:496
 #, c-format
 msgid "Checked at %s"
 msgstr ""
@@ -994,11 +999,11 @@ msgstr ""
 msgid "Checksum mismatch"
 msgstr ""
 
-#: src/tapemz/guide.inc:82
+#: src/tapemz/guide.inc:90
 msgid "Choose File > Cassette labels to save printable HTML. Select another open tape for side B. The list follows physical order and includes unsaved edits. Print at 100% without browser headers or footers."
 msgstr ""
 
-#: src/tapemz/guide.inc:62
+#: src/tapemz/guide.inc:70
 msgid "Choose Suggest a balanced split to place the start of side B by playing time. Check both lengths and any loader dependencies before opening the two sides."
 msgstr ""
 
@@ -1010,7 +1015,7 @@ msgstr ""
 msgid "Choose a branch in Signal or Export before rendering."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:161
+#: src/tapemz/recorder.cpp:260
 msgid "Choose a new file for the recording."
 msgstr ""
 
@@ -1026,7 +1031,7 @@ msgstr ""
 msgid "Choose an output folder."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:314
+#: src/tapemz/recorder.cpp:446
 msgid "Choose file and record..."
 msgstr ""
 
@@ -1066,19 +1071,19 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#: src/tapemz/editor.cpp:948 src/tapemz/editor.cpp:949
+#: src/tapemz/editor.cpp:951 src/tapemz/editor.cpp:952
 msgid "Clear clipboard"
 msgstr ""
 
-#: src/tapemz/main.cpp:1107
+#: src/tapemz/main.cpp:1120
 msgid "Clear recent files"
 msgstr ""
 
-#: src/tapemz/main.cpp:1109
+#: src/tapemz/main.cpp:1122
 msgid "Clear recent folders"
 msgstr ""
 
-#: src/tapemz/deck.cpp:539 src/tapemz/deck.cpp:540
+#: src/tapemz/deck.cpp:669 src/tapemz/deck.cpp:670
 #: src/tapemz/records_view.cpp:284 src/tapemz/records_view.cpp:420
 msgid "Clear selection"
 msgstr ""
@@ -1087,7 +1092,7 @@ msgstr ""
 msgid "Clear the filter text."
 msgstr ""
 
-#: src/tapemz/deck.cpp:713 src/tapemz/source_choice.cpp:166
+#: src/tapemz/deck.cpp:843 src/tapemz/source_choice.cpp:166
 msgid "Click to seek. Drag to select. Ctrl + wheel to zoom."
 msgstr ""
 
@@ -1095,7 +1100,7 @@ msgstr ""
 msgid "Clipboard format does not match this tape. Use Export to convert it first."
 msgstr ""
 
-#: src/tapemz/editor.cpp:687 src/tapemz/editor.cpp:927
+#: src/tapemz/editor.cpp:689 src/tapemz/editor.cpp:930
 #, c-format
 msgid "Clipboard: %s"
 msgstr ""
@@ -1107,12 +1112,12 @@ msgstr ""
 #: src/tapemz/batch_ui.cpp:506 src/tapemz/batch_ui.cpp:538
 #: src/tapemz/batch_ui.cpp:584 src/tapemz/batch_ui.cpp:585
 #: src/tapemz/code_view.cpp:45 src/tapemz/code_view.cpp:147
-#: src/tapemz/help.cpp:241 src/tapemz/help.cpp:339 src/tapemz/main.cpp:1348
-#: src/tapemz/dialogs/dialogs_imgui.cpp:1402
+#: src/tapemz/deck.cpp:497 src/tapemz/help.cpp:241 src/tapemz/help.cpp:339
+#: src/tapemz/main.cpp:1361 src/tapemz/dialogs/dialogs_imgui.cpp:1402
 msgid "Close"
 msgstr ""
 
-#: src/tapemz/main.cpp:1127
+#: src/tapemz/main.cpp:1140
 msgid "Close Tape"
 msgstr ""
 
@@ -1150,25 +1155,25 @@ msgstr ""
 msgid "Combining would change UniCMT timing. Use TMZ instead."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:752 src/tapemz/editor.cpp:1025
+#: src/tapemz/block_ui.cpp:760 src/tapemz/editor.cpp:1029
 msgid "Comment"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1020
+#: src/tapemz/editor.cpp:1024
 #, c-format
 msgid "Comment preview: %s"
 msgstr ""
 
-#: src/tapemz/main.cpp:1147 src/tapemz/workspace.cpp:162
-#: src/tapemz/guide.inc:68
+#: src/tapemz/main.cpp:1160 src/tapemz/workspace.cpp:163
+#: src/tapemz/guide.inc:76
 msgid "Compare"
 msgstr ""
 
-#: src/tapemz/guide.inc:69
+#: src/tapemz/guide.inc:77
 msgid "Compare looks for duplicate entries, matching programs and differences in timing or bytes. The signal comparison uses prepared mono audio."
 msgstr ""
 
-#: src/tapemz/guide.inc:101
+#: src/tapemz/guide.inc:109
 msgid "Compare, batch conversion or recording"
 msgstr ""
 
@@ -1184,12 +1189,16 @@ msgstr ""
 msgid "Confirm replacement of the custom pulses."
 msgstr ""
 
-#: src/tapemz/main.cpp:1147 src/tapemz/workspace.cpp:162
-#: src/tapemz/guide.inc:70
+#: src/tapemz/guide.inc:50
+msgid "Connect the PC to a Sharp computer with two audio cables, one from an output of the PC and one into an input. Set both under File > Settings in the Audio section. A missing device is never replaced by another one. Devices with the same name get a number."
+msgstr ""
+
+#: src/tapemz/main.cpp:1160 src/tapemz/workspace.cpp:163
+#: src/tapemz/guide.inc:78
 msgid "Control flow"
 msgstr ""
 
-#: src/tapemz/guide.inc:109
+#: src/tapemz/guide.inc:117
 msgid "Control flow and targets in TZX or TMZ"
 msgstr ""
 
@@ -1234,15 +1243,15 @@ msgstr ""
 msgid "Copy 2"
 msgstr ""
 
-#: src/tapemz/editor.cpp:901 src/tapemz/editor.cpp:902
+#: src/tapemz/editor.cpp:903 src/tapemz/editor.cpp:904
 msgid "Copy all"
 msgstr ""
 
-#: src/tapemz/editor.cpp:913 src/tapemz/editor.cpp:914
+#: src/tapemz/editor.cpp:915 src/tapemz/editor.cpp:916
 msgid "Copy as MZF"
 msgstr ""
 
-#: src/tapemz/editor.cpp:688 src/tapemz/editor.cpp:889
+#: src/tapemz/editor.cpp:690 src/tapemz/editor.cpp:891
 msgid "Copy binary"
 msgstr ""
 
@@ -1250,11 +1259,11 @@ msgstr ""
 msgid "Copy diagnostics"
 msgstr ""
 
-#: src/tapemz/editor.cpp:950
+#: src/tapemz/editor.cpp:953
 msgid "Copy entries here or in another open document to combine tapes."
 msgstr ""
 
-#: src/tapemz/editor.cpp:888 src/tapemz/editor.cpp:889
+#: src/tapemz/editor.cpp:890 src/tapemz/editor.cpp:891
 msgid "Copy entry"
 msgstr ""
 
@@ -1262,7 +1271,7 @@ msgstr ""
 msgid "Copy hex"
 msgstr ""
 
-#: src/tapemz/records_view.cpp:438 src/tapemz/guide.inc:114
+#: src/tapemz/records_view.cpp:438 src/tapemz/guide.inc:122
 msgid "Copy selection"
 msgstr ""
 
@@ -1270,7 +1279,7 @@ msgstr ""
 msgid "Copy separation"
 msgstr ""
 
-#: src/tapemz/records_view.cpp:455 src/tapemz/guide.inc:117
+#: src/tapemz/records_view.cpp:455 src/tapemz/guide.inc:125
 msgid "Copy to system clipboard"
 msgstr ""
 
@@ -1304,19 +1313,19 @@ msgstr ""
 msgid "Create TMZ"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:634 src/tapemz/block_ui.cpp:636
+#: src/tapemz/block_ui.cpp:639 src/tapemz/block_ui.cpp:641
 msgid "Create group"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:647 src/tapemz/block_ui.cpp:649
+#: src/tapemz/block_ui.cpp:652 src/tapemz/block_ui.cpp:654
 msgid "Create loop"
 msgstr ""
 
-#: src/tapemz/guide.inc:63
+#: src/tapemz/guide.inc:71
 msgid "Ctrl+S writes straight to the open file. If another program has changed it, you choose Cancel, Save As or Overwrite. A file open in another window is never replaced."
 msgstr ""
 
-#: src/tapemz/guide.inc:57
+#: src/tapemz/guide.inc:65
 msgid "Ctrl+Z and Ctrl+Y undo and redo the last 16 marker edits. Importing a list counts as one edit. Loading a session clears this history."
 msgstr ""
 
@@ -1328,7 +1337,7 @@ msgstr ""
 msgid "Current name"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:233
+#: src/tapemz/block_ui.cpp:234
 #, c-format
 msgid "Current reader: %s. Short, long and period margins: %.2f / %.2f / %.2f us"
 msgstr ""
@@ -1337,11 +1346,11 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1079 src/libs/tzx/tzx.c:1175
+#: src/tapemz/editor.cpp:1084 src/libs/tzx/tzx.c:1175
 msgid "Custom Info"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:308
+#: src/tapemz/block_ui.cpp:310
 msgid "Custom pulses"
 msgstr ""
 
@@ -1353,7 +1362,7 @@ msgstr ""
 msgid "DAT excludes IDs and keeps all 256 bytes per chunk, including padding."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:249
+#: src/tapemz/workspace.cpp:251
 msgid "DATA"
 msgstr ""
 
@@ -1369,7 +1378,7 @@ msgstr ""
 msgid "DROP FILES HERE"
 msgstr ""
 
-#: src/tapemz/main.cpp:1675
+#: src/tapemz/main.cpp:1689
 msgid "Damaged settings file renamed to desktop.conf.bad, a new one will be used."
 msgstr ""
 
@@ -1386,7 +1395,7 @@ msgstr ""
 msgid "Declared"
 msgstr ""
 
-#: src/tapemz/editor.cpp:960
+#: src/tapemz/editor.cpp:963
 #, c-format
 msgid "Declared: %u B    Available: %u B"
 msgstr ""
@@ -1395,7 +1404,7 @@ msgstr ""
 msgid "Decoded"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:540
+#: src/tapemz/workspace.cpp:542
 #, c-format
 msgid "Decoded frames: %u"
 msgstr ""
@@ -1417,16 +1426,16 @@ msgstr ""
 msgid "Default (1:1)"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:591 src/tapemz/block_ui.cpp:716
+#: src/tapemz/block_ui.cpp:595 src/tapemz/block_ui.cpp:723
 #, c-format
 msgid "Default clock for indices %u to %u in physical order. Explicit part timebases take priority. Branches may change the playback order."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:273
+#: src/tapemz/recorder.cpp:148
 msgid "Default recording device"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:793 src/tapemz/block_ui.cpp:794
+#: src/tapemz/block_ui.cpp:801 src/tapemz/block_ui.cpp:802
 msgid "Deselect"
 msgstr ""
 
@@ -1436,11 +1445,11 @@ msgstr ""
 
 #: src/tapemz/batch_ui.cpp:444 src/tapemz/batch_ui.cpp:457
 #: src/tapemz/batch_ui.cpp:484 src/tapemz/flow_ui.cpp:224
-#: src/tapemz/workspace.cpp:187 src/tapemz/workspace.cpp:263
+#: src/tapemz/workspace.cpp:189 src/tapemz/workspace.cpp:265
 msgid "Details"
 msgstr ""
 
-#: src/tapemz/guide.inc:81
+#: src/tapemz/guide.inc:89
 msgid "Details shows paths and warnings. Save results CSV records the current state of each output without writing pending files. Check diagnostic messages before sharing the report."
 msgstr ""
 
@@ -1452,7 +1461,7 @@ msgstr ""
 msgid "Detection and recovery settings"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:259
+#: src/tapemz/recorder.cpp:381
 #, c-format
 msgid "Device: %u Hz, %u channel(s)"
 msgstr ""
@@ -1479,7 +1488,7 @@ msgstr ""
 msgid "Different monitor rates: %u and %u Hz"
 msgstr ""
 
-#: src/tapemz/guide.inc:49
+#: src/tapemz/guide.inc:57
 msgid "Digitize and recover"
 msgstr ""
 
@@ -1495,7 +1504,7 @@ msgstr ""
 msgid "Directory Path:"
 msgstr ""
 
-#: src/tapemz/editor.cpp:825 src/tapemz/question.cpp:232
+#: src/tapemz/editor.cpp:827 src/tapemz/question.cpp:232
 #: src/tapemz/question.cpp:242
 msgid "Discard"
 msgstr ""
@@ -1508,12 +1517,12 @@ msgstr ""
 msgid "Discard the changed bytes."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:265
+#: src/tapemz/recorder.cpp:385
 #, c-format
 msgid "Disk space available: %.1f MiB"
 msgstr ""
 
-#: src/tapemz/editor.cpp:837
+#: src/tapemz/editor.cpp:839
 msgid "Dismiss"
 msgstr ""
 
@@ -1525,7 +1534,7 @@ msgstr ""
 msgid "Do not separate a CMTSPEED header from its program."
 msgstr ""
 
-#: src/tapemz/guide.inc:143
+#: src/tapemz/guide.inc:151
 msgid "Documents up to 128 MiB and 262144 entries. Synthesized mono audio up to 256 MiB. For larger RIFF WAV files, Open offers a range in seconds or frames. Save the excerpt before creating a session."
 msgstr ""
 
@@ -1533,7 +1542,7 @@ msgstr ""
 msgid "Don't Save"
 msgstr ""
 
-#: src/tapemz/deck.cpp:757
+#: src/tapemz/deck.cpp:887
 msgid "Done"
 msgstr ""
 
@@ -1549,7 +1558,7 @@ msgstr ""
 msgid "Double-click the waveform to select the interval between markers or block boundaries. Alt disables snapping. Back restores the previous view. The speaker button mutes playback without changing the export."
 msgstr ""
 
-#: src/tapemz/editor.cpp:869 src/tapemz/editor.cpp:871
+#: src/tapemz/editor.cpp:871 src/tapemz/editor.cpp:873
 msgid "Down"
 msgstr ""
 
@@ -1577,7 +1586,7 @@ msgstr ""
 msgid "Drag and drop failed"
 msgstr ""
 
-#: src/tapemz/guide.inc:139
+#: src/tapemz/guide.inc:147
 msgid "Drag either end of the selection. Hold Alt to ignore markers, block boundaries and nearby pulse edges."
 msgstr ""
 
@@ -1597,7 +1606,7 @@ msgstr ""
 msgid "Drop at the line to move on this tape."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:680
+#: src/tapemz/workspace.cpp:682
 msgid "Drop here to append to the end of the tape"
 msgstr ""
 
@@ -1605,15 +1614,15 @@ msgstr ""
 msgid "Drop on another tape to copy after a row or on the bottom bar to append."
 msgstr ""
 
-#: src/tapemz/editor.cpp:875 src/tapemz/editor.cpp:877
+#: src/tapemz/editor.cpp:877 src/tapemz/editor.cpp:879
 msgid "Duplicate"
 msgstr ""
 
-#: src/tapemz/main.cpp:1131 src/tapemz/guide.inc:92
+#: src/tapemz/main.cpp:1144 src/tapemz/guide.inc:100
 msgid "Duplicate Process"
 msgstr ""
 
-#: src/tapemz/workbench.cpp:294 src/tapemz/workspace.cpp:450
+#: src/tapemz/workbench.cpp:294 src/tapemz/workspace.cpp:452
 #, c-format
 msgid "Duration: %.3f s"
 msgstr ""
@@ -1632,21 +1641,21 @@ msgid "Each duplicate points to an earlier occurrence. Open another tape to comp
 msgstr ""
 
 #: src/tapemz/feedback.cpp:37 src/tapemz/flow_ui.cpp:225
-#: src/tapemz/hex_view.cpp:308 src/tapemz/main.cpp:1147
-#: src/tapemz/records_view.cpp:433 src/tapemz/workspace.cpp:162
-#: src/tapemz/workspace.cpp:295 src/tapemz/workspace.cpp:329
+#: src/tapemz/hex_view.cpp:308 src/tapemz/main.cpp:1160
+#: src/tapemz/records_view.cpp:433 src/tapemz/workspace.cpp:163
+#: src/tapemz/workspace.cpp:297 src/tapemz/workspace.cpp:331
 msgid "Edit"
 msgstr ""
 
-#: src/tapemz/guide.inc:58
+#: src/tapemz/guide.inc:66
 msgid "Edit and compare"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1056
+#: src/tapemz/editor.cpp:1060
 msgid "Edit body byte"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:420
+#: src/tapemz/block_ui.cpp:423
 msgid "Edit current menu"
 msgstr ""
 
@@ -1669,11 +1678,11 @@ msgid ""
 "You can also right click on path buttons"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:237
+#: src/tapemz/block_ui.cpp:238
 msgid "Edit timing"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:429
+#: src/tapemz/block_ui.cpp:432
 msgid "Editing requires valid targets and non-empty ASCII labels."
 msgstr ""
 
@@ -1681,8 +1690,8 @@ msgstr ""
 msgid "Empty loop"
 msgstr ""
 
-#: src/tapemz/main.cpp:1147 src/tapemz/workspace.cpp:162
-#: src/tapemz/guide.inc:85
+#: src/tapemz/main.cpp:1160 src/tapemz/workspace.cpp:163
+#: src/tapemz/guide.inc:93
 msgid "Emulator"
 msgstr ""
 
@@ -1714,13 +1723,13 @@ msgstr ""
 msgid "Emulator started."
 msgstr ""
 
-#: src/tapemz/hex_view.cpp:213 src/tapemz/settings.cpp:379
-#: src/tapemz/settings.cpp:395 src/tapemz/workspace.cpp:278
-#: src/tapemz/workspace.cpp:355
+#: src/tapemz/hex_view.cpp:213 src/tapemz/settings.cpp:227
+#: src/tapemz/settings_controls.cpp:28 src/tapemz/workspace.cpp:280
+#: src/tapemz/workspace.cpp:357
 msgid "Encoding"
 msgstr ""
 
-#: src/tapemz/deck.cpp:734 src/tapemz/deck.cpp:740
+#: src/tapemz/deck.cpp:864 src/tapemz/deck.cpp:870
 msgid "End (exclusive)"
 msgstr ""
 
@@ -1736,7 +1745,7 @@ msgstr ""
 msgid "End frame"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:798
+#: src/tapemz/block_ui.cpp:806
 msgid "End of tape"
 msgstr ""
 
@@ -1761,7 +1770,7 @@ msgstr ""
 msgid "Entire file"
 msgstr ""
 
-#: src/tapemz/editor.cpp:819 src/tapemz/workspace.cpp:465
+#: src/tapemz/editor.cpp:821 src/tapemz/workspace.cpp:467
 msgid "Entries"
 msgstr ""
 
@@ -1797,7 +1806,7 @@ msgstr ""
 msgid "Evidence: %s"
 msgstr ""
 
-#: src/tapemz/deck.cpp:721 src/tapemz/deck.cpp:722
+#: src/tapemz/deck.cpp:851 src/tapemz/deck.cpp:852
 msgid "Exact range..."
 msgstr ""
 
@@ -1805,12 +1814,12 @@ msgstr ""
 msgid "Excerpt"
 msgstr ""
 
-#: src/tapemz/code_view.cpp:91 src/tapemz/editor.cpp:1032
+#: src/tapemz/code_view.cpp:91 src/tapemz/editor.cpp:1036
 #: src/tapemz/inspector_view.cpp:135 src/libs/tape_ops/print.cpp:47
 msgid "Exec"
 msgstr ""
 
-#: src/tapemz/main.cpp:1132
+#: src/tapemz/main.cpp:1145
 msgid "Exit"
 msgstr ""
 
@@ -1847,10 +1856,10 @@ msgstr ""
 msgid "Expected: %u bytes"
 msgstr ""
 
-#: src/tapemz/feedback.cpp:30 src/tapemz/main.cpp:1147
-#: src/tapemz/records_view.cpp:433 src/tapemz/workspace.cpp:162
-#: src/tapemz/workspace.cpp:297 src/tapemz/workspace.cpp:333
-#: src/tapemz/guide.inc:39 src/tapemz/guide.inc:131
+#: src/tapemz/feedback.cpp:30 src/tapemz/main.cpp:1160
+#: src/tapemz/records_view.cpp:433 src/tapemz/workspace.cpp:163
+#: src/tapemz/workspace.cpp:299 src/tapemz/workspace.cpp:335
+#: src/tapemz/guide.inc:39 src/tapemz/guide.inc:139
 msgid "Export"
 msgstr ""
 
@@ -1866,11 +1875,11 @@ msgstr ""
 msgid "Export labels..."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:595 src/tapemz/workspace.cpp:596
+#: src/tapemz/workspace.cpp:597 src/tapemz/workspace.cpp:598
 msgid "Export markers..."
 msgstr ""
 
-#: src/tapemz/main.cpp:1123
+#: src/tapemz/main.cpp:1136
 msgid "Export..."
 msgstr ""
 
@@ -1887,8 +1896,8 @@ msgid "Extract chunk"
 msgstr ""
 
 #: src/tapemz/batch_ui.cpp:271 src/tapemz/batch_ui.cpp:292
-#: src/tapemz/records_view.cpp:424 src/tapemz/workspace.cpp:273
-#: src/tapemz/guide.inc:123
+#: src/tapemz/records_view.cpp:424 src/tapemz/workspace.cpp:275
+#: src/tapemz/guide.inc:131
 msgid "Extract each MZF"
 msgstr ""
 
@@ -1896,7 +1905,7 @@ msgstr ""
 msgid "Extract payload"
 msgstr ""
 
-#: src/tapemz/guide.inc:122
+#: src/tapemz/guide.inc:130
 msgid "Extract the selected MZF"
 msgstr ""
 
@@ -1928,11 +1937,11 @@ msgstr ""
 msgid "Fewer programs recovered. Previous results kept."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:773
+#: src/tapemz/block_ui.cpp:781
 msgid "Field"
 msgstr ""
 
-#: src/tapemz/batch_ui.cpp:158 src/tapemz/main.cpp:1085
+#: src/tapemz/batch_ui.cpp:158 src/tapemz/main.cpp:1098
 #: src/tapemz/question.cpp:139 src/tapemz/dialogs/dialogs_imgui.cpp:1134
 msgid "File"
 msgstr ""
@@ -1945,7 +1954,7 @@ msgstr ""
 msgid "File already exists"
 msgstr ""
 
-#: src/tapemz/guide.inc:90
+#: src/tapemz/guide.inc:98
 msgid "File and Windows"
 msgstr ""
 
@@ -1977,7 +1986,7 @@ msgid "Files selected: %zu"
 msgstr ""
 
 #: src/tapemz/batch_ui.cpp:145 src/tapemz/flow_ui.cpp:167
-#: src/tapemz/workspace.cpp:363
+#: src/tapemz/workspace.cpp:365
 msgid "Filter"
 msgstr ""
 
@@ -1985,7 +1994,7 @@ msgstr ""
 msgid "Filter by file name or path"
 msgstr ""
 
-#: src/tapemz/guide.inc:124
+#: src/tapemz/guide.inc:132
 msgid "Filter records or find bytes in Hexdump"
 msgstr ""
 
@@ -2005,7 +2014,7 @@ msgstr ""
 msgid "Final long pulses"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:267
+#: src/tapemz/recorder.cpp:388
 msgid "Finalizing recording..."
 msgstr ""
 
@@ -2025,11 +2034,11 @@ msgstr ""
 msgid "Find text"
 msgstr ""
 
-#: src/tapemz/main.cpp:745
+#: src/tapemz/main.cpp:757
 msgid "Finish the current file selection first."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:622
+#: src/tapemz/block_ui.cpp:627
 msgid "First block index"
 msgstr ""
 
@@ -2067,19 +2076,19 @@ msgstr ""
 msgid "First occurrence"
 msgstr ""
 
-#: src/tapemz/deck.cpp:734 src/tapemz/deck.cpp:735
+#: src/tapemz/deck.cpp:864 src/tapemz/deck.cpp:865
 msgid "First sample"
 msgstr ""
 
-#: src/tapemz/deck.cpp:526 src/tapemz/deck.cpp:527
+#: src/tapemz/deck.cpp:656 src/tapemz/deck.cpp:657
 msgid "Fit"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:395
+#: src/tapemz/block_ui.cpp:397
 msgid "Fixed by TIMEBASE"
 msgstr ""
 
-#: src/tapemz/editor.cpp:706 src/libs/tape_ops/blocks.cpp:218
+#: src/tapemz/editor.cpp:708 src/libs/tape_ops/blocks.cpp:218
 msgid "Flag byte"
 msgstr ""
 
@@ -2092,16 +2101,16 @@ msgstr ""
 msgid "Follow##ui_follow"
 msgstr ""
 
-#: src/tapemz/guide.inc:142
+#: src/tapemz/guide.inc:150
 msgid "For a long WAV, scan the waveform to see both channels. Drag to select a range or enter exact frame numbers."
 msgstr ""
 
 #: src/tapemz/batch_ui.cpp:162 src/tapemz/batch_ui.cpp:452
-#: src/tapemz/selection.cpp:131 src/tapemz/workspace.cpp:441
+#: src/tapemz/selection.cpp:131 src/tapemz/workspace.cpp:443
 msgid "Format"
 msgstr ""
 
-#: src/tapemz/guide.inc:140
+#: src/tapemz/guide.inc:148
 msgid "Formats and limits"
 msgstr ""
 
@@ -2109,7 +2118,7 @@ msgstr ""
 msgid "Forward (Alt+Right)"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:449
+#: src/tapemz/workspace.cpp:451
 msgid "Frames"
 msgstr ""
 
@@ -2143,13 +2152,13 @@ msgstr ""
 msgid "Generalized Data"
 msgstr ""
 
-#: src/tapemz/basic_import.cpp:81 src/tapemz/block_ui.cpp:564
+#: src/tapemz/basic_import.cpp:81 src/tapemz/block_ui.cpp:567
 #: src/tapemz/profile_ui.cpp:107
 msgid "Generic"
 msgstr ""
 
 #: src/tapemz/feedback.cpp:31 src/tapemz/records_view.cpp:424
-#: src/tapemz/workspace.cpp:273
+#: src/tapemz/workspace.cpp:275
 msgid "Get MZF"
 msgstr ""
 
@@ -2165,7 +2174,7 @@ msgstr ""
 msgid "Go back to inputs and choose the Select branches."
 msgstr ""
 
-#: src/tapemz/guide.inc:127
+#: src/tapemz/guide.inc:135
 msgid "Go to hexadecimal offset in Hexdump"
 msgstr ""
 
@@ -2181,15 +2190,15 @@ msgstr ""
 msgid "Group Start"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:630 src/tapemz/block_ui.cpp:660
+#: src/tapemz/block_ui.cpp:635 src/tapemz/block_ui.cpp:666
 msgid "Group name (ASCII)"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:617
+#: src/tapemz/block_ui.cpp:621
 msgid "Group or loop"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:543 src/tapemz/block_ui.cpp:737
+#: src/tapemz/block_ui.cpp:546 src/tapemz/block_ui.cpp:744
 #: src/libs/tzx/tzx.c:1174
 msgid "Hardware Type"
 msgstr ""
@@ -2219,23 +2228,23 @@ msgstr ""
 msgid "Height (mm)"
 msgstr ""
 
-#: src/tapemz/main.cpp:1186
+#: src/tapemz/main.cpp:1199
 msgid "Help"
 msgstr ""
 
-#: src/tapemz/editor.cpp:681 src/tapemz/editor.cpp:690
+#: src/tapemz/editor.cpp:683 src/tapemz/editor.cpp:692
 #: src/tapemz/hex_view.cpp:457
 msgid "Hex bytes"
 msgstr ""
 
-#: src/tapemz/main.cpp:1146 src/tapemz/records_view.cpp:433
-#: src/tapemz/workspace.cpp:161 src/tapemz/workspace.cpp:296
-#: src/tapemz/workspace.cpp:331 src/tapemz/guide.inc:34
-#: src/tapemz/guide.inc:125
+#: src/tapemz/main.cpp:1159 src/tapemz/records_view.cpp:433
+#: src/tapemz/workspace.cpp:162 src/tapemz/workspace.cpp:298
+#: src/tapemz/workspace.cpp:333 src/tapemz/guide.inc:34
+#: src/tapemz/guide.inc:133
 msgid "Hexdump"
 msgstr ""
 
-#: src/tapemz/guide.inc:107
+#: src/tapemz/guide.inc:115
 msgid "Hexdump or edit"
 msgstr ""
 
@@ -2263,7 +2272,7 @@ msgstr ""
 msgid "I/O error"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:544 src/tapemz/records_view.cpp:259
+#: src/tapemz/block_ui.cpp:547 src/tapemz/records_view.cpp:259
 msgid "ID"
 msgstr ""
 
@@ -2276,7 +2285,7 @@ msgstr ""
 msgid "Identical document bytes"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:592 src/tapemz/workspace.cpp:593
+#: src/tapemz/workspace.cpp:594 src/tapemz/workspace.cpp:595
 msgid "Import markers..."
 msgstr ""
 
@@ -2292,15 +2301,15 @@ msgstr ""
 msgid "In Hexdump, select Entire file to include the container header. Ctrl+G expects a hexadecimal file offset. Click a byte or its ASCII character to inspect the value."
 msgstr ""
 
-#: src/tapemz/guide.inc:55
+#: src/tapemz/guide.inc:63
 msgid "In Recovery or Audio to TMZ, try 0.25 next to Schmitt trigger if noise hides a program. Check the decoded data. Batch plans remember the detection settings."
 msgstr ""
 
-#: src/tapemz/guide.inc:52
+#: src/tapemz/guide.inc:60
 msgid "In Recovery, analyze the selection. Check both checksums, gaps and byte sources. Recovery can fill missing data with zeros. Open the recovered tape as a separate TMZ."
 msgstr ""
 
-#: src/tapemz/guide.inc:67
+#: src/tapemz/guide.inc:75
 msgid "In blocks 11h, 14h and 15h, edit only the used bits in the last byte. No checksum is recalculated."
 msgstr ""
 
@@ -2324,7 +2333,7 @@ msgstr ""
 msgid "Include the list of physical entries"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:588
+#: src/tapemz/workspace.cpp:590
 msgid "Include the recording filename in the session"
 msgstr ""
 
@@ -2340,7 +2349,7 @@ msgstr ""
 msgid "Incoming / outgoing only"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:510
+#: src/tapemz/block_ui.cpp:513
 msgid "Incompatible"
 msgstr ""
 
@@ -2352,7 +2361,7 @@ msgstr ""
 msgid "Incomplete audio data."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:219
+#: src/tapemz/recorder.cpp:317
 msgid "Incomplete audio frame."
 msgstr ""
 
@@ -2407,15 +2416,15 @@ msgstr ""
 msgid "Indexing collection"
 msgstr ""
 
-#: src/tapemz/main.cpp:1146 src/tapemz/workspace.cpp:161
+#: src/tapemz/main.cpp:1159 src/tapemz/workspace.cpp:162
 msgid "Info"
 msgstr ""
 
-#: src/tapemz/guide.inc:106
+#: src/tapemz/guide.inc:114
 msgid "Info, entries, signal or report"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:395
+#: src/tapemz/block_ui.cpp:397
 msgid "Inherited from Machine Info"
 msgstr ""
 
@@ -2427,26 +2436,30 @@ msgstr ""
 msgid "Inline data"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:566
+#: src/tapemz/audio_settings.cpp:263 src/tapemz/settings_controls.cpp:29
+msgid "Input from computer"
+msgstr ""
+
+#: src/tapemz/block_ui.cpp:569
 msgid "Insert Machine Info before selection"
 msgstr ""
 
-#: src/tapemz/editor.cpp:716 src/tapemz/editor.cpp:939
+#: src/tapemz/editor.cpp:718 src/tapemz/editor.cpp:942
 msgid "Insert after"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:799 src/tapemz/selection.cpp:60
+#: src/tapemz/block_ui.cpp:807 src/tapemz/selection.cpp:60
 #: src/tapemz/selection.cpp:72
 msgid "Insert at"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:434
+#: src/tapemz/block_ui.cpp:437
 #, c-format
 msgid "Insert before #%u. Enter current block indices. Existing links keep their targets."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:502 src/tapemz/block_ui.cpp:600
-#: src/tapemz/block_ui.cpp:738 src/tapemz/block_ui.cpp:802
+#: src/tapemz/block_ui.cpp:505 src/tapemz/block_ui.cpp:604
+#: src/tapemz/block_ui.cpp:746 src/tapemz/block_ui.cpp:810
 msgid "Insert block"
 msgstr ""
 
@@ -2462,7 +2475,7 @@ msgstr ""
 msgid "Inspect issue"
 msgstr ""
 
-#: src/tapemz/main.cpp:1157 src/tapemz/settings.cpp:403
+#: src/tapemz/main.cpp:1170 src/tapemz/settings.cpp:235
 msgid "Inspector"
 msgstr ""
 
@@ -2596,7 +2609,7 @@ msgstr ""
 msgid "Invalid output name. Use {stem}, {side} or {index}, without a path."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:131
+#: src/tapemz/recorder.cpp:210
 msgid "Invalid output path or PCM format."
 msgstr ""
 
@@ -2616,7 +2629,7 @@ msgstr ""
 msgid "Invalid range or recording parameters."
 msgstr ""
 
-#: src/tapemz/deck.cpp:754
+#: src/tapemz/deck.cpp:884
 msgid "Invalid range."
 msgstr ""
 
@@ -2628,7 +2641,7 @@ msgstr ""
 msgid "Invalid sample range."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:629 src/tapemz/deck.cpp:32
+#: src/tapemz/block_ui.cpp:634 src/tapemz/deck.cpp:33
 #: src/libs/tape_ops/revision.cpp:686 src/libs/tape_ops/revision.cpp:694
 #: src/libs/tape_ops/revision.cpp:749 src/libs/tape_ops/revision.cpp:803
 #: src/libs/tape_ops/revision.cpp:893 src/libs/tape_ops/revision.cpp:902
@@ -2651,9 +2664,17 @@ msgstr ""
 msgid "Invalid timing parameters."
 msgstr ""
 
+#: src/tapemz/audio_settings.cpp:269
+msgid "Invert input polarity"
+msgstr ""
+
+#: src/tapemz/audio_settings.cpp:254
+msgid "Invert output polarity"
+msgstr ""
+
 #: src/tapemz/batch_ui.cpp:307 src/tapemz/batch_ui.cpp:322
-#: src/tapemz/recovery.cpp:248 src/tapemz/workbench.cpp:148
-#: src/tapemz/workbench.cpp:257
+#: src/tapemz/recorder.cpp:362 src/tapemz/recovery.cpp:248
+#: src/tapemz/workbench.cpp:148 src/tapemz/workbench.cpp:257
 msgid "Invert polarity"
 msgstr ""
 
@@ -2665,11 +2686,11 @@ msgstr ""
 msgid "Issue"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:200 src/tapemz/workspace.cpp:466
+#: src/tapemz/workspace.cpp:202 src/tapemz/workspace.cpp:468
 msgid "Issues"
 msgstr ""
 
-#: src/tapemz/editor.cpp:978
+#: src/tapemz/editor.cpp:982
 msgid "Japanese character set"
 msgstr ""
 
@@ -2677,11 +2698,11 @@ msgstr ""
 msgid "Join complete MZF, M12 or MZT files without changing program bytes or speeds."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:435 src/tapemz/flow_ui.cpp:25
+#: src/tapemz/block_ui.cpp:438 src/tapemz/flow_ui.cpp:25
 msgid "Jump"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:406
+#: src/tapemz/block_ui.cpp:409
 msgid "Jump or selection menu"
 msgstr ""
 
@@ -2705,7 +2726,7 @@ msgstr ""
 msgid "Keep the table at the newest row. Scrolling up switches it off."
 msgstr ""
 
-#: src/tapemz/editor.cpp:1084 src/tapemz/hex_edit.cpp:93
+#: src/tapemz/editor.cpp:1089 src/tapemz/hex_edit.cpp:93
 #: src/libs/tape_ops/revision.cpp:562 src/libs/tape_ops/revision.cpp:598
 msgid "Keep the unused low bits of the last byte unchanged."
 msgstr ""
@@ -2722,11 +2743,11 @@ msgstr ""
 msgid "Kept"
 msgstr ""
 
-#: src/tapemz/main.cpp:1191
+#: src/tapemz/main.cpp:1204
 msgid "Keyboard Shortcuts..."
 msgstr ""
 
-#: src/tapemz/help.cpp:197 src/tapemz/guide.inc:87
+#: src/tapemz/help.cpp:197 src/tapemz/guide.inc:95
 msgid "Keyboard shortcuts"
 msgstr ""
 
@@ -2738,12 +2759,12 @@ msgstr ""
 msgid "LSB first"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:751 src/tapemz/settings.cpp:378
-#: src/tapemz/settings.cpp:389
+#: src/tapemz/block_ui.cpp:759 src/tapemz/settings.cpp:221
+#: src/tapemz/settings_controls.cpp:28
 msgid "Language"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:623
+#: src/tapemz/block_ui.cpp:628
 msgid "Last block index (inclusive)"
 msgstr ""
 
@@ -2764,8 +2785,9 @@ msgstr ""
 msgid "Leader pulses"
 msgstr ""
 
-#: src/tapemz/batch_ui.cpp:317 src/tapemz/recorder.cpp:263
-#: src/tapemz/recovery.cpp:243
+#: src/tapemz/audio_settings.cpp:197 src/tapemz/batch_ui.cpp:317
+#: src/tapemz/recorder.cpp:355 src/tapemz/recovery.cpp:243
+#: src/tapemz/settings_controls.cpp:29
 msgid "Left"
 msgstr ""
 
@@ -2781,6 +2803,10 @@ msgstr ""
 msgid "Libraries"
 msgstr ""
 
+#: src/tapemz/guide.inc:49
+msgid "Line to the computer"
+msgstr ""
+
 #: src/tapemz/code_view.cpp:108
 msgid "Linear view. Data may look like code. Click a line to inspect its bytes."
 msgstr ""
@@ -2788,6 +2814,26 @@ msgstr ""
 #: src/tapemz/flow_ui.cpp:182
 #, c-format
 msgid "Links: %zu   Warnings: %u   Selected: %u"
+msgstr ""
+
+#: src/tapemz/deck.cpp:140
+msgid "Listen"
+msgstr ""
+
+#: src/tapemz/guide.inc:53
+msgid "Listen plays the tape on the listening device. The volume slider and Mute apply only to Listen."
+msgstr ""
+
+#: src/tapemz/audio_settings.cpp:276 src/tapemz/settings_controls.cpp:29
+msgid "Listening device"
+msgstr ""
+
+#: src/tapemz/audio_line.cpp:119 src/tapemz/deck.cpp:93
+msgid "Listening device is not available. Choose one in Settings."
+msgstr ""
+
+#: src/tapemz/deck.cpp:98
+msgid "Listening would play to the line to the computer. Choose a listening device in Settings."
 msgstr ""
 
 #: src/tapemz/feedback.cpp:41
@@ -2802,7 +2848,7 @@ msgstr ""
 msgid "Load session"
 msgstr ""
 
-#: src/tapemz/main.cpp:1098 src/tapemz/welcome.cpp:105
+#: src/tapemz/main.cpp:1111 src/tapemz/welcome.cpp:105
 msgid "Locate file..."
 msgstr ""
 
@@ -2830,11 +2876,11 @@ msgstr ""
 msgid "Long gap (pulses)"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:314 src/libs/tape_ops/blocks.cpp:373
+#: src/tapemz/block_ui.cpp:316 src/libs/tape_ops/blocks.cpp:373
 msgid "Long high (0.1 us)"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:314 src/libs/tape_ops/blocks.cpp:374
+#: src/tapemz/block_ui.cpp:316 src/libs/tape_ops/blocks.cpp:374
 msgid "Long low (0.1 us)"
 msgstr ""
 
@@ -2846,7 +2892,7 @@ msgstr ""
 msgid "Long second (ticks)"
 msgstr ""
 
-#: src/tapemz/deck.cpp:357 src/tapemz/flow_ui.cpp:25
+#: src/tapemz/deck.cpp:457 src/tapemz/deck.cpp:477 src/tapemz/flow_ui.cpp:25
 msgid "Loop"
 msgstr ""
 
@@ -2870,7 +2916,7 @@ msgstr ""
 msgid "Loop nesting limit exceeded"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:646 src/tapemz/editor.cpp:820
+#: src/tapemz/block_ui.cpp:651 src/tapemz/editor.cpp:822
 #: src/libs/tape_ops/blocks.cpp:352
 msgid "Loop repetitions"
 msgstr ""
@@ -2879,7 +2925,7 @@ msgstr ""
 msgid "Lossy source. Compression may have shifted pulse edges."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:58 src/tapemz/block_ui.cpp:232
+#: src/tapemz/block_ui.cpp:58 src/tapemz/block_ui.cpp:233
 msgid "Low margin"
 msgstr ""
 
@@ -2915,19 +2961,19 @@ msgstr ""
 msgid "MZ extensions cannot be saved as standard TZX."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:612
+#: src/tapemz/block_ui.cpp:616
 msgid "MZ file parts"
 msgstr ""
 
-#: src/tapemz/editor.cpp:977 src/tapemz/inspector_view.cpp:130
+#: src/tapemz/editor.cpp:981 src/tapemz/inspector_view.cpp:130
 msgid "MZF HEADER"
 msgstr ""
 
-#: src/tapemz/main.cpp:1312
+#: src/tapemz/main.cpp:1325
 msgid "MZF from binary..."
 msgstr ""
 
-#: src/tapemz/editor.cpp:930
+#: src/tapemz/editor.cpp:933
 msgid "MZF import uses ROM-800-NOMINAL for one program or UNICMT for a tape."
 msgstr ""
 
@@ -2936,11 +2982,11 @@ msgstr ""
 msgid "MZF profile"
 msgstr ""
 
-#: src/tapemz/main.cpp:1433 src/tapemz/save_flow.cpp:120
+#: src/tapemz/main.cpp:1447 src/tapemz/save_flow.cpp:120
 msgid "MZF program"
 msgstr ""
 
-#: src/tapemz/guide.inc:141
+#: src/tapemz/guide.inc:149
 msgid "MZF, M12, MZT, TMZ, TZX, ZX TAP and WAV. A .tap extension alone does not identify a tape format. Some TZX blocks are available for inspection only."
 msgstr ""
 
@@ -2948,7 +2994,7 @@ msgstr ""
 msgid "MZT assembly requires MZF, M12 or MZT files."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:580 src/tapemz/emulator.cpp:211
+#: src/tapemz/block_ui.cpp:584 src/tapemz/emulator.cpp:211
 #: src/tapemz/emulator.cpp:212 src/libs/tape_ops/blocks.cpp:361
 msgid "Machine"
 msgstr ""
@@ -2963,7 +3009,7 @@ msgstr ""
 msgid "Main scan"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:254
+#: src/tapemz/block_ui.cpp:255
 msgid "Manual timing clears the block profile and its arguments. Other tags are preserved. Check playback after the edit."
 msgstr ""
 
@@ -2971,11 +3017,11 @@ msgstr ""
 msgid "Mark this side as B"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:578
+#: src/tapemz/workspace.cpp:580
 msgid "Marker"
 msgstr ""
 
-#: src/tapemz/deck.cpp:407
+#: src/tapemz/deck.cpp:537
 msgid "Marker name"
 msgstr ""
 
@@ -2991,7 +3037,7 @@ msgstr ""
 msgid "Mean (us)"
 msgstr ""
 
-#: src/tapemz/editor.cpp:598
+#: src/tapemz/editor.cpp:599
 msgid "Measure both sides"
 msgstr ""
 
@@ -2999,7 +3045,7 @@ msgstr ""
 msgid "Measured timing"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:737
+#: src/tapemz/block_ui.cpp:744
 msgid "Message"
 msgstr ""
 
@@ -3015,11 +3061,11 @@ msgstr ""
 msgid "MiB"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:746
+#: src/tapemz/block_ui.cpp:754
 msgid "Milliseconds"
 msgstr ""
 
-#: src/tapemz/editor.cpp:592
+#: src/tapemz/editor.cpp:593
 msgid "Minutes per side"
 msgstr ""
 
@@ -3043,16 +3089,49 @@ msgstr ""
 msgid "Modified"
 msgstr ""
 
+#: src/tapemz/deck.cpp:458 src/tapemz/deck.cpp:460
+#: src/tapemz/monitor_button.hpp:33 src/tapemz/monitor_button.hpp:35
+msgid "Monitor"
+msgstr ""
+
 #: src/tapemz/recovery.cpp:276 src/tapemz/recovery.cpp:293
 #, c-format
 msgid "Monitor peak %.3f    DC %+.4f    At limits %u"
 msgstr ""
 
-#: src/tapemz/deck.cpp:145 src/tapemz/deck.cpp:772
+#: src/tapemz/guide.inc:55
+msgid "Monitor plays to the listening device. In Settings and in the recording dialog you hear the input from the computer, in the player only the signal being sent while it plays. The slider beside the button sets the monitoring volume. Monitoring is off after start and delayed. The output to the computer cannot be the listening device."
+msgstr ""
+
+#: src/tapemz/deck.cpp:182 src/tapemz/deck.cpp:444 src/tapemz/deck.cpp:912
 msgid "Monitor volume only"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:263
+#: src/tapemz/audio_settings.cpp:223 src/tapemz/recorder.cpp:372
+msgid "Monitoring is delayed and not exact."
+msgstr ""
+
+#: src/tapemz/monitor_button.hpp:17
+msgid "Monitoring is off."
+msgstr ""
+
+#: src/tapemz/monitor_button.hpp:18
+msgid "Monitoring is on, but nothing is playing."
+msgstr ""
+
+#: src/tapemz/monitor_button.hpp:18
+msgid "Monitoring is on."
+msgstr ""
+
+#: src/tapemz/audio_line.cpp:123
+msgid "Monitoring needs a listening device other than the line to the computer."
+msgstr ""
+
+#: src/tapemz/deck.cpp:909 src/tapemz/monitor_button.hpp:50
+msgid "Monitoring volume"
+msgstr ""
+
+#: src/tapemz/recorder.cpp:355
 msgid "Mono"
 msgstr ""
 
@@ -3064,7 +3143,7 @@ msgstr ""
 msgid "Move files"
 msgstr ""
 
-#: src/tapemz/main.cpp:1137
+#: src/tapemz/main.cpp:1150
 msgid "Move to New Window"
 msgstr ""
 
@@ -3077,7 +3156,7 @@ msgstr ""
 msgid "Multiple WAV data chunks are not supported."
 msgstr ""
 
-#: src/tapemz/deck.cpp:342
+#: src/tapemz/deck.cpp:443
 msgid "Mute"
 msgstr ""
 
@@ -3094,13 +3173,13 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: src/tapemz/editor.cpp:819 src/tapemz/editor.cpp:991
+#: src/tapemz/editor.cpp:821 src/tapemz/editor.cpp:995
 #: src/tapemz/question.cpp:152
 msgid "Name (16 bytes)"
 msgstr ""
 
 #: src/tapemz/basic_import.cpp:83 src/tapemz/basic_import.cpp:84
-#: src/tapemz/block_ui.cpp:478 src/tapemz/editor.cpp:704
+#: src/tapemz/block_ui.cpp:481 src/tapemz/editor.cpp:706
 msgid "Name (ASCII)"
 msgstr ""
 
@@ -3112,7 +3191,7 @@ msgstr ""
 msgid "Name collision"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:344
+#: src/tapemz/workspace.cpp:346
 msgid "Name encoding"
 msgstr ""
 
@@ -3120,16 +3199,16 @@ msgstr ""
 msgid "Name: {stem}, {index}, {side}"
 msgstr ""
 
-#: src/tapemz/feedback.cpp:27 src/tapemz/main.cpp:1293 src/tapemz/guide.inc:93
+#: src/tapemz/feedback.cpp:27 src/tapemz/main.cpp:1306 src/tapemz/guide.inc:101
 msgid "New Tape"
 msgstr ""
 
-#: src/tapemz/main.cpp:1087 src/tapemz/welcome.cpp:76
+#: src/tapemz/main.cpp:1100 src/tapemz/welcome.cpp:76
 msgid "New Tape..."
 msgstr ""
 
-#: src/tapemz/feedback.cpp:43 src/tapemz/main.cpp:1086 src/tapemz/main.cpp:1301
-#: src/tapemz/guide.inc:91
+#: src/tapemz/feedback.cpp:43 src/tapemz/main.cpp:1099 src/tapemz/main.cpp:1314
+#: src/tapemz/guide.inc:99
 msgid "New Window"
 msgstr ""
 
@@ -3137,19 +3216,19 @@ msgstr ""
 msgid "New index"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1002
+#: src/tapemz/editor.cpp:1006
 msgid "New name bytes"
 msgstr ""
 
-#: src/tapemz/deck.cpp:330 src/tapemz/hex_view.cpp:448
+#: src/tapemz/deck.cpp:429 src/tapemz/hex_view.cpp:448
 msgid "Next"
 msgstr ""
 
-#: src/tapemz/guide.inc:128
+#: src/tapemz/guide.inc:136
 msgid "Next / previous match in Hexdump"
 msgstr ""
 
-#: src/tapemz/deck.cpp:330
+#: src/tapemz/deck.cpp:429
 msgid "Next block"
 msgstr ""
 
@@ -3207,7 +3286,7 @@ msgstr ""
 msgid "No history in that direction."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:492 src/tapemz/workspace.cpp:667
+#: src/tapemz/workspace.cpp:494 src/tapemz/workspace.cpp:669
 msgid "No issues"
 msgstr ""
 
@@ -3232,7 +3311,7 @@ msgid "No matching data block directly after this header."
 msgstr ""
 
 #: src/tapemz/records_view.cpp:239 src/tapemz/source_choice.cpp:51
-#: src/tapemz/workspace.cpp:331
+#: src/tapemz/workspace.cpp:333
 msgid "No matching entries."
 msgstr ""
 
@@ -3256,7 +3335,7 @@ msgstr ""
 msgid "No programs to verify."
 msgstr ""
 
-#: src/tapemz/main.cpp:1105
+#: src/tapemz/main.cpp:1118
 msgid "No recent files"
 msgstr ""
 
@@ -3264,7 +3343,7 @@ msgstr ""
 msgid "No records detected. Check the channel, polarity and detection settings."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:252
+#: src/tapemz/recorder.cpp:348
 msgid "No samples were recorded."
 msgstr ""
 
@@ -3280,7 +3359,7 @@ msgstr ""
 msgid "No tape loaded"
 msgstr ""
 
-#: src/tapemz/main.cpp:1229
+#: src/tapemz/main.cpp:1242
 msgid "No unsaved changes."
 msgstr ""
 
@@ -3297,8 +3376,8 @@ msgstr ""
 msgid "No valid cassette response from this emulator version."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:160 src/tapemz/block_ui.cpp:162
-#: src/tapemz/block_ui.cpp:384 src/tapemz/block_ui.cpp:386
+#: src/tapemz/block_ui.cpp:161 src/tapemz/block_ui.cpp:163
+#: src/tapemz/block_ui.cpp:386 src/tapemz/block_ui.cpp:388
 msgid "Nominal"
 msgstr ""
 
@@ -3306,19 +3385,23 @@ msgstr ""
 msgid "Normalize"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:329
+#: src/tapemz/workspace.cpp:331
 msgid "Not available for this tape format."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:570
+#: src/tapemz/workspace.cpp:572
 msgid "Not enough memory to copy the export report."
 msgstr ""
 
-#: src/tapemz/main.cpp:1288
+#: src/tapemz/audio_settings.cpp:246 src/tapemz/audio_settings.cpp:264
+msgid "Not set"
+msgstr ""
+
+#: src/tapemz/main.cpp:1301
 msgid "Nothing to redo."
 msgstr ""
 
-#: src/tapemz/main.cpp:1285
+#: src/tapemz/main.cpp:1298
 msgid "Nothing to undo."
 msgstr ""
 
@@ -3330,8 +3413,8 @@ msgstr ""
 msgid "OFFSET"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:58 src/tapemz/block_ui.cpp:232
-#: src/tapemz/deck.cpp:369 src/tapemz/feedback.cpp:92
+#: src/tapemz/block_ui.cpp:58 src/tapemz/block_ui.cpp:233
+#: src/tapemz/deck.cpp:497 src/tapemz/feedback.cpp:92
 #: src/tapemz/vendor/igfd/ImGuiFileDialogConfig.h:96
 #: src/libs/tape_ops/audio_source.cpp:133 src/libs/tape_ops/catalog.cpp:23
 msgid "OK"
@@ -3355,7 +3438,7 @@ msgstr ""
 msgid "OK##ui_modal_ok"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1062 src/tapemz/hex_view.cpp:192
+#: src/tapemz/editor.cpp:1067 src/tapemz/hex_view.cpp:192
 #: src/tapemz/inspector_view.cpp:48
 msgid "Offset"
 msgstr ""
@@ -3377,11 +3460,11 @@ msgstr ""
 msgid "Omitted entries: %zu"
 msgstr ""
 
-#: src/tapemz/guide.inc:88
+#: src/tapemz/guide.inc:96
 msgid "On macOS, menus, tooltips and the shortcut list show ⌘ (Cmd). Where other text says Ctrl, use Cmd too, for example Cmd+click."
 msgstr ""
 
-#: src/tapemz/guide.inc:89
+#: src/tapemz/guide.inc:97
 msgid "On macOS, press Cmd+Shift+. in file dialogs instead of Ctrl+H to show or hide names starting with a dot."
 msgstr ""
 
@@ -3397,7 +3480,7 @@ msgstr ""
 msgid "Only detected records are saved."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:242
+#: src/tapemz/block_ui.cpp:243
 msgid "Only existing fields can be changed. Switching part or reader rate resets pending edits."
 msgstr ""
 
@@ -3413,7 +3496,7 @@ msgstr ""
 msgid "Only standard ZX blocks are copied. Pauses and control flow are lost."
 msgstr ""
 
-#: src/tapemz/editor.cpp:1080
+#: src/tapemz/editor.cpp:1085
 msgid "Only the data after the identifier and length can be edited. Application checksums are not updated."
 msgstr ""
 
@@ -3422,27 +3505,27 @@ msgid "Only the rendered signal is included."
 msgstr ""
 
 #: src/tapemz/browser.cpp:163 src/tapemz/feedback.cpp:25
-#: src/tapemz/main.cpp:1224
+#: src/tapemz/main.cpp:1237
 msgid "Open"
 msgstr ""
 
-#: src/tapemz/guide.inc:79
+#: src/tapemz/guide.inc:87
 msgid "Open Batch conversion, add files and review the output paths before starting. The batch reads saved files. Save any pending changes first."
 msgstr ""
 
-#: src/tapemz/guide.inc:60
+#: src/tapemz/guide.inc:68
 msgid "Open Edit to reorder, split or combine tapes. Copy all, switch documents and append to join them. Apply a change before selecting another entry."
 msgstr ""
 
-#: src/tapemz/guide.inc:73
+#: src/tapemz/guide.inc:81
 msgid "Open File > Settings. Language controls the interface. Encoding changes how Sharp names are displayed. Neither option changes the tape."
 msgstr ""
 
-#: src/tapemz/settings.cpp:432
+#: src/tapemz/settings.cpp:265
 msgid "Open Folder"
 msgstr ""
 
-#: src/tapemz/main.cpp:1089
+#: src/tapemz/main.cpp:1102
 msgid "Open Recent"
 msgstr ""
 
@@ -3450,15 +3533,19 @@ msgstr ""
 msgid "Open Records or Blocks with Ctrl+2. Filter the list with Ctrl+F. Select an entry to inspect its size and status. Press Enter to see its bytes."
 msgstr ""
 
-#: src/tapemz/main.cpp:1088 src/tapemz/welcome.cpp:74
+#: src/tapemz/deck.cpp:497
+msgid "Open Settings"
+msgstr ""
+
+#: src/tapemz/main.cpp:1101 src/tapemz/welcome.cpp:74
 msgid "Open Tape..."
 msgstr ""
 
-#: src/tapemz/main.cpp:258
+#: src/tapemz/main.cpp:259
 msgid "Open a .tmzsession file and choose its recording, or pass the recording first. Use F1 for the manual or Shift+F1 for shortcuts."
 msgstr ""
 
-#: src/tapemz/guide.inc:61
+#: src/tapemz/guide.inc:69
 msgid "Open a BIN file to create a ZX TAP. To insert a ZX block, enter hex bytes or copy binary data. CODE adds a header and a load address. The machine code is not translated."
 msgstr ""
 
@@ -3474,7 +3561,7 @@ msgstr ""
 msgid "Open as TMZ"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1039
+#: src/tapemz/editor.cpp:1043
 msgid "Open as new MZF"
 msgstr ""
 
@@ -3486,20 +3573,20 @@ msgstr ""
 msgid "Open as new WAV"
 msgstr ""
 
-#: src/tapemz/editor.cpp:674
+#: src/tapemz/editor.cpp:676
 msgid "Open as new ZX TAP"
 msgstr ""
 
-#: src/tapemz/editor.cpp:716 src/tapemz/selection.cpp:60
+#: src/tapemz/editor.cpp:718 src/tapemz/selection.cpp:60
 #: src/tapemz/source_choice.cpp:50 src/tapemz/source_choice.cpp:73
 msgid "Open as new tape"
 msgstr ""
 
-#: src/tapemz/editor.cpp:661
+#: src/tapemz/editor.cpp:662
 msgid "Open both sides"
 msgstr ""
 
-#: src/tapemz/editor.cpp:966
+#: src/tapemz/editor.cpp:969
 msgid "Open corrected MZF"
 msgstr ""
 
@@ -3511,7 +3598,7 @@ msgstr ""
 msgid "Open from ZIP"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:607
+#: src/tapemz/workspace.cpp:609
 msgid "Open full WAV"
 msgstr ""
 
@@ -3523,7 +3610,7 @@ msgstr ""
 msgid "Open multiple files"
 msgstr ""
 
-#: src/tapemz/guide.inc:94
+#: src/tapemz/guide.inc:102
 msgid "Open or close a document"
 msgstr ""
 
@@ -3539,7 +3626,7 @@ msgstr ""
 msgid "Open selected record"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:608 src/tapemz/workspace.cpp:610
+#: src/tapemz/workspace.cpp:610 src/tapemz/workspace.cpp:612
 msgid "Open selection as WAV"
 msgstr ""
 
@@ -3547,7 +3634,7 @@ msgstr ""
 msgid "Open separately"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:590 src/tapemz/workspace.cpp:591
+#: src/tapemz/workspace.cpp:592 src/tapemz/workspace.cpp:593
 msgid "Open session..."
 msgstr ""
 
@@ -3555,7 +3642,7 @@ msgstr ""
 msgid "Open source report"
 msgstr ""
 
-#: src/tapemz/settings.cpp:407
+#: src/tapemz/settings.cpp:239
 msgid "Open tapes in new windows"
 msgstr ""
 
@@ -3571,7 +3658,7 @@ msgstr ""
 msgid "Opening files from the desktop reuses the running instance for this profile. Use --new-process to start separately."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:752
+#: src/tapemz/block_ui.cpp:760
 msgid "Origin"
 msgstr ""
 
@@ -3583,7 +3670,7 @@ msgstr ""
 msgid "Original container"
 msgstr ""
 
-#: src/tapemz/editor.cpp:997
+#: src/tapemz/editor.cpp:1001
 msgid "Original name bytes"
 msgstr ""
 
@@ -3600,6 +3687,23 @@ msgstr ""
 msgid "Output folder..."
 msgstr ""
 
+#: src/tapemz/audio_settings.cpp:250 src/tapemz/settings_controls.cpp:28
+msgid "Output level"
+msgstr ""
+
+#: src/tapemz/guide.inc:51
+msgid "Output level and Invert output polarity apply to sending. Test tone plays a short 1 kHz tone to the chosen output. While Settings are open, the meter shows the chosen input."
+msgstr ""
+
+#: src/tapemz/audio_settings.cpp:245 src/tapemz/settings_controls.cpp:28
+msgid "Output to computer"
+msgstr ""
+
+#: src/tapemz/audio_settings.cpp:80 src/tapemz/audio_settings.cpp:306
+#: src/tapemz/deck.cpp:92
+msgid "Output to the computer is not available."
+msgstr ""
+
 #: src/tapemz/selection.cpp:143 src/tapemz/workbench.cpp:292
 #, c-format
 msgid "Output: %zu bytes"
@@ -3614,7 +3718,7 @@ msgstr ""
 msgid "Outside the selected clock region."
 msgstr ""
 
-#: src/tapemz/editor.cpp:645
+#: src/tapemz/editor.cpp:646
 #, c-format
 msgid "Over capacity by %.3f s"
 msgstr ""
@@ -3628,7 +3732,7 @@ msgstr ""
 msgid "Overwrite"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1007
+#: src/tapemz/editor.cpp:1011
 msgid "Overwrite nonstandard name data"
 msgstr ""
 
@@ -3636,12 +3740,12 @@ msgstr ""
 msgid "Overwriting it discards those changes."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:310
+#: src/tapemz/recorder.cpp:435
 #, c-format
 msgid "PCM16, up to %.1f min per file (2000 MiB)"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:261
+#: src/tapemz/recorder.cpp:383
 #, c-format
 msgid "PCM16: %u Hz, %u channel(s), %.2f s"
 msgstr ""
@@ -3650,11 +3754,11 @@ msgstr ""
 msgid "Padding is kept when extracting the data."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:193 src/tapemz/hex_view.cpp:573
+#: src/tapemz/block_ui.cpp:194 src/tapemz/hex_view.cpp:573
 msgid "Page"
 msgstr ""
 
-#: src/tapemz/guide.inc:105
+#: src/tapemz/guide.inc:113
 msgid "Panels"
 msgstr ""
 
@@ -3667,8 +3771,8 @@ msgstr ""
 msgid "Parent folder (Alt+Up)"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:158 src/tapemz/block_ui.cpp:228
-#: src/tapemz/block_ui.cpp:381
+#: src/tapemz/block_ui.cpp:159 src/tapemz/block_ui.cpp:229
+#: src/tapemz/block_ui.cpp:383
 msgid "Part"
 msgstr ""
 
@@ -3685,11 +3789,11 @@ msgstr ""
 msgid "Paste"
 msgstr ""
 
-#: src/tapemz/records_view.cpp:442 src/tapemz/guide.inc:115
+#: src/tapemz/records_view.cpp:442 src/tapemz/guide.inc:123
 msgid "Paste after this row"
 msgstr ""
 
-#: src/tapemz/records_view.cpp:449 src/tapemz/guide.inc:116
+#: src/tapemz/records_view.cpp:449 src/tapemz/guide.inc:124
 msgid "Paste at end"
 msgstr ""
 
@@ -3697,12 +3801,12 @@ msgstr ""
 msgid "Paste failed"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:737 src/tapemz/deck.cpp:323
+#: src/tapemz/block_ui.cpp:744 src/tapemz/deck.cpp:422
 msgid "Pause"
 msgstr ""
 
 #: src/tapemz/basic_import.cpp:83 src/tapemz/basic_import.cpp:88
-#: src/tapemz/batch_ui.cpp:304 src/tapemz/editor.cpp:707
+#: src/tapemz/batch_ui.cpp:304 src/tapemz/editor.cpp:709
 #: src/tapemz/workbench.cpp:206 src/libs/tape_ops/blocks.cpp:316
 msgid "Pause (ms)"
 msgstr ""
@@ -3758,20 +3862,19 @@ msgstr ""
 msgid "Places"
 msgstr ""
 
-#: src/tapemz/deck.cpp:323 src/tapemz/workspace.cpp:698
+#: src/tapemz/deck.cpp:422 src/tapemz/workspace.cpp:700
 msgid "Play"
 msgstr ""
 
-#: src/tapemz/guide.inc:136
+#: src/tapemz/guide.inc:144
 msgid "Play or pause"
 msgstr ""
 
-#: src/tapemz/guide.inc:135
+#: src/tapemz/guide.inc:143
 msgid "Playback and signal"
 msgstr ""
 
-#: src/tapemz/deck.cpp:89 src/tapemz/deck.cpp:114 src/tapemz/deck.cpp:126
-#: src/tapemz/deck.cpp:151
+#: src/tapemz/deck.cpp:136
 msgid "Playback device disconnected. Choose an output before continuing."
 msgstr ""
 
@@ -3779,7 +3882,7 @@ msgstr ""
 msgid "Playback occurrence limit reached."
 msgstr ""
 
-#: src/tapemz/deck.cpp:96 src/tapemz/deck.cpp:363
+#: src/tapemz/deck.cpp:490 src/tapemz/deck.cpp:901
 msgid "Playback output"
 msgstr ""
 
@@ -3795,7 +3898,7 @@ msgstr ""
 msgid "Possible end address replaced with the measured MZF length. "
 msgstr ""
 
-#: src/tapemz/source_choice.cpp:182 src/tapemz/workspace.cpp:454
+#: src/tapemz/source_choice.cpp:182 src/tapemz/workspace.cpp:456
 #, c-format
 msgid "Possible interrupted recording: %u complete frames. Use only for PCM16 recordings without trailing metadata. Extra chunks would be treated as sound."
 msgstr ""
@@ -3828,7 +3931,7 @@ msgstr ""
 msgid "Preparing outputs"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:551 src/tapemz/block_ui.cpp:760
+#: src/tapemz/block_ui.cpp:554 src/tapemz/block_ui.cpp:768
 msgid "Preserved binary field"
 msgstr ""
 
@@ -3836,11 +3939,11 @@ msgstr ""
 msgid "Press Ctrl+P to search all open tapes by file name or path. Use Up and Down to select a result, Enter to switch or Escape to cancel."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:352
+#: src/tapemz/block_ui.cpp:354
 msgid "Preview MZ file clocks"
 msgstr ""
 
-#: src/tapemz/guide.inc:75
+#: src/tapemz/guide.inc:83
 msgid "Preview UI scale from 75% to 150% in steps of 5%. Drag the slider, type a value or use the arrow keys, Home and End. Double-click the track to return to 100%."
 msgstr ""
 
@@ -3848,7 +3951,7 @@ msgstr ""
 msgid "Preview combined tape"
 msgstr ""
 
-#: src/tapemz/workbench.cpp:275 src/tapemz/guide.inc:132
+#: src/tapemz/workbench.cpp:275 src/tapemz/guide.inc:140
 msgid "Preview export"
 msgstr ""
 
@@ -3856,11 +3959,11 @@ msgstr ""
 msgid "Preview stopped. Only completed items are shown."
 msgstr ""
 
-#: src/tapemz/deck.cpp:315 src/tapemz/hex_view.cpp:447
+#: src/tapemz/deck.cpp:414 src/tapemz/hex_view.cpp:447
 msgid "Previous"
 msgstr ""
 
-#: src/tapemz/deck.cpp:315
+#: src/tapemz/deck.cpp:414
 msgid "Previous block"
 msgstr ""
 
@@ -3872,11 +3975,11 @@ msgstr ""
 msgid "Previous match (Shift+F3)"
 msgstr ""
 
-#: src/tapemz/guide.inc:126
+#: src/tapemz/guide.inc:134
 msgid "Previous or next entry in Hexdump"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:752
+#: src/tapemz/block_ui.cpp:760
 msgid "Price"
 msgstr ""
 
@@ -3884,8 +3987,8 @@ msgstr ""
 msgid "Print up to 10000 entries or choose labels only."
 msgstr ""
 
-#: src/tapemz/editor.cpp:553 src/tapemz/workbench.cpp:119
-#: src/tapemz/workspace.cpp:691
+#: src/tapemz/editor.cpp:554 src/tapemz/workbench.cpp:119
+#: src/tapemz/workspace.cpp:693
 #, c-format
 msgid "Processing source index %u"
 msgstr ""
@@ -3894,7 +3997,7 @@ msgstr ""
 msgid "Profile default"
 msgstr ""
 
-#: src/tapemz/batch_ui.cpp:509 src/tapemz/block_ui.cpp:178
+#: src/tapemz/batch_ui.cpp:509 src/tapemz/block_ui.cpp:179
 #, c-format
 msgid "Profile: %s"
 msgstr ""
@@ -3903,7 +4006,7 @@ msgstr ""
 msgid "Program bytes match but the decoder reported recovery or unclassified data."
 msgstr ""
 
-#: src/tapemz/main.cpp:1194
+#: src/tapemz/main.cpp:1207
 msgid "Project Website"
 msgstr ""
 
@@ -3915,11 +4018,11 @@ msgstr ""
 msgid "Proposed"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:752
+#: src/tapemz/block_ui.cpp:760
 msgid "Protection"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:751
+#: src/tapemz/block_ui.cpp:759
 msgid "Publisher"
 msgstr ""
 
@@ -3931,7 +4034,7 @@ msgstr ""
 msgid "Pulse Sequence"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:748
+#: src/tapemz/block_ui.cpp:756
 msgid "Pulse count"
 msgstr ""
 
@@ -3943,7 +4046,7 @@ msgstr ""
 msgid "Pulse histogram and leaders"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:746
+#: src/tapemz/block_ui.cpp:754
 msgid "Pulse length (T-states)"
 msgstr ""
 
@@ -3967,13 +4070,13 @@ msgstr ""
 msgid "Pure Tone"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:737
+#: src/tapemz/block_ui.cpp:744
 msgid "Pure tone"
 msgstr ""
 
 #: src/tapemz/feedback.cpp:32 src/tapemz/records_view.cpp:428
-#: src/tapemz/selection.cpp:46 src/tapemz/workspace.cpp:292
-#: src/tapemz/workspace.cpp:306 src/tapemz/guide.inc:121
+#: src/tapemz/selection.cpp:46 src/tapemz/workspace.cpp:294
+#: src/tapemz/workspace.cpp:308 src/tapemz/guide.inc:129
 msgid "Put MZF"
 msgstr ""
 
@@ -3981,7 +4084,7 @@ msgstr ""
 msgid "Put failed"
 msgstr ""
 
-#: src/tapemz/guide.inc:104
+#: src/tapemz/guide.inc:112
 msgid "Quit and review unsaved documents"
 msgstr ""
 
@@ -3989,7 +4092,7 @@ msgstr ""
 msgid "ROM (22000 / 11000)"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:585 src/libs/tape_ops/blocks.cpp:364
+#: src/tapemz/block_ui.cpp:589 src/libs/tape_ops/blocks.cpp:364
 msgid "ROM version"
 msgstr ""
 
@@ -4003,7 +4106,7 @@ msgstr ""
 msgid "Raw"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1081
+#: src/tapemz/editor.cpp:1086
 msgid "Raw bit data. The first and last bytes are editable. No checksum is recalculated."
 msgstr ""
 
@@ -4030,7 +4133,7 @@ msgstr ""
 msgid "Read-only format."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:159 src/tapemz/block_ui.cpp:383
+#: src/tapemz/block_ui.cpp:160 src/tapemz/block_ui.cpp:385
 msgid "Reader Hz"
 msgstr ""
 
@@ -4046,7 +4149,7 @@ msgstr ""
 msgid "Reader routine"
 msgstr ""
 
-#: src/tapemz/main.cpp:1031
+#: src/tapemz/main.cpp:1044
 msgid "Reading and indexing"
 msgstr ""
 
@@ -4066,11 +4169,11 @@ msgstr ""
 msgid "Reason"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1069
+#: src/tapemz/editor.cpp:1074
 msgid "Recalculate ZX XOR"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:692
+#: src/tapemz/block_ui.cpp:699
 msgid "Recalculate the pilot, sync and data pulses at 3.5 MHz. Review the values before applying."
 msgstr ""
 
@@ -4082,16 +4185,16 @@ msgstr ""
 msgid "Recent files"
 msgstr ""
 
-#: src/tapemz/settings.cpp:419 src/tapemz/guide.inc:77
+#: src/tapemz/settings.cpp:251 src/tapemz/guide.inc:85
 msgid "Recent files and folders are remembered after exit. Turn off the history option to keep them only until TapeMZ! closes. Clear the list in File > Open Recent."
 msgstr ""
 
-#: src/tapemz/feedback.cpp:42 src/tapemz/main.cpp:1295 src/tapemz/main.cpp:1717
-#: src/tapemz/main.cpp:1722 src/tapemz/main.cpp:1726
+#: src/tapemz/feedback.cpp:42 src/tapemz/main.cpp:1308 src/tapemz/main.cpp:1732
+#: src/tapemz/main.cpp:1737 src/tapemz/main.cpp:1741
 msgid "Record audio"
 msgstr ""
 
-#: src/tapemz/main.cpp:1117 src/tapemz/welcome.cpp:77
+#: src/tapemz/main.cpp:1130 src/tapemz/welcome.cpp:77
 msgid "Record audio..."
 msgstr ""
 
@@ -4099,11 +4202,11 @@ msgstr ""
 msgid "Record found"
 msgstr ""
 
-#: src/tapemz/guide.inc:50
+#: src/tapemz/guide.inc:58
 msgid "Record to a new WAV or open an audio file. Keep the original recording. In Signal, select the channel and a range that includes the leader."
 msgstr ""
 
-#: src/tapemz/guide.inc:51
+#: src/tapemz/guide.inc:59
 msgid "Record up to 2000 MiB per WAV. Above 128 MiB, open a range. Include unfinalized frames only for interrupted PCM16 recordings without trailing metadata."
 msgstr ""
 
@@ -4119,43 +4222,49 @@ msgstr ""
 msgid "Recording failed"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:292
+#: src/tapemz/block_ui.cpp:294
 msgid "Recording format"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:289
+#: src/tapemz/block_ui.cpp:291
 msgid "Recording format and speed"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:201
+#: src/tapemz/audio_settings.cpp:142 src/tapemz/recorder.cpp:189
+#: src/tapemz/recorder.cpp:299
 msgid "Recording input disconnected."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:214
+#: src/tapemz/audio_settings.cpp:216 src/tapemz/recorder.cpp:214
+#: src/tapemz/recorder.cpp:367
+msgid "Recording input is not available."
+msgstr ""
+
+#: src/tapemz/recorder.cpp:312
 msgid "Recording input stopped supplying samples."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:551
+#: src/tapemz/workspace.cpp:553
 msgid "Recording settings"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:311
-msgid "Recording starts after you choose a new WAV file. Monitoring is off. Recording stops at the size limit."
+#: src/tapemz/recorder.cpp:442
+msgid "Recording starts after you choose a new WAV file. Recording stops at the size limit."
 msgstr ""
 
 #: src/libs/tape_ops/tape_ops.cpp:280
 msgid "Recording time exceeds the frame limit."
 msgstr ""
 
-#: src/tapemz/recorder.cpp:224 src/tapemz/recorder.cpp:246
+#: src/tapemz/recorder.cpp:330 src/tapemz/recorder.cpp:342
 msgid "Recording write failed. Check free disk space."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:161 src/tapemz/guide.inc:112
+#: src/tapemz/workspace.cpp:162 src/tapemz/guide.inc:120
 msgid "Records"
 msgstr ""
 
-#: src/tapemz/main.cpp:1146
+#: src/tapemz/main.cpp:1159
 msgid "Records / Blocks"
 msgstr ""
 
@@ -4180,7 +4289,7 @@ msgstr ""
 msgid "Recover header"
 msgstr ""
 
-#: src/tapemz/main.cpp:1147 src/tapemz/workspace.cpp:162
+#: src/tapemz/main.cpp:1160 src/tapemz/workspace.cpp:163
 msgid "Recovery"
 msgstr ""
 
@@ -4188,15 +4297,16 @@ msgstr ""
 msgid "Recovery can produce incomplete or incorrect data. Verify checksums before use."
 msgstr ""
 
-#: src/tapemz/guide.inc:108
+#: src/tapemz/guide.inc:116
 msgid "Recovery, export or emulator"
 msgstr ""
 
-#: src/tapemz/feedback.cpp:39 src/tapemz/main.cpp:1288
+#: src/tapemz/feedback.cpp:39 src/tapemz/main.cpp:1301
 msgid "Redo"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:296 src/tapemz/recorder.cpp:297
+#: src/tapemz/audio_settings.cpp:290 src/tapemz/recorder.cpp:421
+#: src/tapemz/recorder.cpp:422
 msgid "Refresh devices"
 msgstr ""
 
@@ -4220,7 +4330,7 @@ msgstr ""
 msgid "Reload failed"
 msgstr ""
 
-#: src/tapemz/main.cpp:1116 src/tapemz/main.cpp:1231 src/tapemz/guide.inc:95
+#: src/tapemz/main.cpp:1129 src/tapemz/main.cpp:1244 src/tapemz/guide.inc:103
 msgid "Reload from disk"
 msgstr ""
 
@@ -4232,20 +4342,20 @@ msgstr ""
 msgid "Reloading discards edits and undo history. The file on disk will not be changed."
 msgstr ""
 
-#: src/tapemz/editor.cpp:645
+#: src/tapemz/editor.cpp:646
 #, c-format
 msgid "Remaining: %.3f s"
 msgstr ""
 
-#: src/tapemz/settings.cpp:415
+#: src/tapemz/settings.cpp:247
 msgid "Remember recent paths after exit"
 msgstr ""
 
-#: src/tapemz/batch_ui.cpp:396 src/tapemz/deck.cpp:451
-#: src/tapemz/editor.cpp:878 src/tapemz/editor.cpp:879
+#: src/tapemz/batch_ui.cpp:396 src/tapemz/deck.cpp:581
+#: src/tapemz/editor.cpp:880 src/tapemz/editor.cpp:881
 #: src/tapemz/feedback.cpp:35 src/tapemz/question.cpp:127
-#: src/tapemz/records_view.cpp:431 src/tapemz/workspace.cpp:293
-#: src/tapemz/workspace.cpp:315
+#: src/tapemz/records_view.cpp:431 src/tapemz/workspace.cpp:295
+#: src/tapemz/workspace.cpp:317
 msgid "Remove"
 msgstr ""
 
@@ -4257,9 +4367,9 @@ msgstr ""
 msgid "Remove failed"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:488 src/tapemz/block_ui.cpp:533
-#: src/tapemz/block_ui.cpp:534 src/tapemz/block_ui.cpp:787
-#: src/tapemz/block_ui.cpp:788
+#: src/tapemz/block_ui.cpp:491 src/tapemz/block_ui.cpp:536
+#: src/tapemz/block_ui.cpp:537 src/tapemz/block_ui.cpp:795
+#: src/tapemz/block_ui.cpp:796
 msgid "Remove field"
 msgstr ""
 
@@ -4267,7 +4377,7 @@ msgstr ""
 msgid "Remove from history"
 msgstr ""
 
-#: src/tapemz/editor.cpp:882
+#: src/tapemz/editor.cpp:884
 msgid "Remove markers and keep contents"
 msgstr ""
 
@@ -4275,17 +4385,17 @@ msgstr ""
 msgid "Remove selected entries?"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:414
+#: src/tapemz/block_ui.cpp:417
 msgid "Remove this branch block"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:665 src/tapemz/block_ui.cpp:668
-#: src/tapemz/deck.cpp:448 src/tapemz/feedback.cpp:36
+#: src/tapemz/block_ui.cpp:671 src/tapemz/block_ui.cpp:674
+#: src/tapemz/deck.cpp:578 src/tapemz/feedback.cpp:36
 #: src/tapemz/question.cpp:156 src/tapemz/question.cpp:176
 #: src/tapemz/question.cpp:177 src/tapemz/records_view.cpp:429
-#: src/tapemz/workspace.cpp:294 src/tapemz/workspace.cpp:326
+#: src/tapemz/workspace.cpp:296 src/tapemz/workspace.cpp:328
 #: src/tapemz/dialogs/dialogs_imgui.cpp:1047
-#: src/tapemz/dialogs/dialogs_imgui.cpp:1426 src/tapemz/guide.inc:120
+#: src/tapemz/dialogs/dialogs_imgui.cpp:1426 src/tapemz/guide.inc:128
 msgid "Rename"
 msgstr ""
 
@@ -4302,7 +4412,7 @@ msgstr ""
 msgid "Rename keeps both files: the new one is saved as %s."
 msgstr ""
 
-#: src/tapemz/deck.cpp:562
+#: src/tapemz/deck.cpp:692
 msgid "Rendered"
 msgstr ""
 
@@ -4315,7 +4425,7 @@ msgstr ""
 msgid "Renders a single linear waveform. Timing is quantized to the selected rate."
 msgstr ""
 
-#: src/tapemz/deck.cpp:718 src/tapemz/deck.cpp:719
+#: src/tapemz/deck.cpp:848 src/tapemz/deck.cpp:849
 msgid "Repeat"
 msgstr ""
 
@@ -4323,27 +4433,27 @@ msgstr ""
 msgid "Repeat saved analysis"
 msgstr ""
 
-#: src/tapemz/editor.cpp:954
+#: src/tapemz/editor.cpp:957
 msgid "Replace ZX checksum only"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1022
+#: src/tapemz/editor.cpp:1026
 msgid "Replace all 104 comment bytes"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:803 src/tapemz/block_ui.cpp:804
+#: src/tapemz/block_ui.cpp:811 src/tapemz/block_ui.cpp:812
 msgid "Replace block"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1033
+#: src/tapemz/editor.cpp:1037
 msgid "Replace body from clipboard and recalculate size"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:339
+#: src/tapemz/block_ui.cpp:341
 msgid "Replace custom pulses"
 msgstr ""
 
-#: src/tapemz/editor.cpp:983
+#: src/tapemz/editor.cpp:987
 msgid "Replace name"
 msgstr ""
 
@@ -4355,12 +4465,12 @@ msgstr ""
 msgid "Replaces the current list and settings. Review all paths before preparing."
 msgstr ""
 
-#: src/tapemz/main.cpp:1146 src/tapemz/workspace.cpp:161
+#: src/tapemz/main.cpp:1159 src/tapemz/workspace.cpp:162
 #: src/tapemz/guide.inc:32
 msgid "Report"
 msgstr ""
 
-#: src/tapemz/main.cpp:1194
+#: src/tapemz/main.cpp:1207
 msgid "Report a Bug"
 msgstr ""
 
@@ -4380,23 +4490,23 @@ msgstr ""
 msgid "Reserved TZX blocks may be misread as MZ data by the emulator."
 msgstr ""
 
-#: src/tapemz/settings.cpp:438
+#: src/tapemz/settings.cpp:271
 msgid "Reset Settings"
 msgstr ""
 
-#: src/tapemz/settings.cpp:437 src/tapemz/settings.cpp:439
+#: src/tapemz/settings.cpp:270 src/tapemz/settings.cpp:272
 msgid "Reset Settings..."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:278 src/tapemz/block_ui.cpp:279
+#: src/tapemz/block_ui.cpp:279 src/tapemz/block_ui.cpp:280
 msgid "Reset fields"
 msgstr ""
 
-#: src/tapemz/main.cpp:1159
+#: src/tapemz/main.cpp:1172
 msgid "Reset inspector widths on this display"
 msgstr ""
 
-#: src/tapemz/main.cpp:1166
+#: src/tapemz/main.cpp:1179
 msgid "Reset layout"
 msgstr ""
 
@@ -4404,7 +4514,7 @@ msgstr ""
 msgid "Reset search"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:734 src/tapemz/block_ui.cpp:735
+#: src/tapemz/block_ui.cpp:741 src/tapemz/block_ui.cpp:742
 msgid "Reset timing"
 msgstr ""
 
@@ -4412,7 +4522,7 @@ msgstr ""
 msgid "Reset to current directory"
 msgstr ""
 
-#: src/tapemz/main.cpp:1170
+#: src/tapemz/main.cpp:1183
 msgid "Reset window size and scale"
 msgstr ""
 
@@ -4420,12 +4530,12 @@ msgstr ""
 msgid "Resolve invalid entries first."
 msgstr ""
 
-#: src/tapemz/settings.cpp:449
+#: src/tapemz/settings.cpp:282
 msgid "Restore defaults"
 msgstr ""
 
-#: src/tapemz/settings.cpp:448
-msgid "Restore defaults? Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
+#: src/tapemz/settings.cpp:281
+msgid "Restore defaults? The audio devices will be reset too. Recent files, remembered folders and bookmarks will be kept. Save to reset the window layout on the next start."
 msgstr ""
 
 #: src/tapemz/compare_view.cpp:102 src/tapemz/emulator.cpp:239
@@ -4438,7 +4548,7 @@ msgstr ""
 msgid "Result belongs to another revision."
 msgstr ""
 
-#: src/tapemz/deck.cpp:323
+#: src/tapemz/deck.cpp:422
 msgid "Resume"
 msgstr ""
 
@@ -4446,7 +4556,7 @@ msgstr ""
 msgid "Resume by skipping byte-identical outputs"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:544
+#: src/tapemz/workspace.cpp:546
 msgid "Retry import"
 msgstr ""
 
@@ -4462,7 +4572,7 @@ msgstr ""
 msgid "Return from Sequence"
 msgstr ""
 
-#: src/tapemz/main.cpp:1137
+#: src/tapemz/main.cpp:1150
 msgid "Return to Main Window"
 msgstr ""
 
@@ -4474,7 +4584,7 @@ msgstr ""
 msgid "Review XOR"
 msgstr ""
 
-#: src/tapemz/guide.inc:119
+#: src/tapemz/guide.inc:127
 msgid "Review and remove the selected entries. Undo restores the whole selection in one step."
 msgstr ""
 
@@ -4482,8 +4592,9 @@ msgstr ""
 msgid "Review size..."
 msgstr ""
 
-#: src/tapemz/batch_ui.cpp:317 src/tapemz/recorder.cpp:263
-#: src/tapemz/recovery.cpp:243
+#: src/tapemz/audio_settings.cpp:197 src/tapemz/batch_ui.cpp:317
+#: src/tapemz/recorder.cpp:355 src/tapemz/recovery.cpp:243
+#: src/tapemz/settings_controls.cpp:29
 msgid "Right"
 msgstr ""
 
@@ -4496,15 +4607,15 @@ msgstr ""
 msgid "Rows: %zu   (zero-based physical indices)"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:510
+#: src/tapemz/block_ui.cpp:513
 msgid "Runs"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:510
+#: src/tapemz/block_ui.cpp:513
 msgid "Runs without using hardware"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:438
+#: src/tapemz/workspace.cpp:440
 msgid "SOURCE"
 msgstr ""
 
@@ -4530,24 +4641,24 @@ msgstr ""
 msgid "Same entry"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:284 src/tapemz/recorder.cpp:301
+#: src/tapemz/recorder.cpp:404 src/tapemz/recorder.cpp:426
 #: src/tapemz/workbench.cpp:125 src/tapemz/workbench.cpp:248
-#: src/tapemz/workspace.cpp:446
+#: src/tapemz/workspace.cpp:448
 msgid "Sample rate"
 msgstr ""
 
-#: src/tapemz/deck.cpp:545 src/tapemz/inspector_view.cpp:58
+#: src/tapemz/deck.cpp:675 src/tapemz/inspector_view.cpp:58
 msgid "Samples"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:264
+#: src/tapemz/audio_settings.cpp:208 src/tapemz/recorder.cpp:357
 #, c-format
 msgid "Samples at limits: %u"
 msgstr ""
 
-#: src/tapemz/feedback.cpp:28 src/tapemz/main.cpp:1119 src/tapemz/main.cpp:1229
-#: src/tapemz/question.cpp:224 src/tapemz/settings.cpp:477
-#: src/tapemz/settings.cpp:490
+#: src/tapemz/feedback.cpp:28 src/tapemz/main.cpp:1132 src/tapemz/main.cpp:1242
+#: src/tapemz/question.cpp:224 src/tapemz/settings.cpp:310
+#: src/tapemz/settings.cpp:323
 msgid "Save"
 msgstr ""
 
@@ -4559,8 +4670,8 @@ msgstr ""
 msgid "Save As"
 msgstr ""
 
-#: src/tapemz/main.cpp:1120 src/tapemz/dialogs/dialogs_imgui.cpp:978
-#: src/tapemz/guide.inc:97
+#: src/tapemz/main.cpp:1133 src/tapemz/dialogs/dialogs_imgui.cpp:978
+#: src/tapemz/guide.inc:105
 msgid "Save As..."
 msgstr ""
 
@@ -4568,7 +4679,7 @@ msgstr ""
 msgid "Save Copy As"
 msgstr ""
 
-#: src/tapemz/main.cpp:1121 src/tapemz/guide.inc:98
+#: src/tapemz/main.cpp:1134 src/tapemz/guide.inc:106
 msgid "Save Copy As..."
 msgstr ""
 
@@ -4576,19 +4687,19 @@ msgstr ""
 msgid "Save TMZ as..."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:589
+#: src/tapemz/workspace.cpp:591
 msgid "Save WAV first..."
 msgstr ""
 
-#: src/tapemz/guide.inc:53
+#: src/tapemz/guide.inc:61
 msgid "Save a session to keep the selection, markers and current detection settings. Open the .tmzsession file and choose the matching recording if requested."
 msgstr ""
 
-#: src/tapemz/guide.inc:76
+#: src/tapemz/guide.inc:84
 msgid "Save applies the settings to other instances using the same folder. Cancel discards the draft. The location of the settings file is shown in the dialog."
 msgstr ""
 
-#: src/tapemz/workbench.cpp:342 src/tapemz/guide.inc:133
+#: src/tapemz/workbench.cpp:342 src/tapemz/guide.inc:141
 msgid "Save as new file..."
 msgstr ""
 
@@ -4596,21 +4707,21 @@ msgstr ""
 msgid "Save as..."
 msgstr ""
 
-#: src/tapemz/guide.inc:65
+#: src/tapemz/guide.inc:73
 msgid "Save asks before replacing an edited tape and checks the original content. Save As switches to a new file. Save Copy As keeps the current path and unsaved changes. For audio, save the excerpt first, then save markers in a separate session."
 msgstr ""
 
-#: src/tapemz/main.cpp:105
+#: src/tapemz/main.cpp:106
 #, c-format
 msgid "Save changes to %s?"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:560 src/tapemz/guide.inc:134
+#: src/tapemz/workspace.cpp:562 src/tapemz/guide.inc:142
 msgid "Save export report (JSON)..."
 msgstr ""
 
 #: src/tapemz/feedback.cpp:28 src/tapemz/feedback.cpp:29
-#: src/tapemz/settings.cpp:474
+#: src/tapemz/settings.cpp:307
 msgid "Save failed"
 msgstr ""
 
@@ -4622,7 +4733,7 @@ msgstr ""
 msgid "Save listing..."
 msgstr ""
 
-#: src/tapemz/main.cpp:104
+#: src/tapemz/main.cpp:105
 #, c-format
 msgid "Save markers for %s in a session?"
 msgstr ""
@@ -4636,11 +4747,11 @@ msgstr ""
 msgid "Save printable HTML..."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:455
+#: src/tapemz/workspace.cpp:457
 msgid "Save recovered WAV..."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:500
+#: src/tapemz/workspace.cpp:502
 msgid "Save report..."
 msgstr ""
 
@@ -4648,15 +4759,15 @@ msgstr ""
 msgid "Save results CSV..."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:611 src/tapemz/workspace.cpp:612
+#: src/tapemz/workspace.cpp:613 src/tapemz/workspace.cpp:614
 msgid "Save selection..."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:589
+#: src/tapemz/workspace.cpp:591
 msgid "Save session..."
 msgstr ""
 
-#: src/tapemz/guide.inc:96
+#: src/tapemz/guide.inc:104
 msgid "Save tape or audio session"
 msgstr ""
 
@@ -4664,7 +4775,7 @@ msgstr ""
 msgid "Save the current markers before opening another session."
 msgstr ""
 
-#: src/tapemz/settings.cpp:468
+#: src/tapemz/settings.cpp:301
 msgid "Save to restore the default window layout on the next start."
 msgstr ""
 
@@ -4703,11 +4814,11 @@ msgstr ""
 msgid "Second half of zero"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:746
+#: src/tapemz/block_ui.cpp:754
 msgid "Seconds"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:435 src/tapemz/flow_ui.cpp:25
+#: src/tapemz/block_ui.cpp:438 src/tapemz/flow_ui.cpp:25
 msgid "Select"
 msgstr ""
 
@@ -4747,7 +4858,7 @@ msgstr ""
 msgid "Select a complete type 05h program with valid line lengths and a final zero word."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:458 src/libs/tape_ops/revision.cpp:808
+#: src/tapemz/block_ui.cpp:461 src/libs/tape_ops/revision.cpp:808
 #: src/libs/tape_ops/revision.cpp:1178
 msgid "Select a different target on this tape."
 msgstr ""
@@ -4760,7 +4871,7 @@ msgstr ""
 msgid "Select a non-empty tape image for each side."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:301
+#: src/tapemz/workspace.cpp:303
 msgid "Select a program first."
 msgstr ""
 
@@ -4768,7 +4879,7 @@ msgstr ""
 msgid "Select a range inside the previous scan."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:619
+#: src/tapemz/workspace.cpp:621
 msgid "Select a smaller range to open in the editor (128 MiB)."
 msgstr ""
 
@@ -4789,7 +4900,7 @@ msgid "Select all shown rows."
 msgstr ""
 
 #: src/tapemz/records_view.cpp:284 src/tapemz/records_view.cpp:419
-#: src/tapemz/guide.inc:113
+#: src/tapemz/guide.inc:121
 msgid "Select all visible"
 msgstr ""
 
@@ -4822,7 +4933,7 @@ msgstr ""
 msgid "Select complete tape entries first."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:316
+#: src/tapemz/workspace.cpp:318
 msgid "Select entries first."
 msgstr ""
 
@@ -4834,11 +4945,11 @@ msgstr ""
 msgid "Select index "
 msgstr ""
 
-#: src/tapemz/workspace.cpp:326
+#: src/tapemz/workspace.cpp:328
 msgid "Select one program first."
 msgstr ""
 
-#: src/tapemz/guide.inc:59
+#: src/tapemz/guide.inc:67
 msgid "Select or drop multiple files to reorder them before opening, combining or adding them to a batch."
 msgstr ""
 
@@ -4854,7 +4965,7 @@ msgstr ""
 msgid "Select the saved WAV excerpt used by this session."
 msgstr ""
 
-#: src/tapemz/guide.inc:66
+#: src/tapemz/guide.inc:74
 msgid "Select the start of a group to rename it in ASCII. Select the start of a loop to change its repetition count in Block timing."
 msgstr ""
 
@@ -4862,7 +4973,7 @@ msgstr ""
 msgid "Selected entry only"
 msgstr ""
 
-#: src/tapemz/deck.cpp:711
+#: src/tapemz/deck.cpp:841
 #, c-format
 msgid "Selected: %s - %s (%u samples)"
 msgstr ""
@@ -4883,7 +4994,20 @@ msgstr ""
 msgid "Self reference"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:585
+#: src/tapemz/deck.cpp:140
+msgid "Send to computer"
+msgstr ""
+
+#: src/tapemz/deck.cpp:156 src/tapemz/deck.cpp:458
+#, c-format
+msgid "Sending at %d %%"
+msgstr ""
+
+#: src/tapemz/deck.cpp:339
+msgid "Sending to the computer was interrupted."
+msgstr ""
+
+#: src/tapemz/workspace.cpp:587
 msgid "Session and markers"
 msgstr ""
 
@@ -4891,20 +5015,28 @@ msgstr ""
 msgid "Set Signal Level"
 msgstr ""
 
-#: src/tapemz/deck.cpp:714
+#: src/tapemz/deck.cpp:844
 msgid "Set in"
 msgstr ""
 
-#: src/tapemz/deck.cpp:715 src/tapemz/deck.cpp:716
+#: src/tapemz/deck.cpp:845 src/tapemz/deck.cpp:846
 msgid "Set out"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:685
+#: src/tapemz/block_ui.cpp:692
 msgid "Set pulse lengths..."
 msgstr ""
 
-#: src/tapemz/guide.inc:137
+#: src/tapemz/guide.inc:145
 msgid "Set selection start or end"
+msgstr ""
+
+#: src/tapemz/guide.inc:56
+msgid "Set the output of the PC as high as possible. If loading fails, try the other polarity. TapeMZ! cannot set the input level of the system. The result depends on the sound card, and other programs can still use the same devices."
+msgstr ""
+
+#: src/tapemz/deck.cpp:83
+msgid "Set the output to the computer in Settings first."
 msgstr ""
 
 #: src/tapemz/flow_ui.cpp:37 src/tapemz/flow_ui.cpp:100
@@ -4912,17 +5044,17 @@ msgstr ""
 msgid "Set..."
 msgstr ""
 
-#: src/tapemz/feedback.cpp:44 src/tapemz/main.cpp:872 src/tapemz/probe.cpp:1154
-#: src/tapemz/probe.cpp:1157 src/tapemz/probe_check.cpp:499
-#: src/tapemz/settings.cpp:343 src/tapemz/guide.inc:102
+#: src/tapemz/feedback.cpp:44 src/tapemz/main.cpp:885 src/tapemz/probe.cpp:1177
+#: src/tapemz/probe.cpp:1180 src/tapemz/probe_check.cpp:504
+#: src/tapemz/settings.cpp:179 src/tapemz/guide.inc:110
 msgid "Settings"
 msgstr ""
 
-#: src/tapemz/guide.inc:72
+#: src/tapemz/guide.inc:80
 msgid "Settings and privacy"
 msgstr ""
 
-#: src/tapemz/settings.cpp:469
+#: src/tapemz/settings.cpp:302
 msgid "Settings are read-only."
 msgstr ""
 
@@ -4930,11 +5062,11 @@ msgstr ""
 msgid "Settings error"
 msgstr ""
 
-#: src/tapemz/settings.cpp:424
+#: src/tapemz/settings.cpp:257
 msgid "Settings folder"
 msgstr ""
 
-#: src/tapemz/main.cpp:1129
+#: src/tapemz/main.cpp:1142
 msgid "Settings..."
 msgstr ""
 
@@ -4942,7 +5074,7 @@ msgstr ""
 msgid "Several forms have unapplied values. Apply or discard them first."
 msgstr ""
 
-#: src/tapemz/main.cpp:1101 src/tapemz/welcome.cpp:103
+#: src/tapemz/main.cpp:1114 src/tapemz/welcome.cpp:103
 msgid "Shift+click to open in a new window"
 msgstr ""
 
@@ -4966,11 +5098,11 @@ msgstr ""
 msgid "Short gap (pulses)"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:315 src/libs/tape_ops/blocks.cpp:375
+#: src/tapemz/block_ui.cpp:317 src/libs/tape_ops/blocks.cpp:375
 msgid "Short high (0.1 us)"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:315 src/libs/tape_ops/blocks.cpp:376
+#: src/tapemz/block_ui.cpp:317 src/libs/tape_ops/blocks.cpp:376
 msgid "Short low (0.1 us)"
 msgstr ""
 
@@ -4990,11 +5122,11 @@ msgstr ""
 msgid "Show prepared signal occurrences"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:468
+#: src/tapemz/workspace.cpp:470
 msgid "Show report"
 msgstr ""
 
-#: src/tapemz/editor.cpp:550
+#: src/tapemz/editor.cpp:551
 msgid "Side B starts with the selected entry. Both sides open as new documents. Check playback and loaders separately."
 msgstr ""
 
@@ -5002,7 +5134,7 @@ msgstr ""
 msgid "Side B would lose its UniCMT speed. Convert to TMZ before splitting."
 msgstr ""
 
-#: src/tapemz/main.cpp:1146 src/tapemz/workspace.cpp:162
+#: src/tapemz/main.cpp:1159 src/tapemz/workspace.cpp:163
 msgid "Signal"
 msgstr ""
 
@@ -5014,7 +5146,7 @@ msgstr ""
 msgid "Signal level"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:684
+#: src/tapemz/block_ui.cpp:691
 msgid "Sinclair speed"
 msgstr ""
 
@@ -5027,7 +5159,7 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: src/tapemz/editor.cpp:962
+#: src/tapemz/editor.cpp:965
 #, c-format
 msgid "Size field %04Xh matches the inclusive end address: %04Xh + %u - 1."
 msgstr ""
@@ -5062,8 +5194,8 @@ msgid "Some legacy blocks cannot be upgraded and have been preserved."
 msgstr ""
 
 #: src/tapemz/batch_ui.cpp:450 src/tapemz/batch_ui.cpp:507
-#: src/tapemz/deck.cpp:562 src/tapemz/editor.cpp:683
-#: src/tapemz/recorder.cpp:284 src/tapemz/recorder.cpp:287
+#: src/tapemz/deck.cpp:692 src/tapemz/editor.cpp:685
+#: src/tapemz/recorder.cpp:404 src/tapemz/recorder.cpp:407
 msgid "Source"
 msgstr ""
 
@@ -5088,7 +5220,7 @@ msgstr ""
 msgid "Source index "
 msgstr ""
 
-#: src/tapemz/workspace.cpp:443
+#: src/tapemz/workspace.cpp:445
 msgid "Source size"
 msgstr ""
 
@@ -5096,11 +5228,11 @@ msgstr ""
 msgid "Space"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:325 src/tapemz/profile_ui.cpp:96
+#: src/tapemz/block_ui.cpp:327 src/tapemz/profile_ui.cpp:96
 msgid "Speed"
 msgstr ""
 
-#: src/tapemz/editor.cpp:545
+#: src/tapemz/editor.cpp:546
 msgid "Split into sides A and B"
 msgstr ""
 
@@ -5108,8 +5240,8 @@ msgstr ""
 msgid "Standard Speed Data"
 msgstr ""
 
-#: src/tapemz/code_view.cpp:88 src/tapemz/editor.cpp:705
-#: src/tapemz/editor.cpp:1031 src/tapemz/inspector_view.cpp:134
+#: src/tapemz/code_view.cpp:88 src/tapemz/editor.cpp:707
+#: src/tapemz/editor.cpp:1035 src/tapemz/inspector_view.cpp:134
 #: src/libs/tape_ops/print.cpp:47
 msgid "Start"
 msgstr ""
@@ -5125,16 +5257,16 @@ msgstr ""
 msgid "Start bits"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:798
+#: src/tapemz/block_ui.cpp:806
 msgid "Start of tape"
 msgstr ""
 
-#: src/tapemz/flow_ui.cpp:164 src/tapemz/guide.inc:71
+#: src/tapemz/flow_ui.cpp:164 src/tapemz/guide.inc:79
 msgid "Static links by physical index. Normal steps to the next block are hidden. Signal shows actual playback."
 msgstr ""
 
 #: src/tapemz/batch_ui.cpp:161 src/tapemz/batch_ui.cpp:456
-#: src/tapemz/block_ui.cpp:550 src/tapemz/recovery.cpp:317
+#: src/tapemz/block_ui.cpp:553 src/tapemz/recovery.cpp:317
 #: src/libs/tape_ops/print.cpp:47
 msgid "Status"
 msgstr ""
@@ -5143,21 +5275,21 @@ msgstr ""
 msgid "Std. dev. (us)"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:308
+#: src/tapemz/recorder.cpp:433
 msgid "Stereo"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:737 src/tapemz/deck.cpp:328 src/tapemz/deck.cpp:606
+#: src/tapemz/block_ui.cpp:744 src/tapemz/deck.cpp:427 src/tapemz/deck.cpp:736
 #: src/tapemz/flow_ui.cpp:25 src/tapemz/flow_ui.cpp:145
 #: src/tapemz/inspector_view.cpp:56
 msgid "Stop"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:268
+#: src/tapemz/recorder.cpp:389
 msgid "Stop and open WAV"
 msgstr ""
 
-#: src/tapemz/editor.cpp:658 src/libs/tape_ops/tape_ops.cpp:303
+#: src/tapemz/editor.cpp:659 src/libs/tape_ops/tape_ops.cpp:303
 msgid "Stop commands will be continued immediately in WAV."
 msgstr ""
 
@@ -5173,20 +5305,20 @@ msgstr ""
 msgid "Stopped. Completed files remain on disk."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:467
+#: src/tapemz/workspace.cpp:469
 msgid "Structural checks do not verify playback. Save changes to a new file."
 msgstr ""
 
-#: src/tapemz/editor.cpp:557
+#: src/tapemz/editor.cpp:558
 msgid "Suggest a balanced split"
 msgstr ""
 
-#: src/tapemz/guide.inc:129
+#: src/tapemz/guide.inc:137
 msgid "Switch between digits and characters while editing in Hexdump"
 msgstr ""
 
-#: src/tapemz/main.cpp:1136 src/tapemz/tape_switcher.cpp:23
-#: src/tapemz/guide.inc:99
+#: src/tapemz/main.cpp:1149 src/tapemz/tape_switcher.cpp:23
+#: src/tapemz/guide.inc:107
 msgid "Switch tape"
 msgstr ""
 
@@ -5210,15 +5342,15 @@ msgstr ""
 msgid "Synthesis rate"
 msgstr ""
 
-#: src/tapemz/deck.cpp:94
+#: src/tapemz/audio_settings.cpp:277
 msgid "System default"
 msgstr ""
 
-#: src/tapemz/settings.cpp:375
+#: src/tapemz/settings.cpp:217
 msgid "System language"
 msgstr ""
 
-#: src/tapemz/guide.inc:74
+#: src/tapemz/guide.inc:82
 msgid "System language selects the first supported language from your system at startup. The manual uses the same language. If none matches, TapeMZ! uses English."
 msgstr ""
 
@@ -5226,15 +5358,15 @@ msgstr ""
 msgid "T-states per sample"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:249
+#: src/tapemz/workspace.cpp:251
 msgid "TAPE"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:463
+#: src/tapemz/workspace.cpp:465
 msgid "TAPE STRUCTURE"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:179
+#: src/tapemz/block_ui.cpp:180
 msgid "TLV entries (* required)"
 msgstr ""
 
@@ -5242,7 +5374,7 @@ msgstr ""
 msgid "TMZ contains the listed records. Gaps, waveform and timing may change. Check damaged records and second copies."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:249
+#: src/tapemz/workspace.cpp:251
 msgid "TOOLS"
 msgstr ""
 
@@ -5254,7 +5386,7 @@ msgstr ""
 msgid "TZX cannot represent MZ extensions."
 msgstr ""
 
-#: src/tapemz/settings.cpp:394
+#: src/tapemz/settings.cpp:226
 msgid "Tape"
 msgstr ""
 
@@ -5294,7 +5426,7 @@ msgstr ""
 msgid "Target"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:465 src/libs/tape_ops/revision.cpp:810
+#: src/tapemz/block_ui.cpp:468 src/libs/tape_ops/revision.cpp:810
 #: src/libs/tape_ops/revision.cpp:1180
 msgid "Target beyond the signed 16-bit range."
 msgstr ""
@@ -5303,7 +5435,7 @@ msgstr ""
 msgid "Target inside a different loop"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:453 src/libs/tape_ops/flow.cpp:44
+#: src/tapemz/block_ui.cpp:456 src/libs/tape_ops/flow.cpp:44
 #: src/libs/tape_ops/revision.cpp:807
 msgid "Target outside the tape"
 msgstr ""
@@ -5312,11 +5444,15 @@ msgstr ""
 msgid "Temporary storage is full or unavailable."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:737 src/tapemz/workspace.cpp:495
+#: src/tapemz/audio_settings.cpp:256
+msgid "Test tone"
+msgstr ""
+
+#: src/tapemz/block_ui.cpp:744 src/tapemz/workspace.cpp:497
 msgid "Text"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:775 src/tapemz/editor.cpp:819
+#: src/tapemz/block_ui.cpp:783 src/tapemz/editor.cpp:821
 msgid "Text (ASCII)"
 msgstr ""
 
@@ -5324,7 +5460,7 @@ msgstr ""
 msgid "Text Description"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:444
+#: src/tapemz/workspace.cpp:446
 msgid "The WAV is a decoded working copy. Hexdump also shows the original container."
 msgstr ""
 
@@ -5336,7 +5472,7 @@ msgstr ""
 msgid "The batch report exceeds 64 MiB."
 msgstr ""
 
-#: src/tapemz/editor.cpp:968
+#: src/tapemz/editor.cpp:971
 msgid "The body does not fit the MZF size or address space."
 msgstr ""
 
@@ -5392,11 +5528,21 @@ msgstr ""
 msgid "The file size changed while reading."
 msgstr ""
 
+#: src/tapemz/audio_settings.cpp:82 src/tapemz/deck.cpp:202
+#: src/tapemz/recorder.cpp:219 src/tapemz/recorder.cpp:438
+#: src/tapemz/monitor_button.hpp:31
+msgid "The line to the computer is already in use."
+msgstr ""
+
+#: src/tapemz/audio_settings.cpp:207
+msgid "The line to the computer is in use."
+msgstr ""
+
 #: src/tapemz/code_view.cpp:105
 msgid "The offset must be inside the body and the last address must fit in 16 bits."
 msgstr ""
 
-#: src/tapemz/main.cpp:1754
+#: src/tapemz/main.cpp:1773
 msgid "The open recording differs from the selected file. Reopen it before loading the session."
 msgstr ""
 
@@ -5416,7 +5562,7 @@ msgstr ""
 msgid "The part has changed."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:582
+#: src/tapemz/workspace.cpp:584
 msgid "The recording already has 4096 markers."
 msgstr ""
 
@@ -5437,7 +5583,7 @@ msgstr ""
 msgid "The size field matches the last address (%04Xh). Check before converting."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:695
+#: src/tapemz/workspace.cpp:697
 msgid "The source file remains unchanged."
 msgstr ""
 
@@ -5445,12 +5591,20 @@ msgstr ""
 msgid "The source file would stay empty. Copy the entries without Ctrl and close the source tape instead."
 msgstr ""
 
-#: src/tapemz/main.cpp:1517
+#: src/tapemz/main.cpp:1531
 msgid "The source tape changed. Drag the entry again."
 msgstr ""
 
 #: src/tapemz/editor.cpp:309 src/tapemz/hex_view.cpp:540
 msgid "The system clipboard transfer limit is 64 MiB."
+msgstr ""
+
+#: src/tapemz/audio_settings.cpp:281
+msgid "The system default output is the line to the computer. Sounds of other programs will reach it."
+msgstr ""
+
+#: src/tapemz/audio_settings.cpp:282
+msgid "The system default output should not be the line to the computer."
 msgstr ""
 
 #: src/tapemz/tape_session.cpp:254
@@ -5469,7 +5623,7 @@ msgstr ""
 msgid "The tape differs from the collection. Rebuild the index before selecting an entry."
 msgstr ""
 
-#: src/tapemz/main.cpp:1610
+#: src/tapemz/main.cpp:1624
 msgid "The target tape changed. Select the programs again."
 msgstr ""
 
@@ -5481,7 +5635,7 @@ msgstr ""
 msgid "The values cannot be applied. Check the fields and confirmations."
 msgstr ""
 
-#: src/tapemz/editor.cpp:770
+#: src/tapemz/editor.cpp:772
 msgid "The values entered for this entry were not applied. Apply them before opening another entry?"
 msgstr ""
 
@@ -5497,7 +5651,7 @@ msgstr ""
 msgid "Third-party licenses"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1024
+#: src/tapemz/editor.cpp:1028
 msgid "This area may contain loader code or binary data. The unused bytes will be cleared."
 msgstr ""
 
@@ -5525,11 +5679,11 @@ msgstr ""
 msgid "This checksum does not match the data. Correct it in Edit."
 msgstr ""
 
-#: src/tapemz/main.cpp:1474
+#: src/tapemz/main.cpp:1488
 msgid "This command would discard the bytes changed in Hexdump that were not written yet."
 msgstr ""
 
-#: src/tapemz/main.cpp:1475
+#: src/tapemz/main.cpp:1489
 msgid "This command would discard the values entered in Edit that were not applied yet."
 msgstr ""
 
@@ -5550,7 +5704,7 @@ msgstr ""
 msgid "This file needs the extension %s. With another one it would open as a different format."
 msgstr ""
 
-#: src/tapemz/editor.cpp:963
+#: src/tapemz/editor.cpp:966
 msgid "This may be an incomplete recording. The new MZF will use the available body length. No missing bytes will be added. Timing and other entries are omitted."
 msgstr ""
 
@@ -5578,16 +5732,16 @@ msgstr ""
 msgid "Threshold"
 msgstr ""
 
-#: src/tapemz/recorder.cpp:266
+#: src/tapemz/recorder.cpp:386
 #, c-format
 msgid "Time to size limit: %.1f min"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:250 src/libs/tape_ops/blocks.cpp:183
+#: src/tapemz/block_ui.cpp:251 src/libs/tape_ops/blocks.cpp:183
 msgid "Timebase (Hz)"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:751
+#: src/tapemz/block_ui.cpp:759
 msgid "Title"
 msgstr ""
 
@@ -5595,11 +5749,19 @@ msgstr ""
 msgid "To"
 msgstr ""
 
-#: src/tapemz/guide.inc:54
+#: src/tapemz/guide.inc:62
 msgid "To move a session and its audio together, include the recording filename when saving. Keep both files in one folder. Check the suggested file before opening it."
 msgstr ""
 
-#: src/tapemz/hex_view.cpp:314 src/tapemz/workspace.cpp:382
+#: src/tapemz/guide.inc:54
+msgid "To record from the computer, press Ctrl+R. The dialog preselects the input of the line and shows its level before you choose a file. Invert polarity is written into the WAV, so do not invert it again when decoding. You cannot change it while recording."
+msgstr ""
+
+#: src/tapemz/guide.inc:52
+msgid "To send a tape, choose Send to computer under Playback output or in the bottom bar. Level and polarity are read from Settings when you press Play and stay the same until you pause or stop. Exported files never change."
+msgstr ""
+
+#: src/tapemz/hex_view.cpp:314 src/tapemz/workspace.cpp:384
 msgid "Toggle inspector"
 msgstr ""
 
@@ -5623,7 +5785,7 @@ msgstr ""
 msgid "Too many name collisions."
 msgstr ""
 
-#: src/tapemz/deck.cpp:746
+#: src/tapemz/deck.cpp:876
 #, c-format
 msgid "Total samples: %u"
 msgstr ""
@@ -5656,8 +5818,8 @@ msgstr ""
 msgid "TurboCopy ratio"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:437 src/tapemz/block_ui.cpp:751
-#: src/tapemz/editor.cpp:1030 src/tapemz/inspector_view.cpp:131
+#: src/tapemz/block_ui.cpp:440 src/tapemz/block_ui.cpp:759
+#: src/tapemz/editor.cpp:1034 src/tapemz/inspector_view.cpp:131
 #: src/tapemz/recovery.cpp:317
 #: src/tapemz/vendor/igfd/ImGuiFileDialogConfig.h:118
 msgid "Type"
@@ -5672,20 +5834,20 @@ msgstr ""
 msgid "U8 monitor: first difference at sample %u (%.6f s)"
 msgstr ""
 
-#: src/tapemz/settings.cpp:379 src/tapemz/settings.cpp:392
+#: src/tapemz/settings.cpp:224 src/tapemz/settings_controls.cpp:28
 msgid "UI scale"
 msgstr ""
 
-#: src/tapemz/editor.cpp:935 src/tapemz/inspector_view.cpp:142
+#: src/tapemz/editor.cpp:938 src/tapemz/inspector_view.cpp:142
 msgid "UNICMT / µs"
 msgstr ""
 
-#: src/tapemz/editor.cpp:827 src/tapemz/question.cpp:249
+#: src/tapemz/editor.cpp:829 src/tapemz/question.cpp:249
 msgid "Unapplied values"
 msgstr ""
 
-#: src/tapemz/deck.cpp:98 src/tapemz/inspector_view.cpp:59
-#: src/tapemz/records_view.cpp:504 src/tapemz/recovery.cpp:337
+#: src/tapemz/inspector_view.cpp:59 src/tapemz/records_view.cpp:504
+#: src/tapemz/recovery.cpp:337
 msgid "Unavailable"
 msgstr ""
 
@@ -5693,7 +5855,7 @@ msgstr ""
 msgid "Unbalanced playback stack."
 msgstr ""
 
-#: src/tapemz/editor.cpp:827
+#: src/tapemz/editor.cpp:829
 msgid "Unchanged"
 msgstr ""
 
@@ -5709,11 +5871,11 @@ msgstr ""
 msgid "Unclosed loop."
 msgstr ""
 
-#: src/tapemz/feedback.cpp:38 src/tapemz/main.cpp:1285
+#: src/tapemz/feedback.cpp:38 src/tapemz/main.cpp:1298
 msgid "Undo"
 msgstr ""
 
-#: src/tapemz/guide.inc:103
+#: src/tapemz/guide.inc:111
 msgid "Undo or redo a tape edit"
 msgstr ""
 
@@ -5721,7 +5883,7 @@ msgstr ""
 msgid "Undocumented instruction or ignored prefix."
 msgstr ""
 
-#: src/tapemz/editor.cpp:612 src/libs/tape_ops/revision.cpp:389
+#: src/tapemz/editor.cpp:613 src/libs/tape_ops/revision.cpp:389
 #: src/libs/tape_ops/revision.cpp:571 src/libs/tape_ops/revision.cpp:605
 #: src/libs/tape_ops/revision.cpp:785 src/libs/tape_ops/revision.cpp:873
 #: src/libs/tape_ops/revision.cpp:1045 src/libs/tape_ops/revision.cpp:1210
@@ -5736,7 +5898,7 @@ msgstr ""
 msgid "UniCMT ignores the leading speed header."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:56 src/tapemz/block_ui.cpp:518
+#: src/tapemz/block_ui.cpp:56 src/tapemz/block_ui.cpp:521
 #: src/tapemz/recovery.cpp:134 src/libs/tape_ops/blocks.cpp:106
 #: src/libs/tzx/tzx.c:1177
 msgid "Unknown"
@@ -5754,7 +5916,7 @@ msgstr ""
 msgid "Unknown target machine."
 msgstr ""
 
-#: src/tapemz/deck.cpp:342
+#: src/tapemz/deck.cpp:443
 msgid "Unmute"
 msgstr ""
 
@@ -5766,7 +5928,7 @@ msgstr ""
 msgid "Unparsed"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:58 src/tapemz/block_ui.cpp:232
+#: src/tapemz/block_ui.cpp:58 src/tapemz/block_ui.cpp:233
 msgid "Unreadable"
 msgstr ""
 
@@ -5774,8 +5936,8 @@ msgstr ""
 msgid "Unrecognized input format."
 msgstr ""
 
-#: src/tapemz/editor.cpp:827 src/tapemz/question.cpp:220
-#: src/tapemz/question.cpp:224 src/tapemz/workspace.cpp:231
+#: src/tapemz/editor.cpp:829 src/tapemz/question.cpp:220
+#: src/tapemz/question.cpp:224 src/tapemz/workspace.cpp:233
 msgid "Unsaved changes"
 msgstr ""
 
@@ -5807,7 +5969,7 @@ msgstr ""
 msgid "Unsupported sample rate."
 msgstr ""
 
-#: src/tapemz/editor.cpp:845 src/tapemz/tape_manager.cpp:235
+#: src/tapemz/editor.cpp:847 src/tapemz/tape_manager.cpp:235
 #: src/tapemz/tape_session.cpp:100
 msgid "Untitled"
 msgstr ""
@@ -5816,7 +5978,7 @@ msgstr ""
 msgid "Unwritten bytes"
 msgstr ""
 
-#: src/tapemz/editor.cpp:868
+#: src/tapemz/editor.cpp:870
 msgid "Up"
 msgstr ""
 
@@ -5824,12 +5986,12 @@ msgstr ""
 msgid "Up / Down to select    Enter to switch    Esc to cancel"
 msgstr ""
 
-#: src/tapemz/editor.cpp:866
+#: src/tapemz/editor.cpp:868
 #, c-format
 msgid "Up and Down move blocks %u to %u together."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:778
+#: src/tapemz/block_ui.cpp:786
 msgid "Update field"
 msgstr ""
 
@@ -5846,15 +6008,15 @@ msgstr ""
 msgid "Upgraded: %zu   Kept legacy: %zu"
 msgstr ""
 
-#: src/tapemz/main.cpp:243 src/tapemz/main.cpp:257
+#: src/tapemz/main.cpp:244 src/tapemz/main.cpp:258
 msgid "Usage: tapemz [--new-process] [--video-driver auto|windows|x11|wayland] [file ...]"
 msgstr ""
 
-#: src/tapemz/editor.cpp:713
+#: src/tapemz/editor.cpp:715
 msgid "Use 1 to 65533 bytes. CODE needs a name of 1 to 10 ASCII characters and must fit in 64 KiB."
 msgstr ""
 
-#: src/tapemz/guide.inc:80
+#: src/tapemz/guide.inc:88
 msgid "Use Add folder to include tapes and recordings. Enable Include subfolders before choosing the folder to scan its subfolders too."
 msgstr ""
 
@@ -5862,7 +6024,7 @@ msgstr ""
 msgid "Use Ctrl+click to toggle entries and Shift+click to select a range. Ctrl+A selects all visible rows. Drag the selection or use Ctrl+C and Ctrl+V to copy entries in tape order. Changing the filter clears the group."
 msgstr ""
 
-#: src/tapemz/guide.inc:86
+#: src/tapemz/guide.inc:94
 msgid "Use Emulator to test a separate copy. The emulator must be installed separately. An emulator test cannot confirm playback on physical hardware."
 msgstr ""
 
@@ -5874,7 +6036,7 @@ msgstr ""
 msgid "Use Get MZF to extract a complete program. If its body is shorter than declared, check Report before attempting recovery."
 msgstr ""
 
-#: src/tapemz/guide.inc:84
+#: src/tapemz/guide.inc:92
 msgid "Use Index collection to search saved tapes without an output folder. Same MZF compares header and body hashes. Same body ignores headers. Save filtered CSV includes file names without directories."
 msgstr ""
 
@@ -5890,7 +6052,7 @@ msgstr ""
 msgid "Use ROM-800-NOMINAL for single MZF, UNICMT for MZT and a 1000 ms pause for ZX TAP. Keep existing TMZ and TZX blocks."
 msgstr ""
 
-#: src/tapemz/guide.inc:56
+#: src/tapemz/guide.inc:64
 msgid "Use Reanalyze and keep surrounding records to retry a full record. Save the session after scanning. In Recovery, Repeat saved analysis runs the stored passes again."
 msgstr ""
 
@@ -5906,7 +6068,7 @@ msgstr ""
 msgid "Use a trusted emulator. A separate tape copy is inserted in STOP, without booting or pressing Play. Session files remain on disk."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:264
+#: src/tapemz/block_ui.cpp:265
 msgid "Use custom timing"
 msgstr ""
 
@@ -5914,7 +6076,7 @@ msgstr ""
 msgid "Use non-empty tape images. Decode recordings in Recovery first."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:605
+#: src/tapemz/workspace.cpp:607
 msgid "Use prepared sound"
 msgstr ""
 
@@ -5926,27 +6088,27 @@ msgstr ""
 msgid "Use the arrow keys to move through rows. Hold Shift to extend the selection. Enter opens the bytes of the current row."
 msgstr ""
 
-#: src/tapemz/guide.inc:83
+#: src/tapemz/guide.inc:91
 msgid "Use the arrows to reorder inputs. In output names, {stem} is the source name without its extension, {index} starts at 1 and {side} requires A or B on each row."
 msgstr ""
 
-#: src/tapemz/guide.inc:64
+#: src/tapemz/guide.inc:72
 msgid "Use the left Alt key with Ctrl+S to save a copy. Right Alt is reserved for typing characters with AltGr."
 msgstr ""
 
-#: src/tapemz/editor.cpp:964
+#: src/tapemz/editor.cpp:967
 msgid "Use the measured length in a separate copy"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1083 src/libs/tape_ops/blocks.cpp:317
+#: src/tapemz/editor.cpp:1088 src/libs/tape_ops/blocks.cpp:317
 msgid "Used bits in last byte"
 msgstr ""
 
-#: src/tapemz/main.cpp:1187
+#: src/tapemz/main.cpp:1200
 msgid "User Manual"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:510
+#: src/tapemz/block_ui.cpp:513
 msgid "Uses hardware"
 msgstr ""
 
@@ -5954,7 +6116,7 @@ msgstr ""
 msgid "Uses the MZ-800 SANE defaults and 1:1 fallback speed. Other blocks stay in place."
 msgstr ""
 
-#: src/tapemz/workspace.cpp:606
+#: src/tapemz/workspace.cpp:608
 msgid "Uses the current mono signal before monitor gain. Tape stops become continuous audio. Prepare again to apply changed settings."
 msgstr ""
 
@@ -5962,11 +6124,11 @@ msgstr ""
 msgid "Uses the previous frame range and the current channel, polarity and filter settings."
 msgstr ""
 
-#: src/tapemz/editor.cpp:1063
+#: src/tapemz/editor.cpp:1068
 msgid "Value"
 msgstr ""
 
-#: src/tapemz/main.cpp:108
+#: src/tapemz/main.cpp:109
 msgid "Values entered in Edit were not applied yet. Saving applies them first."
 msgstr ""
 
@@ -5978,11 +6140,11 @@ msgstr ""
 msgid "Verify by decoding the exported audio"
 msgstr ""
 
-#: src/tapemz/workspace.cpp:442
+#: src/tapemz/workspace.cpp:444
 msgid "Version"
 msgstr ""
 
-#: src/tapemz/main.cpp:1135
+#: src/tapemz/main.cpp:1148
 msgid "View"
 msgstr ""
 
@@ -5998,7 +6160,7 @@ msgstr ""
 msgid "View > Z80 disassembly reads a program linearly. Start uses the load address, Exec selects the entry point when available. Change the base or byte offset in hex. Click an instruction to select its bytes in Hexdump."
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:220 src/tapemz/inspector_view.cpp:152
+#: src/tapemz/block_ui.cpp:221 src/tapemz/inspector_view.cpp:152
 msgid "View bytes"
 msgstr ""
 
@@ -6006,13 +6168,13 @@ msgstr ""
 msgid "WAV recording"
 msgstr ""
 
-#: src/tapemz/settings.cpp:511
+#: src/tapemz/settings.cpp:344
 msgid "Wait for pending operations to finish."
 msgstr ""
 
 #: src/tapemz/hex_view.cpp:295 src/tapemz/hex_view.cpp:312
 #: src/tapemz/tape_session.cpp:169 src/tapemz/tape_session.cpp:199
-#: src/tapemz/workspace.cpp:272 src/tapemz/workspace.cpp:518
+#: src/tapemz/workspace.cpp:274 src/tapemz/workspace.cpp:520
 msgid "Wait for the current operation before editing."
 msgstr ""
 
@@ -6032,7 +6194,7 @@ msgstr ""
 msgid "Warnings only"
 msgstr ""
 
-#: src/tapemz/settings.cpp:411
+#: src/tapemz/settings.cpp:243
 msgid "When the main window already has a tape, Open and Open Recent use a new window. To do this just once, hold Shift when choosing a recent tape."
 msgstr ""
 
@@ -6060,7 +6222,7 @@ msgstr ""
 msgid "Write pending files"
 msgstr ""
 
-#: src/tapemz/guide.inc:130
+#: src/tapemz/guide.inc:138
 msgid "Write the bytes changed in Hexdump"
 msgstr ""
 
@@ -6068,7 +6230,7 @@ msgstr ""
 msgid "Write the changed bytes to the tape (Ctrl+Enter)."
 msgstr ""
 
-#: src/tapemz/main.cpp:1031
+#: src/tapemz/main.cpp:1044
 msgid "Writing and verifying"
 msgstr ""
 
@@ -6089,12 +6251,12 @@ msgstr ""
 msgid "XOR: %02Xh / %02Xh"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:751
+#: src/tapemz/block_ui.cpp:759
 msgid "Year"
 msgstr ""
 
-#: src/tapemz/code_view.cpp:21 src/tapemz/main.cpp:1156
-#: src/tapemz/guide.inc:111
+#: src/tapemz/code_view.cpp:21 src/tapemz/main.cpp:1169
+#: src/tapemz/guide.inc:119
 msgid "Z80 disassembly"
 msgstr ""
 
@@ -6102,21 +6264,21 @@ msgstr ""
 msgid "ZX TAP"
 msgstr ""
 
-#: src/tapemz/editor.cpp:952
+#: src/tapemz/editor.cpp:955
 #, c-format
 msgid "ZX XOR: %02Xh   Calculated: %02Xh"
 msgstr ""
 
-#: src/tapemz/editor.cpp:1090
+#: src/tapemz/editor.cpp:1095
 #, c-format
 msgid "ZX XOR: %02Xh -> %02Xh"
 msgstr ""
 
-#: src/tapemz/editor.cpp:674 src/tapemz/editor.cpp:845
+#: src/tapemz/editor.cpp:676 src/tapemz/editor.cpp:847
 msgid "ZX block"
 msgstr ""
 
-#: src/tapemz/editor.cpp:674
+#: src/tapemz/editor.cpp:676
 msgid "ZX block (10h)"
 msgstr ""
 
@@ -6128,7 +6290,7 @@ msgstr ""
 msgid "ZX header"
 msgstr ""
 
-#: src/tapemz/editor.cpp:699
+#: src/tapemz/editor.cpp:701
 msgid "ZX header (CODE)"
 msgstr ""
 
@@ -6140,7 +6302,7 @@ msgstr ""
 msgid "Zero fill"
 msgstr ""
 
-#: src/tapemz/block_ui.cpp:694
+#: src/tapemz/block_ui.cpp:701
 msgid "Zero gap and pulse values use the format defaults."
 msgstr ""
 
@@ -6148,7 +6310,7 @@ msgstr ""
 msgid "Zero pulse (T-states)"
 msgstr ""
 
-#: src/tapemz/deck.cpp:535 src/tapemz/deck.cpp:537
+#: src/tapemz/deck.cpp:665 src/tapemz/deck.cpp:667
 #: src/tapemz/source_choice.cpp:159
 msgid "Zoom to selection"
 msgstr ""
@@ -6165,7 +6327,7 @@ msgstr ""
 msgid "data decoding failed"
 msgstr ""
 
-#: src/tapemz/editor.cpp:206 src/tapemz/editor.cpp:904
+#: src/tapemz/editor.cpp:206 src/tapemz/editor.cpp:906
 msgid "entries"
 msgstr ""
 

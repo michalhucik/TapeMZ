@@ -4,6 +4,7 @@
  */
 #include "tape_colors.hpp"
 #include "deck.hpp"
+#include "monitor_button.hpp"
 #include "question.hpp"
 #include "libs/tzx/tzx.h"
 #include "controls.hpp"
@@ -38,8 +39,7 @@ void Deck::install(tape::Result next) {
         if (!slot.count++) slot.first=i;
     }
     visits.swap(map);
-    device.reset();
-    streamId=0;
+    close();
     ++generation;
     signal = std::move(next);
     playing = waiting = repeat = false;
@@ -51,91 +51,128 @@ void Deck::install(tape::Result next) {
     error.clear();
 }
 
-void Deck::failed() {
-    error = SDL_GetError();
+Deck::~Deck() { close(); }
+
+void Deck::releaseLine() {
+    if (!session || session->owner()!=this) return;
+    session->monitor.stop();
+    session->release(this);
+}
+
+void Deck::close() {
     device.reset();
     streamId=0;
+    releaseLine();
+}
+
+void Deck::failed() {
+    error = SDL_GetError();
+    close();
     playing = false;
     queued = head;
 }
 
-bool Deck::selectOutput(SDL_AudioDeviceID id) {
-    constexpr auto system=SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK;
-    if (id!=system && (!id || !SDL_IsAudioDevicePhysical(id) || !SDL_IsAudioDevicePlayback(id))) return false;
-    if (id==outputId && !outputLost) return true;
-    pause();
-    device.reset();
-    streamId=0;
-    if (outputId==system) {
-        savedGain=gain;
-        savedMute=muted;
+audio::Endpoint Deck::destination(Target next) const {
+    if (!session) return {};
+    return next==Target::Send ? session->line.out : session->line.listen;
+}
+
+bool Deck::find(Target next,SDL_AudioDeviceID &id) {
+    const auto wanted=destination(next);
+    if (next==Target::Send && !wanted.set()) {
+        error=settingsHint=_("Set the output to the computer in Settings first.");
+        return false;
     }
-    outputId=id;
-    outputLost=false;
-    monitor(id==system ? savedGain : .1f,id==system ? savedMute : true);
+    if (!SDL_WasInit(SDL_INIT_AUDIO) && !SDL_InitSubSystem(SDL_INIT_AUDIO)) {
+        error=SDL_GetError();
+        return false;
+    }
+    const auto found=audio::resolve(wanted,false);
+    if (found.state==audio::State::Missing) {
+        if (next==Target::Send) error=settingsHint=_("Output to the computer is not available.");
+        else error=_("Listening device is not available. Choose one in Settings.");
+        return false;
+    }
+    if (session && next==Target::Listen && found.state==audio::State::Unset &&
+        audio::defaultIsLine(audio::resolve(session->line.out,false).id)) {
+        error=settingsHint=_("Listening would play to the line to the computer. Choose a listening device in Settings.");
+        return false;
+    }
+    id=found.state==audio::State::Ready ? found.id : SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK;
     return true;
 }
 
+bool Deck::setTarget(Target next) {
+    if (next==aim && !outputLost) return true;
+    SDL_AudioDeviceID id=SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK;
+    if (!find(next,id) && next==Target::Send) return false;
+    error.clear();
+    pause();
+    close();
+    aim=next;
+    deviceId=id;
+    outputLost=false;
+    return true;
+}
+
+void Deck::startMonitor() {
+    error=session->monitor.start(audio::resolve(session->line.listen,false),deviceId,
+                                 {SDL_AUDIO_U8,1,(int)signal.rate},session->monitorGain);
+    if (!error.empty()) session->monitorWanted=false;
+}
+
+void Deck::setMonitoring(bool wanted) {
+    if (session && session->setMonitoring(this,wanted)) startMonitor();
+}
+
 void Deck::handleEvent(const SDL_Event &event) {
-    if (event.type!=SDL_EVENT_AUDIO_DEVICE_REMOVED || event.adevice.recording || !event.adevice.which) return;
+    if (!device || event.type!=SDL_EVENT_AUDIO_DEVICE_REMOVED || event.adevice.recording || !event.adevice.which) return;
     const auto id=event.adevice.which;
-    if (id!=streamId && (outputId==SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK || id!=outputId)) return;
+    if (id!=streamId && (deviceId==SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK || id!=deviceId)) return;
     playing=waiting=false;
     queued=head;
-    device.reset();
-    streamId=0;
-    outputLost=outputId!=SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK;
-    if (outputLost) muted=true;
+    close();
+    outputLost=deviceId!=SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK;
     error=_("Playback device disconnected. Choose an output before continuing.");
 }
 
-void Deck::outputControls() {
-    const auto system=SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK;
-    const char *standard=_("System default");
-    const char *name=outputId==system ? standard : outputLost ? nullptr : SDL_GetAudioDeviceName(outputId);
-    ui::TextWrapped("%s",_("Playback output"));
-    ui::SetNextItemWidth(-1);
-    if (ui_combo_begin("##output",name ? name : _("Unavailable"))) {
-        if (ui::Selectable(standard,outputId==system)) selectOutput(system);
+/** @brief Popisky cílů v pořadí Deck::Target. @return Vypůjčené překlady platné do změny jazyka. */
+static std::array<const char *,2> targetNames() { return {_("Listen"),_("Send to computer")}; }
+
+void Deck::targetSwitch(bool icons) {
+    const auto names=targetNames();
+    const char *symbols[]={ICON_LC_HEADPHONES,ICON_LC_CABLE};
+    int choice=outputLost ? -1 : int(aim);
+    const bool changed=ui_segmented("##target",icons ? symbols : names.data(),2,&choice);
+    const auto lo=ui::GetItemRectMin(),hi=ui::GetItemRectMax();
+    if (icons && ui::IsItemHovered()) ui::SetTooltip("%s",names[ui::GetIO().MousePos.x>=(lo.x+hi.x)/2]);
+    if (changed) setTarget(Target(choice));
+}
+
+void Deck::sendingStatus(bool compact) {
+    const int level=playing ? int(volume()*100+.5f) : session->line.outLevel;
+    ui::AlignTextToFramePadding();
+    ui::PushStyleColor(ImGuiCol_Text,playing ? UI_COL_ACCENT_TEXT : UI_COL_TEXT_SECONDARY);
+    ui::Text(_("Sending at %d %%"),level);
+    ui::PopStyleColor();
+    ui::SameLine();
+    const bool toggle=audio::monitorButton(*session,this,compact);
 #ifdef TAPEMZ_UI_PROBE
-        probeItem("defaultOutput");
+    probeItem("monitorSend");
 #endif
-        int count=0;
-        const bool ready=SDL_WasInit(SDL_INIT_AUDIO) || SDL_InitSubSystem(SDL_INIT_AUDIO);
-        std::unique_ptr<SDL_AudioDeviceID,decltype(&SDL_free)> ids(
-            ready ? SDL_GetAudioPlaybackDevices(&count) : nullptr,SDL_free);
-        if (!ids) ui::TextWrapped("%s",SDL_GetError());
-        else for (int i=0;i<count;++i) {
-            const auto id=ids.get()[i];
-            auto label=SDL_GetAudioDeviceName(id);
-            if (!label) continue;
-            ui::PushID(i);
-            if (ui::Selectable(label,outputId==id && !outputLost) && !selectOutput(id))
-                error=_("Playback device disconnected. Choose an output before continuing.");
-#ifdef TAPEMZ_UI_PROBE
-            if (!i) probeItem("physicalOutput");
-#endif
-            ui::PopID();
-        }
-        ui_combo_end();
-    }
-#ifdef TAPEMZ_UI_PROBE
-    probeItem("outputCombo");
-#endif
-    if (outputId!=system) {
-        ui::TextWrapped("%s",outputLost ? _("Playback device disconnected. Choose an output before continuing.") :
-                         _("A separate output starts muted. Select a short range, set the level and unmute to test it. Exported audio is unchanged."));
-    }
+    if (toggle) setMonitoring(!session->monitorOn());
 }
 
 void Deck::monitor(float level,bool silence) {
     gain=std::clamp(level,0.f,1.f);
     muted=silence;
-    if (device && !SDL_SetAudioStreamGain(device.get(),muted ? 0.f : gain)) failed();
+    if (device && aim==Target::Listen && !SDL_SetAudioStreamGain(device.get(),muted ? 0.f : gain)) failed();
 }
 
 float Deck::volume() const {
-    return device ? SDL_GetAudioStreamGain(device.get()) : muted ? 0.f : gain;
+    if (device) return SDL_GetAudioStreamGain(device.get());
+    if (aim==Target::Send) return session->line.outLevel/100.f;
+    return muted ? 0.f : gain;
 }
 
 void Deck::volumeSlider() {
@@ -145,19 +182,33 @@ void Deck::volumeSlider() {
     if (ui::IsItemHovered()) ui::SetTooltip("%s",_("Monitor volume only"));
 }
 
-void Deck::play() {
+void Deck::play() { launch(false); }
+
+void Deck::launch(bool resume) {
     if (playing || signal.data.empty()) return;
-    if (outputLost) {
-        error=_("Playback device disconnected. Choose an output before continuing.");
+    // Nové nastavení platí až po zastavení, další průchod nebo skok zůstane na otevřeném zařízení
+    // a odesílá se stejnou úrovní a polaritou.
+    if (!resume || !device) {
+        SDL_AudioDeviceID id=0;
+        if (!find(aim,id)) return;
+        if (id!=deviceId) close();
+        deviceId=id;
+        inverted=aim==Target::Send && session->line.outInvert;
+        if (aim==Target::Send) sendGain=session->line.outLevel/100.f;
+    }
+    outputLost=false;
+    const bool send=aim==Target::Send;
+    if (send && !session->claim(this)) {
+        error=_("The line to the computer is already in use.");
         return;
     }
     if (!device) {
-        if (!SDL_WasInit(SDL_INIT_AUDIO) && !SDL_InitSubSystem(SDL_INIT_AUDIO)) return failed();
         SDL_AudioSpec spec{SDL_AUDIO_U8, 1, (int)signal.rate};
-        device.reset(SDL_OpenAudioDeviceStream(outputId, &spec, nullptr, nullptr));
+        device.reset(SDL_OpenAudioDeviceStream(deviceId, &spec, nullptr, nullptr));
         streamId=device ? SDL_GetAudioStreamDevice(device.get()) : 0;
-        if (!streamId || !SDL_SetAudioStreamGain(device.get(), muted ? 0.f : gain)) return failed();
+        if (!streamId) return failed();
     }
+    if (!SDL_SetAudioStreamGain(device.get(),send ? sendGain : muted ? 0.f : gain)) return failed();
     error.clear();
     const bool range = left < right;
     boundary = range ? right : (unsigned)signal.data.size();
@@ -179,23 +230,33 @@ void Deck::play() {
     }
     if (!waiting) origin = head;
     waiting = false;
-    queued = head;
+    queued = monitored = head;
+    primed = false;
+    if (send && session->monitorWanted && !(resume && session->monitor.active())) startMonitor();
     playing = true;
     update();
     if (playing && !SDL_ResumeAudioStreamDevice(device.get())) failed();
 }
 
-void Deck::pause() {
+bool Deck::halt(bool keep) {
     playing = false;
     waiting = false;
     if (device) {
-        if (!SDL_PauseAudioStreamDevice(device.get())) return failed();
-        int remaining = SDL_GetAudioStreamQueued(device.get());
-        if (remaining < 0 || !SDL_ClearAudioStream(device.get())) return failed();
+        int remaining = -1;
+        if (SDL_PauseAudioStreamDevice(device.get())) remaining = SDL_GetAudioStreamQueued(device.get());
+        // Zavření příposlechu chvíli trvá, linka už při něm stojí.
+        if (!keep) releaseLine();
+        if (remaining < 0 || !SDL_ClearAudioStream(device.get())) {
+            failed();
+            return false;
+        }
         head = queued - std::min<unsigned>(queued, remaining);
     }
     queued = head;
+    return true;
 }
+
+void Deck::pause() { halt(); }
 
 void Deck::setView(unsigned first,unsigned factor) {
     const auto n=(unsigned)signal.data.size();
@@ -234,11 +295,25 @@ void Deck::selectRange(unsigned first, unsigned last) {
 }
 
 void Deck::seek(unsigned sample) {
-    bool resume = playing;
-    pause();
+    const bool resume = playing;
+    halt(resume);
+    // Zvuk z původního místa už by se jen pletl do nového.
+    if (resume && session && session->owner()==this) session->monitor.clear();
+    place(sample);
+    if (resume) launch(true);
+}
+
+void Deck::place(unsigned sample) {
     nextOccurrence=stopAfter=0;
-    queued = head = std::min<unsigned>(sample, signal.data.size());
-    if (resume) play();
+    queued = head = monitored = std::min<unsigned>(sample, signal.data.size());
+}
+
+const uint8_t *Deck::batch(unsigned first,unsigned count) {
+    const uint8_t *samples = signal.data.data()+first;
+    if (!inverted) return samples;
+    flipped.assign(samples,samples+count);
+    audio::invert(flipped.data(),flipped.size());
+    return flipped.data();
 }
 
 void Deck::update() {
@@ -247,21 +322,44 @@ void Deck::update() {
     if (pending < 0) return failed();
     head = queued - std::min<unsigned>(pending, queued);
     if (head == boundary) {
-        pause();
-        if (!error.empty()) return;
+        // Podle error poznat selhání nejde, může v něm čekat hlášení příposlechu.
+        const bool again = !stopAfter && repeat;
+        if (!halt(again)) return;
         waiting=stopAfter!=0;
         if (waiting) nextOccurrence=stopAfter;
-        if (!waiting && repeat) {
-            seek(left < right ? left : 0);
-            play();
+        if (again) {
+            place(left < right ? left : 0);
+            launch(true);
         }
         return;
     }
-    const unsigned goal = std::min(boundary, head + signal.rate/4);
+    const bool send = aim==Target::Send;
+    if (send && primed && !pending) {
+        halt();
+        error = _("Sending to the computer was interrupted.");
+        return;
+    }
+    const unsigned ahead = std::min(boundary, head + signal.rate/4);
+    unsigned goal = send ? boundary : ahead;
+#ifdef TAPEMZ_RECORDER_TEST
+    if (send && testAhead) goal = std::min(boundary, head + testAhead);
+#endif
     if (goal > queued) {
-        if (!SDL_PutAudioStreamData(device.get(), signal.data.data()+queued, (int)(goal-queued))) return failed();
-        queued = goal;
-        if (queued == boundary && !SDL_FlushAudioStream(device.get())) failed();
+        // Po částech, obrácená kopie dlouhé pásky by zabrala tolik paměti co páska.
+        while (queued < goal) {
+            const unsigned count = std::min(goal-queued, 65536u);
+            if (!SDL_PutAudioStreamData(device.get(), batch(queued,count), (int)count)) return failed();
+            queued += count;
+        }
+        primed = true;
+        if (queued == boundary && !SDL_FlushAudioStream(device.get())) return failed();
+    }
+    if (!send) return;
+    // Zastavený příposlech nic nedluží, po zapnutí dostane celé okno od hlavy.
+    monitored = session->monitor.active() ? std::max(monitored, head) : head;
+    if (ahead > monitored) {
+        session->monitor.feed(batch(monitored,ahead-monitored), (int)(ahead-monitored));
+        monitored = ahead;
     }
 }
 
@@ -311,6 +409,7 @@ std::string Deck::axisValue(unsigned sample,unsigned rate,Unit scale) {
 int Deck::controls() {
     if (signal.data.empty()) return -1;
     const bool small = ui::GetContentRegionAvail().x < 49*ui::GetFontSize();
+    const float right = ui::GetCursorScreenPos().x+ui::GetContentRegionAvail().x;
     int selected = -1;
     if (tapeui::tool("\uE3E9",cues.empty() ? _("Previous block") : _("Previous"),true,true)) {
         seek(head ? interval(head-1).first : 0);
@@ -338,25 +437,53 @@ int Deck::controls() {
     probeItem("nextInterval");
 #endif
     ui::SameLine();
-    if (muted) ui::PushStyleColor(ImGuiCol_Text,UI_COL_ACCENT_TEXT);
-    const bool toggle=tapeui::tool(muted ? "\uE1AC" : "\uE1AB",muted ? _("Unmute") : _("Mute"),true,true);
-    if (muted) ui::PopStyleColor();
+    const bool send=aim==Target::Send;
+    const bool silenced=muted && !send;
+    if (silenced) ui::PushStyleColor(ImGuiCol_Text,UI_COL_ACCENT_TEXT);
+    const bool toggle=tapeui::tool(silenced ? "\uE1AC" : "\uE1AB",silenced ? _("Unmute") : _("Mute"),!send,true,
+                                   nullptr,_("Monitor volume only"));
+    if (silenced) ui::PopStyleColor();
     if (toggle) monitor(gain,!muted);
 #ifdef TAPEMZ_UI_PROBE
     probeItem("toggleMute");
 #endif
     ui::SameLine();
-    ui::AlignTextToFramePadding();
     const auto now=stamp(head,signal.rate);
     const auto full=now+" / "+stamp((unsigned)signal.data.size(),signal.rate);
-    bool shortTime=ui::GetContentRegionAvail().x<ui::CalcTextSize(full.c_str()).x;
+    const float gap=ui::GetStyle().ItemSpacing.x;
+    const float whole=ui::CalcTextSize(full.c_str()).x;
+    // Místo pro prvky za časem, jejich popisky se liší podle jazyka. Na délku času dojde až po popiscích.
+    float rest=0;
+    if (!small) rest=gap*2+tapeui::px(UI_CONTROL_H)+ui::CalcTextSize(_("Loop")).x+
+        (send ? ui::CalcTextSize(_("Sending at %d %%")).x+gap+tapeui::toolWidth(_("Monitor")) : tapeui::px(120));
+    const bool icons=small || ui::GetContentRegionAvail().x<ui_segmented_fit_width(targetNames().data(),2)+gap+whole+rest;
+    if (icons && send && !small) rest-=tapeui::toolWidth(_("Monitor"))-tapeui::toolWidth("",true);
+    {
+        const controls::Scope scope("target");
+        targetSwitch(icons);
+#ifdef TAPEMZ_UI_PROBE
+        const auto lo=ui::GetItemRectMin(),hi=ui::GetItemRectMax();
+        probePoint("barListen",(lo.x*3+hi.x)/4,(lo.y+hi.y)/2);
+        probePoint("barSend",(lo.x+hi.x*3)/4,(lo.y+hi.y)/2);
+#endif
+    }
+    ui::SameLine();
+    ui::AlignTextToFramePadding();
+    bool shortTime=ui::GetContentRegionAvail().x<whole+rest;
     ui::TextUnformatted((shortTime ? now : full).c_str());
     if (shortTime && ui::IsItemHovered()) ui::SetTooltip("%s",full.c_str());
     if (!small) {
         ui::SameLine();
         ui_checkbox(_("Loop"), &repeat);
         ui::SameLine();
-        volumeSlider();
+        if (aim==Target::Send) {
+            sendingStatus(icons);
+            // Bez místa zůstává hlasitost příposlechu jen v panelu.
+            if (right-ui::GetItemRectMax().x-gap>=tapeui::px(audio::monitorVolumeWidth)) {
+                ui::SameLine();
+                audio::monitorVolume(*session,-1);
+            }
+        } else volumeSlider();
     }
     // Chyba výstupu nesmí přepsat výsledek souběžného exportu ani zavřít jeho dialog.
     if (!error.empty()) {
@@ -366,7 +493,10 @@ int Deck::controls() {
         ui::SetNextWindowSize({std::min(ui::GetWindowViewport()->Size.x*.9f,tapeui::px(410)),0});
         if (ui::BeginPopupModal(title,nullptr,ImGuiWindowFlags_AlwaysAutoResize)) {
             ui::TextWrapped("%s",error.c_str());
-            if (question::footer(nullptr,true,_("OK"))==question::Footer::Cancel) {
+            const bool offer=offersSettings();
+            const auto answer=question::footer(offer ? _("Open Settings") : nullptr,true,offer ? _("Close") : _("OK"));
+            if (answer!=question::Footer::Wait) {
+                settingsRequested=answer==question::Footer::Accept;
                 error.clear();
                 ui::CloseCurrentPopup();
             }
@@ -767,8 +897,18 @@ int Deck::draw(bool compact,TapeFormat format) {
         if (controls::action(_("Cancel"))) ui::CloseCurrentPopup();
         ui::EndPopup();
     }
-    outputControls();
-    if (compact) {
+    const controls::Scope scope("output");
+    ui::TextWrapped("%s",_("Playback output"));
+    ui::SetNextItemWidth(std::min(ui::GetContentRegionAvail().x,ui_segmented_fit_width(targetNames().data(),2)));
+    targetSwitch(false);
+#ifdef TAPEMZ_UI_PROBE
+    probeItem("panelListen",ui::GetItemRectSize().x/2);
+#endif
+    if (aim==Target::Send) {
+        if (compact) sendingStatus(false);
+        ui::TextUnformatted(_("Monitoring volume"));
+        audio::monitorVolume(*session,std::min(ui::GetContentRegionAvail().x,tapeui::px(320)));
+    } else if (compact) {
         ui::TextUnformatted(_("Monitor volume only"));
         volumeSlider();
     }
