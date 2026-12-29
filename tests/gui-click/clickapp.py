@@ -133,6 +133,7 @@ class App:
         env["PATH"] = system.env_path(env)
         env["TAPEMZ_CONFIG_DIR"] = self.cfg_dir
         env["TAPEMZ_CLICK_PROBE_FILE"] = self.probe_file
+        env["GUI_ID_LOG"] = os.path.join(self.work, "ids.log")  # duplicitní ID prvků, vyhodnotí runner.py
         env.update(self.extra_env)
         self.state = None
         self.killed = False

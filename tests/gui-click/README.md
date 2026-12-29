@@ -78,4 +78,6 @@ Pravidla, která se v mzdisku vyplatila:
 
 ## Co znamená FAIL
 
+- `duplicate ImGui ID`: dva různé prvky jednoho snímku mají stejné ID. Řádek uvádí okno, popisek (tlačítka uikitu ho
+  nehlásí) a polohu obou prvků. Kontroluje se ve všech scénářích, i u prvků mimo viditelnou část panelu.
 Scénáře popisují chování, jaké má mít uživatel. FAIL je nalezená chyba programu nebo odchylka od mzdisku, ne chyba harnessu.

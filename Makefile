@@ -142,7 +142,7 @@ locale-clean: ## @clean Remove the compiled translations
 	$(RM) -r locale $(BUILD_DIR)/desktop/locale
 
 gui-probe: locale ## @build Build the GUI with the test probe into build-gui-probe/ (not for distribution)
-	cmake -S . -B $(GUI_PROBE_DIR) -G Ninja -DBUILD_GUI=ON -DTAPEMZ_UI_PROBE=ON
+	cmake -S . -B $(GUI_PROBE_DIR) -G Ninja -DBUILD_GUI=ON -DTAPEMZ_UI_PROBE=ON -DTAPEMZ_CLICK_PROBE=ON
 	cmake --build $(GUI_PROBE_DIR) --target tapemz test_tape_ops -j$(JOBS)
 	$(PYTHON) scripts/gui_manual.py $(GUI_PROBE_DIR)
 

@@ -538,6 +538,7 @@ Editor::~Editor() {
 }
 
 void Editor::drawSides(const tape::Revision &r,const std::map<unsigned,unsigned> &choices) {
+    const controls::Scope scope("sides");
     if (choices!=measuredChoices) {
         lengths={};
         if (measuring.valid()) sideProgress.cancel=true;
@@ -668,6 +669,7 @@ void Editor::drawSides(const tape::Revision &r,const std::map<unsigned,unsigned>
 }
 
 void Editor::drawZx(const tape::Revision &r) {
+    const controls::Scope scope("zx");
     const auto format=r.doc->format;
     const bool raw=format==TAPE_RAW;
     const bool tap=raw || format==TAPE_TAP;
@@ -924,6 +926,7 @@ void Editor::draw(tape::Revision &r,bool &jp,const std::map<unsigned,unsigned> &
         }
     }
     if (!clip.items.empty()) {
+        const controls::Scope scope("clipboard");
         ui::TextWrapped(_("Clipboard: %s"),clip.label.c_str());
         if (!raw && clip.format != TAPE_RAW) {
             if (blocks && clip.format == TAPE_MZF) {
@@ -970,6 +973,7 @@ void Editor::draw(tape::Revision &r,bool &jp,const std::map<unsigned,unsigned> &
         ui::EndDisabled();
     }
     if (raw || (mz && tape_entry_mzf(e,nullptr,0))) {
+        const controls::Scope scope("header");
         if (raw && r.bytes.size() > 65535) {
             ui::TextWrapped("%s",_("A single MZF program can hold at most 65535 bytes."));
             return;
@@ -1058,6 +1062,7 @@ void Editor::draw(tape::Revision &r,bool &jp,const std::map<unsigned,unsigned> &
     if (length) probeItem("bodyTree");
 #endif
     if (editBody) {
+        const controls::Scope scope("byte");
         ui::TextWrapped(_("Body: %zu bytes"),(size_t)length);
         if (controls::hex(_("Offset"),&offset,4) && offset<length) byte=shownByte=body[offset];
         controls::hex(_("Value"),&byte,2);

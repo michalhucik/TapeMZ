@@ -4,6 +4,8 @@
 
 ### Grafické rozhraní TapeMZ!
 
+- Panel Edit: tlačítka a pole se stejným názvem v různých oddílech (Insert block, Insert after, Append, Group name)
+  mají vlastní identitu. Dřív se při najetí myší objevilo hlášení ImGui o duplicitním ID.
 - Na macOS zavře ⌘W jen pásku. Dřív stejnou zkratku zpracovala i systémová nabídka a zavírala celé okno,
   u hlavního okna tedy program.
 - Na macOS zobrazí v souborovém dialogu názvy začínající tečkou ⇧⌘. (tečka) jako ve Finderu. Dřívější ⌘H je

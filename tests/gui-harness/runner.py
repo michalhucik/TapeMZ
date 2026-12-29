@@ -1707,5 +1707,27 @@ def main():
     print("GUI interaction tests passed")
 
 
+def check_ids():
+    """Spustí main() a skončí chybou, když měly dva prvky jednoho snímku stejné ID ImGui.
+
+    Kolize zapisuje sonda (src/tapemz/click_probe.cpp) do souboru GUI_ID_LOG. Kroky spuštěné přes --step ho zdědí
+    a vyhodnocuje ho jen první proces.
+    """
+    if os.environ.get("GUI_ID_LOG"):
+        main()
+        return
+    with tempfile.TemporaryDirectory(prefix="tapemz-") as tmp:
+        log = Path(tmp) / "ids.log"
+        os.environ["GUI_ID_LOG"] = str(log)
+        try:
+            main()
+        finally:
+            lines = sorted(set(log.read_text(encoding="utf-8", errors="replace").splitlines())) if log.exists() else []
+            for line in lines:
+                print("Duplicate ImGui ID:", line, flush=True)
+    if lines:
+        sys.exit("GUI interaction tests found duplicate ImGui IDs")
+
+
 if __name__ == "__main__":
-    main()
+    check_ids()

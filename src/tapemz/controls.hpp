@@ -38,6 +38,21 @@ private:
     std::string widest; /**< Nejdelší popisek nakreslený v tomto snímku. */
 };
 
+/** @brief Vlastní rozsah ID pro jeden oddíl panelu.
+ *
+ * Prvky mají ID z popisku. Oddíly jednoho formuláře se kreslí do stejného okna, takže stejně pojmenované tlačítko
+ * nebo pole ve dvou z nich by bez rozsahu mělo totéž ID a ImGui by jejich vstup zaměnil.
+ * @invariant Žije v jednom snímku na zásobníku a jen v hlavním vlákně, rozsahy se smějí vnořovat. */
+class Scope {
+public:
+    /** @brief Otevře rozsah. @param name Identita oddílu, jedinečná v okně. @pre Hlavní vlákno uvnitř okna. */
+    explicit Scope(const char *name);
+    /** @brief Uzavře rozsah. @pre Stejné okno jako při otevření. */
+    ~Scope();
+    Scope(const Scope &)=delete;
+    Scope &operator=(const Scope &)=delete;
+};
+
 /** @brief Začne řádek s popiskem, další prvek dostane šířku pole.
  * @param label Přeložený popisek. @pre Hlavní vlákno uvnitř okna. */
 void row(const char *label);

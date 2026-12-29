@@ -1,4 +1,5 @@
 """Rozepsané hodnoty v panelu Edit: zavření, ukončení, uložení, výběr jiné položky a vrácení změn je nesmí tiše zahodit."""
+import os
 import sys
 
 import runner
@@ -129,6 +130,43 @@ def scen_unapplied_undo(ctx):
     press(ctx, "Discard", DRAFT, settle=12)
     ctx.check(len(rows(a)) == 3, "Discard continues with Undo (%d entries)" % len(rows(a)))
     ctx.check(not dirty(a), "nothing unsaved is left")
+
+
+
+def scroll_to(a, text, win=MAIN):
+    """Otáčí kolečkem nad panelem Edit, dokud není celý text vidět (nejdřív dolů, pak nahoru)."""
+    panel = a.find_text("Discard", win=win)["win"] if a.has_text("Discard", win=win) else None
+    for clicks in [-2] * 25 + [2] * 50:
+        if a.has_text(text, win=win):
+            return
+        w = [w for w in a.state["windows"] if w["name"] == (panel or w["name"]) and "/view_" in w["name"]][0]
+        panel = w["name"]
+        x, y = a.to_screen(w["pos"][0] + w["size"][0] * 0.95, w["pos"][1] + w["size"][1] * 0.5, a.viewport_of_window(panel))
+        a.wheel(x, y, clicks)
+        a.settle(3)
+    raise AssertionError("text not found by scrolling: " + text)
+
+
+def scen_edit_same_labels(ctx):
+    """Všechny oddíly panelu Edit najednou: stejně pojmenovaná tlačítka a pole musí mít vlastní ID.
+
+    Kolizi hlásí sonda (GUI_ID_LOG) a do výsledku ji dá runner.py. ImGui by ji ukázal až při najetí myší.
+    """
+    tape = tapes.tmz(os.path.join(ctx.work, "ids.tmz"), tapes.mzf("ALFA"), tapes.mzf("BETA"))
+    a = ctx.start(tape)
+    a.key("2", mods=("ctrl",), settle=6)
+    click_row(ctx, 1)
+    a.key("6", mods=("ctrl",), settle=10)
+    a.click_text("Copy entry", win=MAIN, settle=8)  # se schránkou přibudou Insert after a Append
+    for title, inside in (("ZX block (10h)", "Flag byte"), ("Group or loop", "Create loop"),
+                          ("Jump or selection menu", "Block index"),
+                          ("Insert Machine Info before selection", "CPU clock (Hz)")):
+        scroll_to(a, title)
+        a.click_text(title, win=MAIN, settle=10)
+        ctx.check(a.has_text(inside, win=MAIN) or a.exists(regex=inside), "%s is open" % title)
+    s = a.read()
+    inserts = [t for t in s["texts"] if t["t"] == "Insert block" and "/view_" in t["win"]]
+    ctx.check(len(inserts) >= 1, "Insert block is drawn (%d times on screen)" % len(inserts))
 
 
 if __name__ == "__main__":

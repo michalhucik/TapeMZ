@@ -116,6 +116,11 @@ def run(scenarios, root, only=None):
                 a.kill()
                 if not alive and not a.killed and rc not in (0, None):
                     ctx.results.append({"kind": "FINDING", "msg": "app%s exited with rc %s" % (a.tag, rc)})
+            ids = os.path.join(work, "ids.log")
+            if os.path.exists(ids):
+                with open(ids, encoding="utf-8", errors="replace") as f:
+                    for line in sorted(set(f.read().splitlines())):
+                        ctx.results.append({"kind": "FAIL", "msg": "duplicate ImGui ID: " + line})
         dt = time.time() - t0
         with open(os.path.join(root, "results.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps({"scenario": name, "status": status, "secs": round(dt, 1),

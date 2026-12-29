@@ -153,6 +153,7 @@ void Editor::loadBlock(const tape::Revision &r) {
 }
 
 void Editor::drawPart(tape::Revision &r) {
+    const controls::Scope scope("part");
     auto &entry = r.doc->entries[r.selected];
     int i = (int)part+1;
     bool reset = controls::stepper(_("Part"),&i,1,entry.parts,1);
@@ -285,6 +286,7 @@ void Editor::drawPart(tape::Revision &r) {
 }
 
 void Editor::drawLegacy(tape::Revision &r) {
+    const controls::Scope scope("legacy");
     unfold(Form::Recording);
     if (!controls::fold(_("Recording format and speed"))) return;
     const char *names[]{"Normal","Turbo","Fast IPL",nullptr,"FSK","Slow","Direct"};
@@ -402,6 +404,7 @@ void Editor::drawClock(const tape::Revision &r,bool inserting) {
 }
 
 void Editor::drawBranch(const tape::Revision &r) {
+    const controls::Scope scope("branch");
     unfold(Form::Menu);
     const bool opened=controls::fold(_("Jump or selection menu"));
 #ifdef TAPEMZ_UI_PROBE
@@ -568,6 +571,7 @@ void Editor::drawBlock(tape::Revision &r) {
         probeItem("addClockTree");
 #endif
         if (insert) {
+            const controls::Scope scope("clock");
             if (!rangeReady) {
                 clockEnd=r.selected;
                 while (clockEnd<r.doc->count && r.doc->entries[clockEnd].id!=0x43) {
@@ -619,6 +623,7 @@ void Editor::drawBlock(tape::Revision &r) {
         probeItem("wrapTree");
 #endif
         if (opened) {
+            const controls::Scope scope("wrap");
             ui::Text("%s   #%u",_("First block index"),r.selected);
             controls::number(_("Last block index (inclusive)"),&wrapLast);
 #ifdef TAPEMZ_UI_PROBE
@@ -657,6 +662,7 @@ void Editor::drawBlock(tape::Revision &r) {
         }
     }
     if (editableGroup && e) {
+        const controls::Scope scope("group");
         controls::text(_("Group name (ASCII)"),groupName,sizeof groupName);
 #ifdef TAPEMZ_UI_PROBE
         probeItem("groupText");
@@ -677,6 +683,7 @@ void Editor::drawBlock(tape::Revision &r) {
     }
     if (legacyFormat>=0 && e) drawLegacy(r);
     if (e && !timing.empty()) {
+        const controls::Scope scope("timing");
         controls::section(_("Block timing"));
         const char *pulsesets[]{"MZ-700 / MZ-80K / MZ-80A","MZ-800 / MZ-1500","MZ-80B"};
         bool clock = e->id == 0x43;
@@ -735,6 +742,7 @@ void Editor::drawBlock(tape::Revision &r) {
         if (controls::action(_("Reset timing"))) { timing = tape::timingFields(r); confirmClock = false; impact.reset(); }
     }
     const char *kinds[]{_("Pause"),_("Stop"),_("Text"),_("Message"),_("Archive info"),_("Pure tone"),_("Hardware Type")};
+    const controls::Scope scope("insert"); // Až do konce funkce, vkládání bloku je poslední oddíl.
     controls::section(_("Insert block"));
     if (controls::choice(_("Block type"),&kind,kinds,7)) {
         duration = kind == 3 ? 5 : 1000;

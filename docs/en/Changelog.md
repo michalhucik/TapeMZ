@@ -4,6 +4,8 @@
 
 ### Graphical interface TapeMZ!
 
+- Edit panel: buttons and fields with the same name in different sections (Insert block, Insert after, Append, Group
+  name) have their own identity. Hovering them used to show an ImGui message about a conflicting ID.
 - On macOS, ⌘W closes only the tape. The system menu used to handle the same shortcut too and closed the whole
   window, which for the main window meant the program.
 - On macOS, ⇧⌘. (period) shows names starting with a dot in the file dialog, as in Finder. The previous ⌘H is

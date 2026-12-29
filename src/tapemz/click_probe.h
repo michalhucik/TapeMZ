@@ -29,7 +29,10 @@
 /**
  * @brief Připraví sondu: převezme cílový soubor z proměnné `TAPEMZ_CLICK_PROBE_FILE`.
  *
- * Bez proměnné (nebo s prázdnou) nedělá nic a sonda zůstane vypnutá. Háčky prvků
+ * Proměnná `GUI_ID_LOG` navíc zapne kontrolu duplicitních ID: když dva různé prvky jednoho snímku mají
+ * stejné ID, připíše se do uvedeného souboru řádek s oknem, popiskem a polohami. Na sběru nezávisí.
+ *
+ * Bez proměnné `TAPEMZ_CLICK_PROBE_FILE` (nebo s prázdnou) nedělá nic a sonda zůstane vypnutá. Háčky prvků
  * (`TestEngineHookItems`) zapíná až požadavek harnessu, viz click_probe_frame_end().
  *
  * @pre Existuje aktuální kontext ImGui (po ImGui::CreateContext()).

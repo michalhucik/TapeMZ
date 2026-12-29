@@ -108,6 +108,38 @@ std::string g_path;
 bool g_armed = false;
 
 /**
+ * @brief Kontrola duplicitních ID: soubor, do kterého se kolize připisují. Prázdný = kontrola vypnutá.
+ *
+ * ImGui stejnou chybu hlásí ("visible items with conflicting ID"), ale až při najetí myší na jeden z prvků.
+ */
+std::string g_id_log;
+
+/** @brief První výskyt ID v aktuálním snímku. */
+struct FirstItem {
+    ImRect rect;        /**< Obdélník prvku. */
+    std::string window; /**< Okno, ve kterém vznikl. */
+};
+
+/** @brief Kolize nalezená v aktuálním snímku, čeká na popisek. */
+struct Conflict {
+    ImGuiID id;         /**< Společné ID. */
+    ImRect first;       /**< Obdélník prvního prvku. */
+    ImRect second;      /**< Obdélník druhého prvku. */
+    std::string window; /**< Okno druhého prvku. */
+};
+
+/** @brief Prvky snímku g_id_frame podle ID. */
+std::unordered_map<ImGuiID, FirstItem> g_id_first;
+/** @brief Kolize snímku g_id_frame. */
+std::vector<Conflict> g_id_conflicts;
+/** @brief Popisky prvků podle ID, jen pro hlášení kolizí. */
+std::unordered_map<ImGuiID, std::string> g_id_labels;
+/** @brief ID, která už jsou v souboru; každé se hlásí jednou za běh. */
+std::unordered_map<ImGuiID, bool> g_id_reported;
+/** @brief Snímek, ke kterému patří g_id_first a g_id_conflicts. */
+int g_id_frame = -1;
+
+/**
  * @brief Délka platné sekvence UTF-8 na začátku řetězce.
  *
  * @param p Ukazatel na první bajt sekvence (bajt >= 0x80).
@@ -239,6 +271,52 @@ bool write_atomic ( const std::string &data )
 #endif
 }
 
+/**
+ * @brief Zapíše kolize dokončeného snímku a připraví další.
+ *
+ * Řádek má tvar "<okno> | <popisek> | x,y | x,y" (levé horní rohy obou prvků) a připíše se najednou, takže
+ * soubor smí sdílet víc procesů.
+ */
+void id_check_flush ( void )
+{
+    for ( const Conflict &c : g_id_conflicts ) {
+        if ( g_id_reported[c.id] ) continue;
+        g_id_reported[c.id] = true;
+        std::string line = c.window + " | " + g_id_labels[c.id];
+        appendf ( line, " | %d,%d | %d,%d\n", px ( c.first.Min.x ), px ( c.first.Min.y ),
+                  px ( c.second.Min.x ), px ( c.second.Min.y ) );
+        FILE *f = fopen ( g_id_log.c_str (), "ab" );
+        if ( f == nullptr ) continue;
+        fwrite ( line.data (), 1, line.size (), f );
+        fclose ( f );
+    }
+    g_id_conflicts.clear ();
+    g_id_first.clear ();
+}
+
+/**
+ * @brief Porovná prvek s dosavadními prvky snímku.
+ *
+ * Týž obdélník není kolize (okno otevřené znovu přes Begin()), prvky s ImGuiItemFlags_AllowDuplicateId se
+ * vynechávají stejně jako v ImGui.
+ *
+ * @param ctx Kontext ImGui. @param id Nenulové ID prvku. @param bb Jeho obdélník. @param flags Příznaky prvku.
+ */
+void id_check_item ( const ImGuiContext *ctx, ImGuiID id, const ImRect &bb, ImGuiItemFlags flags )
+{
+    if ( flags & ImGuiItemFlags_AllowDuplicateId ) return;
+    if ( g_id_frame != ctx->FrameCount ) {
+        id_check_flush ();
+        g_id_frame = ctx->FrameCount;
+    }
+    const char *window = ctx->CurrentWindow ? ctx->CurrentWindow->Name : "";
+    const auto added = g_id_first.emplace ( id, FirstItem { bb, window } );
+    const ImRect &first = added.first->second.rect;
+    if ( added.second || ( first.Min.x == bb.Min.x && first.Min.y == bb.Min.y && first.Max.x == bb.Max.x &&
+                           first.Max.y == bb.Max.y ) ) return;
+    g_id_conflicts.push_back ( { id, first, bb, window } );
+}
+
 } // namespace
 
 
@@ -254,7 +332,10 @@ bool write_atomic ( const std::string &data )
  */
 void ImGuiTestEngineHook_ItemAdd ( ImGuiContext *ctx, ImGuiID id, const ImRect &bb, const ImGuiLastItemData *item_data )
 {
-    if ( id == 0 || !g_armed ) return;
+    if ( id == 0 ) return;
+    // Bez dat prvku volá háček ButtonBehavior() podruhé pro prvek, který už prošel ItemAdd().
+    if ( !g_id_log.empty () && item_data != nullptr ) id_check_item ( ctx, id, bb, item_data->ItemFlags );
+    if ( !g_armed ) return;
     ImGuiWindow *w = ctx->CurrentWindow;
     ProbeItem it;
     it.id = id;
@@ -282,8 +363,10 @@ void ImGuiTestEngineHook_ItemAdd ( ImGuiContext *ctx, ImGuiID id, const ImRect &
  */
 void ImGuiTestEngineHook_ItemInfo ( ImGuiContext *ctx, ImGuiID id, const char *label, ImGuiItemStatusFlags flags )
 {
-    if ( id == 0 || !g_armed ) return;
+    if ( id == 0 ) return;
     const char *l = label ? label : "";
+    if ( !g_id_log.empty () && *l ) g_id_labels[id] = l;
+    if ( !g_armed ) return;
     g_labels[id] = l;
     auto f = g_index.find ( id );
     if ( f == g_index.end () ) {
@@ -367,6 +450,11 @@ void click_probe_text ( const ImDrawList *dl, ImFont *font, float font_size, con
 
 void click_probe_init ( void )
 {
+    const char *ids = getenv ( "GUI_ID_LOG" );
+    if ( ids != nullptr && *ids != '\0' ) {
+        g_id_log = ids;
+        ImGui::GetCurrentContext ()->TestEngineHookItems = true;
+    }
     const char *p = getenv ( "TAPEMZ_CLICK_PROBE_FILE" );
     if ( p == nullptr || *p == '\0' ) return;
     g_path = p;
@@ -382,7 +470,7 @@ void click_probe_init ( void )
 static void probe_arm ( bool on )
 {
     g_armed = on;
-    ImGui::GetCurrentContext ()->TestEngineHookItems = on;
+    ImGui::GetCurrentContext ()->TestEngineHookItems = on || !g_id_log.empty ();
     g_items.clear ();
     g_index.clear ();
     g_texts.clear ();

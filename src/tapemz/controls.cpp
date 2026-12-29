@@ -44,6 +44,10 @@ Form::~Form() {
     opened=nullptr;
 }
 
+Scope::Scope(const char *name) { ui::PushID(name); }
+
+Scope::~Scope() { ui::PopID(); }
+
 void row(const char *label) {
     if (!opened) {
         // Mimo formulář zůstane popisek nad prvkem, aby se pole poznalo.

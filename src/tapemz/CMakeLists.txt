@@ -174,7 +174,8 @@ add_dependencies(tapemz tapemz_locale)
 option(TAPEMZ_CLICK_PROBE "Report UI items to the external click harness" OFF)
 if(TAPEMZ_CLICK_PROBE)
     target_compile_definitions(tapemz_imgui PUBLIC IMGUI_ENABLE_TEST_ENGINE TAPEMZ_CLICK_PROBE)
-    target_sources(tapemz PRIVATE click_probe.cpp)
+    # Háčky volá přímo ImGui, potřebují je tedy i testy, které ho připojují bez aplikace.
+    target_sources(tapemz_imgui PRIVATE click_probe.cpp)
 endif()
 
 option(TAPEMZ_UI_PROBE "Enable isolated GUI interaction tests" OFF)
