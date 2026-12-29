@@ -1,5 +1,12 @@
 # Changelog
 
+## Ve vývoji
+
+### Grafické rozhraní TapeMZ!
+
+- Souborový dialog: dlouhý výpis souborů i složek jde posunout až na poslední řádek. Dřív zůstalo několik posledních
+  řádků pod dolní hranou a nešly vybrat myší.
+
 ## 2026-12-29
 
 ### Verze 1.4.0

@@ -151,7 +151,7 @@ add_executable(test_feedback ../../tests/test_feedback.cpp feedback.cpp)
 target_link_libraries(test_feedback PRIVATE tapemz_dialogs tapemz_uikit tape_ops tapemz_imgui)
 add_executable(test_dialogs_imgui ../../tests/gui/test_dialogs_imgui.cpp audio_settings.cpp settings_controls.cpp audio_line.cpp audio_config.cpp)
 target_include_directories(test_dialogs_imgui PRIVATE .)
-target_link_libraries(test_dialogs_imgui PRIVATE tapemz_controls tapemz_dialogs tapemz_uikit tape_ops tapemz_imgui SDL3::SDL3)
+target_link_libraries(test_dialogs_imgui PRIVATE tapemz_controls tapemz_dialogs tapemz_uikit tapemz_browser tape_ops tapemz_imgui SDL3::SDL3)
 target_compile_definitions(test_dialogs_imgui PRIVATE TAPEMZ_TEST_FONTS="${CMAKE_CURRENT_SOURCE_DIR}/fonts/")
 # Test krátkého zápisu se do distribuované aplikace nepřekládá.
 target_compile_definitions(test_tape_deck PRIVATE TAPEMZ_RECORDER_TEST=1 TAPEMZ_TEST_FONTS="${CMAKE_CURRENT_SOURCE_DIR}/fonts/")

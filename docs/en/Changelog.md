@@ -1,5 +1,12 @@
 # Changelog
 
+## In development
+
+### Graphical interface TapeMZ!
+
+- File dialog: a long list of files or folders scrolls all the way to its last row. The last few rows used to stay
+  below the bottom edge and could not be selected with the mouse.
+
 ## 2026-12-29
 
 ### Version 1.4.0

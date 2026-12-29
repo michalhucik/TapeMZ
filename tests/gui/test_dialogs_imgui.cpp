@@ -2,6 +2,7 @@
  * @file test_dialogs_imgui.cpp
  * @brief Headless testy render vrstvy dialogů (dialogs_imgui.cpp): klávesy, poloha a fronta modálů.
  * Oddíl Audio v nastavení (audio_settings.cpp) se zkouší nad ovladači SDL dummy a disk.
+ * Prohlížeč souborů (vendor/igfd) se zkouší samostatným dialogem nad dočasnou složkou.
  *
  * Testy běží bez okna a bez rendereru (kontext ImGui v paměti, vzor
  * test_uikit.cpp). Každý snímek kreslí okno "caller" na (600, 200)
@@ -37,6 +38,7 @@
 #include "uikit/i18n.h"
 #include "uikit/IconsLucide.h"
 #include "audio_settings.hpp"
+#include "ImGuiFileDialog.h"
 
 #ifndef TAPEMZ_TEST_FONTS
 #error "TAPEMZ_TEST_FONTS musí určit adresář písem zakončený lomítkem"
@@ -1940,6 +1942,102 @@ static int test_audio_tone_follows_draft ( void )
 }
 
 
+/** @brief Klíč dialogu ve zkoušce výpisu souborů. */
+#define TEST_BROWSER_KEY "test-last-row"
+
+
+/**
+ * @brief Jeden snímek samostatného prohlížeče souborů v okně 900 x 500.
+ * @param dialog Dialog otevřený s klíčem TEST_BROWSER_KEY.
+ */
+static void browser_frame ( IGFD::FileDialog &dialog )
+{
+    ImGui::GetIO ().DeltaTime = 1.0f / 60.0f;
+    ImGui::NewFrame ();
+    ImGui::SetNextWindowSize ( ImVec2 ( 900.0f, 500.0f ) );
+    dialog.Display ( TEST_BROWSER_KEY );
+    ImGui::Render ();
+}
+
+
+/**
+ * @brief Poslední řádek dlouhého výpisu souborů jde doscrollovat a vybrat.
+ *
+ * Se stylem aplikace (ItemSpacing.y 2, CellPadding.y 2) je řádek tabulky vyšší než
+ * GetTextLineHeightWithSpacing(). Clipper s touto pevnou výškou spočítal obsah kratší a konec
+ * výpisu zůstal pod hranou. Výpis se posune na konec a klik těsně nad dolní hranou seznamu
+ * musí vybrat poslední soubor.
+ */
+static int test_browser_last_row_reachable ( void )
+{
+    enum { COUNT = 60 };
+    st_TEST_FOLDER folder ( "tapemz-rows-" );
+    TEST_ASSERT ( folder.ready, "the test folder is new" );
+    for ( int i = 0; i < COUNT; i++ ) {
+        char name[16];
+        snprintf ( name, sizeof ( name ), "f%02d.mzf", i );
+        std::ofstream ( folder.path / name ) << "x";
+    }
+
+    st_TEST_CTX ctx;
+    ImGuiStyle &style = ImGui::GetStyle ();
+    style.ItemSpacing.y = 2.0f;
+    style.CellPadding.y = 2.0f;
+    ImGuiIO &io = ImGui::GetIO ();
+
+    std::string got;
+    bool found = false;
+    float scrollMax = 0.0f;
+    {
+        IGFD::FileDialog dialog;
+        IGFD::FileDialogConfig cfg;
+        cfg.path = folder.path.u8string ();
+        cfg.countSelectionMax = 1;
+        dialog.OpenDialog ( TEST_BROWSER_KEY, "Rows", ".mzf", cfg );
+        for ( int i = 0; i < 5; i++ ) browser_frame ( dialog );
+
+        /* tabulka výpisu souborů: aktivní tabulka s nejdelším posunem */
+        ImGuiContext &g = *GImGui;
+        ImGuiTable *table = NULL;
+        for ( int i = 0; i < g.Tables.GetMapSize (); i++ ) {
+            ImGuiTable *t = g.Tables.TryGetMapData ( i );
+            if ( !t || !t->InnerWindow || t->LastFrameActive < g.FrameCount - 1 ) continue;
+            if ( !table || t->InnerWindow->ScrollMax.y > table->InnerWindow->ScrollMax.y ) table = t;
+        }
+        found = table != NULL;
+        scrollMax = table ? table->InnerWindow->ScrollMax.y : 0.0f;
+        if ( table && scrollMax > 0.0f ) {
+            ImGuiWindow *list = table->InnerWindow;
+            /* opakovaně: obsah se může ještě dopočítat */
+            for ( int i = 0; i < 30; i++ ) {
+                ImGui::SetScrollY ( list, list->ScrollMax.y );
+                browser_frame ( dialog );
+            }
+            const float x = table->WorkRect.Min.x + 40.0f;
+            const float bottom = list->InnerClipRect.Max.y;
+            for ( float dy = 2.0f; dy < 40.0f && got.empty (); dy += 3.0f ) {
+                io.AddMousePosEvent ( x, bottom - dy );
+                browser_frame ( dialog );
+                io.AddMouseButtonEvent ( 0, true );
+                browser_frame ( dialog );
+                io.AddMouseButtonEvent ( 0, false );
+                browser_frame ( dialog );
+                for ( const auto &sel : dialog.GetSelection () ) got = sel.first;
+                for ( int i = 0; i < 40; i++ ) browser_frame ( dialog ); /* ať další klik není dvojklik */
+            }
+        }
+        dialog.Close ();
+        browser_frame ( dialog );
+    }
+    ctx.destroy ();
+
+    TEST_ASSERT ( found, "the file list table exists" );
+    TEST_ASSERT ( scrollMax > 0.0f, "the list needs scrolling" );
+    TEST_ASSERT ( got == "f59.mzf", "a click above the bottom edge selects the last file" );
+    return 0;
+}
+
+
 int main ( void )
 {
     RUN_TEST ( test_dlg_confirm_destructive_enter_cancels );
@@ -1982,5 +2080,6 @@ int main ( void )
     RUN_TEST ( test_audio_unavailable );
     RUN_TEST ( test_audio_tone_on_wire );
     RUN_TEST ( test_audio_tone_follows_draft );
+    RUN_TEST ( test_browser_last_row_reachable );
     TEST_SUMMARY ();
 }

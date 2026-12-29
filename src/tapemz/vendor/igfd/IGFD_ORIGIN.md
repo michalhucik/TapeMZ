@@ -9,6 +9,10 @@ emulátor, obecné opravy patří tam.
 | mz800new `src/libs/igfd/` | `9d7b0ad59` (2026-12-19) | všechny opravy `.cpp` a `.h` do tohoto commitu |
 | mzdisk `src/mzdisk/libs/igfd/` | `cabf36d8` (2026-12-19) | navíc opravy zavíracího křížku a trojúhelníku sbalení, v kódu označené `mzdisk:` |
 
+Jednotlivě převzato z mz800new `b67381d5f` (2026-12-29): výšku řádku výpisu souborů a složek měří clipper
+(`m_FileListClipper`, `m_PathListClipper`), poslední řádky dlouhého výpisu jdou doscrollovat. Ostatní změny emulátoru
+po `9d7b0ad59` převzaté nejsou.
+
 `dirent/` a `LICENSE` jsou shodné s mzdiskem. `CustomFont.cpp` má jiné
 formátování a `i18n.h` je náš.
 
