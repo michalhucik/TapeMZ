@@ -4,18 +4,19 @@
 
 ### Tools
 
-- tmz2wav 1.5.0: the polarity of the written WAV matches the computer, the high level is a positive sample (measured
+- tmz2wav 1.5.1: the polarity of the written WAV matches the computer, the high level is a positive sample (measured
   on an MZ-800 with the READ input and switch 4 in the ON position). Up to version 1.4.1 it was the opposite. The
   standard ROM format loads in both polarities, loaders that carry information only in the high part of the pulse
   cannot read an inverted WAV.
-- tmz2wav `--append` does not change the samples of the existing file. A WAV from an older version keeps its original
-  polarity, the appended part has the new one.
-- Libraries wav 2.2.0 and cmt_stream 2.3.0. Reading recordings in wav2tmz does not change, the analyzer already took
+- tmz2wav `--append` does not change the samples of the existing file. It used to write them with inverted levels and
+  with edges shifted by one sample. A WAV from an older version keeps its original polarity, the appended part has
+  the new one.
+- Libraries wav 2.2.0 and cmt_stream 2.3.1. Reading recordings in wav2tmz does not change, the analyzer already took
   a positive sample as the high level.
 
 ### Graphical interface TapeMZ!
 
-- Playback, sending to the line and export to WAV have the same polarity as tmz2wav 1.5.0: the high level is
+- Playback, sending to the line and export to WAV have the same polarity as tmz2wav 1.5.1: the high level is
   a positive sample. If you turned on Invert output polarity for sending to the computer, you will probably have to
   turn it off. The waveform in the Signal panel draws the high level at the top.
 - File dialog: a long list of files or folders scrolls all the way to its last row. The last few rows used to stay

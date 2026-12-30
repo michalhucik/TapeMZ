@@ -198,6 +198,24 @@ rc, o = run_tool("tmz2wav", bad, badwav, "--blocks", "0")
 check(rc == 0 and "failed to play" not in o,
       "tmz2wav --blocks: an unselected failed block does not fail the run", o)
 
+# --- tmz2wav --append: původní vzorky zůstanou beze změny, nové přibudou za ně
+# Načtení WAV do vstreamu dřív obracelo úrovně a posouvalo hrany o vzorek.
+apptzx = os.path.join(TMP, "append.tzx")
+open(apptzx, "wb").write(b"ZXTape!\x1a\x01\x14" + tone)
+appwav = os.path.join(TMP, "append.wav")
+rc, o = run_tool("tmz2wav", apptzx, appwav)
+first = open(appwav, "rb").read() if rc == 0 else b""
+first = first[first.index(b"data") + 8:] if first else b""
+rc, o = run_tool("tmz2wav", apptzx, appwav, "--append")
+both = open(appwav, "rb").read() if rc == 0 else b""
+both = both[both.index(b"data") + 8:] if both else b""
+check(rc == 0 and len(first) > 0 and both[:len(first)] == first,
+      "tmz2wav --append keeps the existing samples unchanged",
+      "%s\nfirst %d samples, result %d samples" % (o, len(first), len(both)))
+check(rc == 0 and len(first) > 0 and len(both) == 2 * len(first),
+      "tmz2wav --append adds the new signal after the existing one",
+      "first %d samples, result %d samples" % (len(first), len(both)))
+
 # --- wav2tmz: bloky bez MZF v režimu MZF
 if os.path.isfile(os.path.join(TSTDATA, "popis.txt")):
     sdir = os.path.join(TMP, "sinclair")
