@@ -4,6 +4,10 @@ Converts a TMZ or TZX file to a WAV audio file (mono, 8-bit PCM).
 Uses the TMZ player to play selected (or all) audio blocks and generate
 the resulting signal.
 
+Polarity: the high level of the signal (HIGH) is a positive sample, a value above the midpoint. This is how the READ
+input of the MZ-800 reads it with switch 4 of the system switch in the ON position (measured on an MZ-800). Up to
+version 1.4.1 tmz2wav wrote the opposite polarity.
+
 Supports all blocks that the TMZ player can play:
 - MZ blocks 0x40 (Standard Data), 0x41 (Turbo Data) and 0x45 (BASIC Data): converted
   in memory to block 0x46 (TMZ v1.1); formats that cannot be converted (FSK, SLOW,
@@ -61,7 +65,8 @@ affects only audio blocks.
 **--append** - appends new audio signal to the end of an existing WAV file.
 The existing WAV must be mono PCM and its sample rate must match
 `--rate` (or the default 44100 Hz). If the file does not exist,
-the program reports an error.
+the program reports an error. The samples of the existing file do not change: a WAV from version 1.4.1 or older
+keeps its original polarity and the appended part has the new one.
 
 ### Exit code
 

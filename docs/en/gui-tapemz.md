@@ -197,6 +197,10 @@ Monitoring is always off after the program starts.
 
 - Set the output of the PC as high as possible, both in the system and in the program. If loading on the computer fails, try
   the other polarity.
+- The program sends the high level of the signal as a positive sample. This is how the READ input of the MZ-800 reads
+  it with switch 4 of the system switch in the ON position (measured on an MZ-800). In the OFF position the computer
+  inverts the signal from the jack, so turn on Invert output polarity. A sound card or a cable can invert the polarity
+  as well.
 - The program cannot set the input sensitivity, use the sound settings of the system.
 - Behaviour with real devices depends on the sound card and its driver. The program does not reserve the devices, other
   programs can still use them.

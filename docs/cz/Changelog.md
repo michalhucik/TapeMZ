@@ -2,8 +2,21 @@
 
 ## Ve vývoji
 
+### Nástroje
+
+- tmz2wav 1.5.0: polarita zapisovaného WAV odpovídá počítači, vysoká úroveň je kladný vzorek (změřeno na MZ-800 se
+  vstupem READ a přepínačem 4 v poloze ON). Do verze 1.4.1 byla opačná. Standardní formát ROM se načte v obou
+  polaritách, zavaděče s informací jen ve vysoké části pulzu obrácený WAV nepřečtou.
+- tmz2wav `--append` vzorky existujícího souboru nemění. WAV ze starší verze si nechá původní polaritu, připojená
+  část má novou.
+- Knihovny wav 2.2.0 a cmt_stream 2.3.0. Čtení nahrávek ve wav2tmz se nemění, analyzátor bral kladný vzorek jako
+  vysokou úroveň už dřív.
+
 ### Grafické rozhraní TapeMZ!
 
+- Přehrávání, odesílání na linku a export do WAV mají stejnou polaritu jako tmz2wav 1.5.0: vysoká úroveň je kladný
+  vzorek. Kdo si u odesílání do počítače zapnul Obrátit polaritu výstupu, bude ji nejspíš muset vypnout. Průběh
+  v panelu Signal kreslí vysokou úroveň nahoře.
 - Souborový dialog: dlouhý výpis souborů i složek jde posunout až na poslední řádek. Dřív zůstalo několik posledních
   řádků pod dolní hranou a nešly vybrat myší.
 

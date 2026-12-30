@@ -753,8 +753,9 @@ int main(int argc, char **argv) {
     forced[38]=3;
     forced[41]=0;
     auto levels=run(forced,TAPE_RAW,{});
-    CHECK(levels.data.size()==484 && levels.data[0]==176 && levels.data[131]==176 &&
-          levels.data[132]==80 && levels.data[219]==80 && levels.data[220]==176);
+    /* vynucená úroveň LOW je vzorek pod středem (80), HIGH nad středem (176): kladný vzorek = HIGH */
+    CHECK(levels.data.size()==484 && levels.data[0]==80 && levels.data[131]==80 &&
+          levels.data[132]==176 && levels.data[219]==176 && levels.data[220]==80);
     auto malformed=generalized;
     malformed[44]=0xff;
     CHECK(!run(malformed,TAPE_RAW,{}).error.empty());

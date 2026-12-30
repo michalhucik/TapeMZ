@@ -188,6 +188,9 @@ Po spuštění programu je odposlech vždy vypnutý.
 ### Rady
 
 - Výstup PC nastavte v systému i v programu co nejvýš. Když se v počítači nahrání nezdaří, zkuste druhou polaritu.
+- Program posílá vysokou úroveň signálu jako kladný vzorek. Tak ji čte vstup READ počítače MZ-800 s přepínačem 4
+  systémového přepínače v poloze ON (změřeno na MZ-800). V poloze OFF počítač signál z konektoru obrací, zapněte
+  proto Obrátit polaritu výstupu. Zvuková karta nebo kabel mohou polaritu obrátit také.
 - Citlivost vstupu program nastavit neumí, použijte nastavení zvuku v systému.
 - Chování se skutečnými zařízeními závisí na zvukové kartě a ovladači. Program si zařízení nevyhrazuje, jiné programy
   je mohou dál používat.

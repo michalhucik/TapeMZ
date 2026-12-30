@@ -1,7 +1,7 @@
 /**
  * @file   tmz2wav.c
  * @author Michal Hucik <hucik@ordoz.com>
- * @version 1.4.1
+ * @version 1.5.0
  * @brief  Konverzni utility TMZ/TZX -> WAV.
  *
  * Nacte TMZ nebo TZX soubor, prehaje vybrane (nebo vsechny) audio bloky
@@ -72,7 +72,7 @@
 #include "libs/generic_driver/memory_driver.h"
 
 /** @brief Verze programu tmz2wav (z @version v hlavicce souboru). */
-#define TMZ2WAV_VERSION  "1.4.1"
+#define TMZ2WAV_VERSION  "1.5.0"
 
 
 /**

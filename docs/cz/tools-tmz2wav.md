@@ -4,6 +4,10 @@ Konvertuje TMZ nebo TZX soubor na WAV audio soubor (mono, 8-bit PCM).
 Používá TMZ player k přehrání vybraných (nebo všech) audio bloků
 a generování výsledného signálu.
 
+Polarita: vysoká úroveň signálu (HIGH) je kladný vzorek, tedy hodnota nad středem. Tak ji čte vstup READ počítače
+MZ-800 s přepínačem 4 systémového přepínače v poloze ON (změřeno na MZ-800). Do verze 1.4.1 zapisoval tmz2wav
+polaritu opačně.
+
 Podporuje všechny bloky, které TMZ player umí přehrát:
 - MZ bloky 0x40 (Standard Data), 0x41 (Turbo Data) a 0x45 (BASIC Data): převedou se
   v paměti na blok 0x46 (TMZ v1.1); formáty, které převést nejde (FSK, SLOW, DIRECT
@@ -61,7 +65,8 @@ ovlivňuje pouze audio bloky.
 **--append** - připojí nový audio signál na konec existujícího WAV souboru.
 Existující WAV musí být mono PCM a jeho vzorkovací frekvence musí
 odpovídat `--rate` (nebo výchozí 44100 Hz). Pokud soubor neexistuje,
-program ohlásí chybu.
+program ohlásí chybu. Vzorky existujícího souboru se nemění: WAV z verze 1.4.1 nebo starší si nechá původní
+polaritu a připojená část má novou.
 
 ### Návratový kód
 
